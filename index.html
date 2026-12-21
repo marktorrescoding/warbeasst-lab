@@ -357,7 +357,7 @@ button.lb.sel{border-color:var(--red);background:#e2304a55}
 .tgts button.on{background:var(--red)}
 .dice{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:2px}
 .dice>*{flex:none}
-.die{display:grid;justify-items:start;gap:2px;background:#3a1824;border:2px solid #ffffff22;border-radius:12px;padding:6px 8px;width:142px;text-align:left;color:#fff;line-height:1.15}
+.die{display:grid;justify-items:start;gap:2px;background:#3a1824;border:2px solid #ffffff22;border-radius:12px;padding:6px 8px;width:152px;text-align:left;color:#fff;line-height:1.15}
 button.die{min-height:0}
 .die.inst,.sub.inst{border-color:#ffb347;background:#5a3416}
 .die.dead{opacity:.35}
@@ -367,6 +367,7 @@ button.die{min-height:0}
 .die b{font:700 17px "Saira Condensed",sans-serif}
 .dl{display:flex;gap:6px;align-items:center;font-size:13px}
 .max{font-style:normal;font-size:11px;font-weight:800;background:var(--red);border-radius:4px;padding:0 4px}
+.pv{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;background:#0006;border-radius:6px;padding:1px 6px}.pv .ic svg{width:15px;height:15px}.mc{font-weight:700;color:#9fe7f0}.mc.hi{color:#ffb3bd}
 .dcost{font-size:12px;opacity:.9;display:flex;align-items:center;gap:3px}
 .dcost .ic svg{width:15px;height:15px}
 .rolling{animation:tumble .5s}
@@ -408,7 +409,7 @@ button.die{min-height:0}
 </style>
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
   <div class="btop"><div class="trail" id="trail"></div><button id="hlp" aria-expanded="false">How dice work</button><button id="fsb">Full screen</button><button id="flee">Flee</button></div>
-  <div class="help" id="help" hidden><b>How instinct dice work</b><ol><li><b>One die per limb.</b> Jaws, legs, wings, tail and special parts each give a die, plus a core die for a body slam or a brace.</li><li><b>Every turn all dice roll 1 to 6.</b> The roll scales that move: a 1 is 72% power, a 6 is 132%. A 6 also guarantees the move's effect (stun, bleed and so on) and adds crit chance.</li><li><b>Your creature wants one die</b>, marked with the paw: usually its highest roll, shaped by its personality. Order that die for +15% power and +5 control.</li><li><b>Order a different die</b> and it costs control (usually 15). If your control is too low, it may ignore you and do what it wanted.</li><li><b>Let it loose</b> to use the die it wants and win back 20 control. <b>Reroll</b> spends 10 control to roll one die again.</li><li><b>Limbs are targets.</b> Break an enemy limb and its die is gone. The enemy's rolled dice and its planned move are shown on its card, so you can break the limb it is about to use.</li></ol><button id="hlpx">Got it</button></div>
+  <div class="help" id="help" hidden><b>How instinct dice work</b><ol><li><b>One die per limb.</b> Jaws, legs, wings, tail and special parts each give a die, plus a core die for a body slam or a brace.</li><li><b>Every turn all dice roll 1 to 6.</b> The roll scales that move: a 1 is 72% power, a 6 is 132%. A 6 also guarantees the move's effect (stun, bleed and so on) and adds crit chance.</li><li><b>Your creature wants one die</b>, marked with the paw: usually its highest roll, shaped by its personality. Order that die for +15% power and +5 control.</li><li><b>Order a different die</b> and it costs control (usually 15). If your control is too low, it may ignore you and do what it wanted.</li><li><b>Let it loose</b> to use the die it wants and win back 20 control. <b>Reroll</b> spends 10 control to roll one die again.</li><li><b>Limbs are targets.</b> Pick a target first: every attack die then shows its expected damage and miss chance against it. Break an enemy limb and the enemy loses that die.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div><ol class="log" id="log" aria-label="Battle log"></ol></div>
 </div>
@@ -553,7 +554,7 @@ const GXM={'Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapp
 const gxOf=m=>GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
 const statLine=s=>`${ico('hp','Health',s.hp)} ${ico('atk','Attack',s.atk)} ${ico('def','Defence',s.def)} ${ico('spd','Speed',s.spd)}`;
-const TIP={bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its next attack is 30% more likely to miss',dodge:'Harder to hit on the next attack against it',guard:'The next hit against it is reduced',snare:'Speed halved and its legs die is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its instinct die is lost',ctrl:'Your hold over the creature. Ordering a die it does not want costs control; letting it loose wins control back',paw:'Instinct: the die your creature wants to use. Ordering it gives +15% and +5 control',target:'What you are aiming at, or what the enemy plans to do next',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own die',skull:'Boss fight',fight:'Wild encounter'};
+const TIP={bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its next attack is 30% more likely to miss',dodge:'Harder to hit on the next attack against it',guard:'The next hit against it is reduced',snare:'Speed halved and its legs die is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its instinct die is lost',ctrl:'Your hold over the creature. Ordering a die it does not want costs control; letting it loose wins control back',paw:'Instinct: the die your creature wants to use. Ordering it gives +15% and +5 control',target:'What you are aiming at',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own die',skull:'Boss fight',fight:'Wild encounter'};
 const tipOf=(k,tt)=>TIP[k]&&tt!==TIP[k]?`${tt}: ${TIP[k]}`:tt;
 const ico=(k,tt,n)=>`<span class="ic" data-tip="${esc(tipOf(k,tt))}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
 
@@ -827,8 +828,9 @@ try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
   if(sv&&Array.isArray(sv.roster))GS={...GS,...sv,roster:sv.roster.filter(c=>BY[c.a]&&BY[c.b])};
   else{const old=JSON.parse(localStorage.getItem('hybridlab.v1')||'[]');if(Array.isArray(old))old.filter(e=>BY[e.a]&&BY[e.b]&&e.a!==e.b).forEach(e=>GS.roster.push(mkC(e,GS.nid++)))}
 }catch(e){}
+if((GS.dnaV||0)<2){GS.dna={};GS.dnaV=2}
 GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
-GS.roster.forEach(c=>{c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};GS.dna[c.a]=1;GS.dna[c.b]=1});
+GS.roster.forEach(c=>{c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
@@ -1106,7 +1108,7 @@ function startBattle(me,op,o){
     ${x.cpu?'':`<div class="hpl">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><b class="ctt"></b></div>`}
     <div class="stl"></div>
     <div class="fv"><div class="art"></div><div class="drops"><i></i><i></i><i></i><i></i></div><div class="stars">${STARS}</div><div class="smoke"></div><div class="vines">${VINES}</div></div>
-    ${x.E.tags.length?etags(x.E):''}<div class="limbs"></div><div class="sts"></div>${x.cpu?'<div class="edice"></div>':''}`});
+    ${x.E.tags.length?etags(x.E):''}<div class="limbs"></div><div class="sts"></div>`});
   f.forEach((x,i)=>drawF(i));
   alog(`${op.boss?'BOSS FIGHT! ':''}${f[0].name} vs ${f[1].name} in the ${T.n.toLowerCase()}. ${f[first].name} is quicker and moves first.`);
   trail();renderPreviews();
@@ -1140,9 +1142,6 @@ function upd(){
     if(BT.tide&&swimmer(x.t))st.push(ico('tide','High tide: +20% attack'));
     if(x.drain)st.push(ico(TERR().id==='volcano'?'burn':TERR().id==='reef'?'tide':'cold','Terrain drain each turn'));
     c.querySelector('.sts').innerHTML=st.join('')||'<span class="none">No effects</span>';
-    const ed=c.querySelector('.edice');
-    if(ed){const p=validPlan(x,foe,x.intent);
-      ed.innerHTML=BT.over?'':`<div class="eh">${ico('target','Intent')} Instincts rolled${p?`: next <b>${esc(dieAct(x.dice[p.di],p.mode).n)}</b>${dieAct(x.dice[p.di],p.mode).p>0?` → your ${esc(tgtName(foe,p.tgt))}`:''}`:''}</div><div class="erow">${x.dice.map((d,j)=>`<span class="ed${p&&p.di===j?' on':''}${usable(x,d)?'':' dead'}" data-tip="${esc(`${dieLabel(x,d)} die rolled ${d.v}: ${d.k==='core'?'Body slam or Brace':d.m.n+(d.m.p?`, power ${Math.round(d.m.p*pm(d.v)*100)}`:'')}${p&&p.di===j?'. This is what it will do next':''}`)}">${pips(d.v)}${gx(d.k==='core'?'impact':gxOf(d.m),'gx')}</span>`).join('')}</div>`}
   });
 }
 function roundEvent(){
@@ -1184,16 +1183,26 @@ function beginTurn(){
   BT.tgt=dieAct(me.dice[me.want.di],me.want.mode).p>0?me.want.tgt:'body';
   controls();
 }
+function preview(me,foe,m,v,tgt,bonus){
+  let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
+  const miss=Math.min(.6,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc+(tg!=='body'?.08:0)));
+  let base=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*bonus;if(foe.guard)base*=1-foe.guard;
+  const k=tg==='body'?1:1.25,lo=Math.max(1,Math.round(base*.9*k)),hi=Math.max(1,Math.round(base*1.1*k));
+  const crit=Math.min(1,.08+(m.fx==='crit'?.25:0)+(v===6?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0));
+  return{miss,lo,hi,crit,tg,body:tg==='body'?null:[Math.round(lo*.5/1.25),Math.round(hi*.5/1.25)]};
+}
+const pvLine=(me,foe,m,v,sync)=>{if(!m.p)return '';const p=preview(me,foe,m,v,BT.tgt,sync?1.15:1);
+  return `<span class="pv" data-tip="${esc(`Expected damage ${p.lo}-${p.hi} to the ${tgtName(foe,p.tg)}${p.body?` (plus ${p.body[0]}-${p.body[1]} to the body)`:''}. ${Math.round(p.miss*100)}% chance to miss, ${Math.round(p.crit*100)}% chance of a 1.5× crit.`)}">${ico('target','Expected damage')}<b>${p.lo}-${p.hi}</b><span class="mc${p.miss>=.3?' hi':''}">${Math.round(p.miss*100)}% miss</span></span>`};
 function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'Limb crippled: die lost':d.k==='legs'&&me.snare?'Legs snared':'';
   const cls=`die${BT.rolled?' rolling':''}${ok?'':' dead'}`;
   if(d.k==='core'){
-    const btn=(mode,m)=>{const sync=j===w.di&&w.mode===mode;return `<button data-di="${j}" data-mode="${mode}" data-tip="${esc(mode==='brace'?`Brace: block ${Math.round(Math.min(.78,.3+.08*d.v)*100)}% of the next hit (better with higher rolls)`:`Body slam: a basic hit at power ${Math.round(STRIKE.p*pm(d.v)*100)}`)}${esc(sync?'. This is what it wants: +15% and +5 control':`. Costs ${me.conf} control`)}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span><span class="dcost">${sync?ico('paw','Instinct')+' +15%':ico('ctrl','Control')+' −'+me.conf}</span></button>`};
+    const btn=(mode,m)=>{const sync=j===w.di&&w.mode===mode;return `<button data-di="${j}" data-mode="${mode}" data-tip="${esc(mode==='brace'?`Brace: block ${Math.round(Math.min(.78,.3+.08*d.v)*100)}% of the next hit (better with higher rolls)`:`Body slam: a basic hit at power ${Math.round(STRIKE.p*pm(d.v)*100)}`)}${esc(sync?'. This is what it wants: +15% and +5 control':`. Costs ${me.conf} control`)}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span>${pvLine(me,foe,m,d.v,sync)}<span class="dcost">${sync?ico('paw','Instinct')+' +15%':ico('ctrl','Control')+' −'+me.conf}</span></button>`};
     return `<div class="${cls} core"><div class="dh">${pips(d.v)}<span>Core instinct</span></div><div class="subs">${btn('slam',STRIKE)}${btn('brace',BRACE)}</div></div>`;
   }
   const sync=j===w.di,m=d.m;
   const tip=`${dieLabel(me,d)} instinct die, rolled ${d.v}. ${m.n}${m.p?`: power ${Math.round(m.p*pm(d.v)*100)} (higher rolls hit harder)`:''}${m.fx?`, ${FX[m.fx]}`:''}${d.v===6&&m.fx?' (guaranteed on a 6)':''}. ${sync?'This is what it wants: +15% and +5 control':`Not what it wants: costs ${me.conf} control, and it may disobey if control is too low`}`;
-  return `<button data-di="${j}" data-tip="${esc(tip)}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh">${pips(d.v)}<span>${esc(dieLabel(me,d))}</span>${sync?ico('paw','What it wants'):''}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}${d.v===6&&m.fx?'<i class="max">MAX</i>':''}</span><span class="dcost">${ok?(sync?ico('paw','Instinct')+' in sync +15%':ico('ctrl','Control')+' −'+me.conf):esc(why)}</span></button>`;
+  return `<button data-di="${j}" data-tip="${esc(tip)}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh">${pips(d.v)}<span>${esc(dieLabel(me,d))}</span>${sync?ico('paw','What it wants'):''}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}${d.v===6&&m.fx?'<i class="max">MAX</i>':''}</span>${ok?pvLine(me,foe,m,d.v,sync):''}<span class="dcost">${ok?(sync?ico('paw','Instinct')+' in sync +15%':ico('ctrl','Control')+' −'+me.conf):esc(why)}</span></button>`;
 }
 function controls(){
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],w=me.want;
