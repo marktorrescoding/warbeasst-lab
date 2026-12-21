@@ -85,6 +85,7 @@ header nav a:hover{background:#ffffff38}
 .cost .ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .cbig{font:800 30px "Saira Condensed",sans-serif;margin:8px 0 2px}
 .cbig b{color:var(--red)}
+.cbr{color:var(--soft);font-size:14px;font-weight:600}.cbr span{border-bottom:1px dotted currentColor;cursor:help}
 .cost p{margin:4px 0}
 .sealed{display:flex;gap:10px;align-items:center;background:light-dark(#f4f2ee,#151214);border-radius:12px;padding:10px 12px;margin:10px 0;color:var(--soft);font-size:15px}
 .sealed svg{flex:none}
@@ -181,7 +182,7 @@ header nav a:hover{background:#ffffff38}
 .rg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
 .rc{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:block;width:100%}
 .rc.on{border-color:var(--red)}
-.rc svg{width:100%;height:110px;display:block}
+.rc svg{width:100%;height:150px;display:block}
 .rc b{font:700 21px "Saira Condensed",sans-serif;display:block;margin-top:4px}
 .rc small{color:var(--soft);font-size:14px;display:block}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
@@ -211,7 +212,7 @@ header nav a:hover{background:#ffffff38}
 .pc svg{width:44px;height:56px;grid-row:span 3;color:var(--soft)}
 .pc h3{font-size:22px;font-weight:700}
 .pc p{margin:0;font-size:14px;color:var(--soft)}
-.pc .pr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pc .pr{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .pc .pr b{font:800 22px "Saira Condensed",sans-serif}
 .pc .pr span{font-size:14px;font-weight:600}
 .pc button{background:var(--chem);color:#04262b;font-weight:700}
@@ -416,7 +417,7 @@ button.die{min-height:0}
 .grave{margin-top:18px}.grave summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.gv{display:flex;flex-wrap:wrap;gap:8px}.gv div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:14px}.gv svg{width:30px;height:36px;flex:none}
 </style>
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
-  <div class="btop"><div class="trail" id="trail"></div><button id="hlp" aria-expanded="false">How fighting works</button><button id="fsb">Full screen</button><button id="flee">Flee</button></div>
+  <div class="btop"><div class="trail" id="trail"></div><button id="hlp" aria-expanded="false">How fighting works</button><button id="flee">Flee</button></div>
   <div class="help" id="help" hidden><b>How fighting works</b><ol><li><b>Each body part gives a move.</b> Jaws bite, legs kick or claw, wings dive, tails whip, horns and tusks gore. The body can always slam or brace.</li><li><b>Strength changes every turn.</b> Each move is tagged Weak, Steady, Strong or Peak, from 72% to 132% power. At Peak its effect (stun, bleed and so on) is guaranteed.</li><li><b>Your creature wants one move</b>, marked with the paw. Order it for +15% power and +5 control.</li><li><b>Order something else</b> and it costs control (usually 15). Too little control and it may ignore you.</li><li><b>Let it loose</b> to do what it wants and win back 20 control. <b>Focus</b> spends 10 control to re-roll one move's strength.</li><li><b>Pick a target first.</b> Every attack shows expected damage and miss chance. Break an enemy limb and it loses that move; lose your own and so do you.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div><ol class="log" id="log" aria-label="Battle log"></ol></div>
@@ -653,9 +654,10 @@ function draw(t,uid,x){
   if(t.tex==='chitin')for(let x0=cx-rx;x0<cx+rx;x0+=6)tz+=`<line x1="${F(x0)}" y1="${F(cy-ry*1.2)}" x2="${F(x0)}" y2="${F(cy+ry*1.2)}" stroke="#000" stroke-width="1" opacity=".35"/>`;
   let scar='';const sc=Math.min(10,x.sc||0);
   for(let i=0;i<sc;i++){const sx=cx+(q(i*7+1)-.5)*1.4*rx,sy=cy+(q(i*7+2)-.5)*1.1*ry,l=ry*(.35+q(i*7+3)*.3),dx=(q(i*7+4)>.5?1:-1)*l*.7;
-    scar+=i%2?`<path d="M${F(sx)} ${F(sy)}l${F(dx)} ${F(l)}M${F(sx+6)} ${F(sy-2)}l${F(dx)} ${F(l)}M${F(sx+12)} ${F(sy-4)}l${F(dx)} ${F(l)}" stroke="${SC}" stroke-width="2" stroke-linecap="round" opacity=".85"/>`:`<path d="M${F(sx)} ${F(sy)}l${F(dx*1.4)} ${F(l)}" stroke="${SC}" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M${F(sx+dx*.3-3)} ${F(sy+l*.2+2)}l6 -4M${F(sx+dx*.7-3)} ${F(sy+l*.55+2)}l6 -4M${F(sx+dx*1.05-3)} ${F(sy+l*.85+2)}l6 -4" stroke="${SC}" stroke-width="1.5" opacity=".85"/>`}
+    scar+=i%2?`<path d="M${F(sx)} ${F(sy)}l${F(dx)} ${F(l)}M${F(sx+6)} ${F(sy-2)}l${F(dx)} ${F(l)}M${F(sx+12)} ${F(sy-4)}l${F(dx)} ${F(l)}" stroke="${SC}" stroke-width="2.8" stroke-linecap="round"/>`:`<path d="M${F(sx)} ${F(sy)}l${F(dx*1.4)} ${F(l)}" stroke="${SC}" stroke-width="3.6" stroke-linecap="round"/><path d="M${F(sx+dx*.3-3)} ${F(sy+l*.2+2)}l6 -4M${F(sx+dx*.7-3)} ${F(sy+l*.55+2)}l6 -4M${F(sx+dx*1.05-3)} ${F(sy+l*.85+2)}l6 -4" stroke="${SC}" stroke-width="1.5" opacity=".85"/>`}
   for(let i=0;i<Math.min(6,x.fresh||0);i++){const sx=cx+(q(i*11+50)-.5)*1.3*rx,sy=cy+(q(i*11+51)-.5)*ry,l=ry*(.3+q(i*11+52)*.3),dx=(q(i*11+53)>.5?1:-1)*l*.6;
     scar+=`<path d="M${F(sx)} ${F(sy)}l${F(dx)} ${F(l)}M${F(sx+6)} ${F(sy-2)}l${F(dx)} ${F(l)}M${F(sx+12)} ${F(sy-4)}l${F(dx)} ${F(l)}" stroke="#b3122e" stroke-width="2.8" stroke-linecap="round"/><circle cx="${F(sx+dx+6)}" cy="${F(sy+l+4)}" r="2.4" fill="#b3122e"/>`}
+  scar=scar.replace(/<path ([^>]*?)stroke="#f4d3c4" stroke-width="([\d.]+)"([^>]*)\/>/g,(m,a,w,b)=>`<path ${a}stroke="#5a1f24" stroke-width="${+w+2.2}"${b}/>`+m);
   if(x.mut)scar+=`<path d="M${F(cx-rx*.7)} ${F(cy)}q${F(rx*.3)} ${F(-ry*.5)} ${F(rx*.6)} 0t${F(rx*.6)} 0M${F(cx-rx*.4)} ${F(cy+ry*.35)}q${F(rx*.25)} ${F(-ry*.4)} ${F(rx*.5)} 0" stroke="#39e6f5" stroke-width="2.4" fill="none" opacity=".95"/>`;
   const gr=`<radialGradient id="g${uid}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>`;
   o.push(`<g transform="rotate(${b.tilt||0} ${cx} ${F(cy)})"><defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs><g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${scar}<g fill="url(#g${uid})">${S}</g></g><g fill="none" stroke="${O}" stroke-width="2.5">${S}</g></g>`);
@@ -694,7 +696,7 @@ function draw(t,uid,x){
   if(Y==='bulge')o.push(`<circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.75)}" r="${F(r*.36)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/><circle cx="${F(hx+r*.25)}" cy="${F(hy-r*.8)}" r="${F(r*.25)}" fill="${x.mut?'#39e6f5':'#e8c040'}"/><ellipse cx="${F(hx+r*.28)}" cy="${F(hy-r*.8)}" rx="${F(r*.16)}" ry="${F(r*.09)}" fill="${D}"/>`);
   if(Y==='compound')o.push(`<ellipse cx="${F(hx+r*.3)}" cy="${F(hy-r*.05)}" rx="${F(r*.5)}" ry="${F(r*.55)}" fill="#111"/><circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.25)}" r="${F(r*.15)}" fill="#fff" opacity=".7"/>`);
   if(Y==='side')o.push(`<circle cx="${F(ex+r*.1)}" cy="${F(hy-r*.25)}" r="${F(r*.11)}" fill="${D}"/>`);
-  if(sc>=3)o.push(`<path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="${SC}" stroke-width="3" stroke-linecap="round"/><path d="M${F(hx-r*.02)} ${F(hy-r*.45)}l7 -4M${F(hx+r*.2)} ${F(hy-r*.12)}l7 -4" stroke="${SC}" stroke-width="1.6"/>`);
+  if(sc>=3)o.push(`<path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="#5a1f24" stroke-width="5.2" stroke-linecap="round"/><path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="${SC}" stroke-width="3" stroke-linecap="round"/><path d="M${F(hx-r*.02)} ${F(hy-r*.45)}l7 -4M${F(hx+r*.2)} ${F(hy-r*.12)}l7 -4" stroke="${SC}" stroke-width="1.6"/>`);
   if(sc>=6&&(Y==='dot'||Y==='big'||Y==='side'))o.push(`<path d="M${F(hx-r*.95)} ${F(hy-r*.55)}L${F(ex)} ${F(ey)}" stroke="#111" stroke-width="2.5"/><ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.28)}" ry="${F(r*.24)}" fill="#111"/>`);
   if(Y!=='compound'){const by=Y==='bulge'?hy-r*1.15:ey-r*(Y==='big'?.42:.3),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.3)} ${F(by-r*.08)}L${F(bx+r*.25)} ${F(by+r*.1)}" stroke="${D}" stroke-width="${F(Math.max(2.5,r*.11))}" stroke-linecap="round"/>`)}
   if(t.extra==='tusks')o.push(`<path d="M${F(hx+r*.6)} ${F(hy+r*.55)}Q${F(hx+r*1.1)} ${F(hy+r*1.25)} ${F(hx+r*1.65)} ${F(hy+r*.85)}" stroke="#f3ead8" stroke-width="${F(r*.18)}" fill="none" stroke-linecap="round"/>`);
@@ -725,19 +727,21 @@ function drawArt(p,t,uid,x){
 // palettes requested from the manifest, and cached for the session.
 const SZ={rabbit:.4,goat:.6,deer:.75,horse:.85,lion:.78,tiger:.8,cat:.42,wolf:.65,fox:.5,zebra:.82,elephant:1,giraffe:.95,bat:.38,eagle:.52,owl:.44,penguin:.5,croc:.85,frog:.36,shark:.9,octopus:.5,butterfly:.32,smilodon:.82,megalodon:1,haast:.62,mammoth:1,megalania:.86,trex:1,cavebear:.86,dodo:.52};
 AN.forEach(a=>{a.sz=SZ[a.id]||.6;a.pal=[a.id]});
-const PXW=88;
+const PXW=160;
+// colours every sprite keeps so scars, wounds, bandages, teeth and eyes stay visible
+const DETAIL=['#f4d3c4','#b3122e','#f6f1e4','#39e6f5','#241b19','#ffffff','#111111','#ffb000'].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
 let ARTLIB=null,PIX=true;
 try{PIX=localStorage.getItem('wb.pixel')!=='0'}catch(e){}
 const artReady=fetch('art/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ARTLIB=j&&j.species?j:null;return ARTLIB}).catch(()=>null);
 const pxCache=new Map(),pxQ=[];let pxBusy=false;
 const hashStr=v=>{let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette)}return P.length?P.map(hex2):null}
+function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette)}return P.length?P.map(hex2).concat(DETAIL):null}
 function quantize(d,P){
   const a=d.data,w=d.width,h=d.height,op=new Uint8Array(w*h);
   for(let i=0;i<w*h;i++){const j=i*4;if(a[j+3]<110){a[j+3]=0;continue}op[i]=1;a[j+3]=255;let r=a[j],g=a[j+1],b=a[j+2];
     if(P){let best=1e9,bi=0;for(let k=0;k<P.length;k++){const c=P[k],dd=(c[0]-r)**2*.3+(c[1]-g)**2*.59+(c[2]-b)**2*.11;if(dd<best){best=dd;bi=k}}[r,g,b]=P[bi]}
-    else{r=Math.min(255,Math.round(r/36)*36);g=Math.min(255,Math.round(g/36)*36);b=Math.min(255,Math.round(b/36)*36)}
+    else{r=Math.min(255,Math.round(r/20)*20);g=Math.min(255,Math.round(g/20)*20);b=Math.min(255,Math.round(b/20)*20)}
     a[j]=r;a[j+1]=g;a[j+2]=b}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(op[i])continue;
     if((x>0&&op[i-1])||(x<w-1&&op[i+1])||(y>0&&op[i-w])||(y<h-1&&op[i+w])){const j=i*4;a[j]=26;a[j+1]=18;a[j+2]=20;a[j+3]=255}}
@@ -778,8 +782,8 @@ window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
   const v=box.querySelector('svg');v.removeAttribute('data-pk');fit(box);const R=cropOf(v);
   const c0=await rasterize(v,null,R,PXW),d0=c0.getContext('2d').getImageData(0,0,c0.width,c0.height).data,cnt=new Map();
   for(let i=0;i<d0.length;i+=4){if(!d0[i+3]||(d0[i]===26&&d0[i+1]===18&&d0[i+2]===20))continue;const k='#'+[d0[i],d0[i+1],d0[i+2]].map(n=>n.toString(16).padStart(2,'0')).join('');cnt.set(k,(cnt.get(k)||0)+1)}
-  const palette=[...cnt.entries()].sort((x,y)=>y[1]-x[1]).slice(0,14).map(e=>e[0]);
-  const c1=await rasterize(v,palette.map(hex2),R,PXW);box.remove();
+  const palette=[...cnt.entries()].sort((x,y)=>y[1]-x[1]).slice(0,22).map(e=>e[0]);
+  const c1=await rasterize(v,palette.map(hex2).concat(DETAIL),R,PXW);box.remove();
   return{id,name:a.n,png:c1.toDataURL('image/png'),palette,w:c1.width,h:c1.height,size:a.sz};
 }};
 
@@ -828,7 +832,7 @@ function htax(a,b){
 }
 const nOf=c=>htax(BY[c.a],BY[c.b]).n;
 const RB={7:1,6:1,5:1.04,4:1.08,3:1.12,2:1.16,1:1.2},RC={6:100,5:180,4:300,3:450,2:650,1:900},RT={7:'Pure species',6:'Common',5:'Uncommon',4:'Rare',3:'Epic',2:'Mythic',1:'Abomination'};
-const tierTag=n=>`<i class="tier t${n}" data-tip="${n<7?`Rarity: parents share ${n} of 7 ranks. Costs $${RC[n]}, +${Math.round((RB[n]-1)*100)}% to every stat`:'A pure species'}">${RT[n]}</i>`;
+const tierTag=n=>`<i class="tier t${n}" data-tip="${n<7?`Rarity: parents share ${n} of 7 ranks. rarity fee $${Math.round(RC[n]*.6/10)*10} plus a strength fee, +${Math.round((RB[n]-1)*100)}% to every stat`:'A pure species'}">${RT[n]}</i>`;
 
 // ================= stats, limbs, moves =================
 function stats(t){
@@ -965,13 +969,20 @@ function renderStage(){
   $('bi').innerHTML=n===7?`<em>${esc(out[5])} ${esc(out[6])}</em>, the same species`:n>=6?`Hybrid formula <em>${esc(a.tax[5])} ${esc(a.tax[6])}</em> × <em>${esc(b.tax[5])} ${esc(b.tax[6])}</em>, or as a new species <em>${esc(out[5])} ${esc(out[6])}</em>`:`New species: <em>${esc(out[5])} ${esc(out[6])}</em>`;
   renderCost();
 }
-const LIKE={6:'Same genus: crosses like this really happen, so it is cheap.',5:'Same family, different genus: rare in nature.',4:'Same order only: impossible in nature.',3:'Same class only: very hard to splice.',2:'Same phylum only: barely compatible.',1:'Different phyla: an abomination against nature.'};
+const LIKE={6:'Same genus: crosses like this really happen, so the rarity fee is low.',5:'Same family, different genus: rare in nature.',4:'Same order only: impossible in nature.',3:'Same class only: very hard to splice.',2:'Same phylum only: barely compatible.',1:'Different phyla: an abomination against nature.'};
+function costOf(st){
+  const n=htax(BY[st.a],BY[st.b]).n;if(n===7)return null;
+  const s=stats(resolve(st)),rm=RB[n],P=pw({hp:s.hp*rm,atk:s.atk*rm,def:s.def*rm,spd:s.spd*rm});
+  const rf=Math.round(RC[n]*.6/10)*10,sf=Math.round(Math.max(0,P-80)*3/10)*10;
+  return{n,rf,sf,total:rf+sf,P};
+}
 function renderCost(){
   const{n}=htax(BY[S.a],BY[S.b]);
   if(n===7){$('cost').innerHTML=`<div class="ch"><span>${tierTag(7)}</span><span>Funds <b class="fund"></b></span></div><p class="cbig">Nothing to splice</p><p>Both specimens are the same species. Pick two different animals.</p>`;updFunds();return}
-  const cost=RC[n],bon=Math.round((RB[n]-1)*100),short=GS.money<cost;
+  const C=costOf(S),cost=C.total,bon=Math.round((RB[n]-1)*100),short=GS.money<cost;
   $('cost').innerHTML=`<div class="ch"><span>${tierTag(n)}</span><span>Funds <b class="fund"></b></span></div>
   <p class="cbig">Creation cost <b>$${cost}</b></p>
+  <p class="cbr"><span data-tip="Set by how distant the parents are: rarer crosses need more lab work">Rarity fee $${C.rf}</span> + <span data-tip="Set by how strong the finished creature will be. Change its genes to change the price">Strength fee $${C.sf}</span></p>
   <p>${LIKE[n]} ${bon?`Rarity bonus: <b>+${bon}%</b> to every stat.`:'No rarity bonus.'}</p>
   <div class="sealed"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="3" y="12" width="20" height="16" rx="3" fill="currentColor"/><path d="M7 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>Stats and moves stay sealed until the creature is born.</div>
   <div class="acts" style="margin:0"><button class="go" id="mk" ${short?'disabled':''}>Create for $${cost}</button></div>
@@ -1002,7 +1013,7 @@ function verdict(n,a,out){
     if(n<4)rules.push(`<li>Bird and fish orders end in <b>-formes</b> (like Strigiformes, the owls), so we borrowed it: ${esc(out[3])}.</li>`);
     if(n<3)rules.push(n<2?`<li>The class and phylum are blended too: ${esc(out[2])} and ${esc(out[1])}.</li>`:`<li>The class is blended too: ${esc(out[2])}.</li>`);
   }
-  return `<h3>${V[0]}</h3><div class="depth" aria-label="Shared ranks: ${n} of 7">${RANKS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div><p>${V[1]}</p>${n<7?`<p>Rarity: ${tierTag(n)} · cost $${RC[n]} · stat bonus +${Math.round((RB[n]-1)*100)}%</p>`:''}${rules.length?`<p style="margin-bottom:6px"><b>How the new name was built</b></p><ul>${rules.join('')}</ul>`:''}`;
+  return `<h3>${V[0]}</h3><div class="depth" aria-label="Shared ranks: ${n} of 7">${RANKS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div><p>${V[1]}</p>${n<7?`<p>Rarity: ${tierTag(n)} · rarity fee $${Math.round(RC[n]*.6/10)*10} · stat bonus +${Math.round((RB[n]-1)*100)}%</p>`:''}${rules.length?`<p style="margin-bottom:6px"><b>How the new name was built</b></p><ul>${rules.join('')}</ul>`:''}`;
 }
 function renderTax(){
   const a=BY[S.a],b=BY[S.b],{out,n}=htax(a,b);
@@ -1017,10 +1028,10 @@ function renderTax(){
 function renderLab(){markPickers();renderStage();renderTraits();renderTax()}
 function create(){
   const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
-  const cost=RC[n];if(GS.money<cost)return;
+  const cost=costOf(S).total;if(GS.money<cost)return;
   GS.money-=cost;
   const nick=($('nk').value||'').trim()||S.nick||randName();
-  const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick},GS.nid++);
+  const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick},GS.nid++);c.cost=cost;
   S.nick=randName();$('nk').value=S.nick;
   GS.roster.unshift(c);SEL=c.id;save();
   labMsg=`${esc(c.name)} is alive and waiting in your <a href="#roster">roster</a>.`;
@@ -1036,7 +1047,7 @@ function renderRoster(){
   const gr=GS.grave||[];$('grave').innerHTML=gr.length?`<details class="grave"><summary>Fallen creatures (${gr.length})</summary><div class="gv">${gr.map(x=>`<div>${TOMB}<span><b>${esc(x.name)}</b>${x.sp&&x.sp!==x.name?` (${esc(x.sp)})`:''}<br>${esc(BY[x.a].n)} × ${esc(BY[x.b].n)} · Lv ${x.lvl} · ${x.wins}W<br>Killed by ${esc(x.by)} in the ${esc(x.terr.toLowerCase())}</span></div>`).join('')}</div></details>`:'';
   renderDossier();
 }
-const sellPrice=c=>Math.round(RC[nOf(c)]*.4+20*(c.lvl-1));
+const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1));
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
 function renderDossier(msg){
@@ -1126,16 +1137,11 @@ function trail(){
 // ================= full-screen battle =================
 function openBT(){
   const b=$('bt');b.hidden=false;b.style.background=TERR().bg;document.body.style.overflow='hidden';
-  try{if(!document.fullscreenElement&&b.requestFullscreen)b.requestFullscreen().catch(()=>{})}catch(e){}
-  fsLabel();
 }
 function closeBT(){
   $('bt').hidden=true;document.body.style.overflow='';
-  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   BT=null;EXP=null;refresh();$('arena').scrollIntoView({block:'start'});
 }
-function fsLabel(){$('fsb').textContent=document.fullscreenElement?'Exit full screen':'Full screen'}
-document.addEventListener('fullscreenchange',()=>{if($('fsb'))fsLabel()});
 
 // ================= instinct dice =================
 const pm=v=>.6+v*.12;
@@ -1570,7 +1576,6 @@ $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').va
 $('s2').addEventListener('change',renderPreviews);
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.terr=b.dataset.t;save();fillArena()});
 $('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
-$('fsb').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else $('bt').requestFullscreen().catch(()=>{})}catch(e){}};
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent='Click again to flee';return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
