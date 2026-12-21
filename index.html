@@ -194,6 +194,7 @@ header nav a:hover{background:#ffffff38}
   <div class="dos" id="dos" hidden></div>
   <div class="rg" id="rg"></div>
   <p class="emp" id="remp">No creatures yet. Create one in the lab above.</p>
+  <div id="grave"></div>
 </div></section>
 
 <style>
@@ -249,13 +250,15 @@ header nav a:hover{background:#ffffff38}
 .ic svg{width:20px;height:20px;flex:none}
 .ic b{font:700 13px Barlow,sans-serif}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .help{background:#120a0df2;border:1px solid #ffffff33;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45;max-height:60dvh;overflow:auto}.help ol{margin:6px 0;padding-left:20px}.help li{margin:3px 0}.help button{min-height:36px;background:var(--haz);color:#2a1600;font-weight:700}
+#tip{position:fixed;z-index:300;max-width:270px;background:#120a0d;color:#fff;font:600 13px/1.35 Barlow,sans-serif;padding:7px 10px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px #000a;border:1px solid #ffffff22}
 .key{margin-top:16px;color:#e3c7cc}
 .key summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .key div{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
 </style>
 <section id="arena"><div class="wrap">
   <h2>Expeditions</h2>
-  <p class="lede">Take a creature into the wild. Beat natives to collect their DNA; survive four encounters and an extinct legend waits at the end. Fights open full screen. Every intact limb gives your creature an <b>instinct die</b>; lose the limb and you lose the die. Each turn the dice are rolled and your creature wants its best one. Order that one for a bonus, order another and your control drains, or let it loose to win control back.</p>
+  <p class="lede">Take a creature into the wild. Beat natives to collect their DNA; survive four encounters and an extinct legend waits at the end. Fights open full screen. Every intact limb gives your creature an <b>instinct die</b>; lose the limb and you lose the die. Each turn the dice are rolled and your creature wants its best one. Order that one for a bonus, order another and your control drains, or let it loose to win control back. <b>Death is permanent:</b> a creature knocked out by a wild animal dies. Flee to save it; it comes home injured. Sparring between your own creatures is never lethal.</p>
   <div class="setup">
     <div class="slot"><h3>Your creature</h3><select id="s1" aria-label="Your creature"></select><div class="prev" id="p1"></div></div>
     <div class="slot"><h3>Destination</h3><div class="tgrid" id="tg"></div><div class="terr" id="terr"></div></div>
@@ -271,7 +274,7 @@ header nav a:hover{background:#ffffff38}
 </div></section>
 
 <style>
-.bt{position:fixed;inset:0;z-index:100;color:#fff;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:auto;padding:max(10px,env(safe-area-inset-top)) clamp(8px,2vw,22px) 10px;gap:8px}
+.bt{position:fixed;inset:0;height:100vh;height:100dvh;z-index:100;color:#fff;display:flex;flex-direction:column;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) clamp(6px,1.6vw,20px) max(8px,env(safe-area-inset-bottom));gap:6px}
 .bt::before{content:"";position:fixed;inset:0;background:linear-gradient(#0000 30%,#0009);pointer-events:none;z-index:-1}
 .btop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btop .trail{flex:1}
@@ -286,9 +289,9 @@ header nav a:hover{background:#ffffff38}
 .evb{display:flex;gap:8px;align-items:center;background:#000a;border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px;min-height:38px}
 .evb:empty{display:none}
 .evb .ic svg{width:24px;height:24px}
-.bmain{display:grid;gap:10px;align-content:start}
-.bfield{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fc{display:grid;gap:4px;align-content:start;background:#000000a0;border-radius:14px;padding:10px}
+.bmain{flex:1;min-height:0;display:grid;gap:8px;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+.bfield{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:0}
+.fc{display:flex;flex-direction:column;gap:3px;background:#000000a0;border-radius:14px;padding:8px;min-height:0;overflow:hidden}
 .fh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 clamp(18px,2.4vw,26px) "Saira Condensed",sans-serif}
 .fh small{font:700 14px Barlow,sans-serif;color:#f3dfe2}
 .hpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
@@ -297,7 +300,8 @@ header nav a:hover{background:#ffffff38}
 .bar u{display:block;height:100%;transition:width .4s}
 .bar.ct{height:9px}.bar.ct u{background:#1fb8cc}
 .stl{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
-.fv{position:relative;height:clamp(100px,21vh,280px)}
+.fv{position:relative;flex:1 1 auto;min-height:56px}
+.art{position:absolute;inset:0}
 .art,.art svg{width:100%;height:100%}
 #f1 .art svg{transform:scaleX(-1)}
 #f0 .fv{--d:40px}#f1 .fv{--d:-40px}
@@ -341,7 +345,7 @@ button.lb.sel{border-color:var(--red);background:#e2304a55}
 .ed{display:flex;align-items:center;gap:2px;background:#0006;border-radius:8px;padding:3px;border:2px solid transparent}
 .ed.on{border-color:var(--red)}.ed.dead{opacity:.3}
 .ed .pip{width:22px;height:22px}.ed .gx{width:22px;height:22px}
-.tray{background:#000000c0;border-radius:16px;padding:10px 12px;align-self:start}
+.tray{background:#000000c0;border-radius:14px;padding:8px 10px;max-height:55dvh;overflow:auto}
 .wait{margin:6px 0;font-weight:600}
 .trh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:15px;margin-bottom:8px}
 .trh>b{font:700 20px "Saira Condensed",sans-serif}
@@ -351,7 +355,8 @@ button.lb.sel{border-color:var(--red);background:#e2304a55}
 .tgts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center}
 .tgts button{min-height:38px;background:#ffffff18;font-weight:700;font-size:14px}
 .tgts button.on{background:var(--red)}
-.dice{display:flex;flex-wrap:wrap;gap:8px}
+.dice{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dice>*{flex:none}
 .die{display:grid;justify-items:start;gap:2px;background:#3a1824;border:2px solid #ffffff22;border-radius:12px;padding:6px 8px;width:142px;text-align:left;color:#fff;line-height:1.15}
 button.die{min-height:0}
 .die.inst,.sub.inst{border-color:#ffb347;background:#5a3416}
@@ -362,7 +367,8 @@ button.die{min-height:0}
 .die b{font:700 17px "Saira Condensed",sans-serif}
 .dl{display:flex;gap:6px;align-items:center;font-size:13px}
 .max{font-style:normal;font-size:11px;font-weight:800;background:var(--red);border-radius:4px;padding:0 4px}
-.cost{font-size:12px;opacity:.9}
+.dcost{font-size:12px;opacity:.9;display:flex;align-items:center;gap:3px}
+.dcost .ic svg{width:15px;height:15px}
 .rolling{animation:tumble .5s}
 @keyframes tumble{0%{transform:rotate(-25deg) scale(.6);opacity:.2}60%{transform:rotate(8deg) scale(1.05)}100%{transform:none}}
 .die.core{width:auto}
@@ -370,7 +376,8 @@ button.die{min-height:0}
 .sub{display:grid;justify-items:start;gap:2px;background:#ffffff12;border:2px solid transparent;border-radius:10px;padding:6px 8px;min-width:112px;text-align:left;color:#fff;line-height:1.15;min-height:0}
 .sub .gx{width:28px;height:28px}
 .sub b{font:700 16px "Saira Condensed",sans-serif}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tools{display:flex;flex-wrap:nowrap;gap:6px;margin-top:6px;overflow-x:auto}
+.tools>*{flex:none}
 .tools button{display:flex;align-items:center;gap:6px;text-align:left;line-height:1.15;padding:6px 10px;font-weight:700;color:#fff;background:#ffffff14;border:1px solid #ffffff26}
 .tools button small{display:block;font-weight:600;font-size:12px;opacity:.85}
 .tools .ls{background:#ffb347;color:#2a1600;border-color:#ffb347}
@@ -391,13 +398,17 @@ button.die{min-height:0}
 .camp button small{display:block;font-weight:600;font-size:12px;opacity:.85}
 .camp button.rt{background:#ffffff18}
 .result .go{justify-self:start;margin-top:6px}
-.log{list-style:none;padding:8px 12px;margin:0;display:grid;align-content:start;gap:3px;font-size:14px;color:#e3c7cc;max-height:16vh;overflow:auto;background:#0009;border-radius:12px}
+.log{list-style:none;padding:6px 10px;margin:0;display:grid;align-content:start;gap:3px;font-size:13px;color:#e3c7cc;max-height:3.6em;overflow:auto;background:#0009;border-radius:10px}
 .log li:first-child{color:#fff;font-weight:700}
-@media(min-width:1000px){.bmain{grid-template-columns:minmax(0,1fr) 330px}.bmain .log{max-height:none;grid-row:1/3;grid-column:2}}
-@media(max-width:600px){.fv{height:16vh}.bt{gap:6px}.btop button{min-height:36px;padding:0 10px;font-size:14px}.die{width:calc(50% - 4px)}.die.core{width:100%}.sub{flex:1;min-width:0}.fc{padding:6px}.stl{gap:6px;font-size:12px}}
+@media(min-width:1000px){.bmain{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr) auto}.bmain .log{max-height:none;grid-row:1/3;grid-column:2;font-size:14px}}
+@media(max-height:780px){.fc .etags,.sts .none{display:none}.fh{font-size:19px}.tgts button{min-height:34px}.die .gx,.sub .gx{display:none}.die b,.sub b{font-size:15px}.die .pip{width:24px;height:24px}.tools button small{display:none}}
+@media(max-width:600px){.btop button{min-height:34px;padding:0 10px;font-size:13px}.trail span{width:28px;height:28px}.die{width:124px}.sub{min-width:96px}.fc{padding:6px}.stl{gap:6px;font-size:12px}.fc .etags{display:none}.limbs .lb{min-width:0;font-size:11px}.edice .eh{font-size:12px}.trh{font-size:13px}}
+.rcard.dead{background:#ffffff08}.rcard.dead .rart svg{width:70px;height:80px}
+.grave{margin-top:18px}.grave summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.gv{display:flex;flex-wrap:wrap;gap:8px}.gv div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:14px}.gv svg{width:30px;height:36px;flex:none}
 </style>
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
-  <div class="btop"><div class="trail" id="trail"></div><button id="fsb">Full screen</button><button id="flee">Flee</button></div>
+  <div class="btop"><div class="trail" id="trail"></div><button id="hlp" aria-expanded="false">How dice work</button><button id="fsb">Full screen</button><button id="flee">Flee</button></div>
+  <div class="help" id="help" hidden><b>How instinct dice work</b><ol><li><b>One die per limb.</b> Jaws, legs, wings, tail and special parts each give a die, plus a core die for a body slam or a brace.</li><li><b>Every turn all dice roll 1 to 6.</b> The roll scales that move: a 1 is 72% power, a 6 is 132%. A 6 also guarantees the move's effect (stun, bleed and so on) and adds crit chance.</li><li><b>Your creature wants one die</b>, marked with the paw: usually its highest roll, shaped by its personality. Order that die for +15% power and +5 control.</li><li><b>Order a different die</b> and it costs control (usually 15). If your control is too low, it may ignore you and do what it wanted.</li><li><b>Let it loose</b> to use the die it wants and win back 20 control. <b>Reroll</b> spends 10 control to roll one die again.</li><li><b>Limbs are targets.</b> Break an enemy limb and its die is gone. The enemy's rolled dice and its planned move are shown on its card, so you can break the limb it is about to use.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div><ol class="log" id="log" aria-label="Battle log"></ol></div>
 </div>
@@ -542,7 +553,9 @@ const GXM={'Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapp
 const gxOf=m=>GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
 const statLine=s=>`${ico('hp','Health',s.hp)} ${ico('atk','Attack',s.atk)} ${ico('def','Defence',s.def)} ${ico('spd','Speed',s.spd)}`;
-const ico=(k,tt,n)=>`<span class="ic" title="${esc(tt)}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
+const TIP={bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its next attack is 30% more likely to miss',dodge:'Harder to hit on the next attack against it',guard:'The next hit against it is reduced',snare:'Speed halved and its legs die is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its instinct die is lost',ctrl:'Your hold over the creature. Ordering a die it does not want costs control; letting it loose wins control back',paw:'Instinct: the die your creature wants to use. Ordering it gives +15% and +5 control',target:'What you are aiming at, or what the enemy plans to do next',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own die',skull:'Boss fight',fight:'Wild encounter'};
+const tipOf=(k,tt)=>TIP[k]&&tt!==TIP[k]?`${tt}: ${TIP[k]}`:tt;
+const ico=(k,tt,n)=>`<span class="ic" data-tip="${esc(tipOf(k,tt))}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
 
 // ================= drawing =================
 function draw(t,uid,x){
@@ -710,7 +723,7 @@ function htax(a,b){
 }
 const nOf=c=>htax(BY[c.a],BY[c.b]).n;
 const RB={7:1,6:1,5:1.04,4:1.08,3:1.12,2:1.16,1:1.2},RC={6:100,5:180,4:300,3:450,2:650,1:900},RT={7:'Pure species',6:'Common',5:'Uncommon',4:'Rare',3:'Epic',2:'Mythic',1:'Abomination'};
-const tierTag=n=>`<i class="tier t${n}">${RT[n]}</i>`;
+const tierTag=n=>`<i class="tier t${n}" data-tip="${n<7?`Rarity: parents share ${n} of 7 ranks. Costs $${RC[n]}, +${Math.round((RB[n]-1)*100)}% to every stat`:'A pure species'}">${RT[n]}</i>`;
 
 // ================= stats, limbs, moves =================
 function stats(t){
@@ -804,7 +817,7 @@ function envOf(t,T){
     tags.push({l,good:Object.entries(e).every(([k,v])=>k==='drain'?false:(k==='ev'||k==='acc')?v>0:v>1)})}
   return{m,tags};
 }
-const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}">${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
+const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="Terrain ${x.good?'bonus':'penalty'}: ${esc(x.l)}">${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
 
 // ================= game state =================
 const KEY='warbeast.v1';
@@ -908,6 +921,7 @@ function renderRoster(){
   $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i>${c.scars} scar${c.scars>1?'s':''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
+  const gr=GS.grave||[];$('grave').innerHTML=gr.length?`<details class="grave"><summary>Fallen creatures (${gr.length})</summary><div class="gv">${gr.map(x=>`<div>${TOMB}<span><b>${esc(x.name)}</b><br>${esc(BY[x.a].n)} × ${esc(BY[x.b].n)} · Lv ${x.lvl} · ${x.wins}W<br>Killed by ${esc(x.by)} in the ${esc(x.terr.toLowerCase())}</span></div>`).join('')}</div></details>`:'';
   renderDossier();
 }
 const sellPrice=c=>Math.round(RC[nOf(c)]*.4+20*(c.lvl-1));
@@ -1110,7 +1124,8 @@ function upd(){
     drawF(i);
     const humanFoe=!foe.cpu&&!BT.over&&BT.turn===1-i&&!BT.busy;
     c.querySelector('.limbs').innerHTML=Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i>`;
-      return humanFoe&&!L.broken?`<button class="lb${BT.tgt===k?' sel':''}" data-tg="${k}" title="Target the ${esc(L.n.toLowerCase())}">${inner}</button>`:`<span class="lb${L.broken?' br':''}">${inner}</span>`}).join('')+(x.graft.length?`<span class="lb">${ico('graft','Grafted')} ${esc(x.graft.map(g=>g.n).join(', '))}</span>`:'');
+      const tip=L.broken?`${L.n}: crippled. Its instinct die is gone`:`${L.n}: ${L.hp}/${L.max} limb health. Gives the ${(x.dice.find(d=>d.k===k)||{m:{n:''}}).m.n||limbMove(k,x.t)[0]} die. Hits here do 125% to the limb and 50% to the body; break it to remove the die`;
+      return humanFoe&&!L.broken?`<button class="lb${BT.tgt===k?' sel':''}" data-tg="${k}" data-tip="${esc(tip+'. Click to target')}">${inner}</button>`:`<span class="lb${L.broken?' br':''}" data-tip="${esc(tip)}">${inner}</span>`}).join('')+(x.graft.length?`<span class="lb">${ico('graft','Grafted')} ${esc(x.graft.map(g=>g.n).join(', '))}</span>`:'');
     const st=[];
     if(x.guard)st.push(ico('guard',`Braced: next hit −${Math.round(x.guard*100)}%`));
     if(x.bleed)st.push(ico('bleed','Bleeding',x.bleed));
@@ -1127,7 +1142,7 @@ function upd(){
     c.querySelector('.sts').innerHTML=st.join('')||'<span class="none">No effects</span>';
     const ed=c.querySelector('.edice');
     if(ed){const p=validPlan(x,foe,x.intent);
-      ed.innerHTML=BT.over?'':`<div class="eh">${ico('target','Intent')} Instincts rolled${p?`: next <b>${esc(dieAct(x.dice[p.di],p.mode).n)}</b>${dieAct(x.dice[p.di],p.mode).p>0?` → your ${esc(tgtName(foe,p.tgt))}`:''}`:''}</div><div class="erow">${x.dice.map((d,j)=>`<span class="ed${p&&p.di===j?' on':''}${usable(x,d)?'':' dead'}" title="${esc(dieLabel(x,d))}: ${esc(d.k==='core'?'Slam or brace':d.m.n)}">${pips(d.v)}${gx(d.k==='core'?'impact':gxOf(d.m),'gx')}</span>`).join('')}</div>`}
+      ed.innerHTML=BT.over?'':`<div class="eh">${ico('target','Intent')} Instincts rolled${p?`: next <b>${esc(dieAct(x.dice[p.di],p.mode).n)}</b>${dieAct(x.dice[p.di],p.mode).p>0?` → your ${esc(tgtName(foe,p.tgt))}`:''}`:''}</div><div class="erow">${x.dice.map((d,j)=>`<span class="ed${p&&p.di===j?' on':''}${usable(x,d)?'':' dead'}" data-tip="${esc(`${dieLabel(x,d)} die rolled ${d.v}: ${d.k==='core'?'Body slam or Brace':d.m.n+(d.m.p?`, power ${Math.round(d.m.p*pm(d.v)*100)}`:'')}${p&&p.di===j?'. This is what it will do next':''}`)}">${pips(d.v)}${gx(d.k==='core'?'impact':gxOf(d.m),'gx')}</span>`).join('')}</div>`}
   });
 }
 function roundEvent(){
@@ -1173,11 +1188,12 @@ function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'Limb crippled: die lost':d.k==='legs'&&me.snare?'Legs snared':'';
   const cls=`die${BT.rolled?' rolling':''}${ok?'':' dead'}`;
   if(d.k==='core'){
-    const btn=(mode,m)=>{const sync=j===w.di&&w.mode===mode;return `<button data-di="${j}" data-mode="${mode}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span><span class="cost">${sync?ico('paw','Instinct')+' +15%':ico('ctrl','Control')+' −'+me.conf}</span></button>`};
+    const btn=(mode,m)=>{const sync=j===w.di&&w.mode===mode;return `<button data-di="${j}" data-mode="${mode}" data-tip="${esc(mode==='brace'?`Brace: block ${Math.round(Math.min(.78,.3+.08*d.v)*100)}% of the next hit (better with higher rolls)`:`Body slam: a basic hit at power ${Math.round(STRIKE.p*pm(d.v)*100)}`)}${esc(sync?'. This is what it wants: +15% and +5 control':`. Costs ${me.conf} control`)}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span><span class="dcost">${sync?ico('paw','Instinct')+' +15%':ico('ctrl','Control')+' −'+me.conf}</span></button>`};
     return `<div class="${cls} core"><div class="dh">${pips(d.v)}<span>Core instinct</span></div><div class="subs">${btn('slam',STRIKE)}${btn('brace',BRACE)}</div></div>`;
   }
   const sync=j===w.di,m=d.m;
-  return `<button data-di="${j}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh">${pips(d.v)}<span>${esc(dieLabel(me,d))}</span>${sync?ico('paw','What it wants'):''}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}${d.v===6&&m.fx?'<i class="max">MAX</i>':''}</span><span class="cost">${ok?(sync?ico('paw','Instinct')+' in sync +15%':ico('ctrl','Control')+' −'+me.conf):esc(why)}</span></button>`;
+  const tip=`${dieLabel(me,d)} instinct die, rolled ${d.v}. ${m.n}${m.p?`: power ${Math.round(m.p*pm(d.v)*100)} (higher rolls hit harder)`:''}${m.fx?`, ${FX[m.fx]}`:''}${d.v===6&&m.fx?' (guaranteed on a 6)':''}. ${sync?'This is what it wants: +15% and +5 control':`Not what it wants: costs ${me.conf} control, and it may disobey if control is too low`}`;
+  return `<button data-di="${j}" data-tip="${esc(tip)}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh">${pips(d.v)}<span>${esc(dieLabel(me,d))}</span>${sync?ico('paw','What it wants'):''}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}${d.v===6&&m.fx?'<i class="max">MAX</i>':''}</span><span class="dcost">${ok?(sync?ico('paw','Instinct')+' in sync +15%':ico('ctrl','Control')+' −'+me.conf):esc(why)}</span></button>`;
 }
 function controls(){
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],w=me.want;
@@ -1187,7 +1203,7 @@ function controls(){
   $('ctl').innerHTML=`<div class="trh"><b>${BT.f.every(x=>!x.cpu)?`Player ${i+1} · `:''}${esc(me.name)}</b> ${ico('ctrl','Control')} <span>Control <b>${me.ctrl}</b>/100</span>
     <span class="want">${ico('paw','Instinct')} Wants <b>${esc(wm.n)}</b>${wm.p>0?` → ${esc(tgtName(foe,w.tgt))}`:''}</span></div>
   ${BT.rr?`<p class="rrh">${ico('dice','Reroll')} Pick a die to reroll (−10 control each). <button class="mini" data-rr="0">Done</button></p>`:''}
-  <div class="tgts">${ico('target','Target')}${tgtsOf(foe).map(k=>`<button data-tg="${k}" class="${BT.tgt===k?'on':''}">${k==='body'?'Body':esc(foe.limbs[k].n)}</button>`).join('')}</div>
+  <div class="tgts">${ico('target','Target')}${tgtsOf(foe).map(k=>`<button data-tg="${k}" class="${BT.tgt===k?'on':''}" data-tip="${esc(k==='body'?'Aim at the body: full damage to health':`Aim at the ${foe.limbs[k].n.toLowerCase()}: 8% more likely to miss, but breaking it removes that instinct die`)}">${k==='body'?'Body':esc(foe.limbs[k].n)}</button>`).join('')}</div>
   <div class="dice">${me.dice.map((d,j)=>dieCard(me,foe,d,j,w)).join('')}</div>
   <div class="tools"><button class="ls" data-loose="1">${ico('paw','Let it loose')}<span>Let it loose<small>Do what it wants · +20 control</small></span></button>
   <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''}>${ico('dice','Reroll')}<span>Reroll a die<small>−10 control</small></span></button>
@@ -1309,19 +1325,22 @@ function dropDNA(wildC,lines){
   return got;
 }
 function prizeOf(c,mode){const n=nOf(c);return c.boss?400+60*c.lvl:mode==='exp'?90+20*c.lvl+25*Math.max(0,6-n):60+15*c.lvl+20*Math.max(0,6-n)}
+const TOMB='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 66V28a20 20 0 0 1 40 0v38Z" fill="#8b8f96" stroke="#3a3d42" stroke-width="2"/><path d="M30 16v26M21 25h18" stroke="#3a3d42" stroke-width="3.5" stroke-linecap="round"/><path d="M3 67h54" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/><path d="M6 64c3-4 5-4 7 0M46 64c3-4 5-4 7 0" stroke="#5fae63" stroke-width="2" fill="none"/></svg>';
 function resCard(r,j){return `<div class="rcard"><div class="rart">${cSvg(r.c,'res'+j)}</div><div><b>${esc(r.name)}</b>${r.newScars?`<span class="scarnote">${ico('broken','New scars')} New scars carved into its hide</span>`:''}<ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}
 function endFight(wi){
   BT.over=true;BT.busy=false;$('flee').hidden=true;
   const w=BT.f[wi],l=BT.f[1-wi],mode=BT.mode,spar=mode==='spar';
   alog(`${l.name} is knocked out. ${w.name} wins!`);
-  upd();anim(1-wi,'ko');
+  upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':'KO');
   const meF=BT.f[0];
   const expLast=mode==='exp'&&(wi!==0||EXP.node===4);
-  const res=BT.f.filter(f=>f.mine).map(f=>progress(f,f===w,f===w?l:w,spar,mode!=='exp'||expLast));
+  const dead=!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w):[];
+  const res=BT.f.filter(f=>f.mine&&!dead.includes(f)).map(f=>progress(f,f===w,f===w?l:w,spar,mode!=='exp'||expLast));
+  for(const f of dead){GS.roster=GS.roster.filter(c=>c.id!==f.c.id);GS.grave=GS.grave||[];GS.grave.unshift({name:f.c.name,a:f.c.a,b:f.c.b,lvl:f.c.lvl,wins:f.c.wins,by:w.name,terr:TERR().n});GS.grave=GS.grave.slice(0,40);if(SEL===f.c.id)SEL=null;alog(`${f.c.name} has died.`)}
   const extra=[];let prize=0;
   if(wi===0&&l.wild){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1));GS.money+=prize;const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  let html=`<div class="result"><p class="win">${esc(w.name)} wins!</p>${prize?`<p class="prize">Prize money +$${prize}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<div class="rcards">${res.map(resCard).join('')}</div>`;
+  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize?`<p class="prize">Prize money +$${prize}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<div class="rcards">${dead.map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(w.name)} in the ${esc(TERR().n.toLowerCase())}</li></ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4){
       EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
@@ -1329,7 +1348,7 @@ function endFight(wi){
       html+=`<h3 class="camph">Camp</h3><p>${esc(meF.name)}: ${ico('hp','Health')} ${meF.hp}/${meF.max} · ${ico('ctrl','Control')} ${meF.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''}. Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>
       <div class="camp"><button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>${br.length?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair the ${esc(br[0])}</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div>`;
     }else{
-      html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">Your creature was dragged home. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
+      html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
       EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
     }
   }else html+=`<button class="go" id="again">Return to the lab</button>`;
@@ -1421,7 +1440,7 @@ $('s2').addEventListener('change',renderPreviews);
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.terr=b.dataset.t;save();fillArena()});
 $('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('fsb').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else $('bt').requestFullscreen().catch(()=>{})}catch(e){}};
-$('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent='Click again to flee';return}alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
+$('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent='Click again to flee';return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
   if(e.target.closest('#again')){closeBT();return}
@@ -1434,8 +1453,21 @@ $('bt').addEventListener('click',e=>{
   const p=e.target.closest('[data-p]');if(p&&(GS.inv[p.dataset.p]||0)>0)act(i,null,{pot:p.dataset.p});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BT&&BT.over)closeBT()});
+$('hlp').onclick=()=>{const h=$('help');h.hidden=!h.hidden;$('hlp').setAttribute('aria-expanded',String(!h.hidden))};
+$('hlpx').onclick=()=>{$('help').hidden=true;$('hlp').setAttribute('aria-expanded','false')};
 $('qb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answerQ(+b.dataset.i)});
 $('qn').onclick=newQ;
+
+// ================= tooltips =================
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');tipEl.hidden=true;document.body.append(tipEl);
+let tipT=0;
+function showTip(el){const t=el.dataset.tip;if(!t)return;const host=document.fullscreenElement||document.body;if(tipEl.parentNode!==host)host.append(tipEl);
+  tipEl.textContent=t;tipEl.hidden=false;const r=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight;
+  tipEl.style.left=Math.min(innerWidth-tw-8,Math.max(8,r.left+r.width/2-tw/2))+'px';let top=r.top-th-8;if(top<8)top=r.bottom+8;tipEl.style.top=top+'px'}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el)showTip(el);else tipEl.hidden=true});
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-tip]');if(e.pointerType==='touch'&&el){showTip(el);clearTimeout(tipT);tipT=setTimeout(()=>tipEl.hidden=true,2600)}});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el);else tipEl.hidden=true});
+document.addEventListener('scroll',()=>{tipEl.hidden=true},true);
 
 // ================= boot =================
 const hot=window.claude?.hot;
