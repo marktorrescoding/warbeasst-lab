@@ -25,6 +25,8 @@ Every push or merged pull request on `main` runs `.github/workflows/deploy-pages
 
 - **Birth mutations:** the rarer the cross, the likelier a mutation (5% for same-genus up to 55% for Abominations). Most are gifts: a signature attack (Venom bite, Thunder stomp, Acid spit, Spike burst, Sonic howl), a passive (Regeneration, Armoured hide, Second heart, Reflexes, Predator sense) or a terrain adaptation (Gills, Gliding membranes, Thermal coat, Night eyes). About 1 in 8 is a defect. Rarity's raw stat bonus is now smaller (up to +10%).
 - **Destinations:** a random drop is free; choosing a terrain costs $40, $70 or $100 by danger.
+- **Breeding:** a creature that finishes an expedition becomes a veteran. Two veterans that share a parent animal get one attempt between expeditions (25% chance), and a pair can only ever have one young. The young is a random mix of its parents' animals, with a 10% chance of combining three when the parents have three between them. Tune the odds in `BREED`.
+- **Saves:** three separate slots, each with its own game, plus *Start over* to erase the slot you are playing. Older saves load as slot 1.
 - **Graveyard:** every death is recorded with the killer, the killing move, the place and the date.
 - **Nemesis:** a creature killed by a wild animal leaves a nemesis that ambushes your next expedition (encounter 3). Beat it to recover the body: bury it with honours (insurance plus the Avenger trait) or harvest a limb, kept on ice and spliced on for free.
 - **Ink layer:** outlines and eyes are drawn crisp on top of the pixel bodies.
