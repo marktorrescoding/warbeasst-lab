@@ -2,10 +2,11 @@
 
 A mad-scientist creature breeding and battle game that also teaches biological classification.
 
-- **Lab:** splice two real animals trait by trait. Crosses between distant relatives cost more but come out stronger. Stats stay sealed until the creature is born.
-- **Lab notes:** shows where the parents' lineages split, from kingdom to species, and builds Latin names by real naming rules.
+- **Lab:** splice two real animals trait by trait. Crosses between distant relatives cost more but come out stronger. Power, stats and moves update live as you swap genes.
+- **Codex:** shows where the parents' lineages split, from kingdom to species, and builds Latin names by real naming rules.
 - **Specimen hunt:** you start with four gentle herbivores (rabbit, goat, white-tailed deer, horse). Beat wild natives on expeditions to collect their DNA, and defeat an extinct legend at the end of each terrain to unlock it.
-- **Limb combat:** target the body or individual limbs. Crippled limbs lose their moves, can be grafted onto your creature mid-fight, can be lost for good after a fight, and regrow or get replaced by splicing.
+- **Limb combat:** target the body or individual limbs. A crippled limb takes its move, its stats and its upgrade's stats with it until it is repaired. Crippled limbs can be grafted onto your creature mid-fight, can be lost for good after a fight, and regrow or get replaced by splicing.
+- **Robotic limbs:** bolt a plasma maw, piston legs, jet wings, tesla tail or shoulder railgun onto any creature. A robotic part keeps the limb's own move and effects, makes them stronger and adds its own. It can also rebuild a lost limb. Wearing 1 to 4 parts unlocks set bonuses, up to Overdrive and a force shield.
 - **Instinct dice:** every intact limb gives one die, plus a core die for slamming or bracing. Each turn the dice are rolled and the creature wants its best one. Ordering that die gives a bonus; ordering another costs control and may be ignored; letting it loose wins control back; control can also buy rerolls. Losing a limb loses its die.
 - **Full-screen battles:** every fight opens in a full-screen view with stat icons, move graphics, hit effects, blood drops, stun stars, fresh wounds that heal into scars, and crippled limbs drawn in place.
 - **Terrains:** eight environments with standing effects and an event every three rounds.
