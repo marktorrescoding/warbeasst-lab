@@ -72,6 +72,11 @@ header nav a:hover{background:#ffffff38}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .par{position:absolute;top:12px;left:16px;font-size:14px;font-weight:700;color:light-dark(#0e4b54,#a8ecf4)}
 .nm{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.nl{display:grid;gap:2px;flex:1 1 220px;font:700 13px Barlow,sans-serif;color:light-dark(#0e4b54,#bdeef4)}
+.nl input{width:100%}#nk{font-size:22px!important;min-height:44px!important}
+.spn{display:block;font:600 13px Barlow,sans-serif;color:var(--soft)}
+.fh .spn{display:inline;color:#f3dfe2;font-size:13px}
+.rnrow{display:flex;gap:6px;align-items:end;margin:0 0 10px}.nl2{display:grid;gap:2px;flex:1;font-size:13px;font-weight:700}.nl2 input{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink)}
 .nm input{flex:1 1 220px;font:700 clamp(26px,3.4vw,36px) "Saira Condensed",sans-serif;border:0;border-radius:12px;padding:4px 14px;background:light-dark(#ffffffd9,#0b1a1ed9);color:var(--ink);min-height:54px}
 .bi{margin:8px 4px 0;font-size:16px;color:light-dark(#0e4b54,#bdeef4)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -101,7 +106,8 @@ header nav a:hover{background:#ffffff38}
       <div class="stage">
         <div class="par" id="par"></div>
         <div id="stg"></div>
-        <div class="nm"><input id="nm" aria-label="Name your creature" maxlength="28"><button class="ghost" id="shuf">New name</button></div>
+        <div class="nm"><label class="nl">Species name<input id="nm" maxlength="28"></label><button class="ghost" id="shuf">New species name</button></div>
+        <div class="nm"><label class="nl">Nickname (optional)<input id="nk" maxlength="24" placeholder="What you call this one"></label></div>
         <p class="bi" id="bi"></p>
       </div>
       <div class="acts">
@@ -823,14 +829,14 @@ const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.
 // ================= game state =================
 const KEY='warbeast.v1';
 let GS={money:1000,roster:[],inv:{tonic:2,splint:1},nid:1,grant:0,dna:{},terr:'savanna'};
-function mkC(e,id){return{id,a:e.a,b:e.b,p:{...(e.p||{})},name:e.name||genName(e),lvl:e.lvl||1,xp:0,scars:e.scars||0,wins:0,losses:0,streakL:0,traits:[],injured:false,mut:{hp:0,atk:0,def:0,spd:0},muts:0,lost:{},graft:{}}}
+function mkC(e,id){const sp=e.sp||genName(e);return{id,a:e.a,b:e.b,p:{...(e.p||{})},sp,nick:e.nick||'',name:e.nick||e.name||sp,lvl:e.lvl||1,xp:0,scars:e.scars||0,wins:0,losses:0,streakL:0,traits:[],injured:false,mut:{hp:0,atk:0,def:0,spd:0},muts:0,lost:{},graft:{}}}
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
   if(sv&&Array.isArray(sv.roster))GS={...GS,...sv,roster:sv.roster.filter(c=>BY[c.a]&&BY[c.b])};
   else{const old=JSON.parse(localStorage.getItem('hybridlab.v1')||'[]');if(Array.isArray(old))old.filter(e=>BY[e.a]&&BY[e.b]&&e.a!==e.b).forEach(e=>GS.roster.push(mkC(e,GS.nid++)))}
 }catch(e){}
 if((GS.dnaV||0)<2){GS.dna={};GS.dnaV=2}
 GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
-GS.roster.forEach(c=>{c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
+GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
@@ -911,7 +917,9 @@ function create(){
   const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
   const cost=RC[n];if(GS.money<cost)return;
   GS.money-=cost;
-  const c=mkC({a:S.a,b:S.b,p:S.p,name:S.name},GS.nid++);
+  const nick=($('nk').value||'').trim();
+  const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick},GS.nid++);
+  $('nk').value='';
   GS.roster.unshift(c);SEL=c.id;save();
   labMsg=`${esc(c.name)} is alive and waiting in your <a href="#roster">roster</a>.`;
   refresh();
@@ -920,10 +928,10 @@ function create(){
 // ================= roster & limb clinic =================
 let SEL=null,sellArm=null;
 function renderRoster(){
-  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i>${c.scars} scar${c.scars>1?'s':''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b>${c.nick?`<small class="spn">${esc(c.sp)}</small>`:''}<span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i>${c.scars} scar${c.scars>1?'s':''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
-  const gr=GS.grave||[];$('grave').innerHTML=gr.length?`<details class="grave"><summary>Fallen creatures (${gr.length})</summary><div class="gv">${gr.map(x=>`<div>${TOMB}<span><b>${esc(x.name)}</b><br>${esc(BY[x.a].n)} × ${esc(BY[x.b].n)} · Lv ${x.lvl} · ${x.wins}W<br>Killed by ${esc(x.by)} in the ${esc(x.terr.toLowerCase())}</span></div>`).join('')}</div></details>`:'';
+  const gr=GS.grave||[];$('grave').innerHTML=gr.length?`<details class="grave"><summary>Fallen creatures (${gr.length})</summary><div class="gv">${gr.map(x=>`<div>${TOMB}<span><b>${esc(x.name)}</b>${x.sp&&x.sp!==x.name?` (${esc(x.sp)})`:''}<br>${esc(BY[x.a].n)} × ${esc(BY[x.b].n)} · Lv ${x.lvl} · ${x.wins}W<br>Killed by ${esc(x.by)} in the ${esc(x.terr.toLowerCase())}</span></div>`).join('')}</div></details>`:'';
   renderDossier();
 }
 const sellPrice=c=>Math.round(RC[nOf(c)]*.4+20*(c.lvl-1));
@@ -940,7 +948,8 @@ function renderDossier(msg){
     return `<span><b>${limbName(k,t)}</b>${c.graft[k]?` (spliced from ${esc(BY[c.graft[k]].n)})`:''}</span>`}).join('');
   const sk=d.dataset.sk||'legs',donors=AN.filter(x=>has(x.id)&&donorOK(sk,x.id));
   const spCost=c.lost[sk]?60:120;
-  d.innerHTML=`<div class="dv">${cSvg(c,'dos')}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
+  d.innerHTML=`<div class="dv">${cSvg(c,'dos')}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">Species <b>${esc(c.sp)}</b> (<em>${esc(htax(a,b).out[5])} ${esc(htax(a,b).out[6])}</em>) · ${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
+  <div class="rnrow"><label class="nl2">Nickname<input id="rn" value="${esc(c.nick)}" maxlength="24" placeholder="Give it a name"></label><button class="feed" id="rnb">Save</button></div>
   <div class="xp"><span>XP ${c.xp} / ${c.lvl*100}</span><i><u style="width:${Math.min(100,c.xp/(c.lvl*100)*100)}%"></u></i></div>
   ${statBars(s)}
   <p class="dl">Record ${c.wins} wins, ${c.losses} losses · ${c.scars} scar${c.scars===1?'':'s'} (+${String(+(c.scars*1.5).toFixed(1))} defence)${c.muts?` · ${c.muts} mutation${c.muts>1?'s':''}`:''}${c.injured?' · <span class="inj">Injured: −15% health next fight</span>':''}</p>
@@ -988,7 +997,7 @@ function genWild(L,T,boss){
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
 function fillArena(){
   const s1=$('s1'),s2=$('s2'),c1=s1.value,c2=s2.value;
-  s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)} (Lv ${c.lvl}${c.injured?', injured':''})</option>`).join(''):'<option value="">No creatures yet</option>';
+  s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}${c.nick?` the ${esc(c.sp)}`:''} (Lv ${c.lvl}${c.injured?', injured':''})</option>`).join(''):'<option value="">No creatures yet</option>';
   if(GS.roster.some(c=>'c'+c.id===c1))s1.value=c1;
   s2.innerHTML=GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">No creatures</option>';
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
@@ -998,7 +1007,7 @@ function fillArena(){
 }
 function renderPreviews(){
   const me=myPick(),T=TERR();
-  $('p1').innerHTML=me?`${cSvg(me,'pv1')}<div><b>${esc(me.name)}</b><small>${tierTag(nOf(me))} Lv ${me.lvl}${me.injured?' · <span class="inj">injured</span>':''}</small><small>${statLine(cStats(me))}</small>${etags(envOf(resolveC(me),T))}</div>`:'<p style="margin:0;color:#e3c7cc">Create a creature in the lab first.</p>';
+  $('p1').innerHTML=me?`${cSvg(me,'pv1')}<div><b>${esc(me.name)}</b>${me.nick?`<small>${esc(me.sp)}</small>`:''}<small>${tierTag(nOf(me))} Lv ${me.lvl}${me.injured?' · <span class="inj">injured</span>':''}</small><small>${statLine(cStats(me))}</small>${etags(envOf(resolveC(me),T))}</div>`:'<p style="margin:0;color:#e3c7cc">Create a creature in the lab first.</p>';
   fit($('p1'));
   $('terr').style.background=T.bg;
   $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b><p>${T.d}</p><p>${ico(T.ic,'Terrain event')} Every 3 rounds: ${T.ev}</p><div class="nat">${T.nat.map(s=>`<i>${has(s)?esc(BY[s].n):'??? new DNA'}</i>`).join('')}<i class="boss">Boss: ${has(T.boss)?esc(BY[T.boss].n):'??? extinct legend'}</i></div>`;
@@ -1103,7 +1112,7 @@ function startBattle(me,op,o){
   f.forEach((x,i)=>{if(x.cpu){roll(x);x.intent=pickDie(x,f[1-i])}});
   openBT();
   $('log').innerHTML='';$('evb').innerHTML='';$('flee').hidden=false;$('flee').textContent='Flee';
-  f.forEach((x,i)=>{$('f'+i).innerHTML=`<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''}</span><small>Lv ${x.lvl}</small></div>
+  f.forEach((x,i)=>{$('f'+i).innerHTML=`<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''}${x.c.nick?` <small class="spn">${esc(x.c.sp)}</small>`:''}</span><small>Lv ${x.lvl}</small></div>
     <div class="hpl">${ico('hp','Health')}<div class="bar hp"><u></u></div><b class="hpt"></b></div>
     ${x.cpu?'':`<div class="hpl">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><b class="ctt"></b></div>`}
     <div class="stl"></div>
@@ -1345,7 +1354,7 @@ function endFight(wi){
   const expLast=mode==='exp'&&(wi!==0||EXP.node===4);
   const dead=!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w):[];
   const res=BT.f.filter(f=>f.mine&&!dead.includes(f)).map(f=>progress(f,f===w,f===w?l:w,spar,mode!=='exp'||expLast));
-  for(const f of dead){GS.roster=GS.roster.filter(c=>c.id!==f.c.id);GS.grave=GS.grave||[];GS.grave.unshift({name:f.c.name,a:f.c.a,b:f.c.b,lvl:f.c.lvl,wins:f.c.wins,by:w.name,terr:TERR().n});GS.grave=GS.grave.slice(0,40);if(SEL===f.c.id)SEL=null;alog(`${f.c.name} has died.`)}
+  for(const f of dead){GS.roster=GS.roster.filter(c=>c.id!==f.c.id);GS.grave=GS.grave||[];GS.grave.unshift({name:f.c.name,sp:f.c.sp,a:f.c.a,b:f.c.b,lvl:f.c.lvl,wins:f.c.wins,by:w.name,terr:TERR().n});GS.grave=GS.grave.slice(0,40);if(SEL===f.c.id)SEL=null;alog(`${f.c.name} has died.`)}
   const extra=[];let prize=0;
   if(wi===0&&l.wild){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1));GS.money+=prize;const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
@@ -1436,6 +1445,7 @@ $('rg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)
 $('dos').addEventListener('change',e=>{if(e.target.id==='spk'){$('dos').dataset.sk=e.target.value;renderDossier()}});
 $('dos').addEventListener('click',e=>{
   if(e.target.closest('#spg')){splice();return}
+  if(e.target.closest('#rnb')){const c=GS.roster.find(x=>x.id===SEL);if(!c)return;c.nick=$('rn').value.trim().slice(0,24);c.name=c.nick||c.sp;save();refresh(c.nick?`Nicknamed ${esc(c.nick)}.`:'Nickname cleared.');return}
   const f=e.target.closest('[data-feed]');if(f){feed(f.dataset.feed);return}
   const a=e.target.closest('[data-arena]');if(a){fillArena();$('s1').value='c'+a.dataset.arena;renderPreviews();$('arena').scrollIntoView({behavior:'smooth'});return}
   const s=e.target.closest('[data-sell]');if(s){const id=+s.dataset.sell;
