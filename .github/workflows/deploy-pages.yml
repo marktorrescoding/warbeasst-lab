@@ -2,15 +2,15 @@ name: Deploy to GitHub Pages
 
 # Runs whenever something lands on main (including merged pull requests),
 # and can also be started by hand from the Actions tab.
+# It checks the game, builds the site and publishes it to the gh-pages branch.
+# GitHub Pages serves that branch (Settings -> Pages -> Source: Deploy from a branch -> gh-pages).
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 # Only one deploy at a time; a newer push cancels an older one still running.
 concurrency:
@@ -20,21 +20,18 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Check the game script parses
         run: |
-          python3 - <<'EOF'
+          python3 - <<'PY'
           import re
           page = open('index.html', encoding='utf-8').read()
           scripts = re.findall(r'<script>(.*?)</script>', page, re.S)
           assert scripts, 'no inline script found in index.html'
           open('game-check.js', 'w', encoding='utf-8').write(scripts[-1])
-          EOF
+          PY
           node --check game-check.js
 
       - name: Build the site folder
@@ -44,11 +41,13 @@ jobs:
           cp -r art _site/
           touch _site/.nojekyll
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to the gh-pages branch
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          echo "Published. Site: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"

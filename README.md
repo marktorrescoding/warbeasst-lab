@@ -19,7 +19,7 @@ Base sprites for every species live in `art/` (`art/base/<id>.png` plus `art/man
 
 ## Deploying
 
-Every push or merged pull request on `main` runs `.github/workflows/deploy-pages.yml`, which checks that the game script parses and publishes `index.html` to GitHub Pages. One-time setup: in the repository's Settings → Pages, set **Source** to **GitHub Actions**.
+Every push to `main` (including merged pull requests) runs `.github/workflows/deploy-pages.yml`: it checks the game script parses, builds the site and force-pushes it to the `gh-pages` branch. GitHub Pages serves that branch at https://marktorrescoding.github.io/warbeasst-lab/ (Settings → Pages → Source: **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**).
 
 ## Mutations, destinations and the graveyard
 
