@@ -159,8 +159,8 @@ header nav a:hover{background:#ffffff38}
 <style>
 .dos{display:grid;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px}
 @media(min-width:900px){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
-.dv{background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));border-radius:16px;min-height:240px;display:grid}
-.dv svg{width:100%;height:100%;min-height:240px}
+.dv{background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));border-radius:16px;height:clamp(240px,34vw,360px);align-self:start;display:grid}
+.dv svg{width:100%;height:100%}
 .di h3{font-size:clamp(30px,4vw,40px);font-weight:800}
 .dsub{margin:4px 0 10px;color:var(--soft)}
 .xp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:14px;margin-bottom:8px}
@@ -183,6 +183,8 @@ header nav a:hover{background:#ffffff38}
 .rc{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:block;width:100%}
 .rc.on{border-color:var(--red)}
 .rc svg{width:100%;height:150px;display:block}
+.scr{background:light-dark(#fde3e7,#3a1219)!important;display:inline-flex!important;align-items:center;gap:3px}.scr .ic svg{width:14px;height:14px}
+.scars{background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}.scars ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14px}.scars li{display:flex;gap:6px;align-items:center;flex-wrap:wrap;opacity:.5}.scars li.got{opacity:1}.scars li i{color:var(--soft);font-style:normal;font-size:12px}.scars .lock{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:700}.scars p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .rc b{font:700 21px "Saira Condensed",sans-serif;display:block;margin-top:4px}
 .rc small{color:var(--soft);font-size:14px;display:block}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
@@ -266,7 +268,7 @@ header nav a:hover{background:#ffffff38}
 </style>
 <section id="arena"><div class="wrap">
   <h2>Expeditions</h2>
-  <p class="lede">Take a creature into the wild. Beat natives to collect their DNA; survive four encounters and an extinct legend waits at the end. Fights open full screen. Every body part gives your creature a move, and each move's strength shifts from turn to turn; lose the limb and you lose the move. Your creature wants to make one move each turn. Order that one for a bonus, order another and your control drains, or let it loose to win control back. <b>Death is permanent:</b> a creature knocked out by a wild animal dies. Flee to save it; it comes home injured. Sparring between your own creatures is never lethal.</p>
+  <p class="lede">Take a creature into the wild. Beat natives to collect their DNA; survive four encounters and an extinct legend waits at the end. Fights open full screen. Every body part gives your creature a move. Moves build charge while you rest them and spend it when used, so rotating attacks, bracing and chaining combos all matter; lose the limb and you lose the move. Your creature wants to make one move each turn. Order that one for a bonus, order another and your control drains, or let it loose to win control back. <b>Death is permanent:</b> a creature knocked out by a wild animal dies. Flee to save it; it comes home injured. Sparring between your own creatures is never lethal.</p>
   <div class="setup">
     <div class="slot"><h3>Your creature</h3><select id="s1" aria-label="Your creature"></select><div class="prev" id="p1"></div></div>
     <div class="slot"><h3>Destination</h3><div class="tgrid" id="tg"></div><div class="terr" id="terr"></div></div>
@@ -369,7 +371,10 @@ button.lb.sel{border-color:var(--red);background:#e2304a55}
 button.die{min-height:0}
 .die.inst,.sub.inst{border-color:#ffb347;background:#5a3416}
 .die.dead{opacity:.35}
-.str{font-style:normal;font-size:11px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:auto}.str.w{background:#ffffff26}.str.s{background:#8b96a8;color:#111}.str.g{background:#ff7a1a;color:#2a1000}.str.p{background:var(--red)}
+.pips{display:inline-flex;gap:1px;margin-right:4px;vertical-align:middle}.pips b,.pips u{width:4px;height:9px;border-radius:1px;display:inline-block}.pips b{background:currentColor}.pips u{background:#ffffff40}
+.cmb{font-style:normal;font-size:11px;font-weight:800;background:#ffcc1a;color:#2a1600;border-radius:4px;padding:1px 5px;justify-self:start}
+.flow{background:#ffcc1a26;border-radius:999px;padding:3px 10px}
+.str{font-style:normal;display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:auto}.str.w{background:#ffffff26}.str.s{background:#8b96a8;color:#111}.str.g{background:#ff7a1a;color:#2a1000}.str.p{background:var(--red)}
 .die .dh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#f3dfe2;width:100%}
 .die .pip{width:30px;height:30px;flex:none}
 .die .gx{width:28px;height:28px}
@@ -418,7 +423,7 @@ button.die{min-height:0}
 </style>
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
   <div class="btop"><div class="trail" id="trail"></div><button id="hlp" aria-expanded="false">How fighting works</button><button id="flee">Flee</button></div>
-  <div class="help" id="help" hidden><b>How fighting works</b><ol><li><b>Each body part gives a move.</b> Jaws bite, legs kick or claw, wings dive, tails whip, horns and tusks gore. The body can always slam or brace.</li><li><b>Strength changes every turn.</b> Each move is tagged Weak, Steady, Strong or Peak, from 72% to 132% power. At Peak its effect (stun, bleed and so on) is guaranteed.</li><li><b>Your creature wants one move</b>, marked with the paw. Order it for +15% power and +5 control.</li><li><b>Order something else</b> and it costs control (usually 15). Too little control and it may ignore you.</li><li><b>Let it loose</b> to do what it wants and win back 20 control. <b>Focus</b> spends 10 control to re-roll one move's strength.</li><li><b>Pick a target first.</b> Every attack shows expected damage and miss chance. Break an enemy limb and it loses that move; lose your own and so do you.</li></ol><button id="hlpx">Got it</button></div>
+  <div class="help" id="help" hidden><b>How fighting works</b><ol><li><b>Each body part gives a move.</b> Jaws bite, legs kick or claw, wings dive, tails whip, horns and tusks gore. The body can always slam or brace.</li><li><b>Moves have charge, 1 to 6.</b> Every move you don't use gains 1 charge per turn; the move you use drops back to 1. More charge means more power (72% up to 132%), and a full 6 guarantees the move's effect. So rotate your moves and time your big hits.</li><li><b>Brace banks charge.</b> Bracing blocks part of the next hit and gives every move an extra charge. <b>Getting hit hard</b> also gives every move a charge (adrenaline).</li><li><b>Combos.</b> Use a different body part than last turn for +10% damage, building up to +30%. Repeating the same part resets the combo.</li><li><b>Your creature wants one move</b> (the paw). Order it for +15% and +5 control; order anything else and it costs control, and with too little it may ignore you. <b>Let it loose</b> wins back 20 control. <b>Focus</b> spends 10 control to add 2 charge to a move.</li><li><b>Pick a target first.</b> Every attack shows expected damage and miss chance. Break an enemy limb and it loses that move. Enemies charge and combo by the same rules.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div><ol class="log" id="log" aria-label="Battle log"></ol></div>
 </div>
@@ -562,6 +567,7 @@ const IC={
  target:'<circle cx="10" cy="10" r="7" fill="none" stroke="#e2304a" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="#e2304a"/><path d="M10 0v4M10 16v4M0 10h4M16 10h4" stroke="#e2304a" stroke-width="2"/>',
  fight:'<path d="M3 3l9 9M17 3l-9 9M5 15l-2 2M15 15l2 2M11 13l2-2M9 13l-2-2" stroke="#efe9e6" stroke-width="2.2" stroke-linecap="round"/>',
  enrage:'<path d="M2 16 6 4l3 6 2-8 3 8 4-4-2 10Z" fill="#e2304a"/>',
+ scar:'<path d="M4 3l6 14M9 2l6 14M14 3l4 9" stroke="#5a1f24" stroke-width="4" stroke-linecap="round"/><path d="M4 3l6 14M9 2l6 14M14 3l4 9" stroke="#f4d3c4" stroke-width="2" stroke-linecap="round"/>',
  graft:'<path d="M3 17 17 3" stroke="#c39bff" stroke-width="2"/><path d="M5 11l4 4M8 8l4 4M11 5l4 4" stroke="#c39bff" stroke-width="1.6"/>',
  hp:'<path d="M10 17.5 2.8 10.4A4.3 4.3 0 0 1 10 4.6a4.3 4.3 0 0 1 7.2 5.8Z" fill="#e2304a"/>',
  atk:'<path d="M4 17 9 4M9 18 13 5M14 18l3-10" stroke="#ff7a1a" stroke-width="2.6" stroke-linecap="round"/>',
@@ -873,6 +879,15 @@ function cStats(c){
   const s=stats(resolveC(c)),rm=RB[nOf(c)]||1,L=c.lvl||1,m=c.mut||{};
   return{hp:Math.round(s.hp*rm*(1+.07*(L-1))+(m.hp||0)),atk:Math.round(s.atk*rm+2.5*(L-1)+(m.atk||0)),def:Math.round(s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)),spd:Math.round(s.spd*rm+1.5*(L-1)+(m.spd||0))};
 }
+// What scars do: every scar toughens the hide; milestones change how the creature fights.
+const SCARFX=[
+ {at:1,k:'hide',n:'Toughened hide',d:'+1.5 defence per scar'},
+ {at:3,k:'face',n:'Face scar',d:'Intimidating: enemies deal 5% less damage to it'},
+ {at:5,k:'hard',n:'Battle-hardened',d:'+10% defence, cannot be stunned, easier to command'},
+ {at:6,k:'patch',n:'Eyepatch',d:'Lost an eye: 5% less accurate, but +10% crit chance from sheer ferocity'},
+ {at:9,k:'legend',n:'Living legend',d:'Covered in scars: +10% damage'}];
+const scarFx=n=>SCARFX.filter(x=>n>=x.at);
+const scarTip=c=>`${c.scars} scar${c.scars===1?'':'s'}: ${scarFx(c.scars).map(x=>`${x.n} (${x.at===1?`+${String(+(c.scars*1.5).toFixed(1))} defence`:x.d})`).join('; ')}`;
 const pw=s=>Math.round(s.hp*.4+s.atk+s.def+s.spd);
 const SN={jaws:['Death roll',1.35,'crit'],sabre:['Sabre stab',1.35,'bleed'],muzzle:['Pounce bite',1.15,''],long:['Snapping bite',1.05,''],hook:['Beak rip',1.1,'bleed'],trunk:['Trunk slam',1.2,'stun'],beak:['Peck flurry',.9,'crit'],wide:['Tongue lash',.8,'blind'],proboscis:['Nectar sip',.4,'heal'],none:['Hidden beak',.95,''],nibble:['Gnaw',.85,'bleed']};
 const WG={feather:['Dive strike',1.25,'crit'],bat:['Sonar swoop',.95,'dodge'],butterfly:['Dust cloud',.6,'blind'],flipper:['Fin slash',.95,'bleed']};
@@ -1058,7 +1073,7 @@ function create(){
 // ================= roster & limb clinic =================
 let SEL=null,sellArm=null;
 function renderRoster(){
-  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b>${c.nick?`<small class="spn">${esc(c.sp)}</small>`:''}<span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i>${c.scars} scar${c.scars>1?'s':''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b>${c.nick?`<small class="spn">${esc(c.sp)}</small>`:''}<span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i class="scr" data-tip="${esc(scarTip(c))}">${ico('scar','Scars')}${c.scars}${scarFx(c.scars).length>1?' · '+scarFx(c.scars).slice(1).map(x=>x.n).join(' · '):''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
   const gr=GS.grave||[];$('grave').innerHTML=gr.length?`<details class="grave"><summary>Fallen creatures (${gr.length})</summary><div class="gv">${gr.map(x=>`<div>${TOMB}<span><b>${esc(x.name)}</b>${x.sp&&x.sp!==x.name?` (${esc(x.sp)})`:''}<br>${esc(BY[x.a].n)} × ${esc(BY[x.b].n)} · Lv ${x.lvl} · ${x.wins}W<br>Killed by ${esc(x.by)} in the ${esc(x.terr.toLowerCase())}</span></div>`).join('')}</div></details>`:'';
@@ -1082,7 +1097,8 @@ function renderDossier(msg){
   <div class="rnrow"><label class="nl2">Nickname<input id="rn" value="${esc(c.nick)}" maxlength="24" placeholder="Give it a name"></label><button class="feed" id="rnb">Save</button></div>
   <div class="xp"><span>XP ${c.xp} / ${c.lvl*100}</span><i><u style="width:${Math.min(100,c.xp/(c.lvl*100)*100)}%"></u></i></div>
   ${statBars(s)}
-  <p class="dl">Record ${c.wins} wins, ${c.losses} losses · ${c.scars} scar${c.scars===1?'':'s'} (+${String(+(c.scars*1.5).toFixed(1))} defence)${c.muts?` · ${c.muts} mutation${c.muts>1?'s':''}`:''}${c.injured?' · <span class="inj">Injured: −15% health next fight</span>':''}</p>
+  <div class="scars"><b>${ico('scar','Scars')} Scars: ${c.scars}</b>${c.scars?`<ul>${SCARFX.map(x=>`<li class="${c.scars>=x.at?'got':''}">${c.scars>=x.at?ico('scar','Earned'):'<span class="lock">'+x.at+'</span>'} <b>${x.n}</b> ${x.at===1?`+${String(+(c.scars*1.5).toFixed(1))} defence (1.5 per scar)`:x.d}${c.scars<x.at?` <i>at ${x.at} scars</i>`:''}</li>`).join('')}</ul>`:'<p>No scars yet. Hard hits in battle leave wounds that heal into scars, and scars make it tougher.</p>'}</div>
+  <p class="dl">Record ${c.wins} wins, ${c.losses} losses${c.muts?` · ${c.muts} mutation${c.muts>1?'s':''}`:''}${c.injured?' · <span class="inj">Injured: −15% health next fight</span>':''}</p>
   <div class="trs">${limbRows}</div>
   <div class="trs">${c.traits.length?c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join(''):'<span>No mental traits yet. Fighting will shape its mind.</span>'}</div>
   <div class="mv">${movesOf(t).map(m=>`<span><b>${esc(m.n)}</b> (${limbName(m.limb,t)}) ${esc(mdesc(m))}</span>`).join('')}</div>
@@ -1167,7 +1183,11 @@ const pips=v=>`<svg class="pip" viewBox="0 0 24 24" aria-label="${v}"><rect x="1
 const FXI={bleed:'bleed',stun:'stun',blind:'blind',dodge:'dodge',atkUp:'atkUp',defUp:'defUp',atkDown:'atkDown',heal:'heal',crit:'crit',guard:'guard'};
 const fxIco=fx=>FXI[fx]?ico(FXI[fx],FX[fx]||fx):'';
 const diceSrc=f=>[{k:'core',m:STRIKE},...f.mv.filter(m=>!f.limbs[m.limb]?.broken).map(m=>({k:m.limb,m})),...f.graft.map(m=>({k:m.id,m}))];
-function roll(f){f.dice=diceSrc(f).map(s=>({...s,v:1+rnd(6)}))}
+// Charge: every move has 1-6 charge. Unused moves gain 1 each turn, using a move drops it to 1,
+// bracing banks an extra charge on everything, and big hits give an adrenaline charge.
+function roll(f){f.ch=f.ch||{};f.dice=diceSrc(f).map(x=>{if(f.ch[x.k]==null)f.ch[x.k]=x.k==='core'?2:1+rnd(3);return{...x,v:f.ch[x.k]}})}
+function tickCharge(f,used,extra){f.ch=f.ch||{};for(const x of diceSrc(f)){const k=x.k;if(f.ch[k]==null)f.ch[k]=3;f.ch[k]=k===used?1:Math.min(6,f.ch[k]+1+(extra||0))}}
+const flowNext=(f,k)=>f.lastK&&f.lastK!==k?Math.min(3,(f.flow||0)+1):0;
 const alive=(f,d)=>d.k==='core'||!f.limbs[d.k]||!f.limbs[d.k].broken;
 const usable=(f,d)=>alive(f,d)&&!(d.k==='legs'&&f.snare>0);
 const dieAct=(d,mode)=>d.k==='core'?(mode==='brace'?BRACE:STRIKE):d.m;
@@ -1206,8 +1226,9 @@ function mkF(c,o){
   const f={c,t,name:c.name,lvl:c.lvl,mine:!!o.mine,wild:!!c.wild,boss:!!o.boss,cpu:!!o.cpu,max,hp:max,
     st:{atk:s.atk*am*E.m.atk*B.atk,def:s.def*dm*E.m.def*B.def,spd:s.spd*E.m.spd},limbs,mv:movesOf(t),graft:[],grafted:false,dice:[],
     am:1,dm:1,ev0:ev+E.m.ev,acc:E.m.acc,drain:E.m.drain,ev:0,bl:0,stun:false,bleed:0,guard:0,snare:0,wounds:0,drawn:'',
-    nostun,fear,veng,unst,bt:tr.includes('bloodthirsty'),skit:tr.includes('skittish'),ctrl:Math.min(100,60+(cun?15:0)),
+    nostun,fear,veng,unst,intim:c.scars>=3,eyep:c.scars>=6,legend:c.scars>=9,bt:tr.includes('bloodthirsty'),skit:tr.includes('skittish'),ctrl:Math.min(100,60+(cun?15:0)),
     conf:15+(tr.includes('bloodthirsty')||unst?10:0)-(tr.includes('hardened')?5:0)-(c.lvl>=8?5:0),heavy:0,E,intent:null,want:null,enraged:false};
+  if(f.eyep)f.acc-=.05;if(f.legend)f.st.atk*=1.1;
   if(o.carry){f.hp=Math.max(1,Math.min(max,o.carry.hp));f.ctrl=o.carry.ctrl;for(const k of o.carry.broken||[])if(f.limbs[k]){f.limbs[k].broken=true;f.limbs[k].hp=0}}
   return f;
 }
@@ -1307,7 +1328,7 @@ function beginTurn(){
   upd();
   if(foe.hp<=0)return endFight(i);
   if(me.hp<=0)return endFight(1-i);
-  if(me.stun){me.stun=false;me.sImm=true;alog(`${me.name} is stunned and loses its turn.`);if(me.cpu){roll(me);me.intent=pickDie(me,foe)}upd();return pass(i)}
+  if(me.stun){me.stun=false;me.sImm=true;tickCharge(me,null,0);me.flow=0;alog(`${me.name} is stunned and loses its turn.`);if(me.cpu){roll(me);me.intent=pickDie(me,foe)}upd();return pass(i)}
   if(me.cpu){
     const p=validPlan(me,foe,me.intent)||pickDie(me,foe);
     $('ctl').innerHTML=`<p class="wait">${esc(me.name)} follows its instincts…</p>`;
@@ -1320,28 +1341,28 @@ function beginTurn(){
 function preview(me,foe,m,v,tgt,bonus){
   let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
   const miss=Math.min(.6,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc+(tg!=='body'?.08:0)));
-  let base=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*bonus;if(foe.guard)base*=1-foe.guard;
+  let base=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*bonus;if(foe.guard)base*=1-foe.guard;if(foe.intim)base*=.95;
   const k=tg==='body'?1:1.25,lo=Math.max(1,Math.round(base*.9*k)),hi=Math.max(1,Math.round(base*1.1*k));
-  const crit=Math.min(1,.08+(m.fx==='crit'?.25:0)+(v===6?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0));
+  const crit=Math.min(1,.08+(m.fx==='crit'?.25:0)+(v===6?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0)+(me.eyep?.1:0));
   return{miss,lo,hi,crit,tg,body:tg==='body'?null:[Math.round(lo*.5/1.25),Math.round(hi*.5/1.25)]};
 }
-const pvLine=(me,foe,m,v,sync)=>{if(!m.p)return '';const p=preview(me,foe,m,v,BT.tgt,sync?1.15:1);
+const pvLine=(me,foe,m,v,sync,k)=>{if(!m.p)return '';const p=preview(me,foe,m,v,BT.tgt,(sync?1.15:1)*(1+.1*flowNext(me,k)));
   return `<span class="pv" data-tip="${esc(`Expected damage ${p.lo}-${p.hi} to the ${tgtName(foe,p.tg)}${p.body?` (plus ${p.body[0]}-${p.body[1]} to the body)`:''}. ${Math.round(p.miss*100)}% chance to miss, ${Math.round(p.crit*100)}% chance of a 1.5× crit.`)}">${ico('target','Expected damage')}<b>${p.lo}-${p.hi}</b><span class="mc${p.miss>=.3?' hi':''}">${Math.round(p.miss*100)}% miss</span></span>`};
 const STR=v=>v<=2?['Weak','w']:v<=4?['Steady','s']:v===5?['Strong','g']:['Peak','p'];
-const strTag=v=>{const[s,c]=STR(v);return `<i class="str ${c}" data-tip="${esc(`${s} this turn: ${Math.round(pm(v)*100)}% of normal power${v===6?'. Its effect is guaranteed and crits are likelier':''}. Strength changes every turn`)}">${s}</i>`};
+const strTag=v=>{const[s,c]=STR(v);return `<i class="str ${c}" data-tip="${esc(`Charge ${v} of 6 (${s}): ${Math.round(pm(v)*100)}% power. Unused moves gain 1 charge every turn; using a move drops it back to 1${v===6?'. Fully charged: its effect is guaranteed and crits are likelier':''}`)}"><span class="pips">${'<b></b>'.repeat(v)}${'<u></u>'.repeat(6-v)}</span>${s}</i>`};
 function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'Limb crippled':d.k==='legs'&&me.snare?'Legs snared':'';
-  const cls=`die${BT.rolled?' rolling':''}${ok?'':' dead'}`;
+  const cls=`die${ok?'':' dead'}`;
   const ctl=sync=>sync?`${ico('paw','What it wants')} wants this · +15%`:`${ico('ctrl','Control cost')} −${me.conf} control`;
   if(d.k==='core'){
     const btn=(mode,m)=>{const sync=j===w.di&&w.mode===mode;
       const tip=mode==='brace'?`Brace: block ${Math.round(Math.min(.78,.3+.08*d.v)*100)}% of the next hit`:`Body slam: a basic hit at ${Math.round(STRIKE.p*pm(d.v)*100)} power`;
-      return `<button data-di="${j}" data-mode="${mode}" data-tip="${esc(tip+(sync?'. This is what it wants: +15% and +5 control':`. Not what it wants: costs ${me.conf} control`))}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span>${pvLine(me,foe,m,d.v,sync)}<span class="dcost">${ctl(sync)}</span></button>`};
+      return `<button data-di="${j}" data-mode="${mode}" data-tip="${esc(tip+(sync?'. This is what it wants: +15% and +5 control':`. Not what it wants: costs ${me.conf} control`))}" class="sub${sync?' inst':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${m.n}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):ico('guard','Blocks',Math.round(Math.min(.78,.3+.08*d.v)*100)+'%')}</span>${pvLine(me,foe,m,d.v,sync,'core')}<span class="dcost">${ctl(sync)}</span></button>`};
     return `<div class="${cls} core"><div class="dh"><span>Body</span>${strTag(d.v)}</div><div class="subs">${btn('slam',STRIKE)}${btn('brace',BRACE)}</div></div>`;
   }
   const sync=j===w.di,m=d.m;
   const tip=`${m.n} with the ${dieLabel(me,d).toLowerCase()}${m.p?`: ${Math.round(m.p*pm(d.v)*100)} power this turn`:''}${m.fx?`, ${FX[m.fx]}`:''}${d.v===6&&m.fx?' (guaranteed this turn)':''}. ${sync?'This is what it wants: +15% and +5 control':`Not what it wants: costs ${me.conf} control, and it may disobey if control is too low`}`;
-  return `<button data-di="${j}" data-tip="${esc(tip)}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh"><span>${esc(dieLabel(me,d))}</span>${strTag(d.v)}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}</span>${ok?pvLine(me,foe,m,d.v,sync):''}<span class="dcost">${ok?ctl(sync):esc(why)}</span></button>`;
+  return `<button data-di="${j}" data-tip="${esc(tip)}" class="${cls}${sync?' inst':''}" ${ok?'':'disabled'}><div class="dh"><span>${esc(dieLabel(me,d))}</span>${strTag(d.v)}</div>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="dl">${m.p?ico('power','Power',Math.round(m.p*pm(d.v)*100)):''} ${fxIco(m.fx)}</span>${ok&&m.p&&flowNext(me,d.k)?`<i class="cmb" data-tip="Different body part from last turn: combo +${flowNext(me,d.k)*10}% damage">combo +${flowNext(me,d.k)*10}%</i>`:''}${ok?pvLine(me,foe,m,d.v,sync,d.k):''}<span class="dcost">${ok?ctl(sync):esc(why)}</span></button>`;
 }
 function controls(){
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],w=me.want;
@@ -1349,12 +1370,13 @@ function controls(){
   const graftable=me.mine&&!me.grafted?Object.entries(foe.limbs).filter(([k,L])=>L.broken&&!me.mv.some(m=>m.limb===k&&!me.limbs[k]?.broken)).map(([k])=>k):[];
   const wm=dieAct(me.dice[w.di],w.mode);
   $('ctl').innerHTML=`<div class="trh"><b>${BT.f.every(x=>!x.cpu)?`Player ${i+1} · `:''}${esc(me.name)}</b> ${ico('ctrl','Control')} <span>Control <b>${me.ctrl}</b>/100</span>
+    <span class="flow" data-tip="Combo: use a different body part than last turn for +10% damage per step, up to +30%. Repeating the same part resets it">${ico('atkUp','Combo')} Combo ${me.flow||0}/3</span>
     <span class="want">${ico('paw','Instinct')} Wants <b>${esc(wm.n)}</b>${wm.p>0?` → ${esc(tgtName(foe,w.tgt))}`:''}</span></div>
-  ${BT.rr?`<p class="rrh">${ico('ctrl','Focus')} Pick a move to re-roll its strength (−10 control each). <button class="mini" data-rr="0">Done</button></p>`:''}
+  ${BT.rr?`<p class="rrh">${ico('ctrl','Focus')} Pick a move to pump +2 charge into it (−10 control each). <button class="mini" data-rr="0">Done</button></p>`:''}
   <div class="tgts">${ico('target','Target')}${tgtsOf(foe).map(k=>`<button data-tg="${k}" class="${BT.tgt===k?'on':''}" data-tip="${esc(k==='body'?'Aim at the body: full damage to health':`Aim at the ${foe.limbs[k].n.toLowerCase()}: 8% more likely to miss, but breaking it disables that move`)}">${k==='body'?'Body':esc(foe.limbs[k].n)}</button>`).join('')}</div>
   <div class="dice">${me.dice.map((d,j)=>dieCard(me,foe,d,j,w)).join('')}</div>
   <div class="tools"><button class="ls" data-loose="1">${ico('paw','Let it loose')}<span>Let it loose<small>Do what it wants · +20 control</small></span></button>
-  <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Spend 10 control to re-roll how strong one move is this turn">${ico('ctrl','Focus')}<span>Focus<small>Re-roll a move's strength · −10 control</small></span></button>
+  <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Spend 10 control to add 2 charge to one move right now">${ico('ctrl','Focus')}<span>Focus<small>+2 charge to a move · −10 control</small></span></button>
   ${graftable.map(k=>`<button class="tool gf" data-graft="${k}" ${me.ctrl<25?'disabled':''}>${ico('graft','Graft')}<span>Graft ${esc(foe.limbs[k].n.toLowerCase())}<small>Adds its move · −25 control</small></span></button>`).join('')}
   ${pots.map(p=>`<button class="tool pt" data-p="${p.id}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}</small></span></button>`).join('')}</div>`;
   BT.rolled=false;
@@ -1363,8 +1385,9 @@ function controls(){
 function pass(i){const id=BT.id;BT.turn=1-i;setTimeout(()=>{if(BT&&BT.id===id)beginTurn()},500)}
 function reroll(j){
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],d=me.dice[j];if(!d||me.ctrl<10||!usable(me,d))return;
-  me.ctrl-=10;d.v=1+rnd(6);me.want=pickDie(me,foe);
-  alog(`You focus ${me.name}: its ${d.k==='core'?'body':dieLabel(me,d).toLowerCase()} move is now ${STR(d.v)[0].toLowerCase()}.`);
+  if(me.ch[d.k]>=6)return;
+  me.ctrl-=10;me.ch[d.k]=Math.min(6,me.ch[d.k]+2);d.v=me.ch[d.k];me.want=pickDie(me,foe);
+  alog(`You focus ${me.name}: its ${d.k==='core'?'body':dieLabel(me,d).toLowerCase()} move charges to ${d.v} of 6.`);
   if(me.ctrl<10)BT.rr=false;
   controls();
   const el=$('ctl').querySelectorAll('.dice>*')[j];if(el){el.classList.remove('rolling');void el.offsetWidth;el.classList.add('rolling')}
@@ -1397,9 +1420,10 @@ function act(i,plan,o){
     me.graft.push({id:'g_'+o.graft,limb:null,n:n+' (grafted)',p,fx});
     line=`Mad science! You stitch ${foe.name}'s severed ${L.n.toLowerCase()} onto ${me.name}. It can now use ${n}.`;hitfx(i,'buff');
   }else{
-    const d=me.dice[plan.di],v=d.v,m=dieAct(d,plan.mode);
+    const d=me.dice[plan.di],v=d.v,m=dieAct(d,plan.mode),isBrace=m.id==='brace',fl=isBrace?(me.flow||0):flowNext(me,d.k);
+    o.used=isBrace?null:d.k;o.bank=isBrace?1:0;
     line=`${me.name}${o.note?` (${o.note})`:''} uses ${m.n}${v>=6?' at full force':v===5?' hard':v<=2?' half-heartedly':''}`;
-    if(m.id==='brace'){me.guard=Math.min(.78,(.3+.08*v)*bonus);line+=`, bracing to block ${Math.round(me.guard*100)}% of the next hit.`;hitfx(i,'shield')}
+    if(m.id==='brace'){me.guard=Math.min(.78,(.3+.08*v)*bonus);line+=`, bracing to block ${Math.round(me.guard*100)}% of the next hit and banking charge.`;hitfx(i,'shield')}
     else if(m.p>0){
       anim(i,'lunge');
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
@@ -1407,10 +1431,11 @@ function act(i,plan,o){
       if(me.bl>0)me.bl--;foe.ev=0;
       if(Math.random()<miss){line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
       else{
-        let dmg=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*(.9+Math.random()*.2)*bonus;
-        const cr=Math.random()<.08+(m.fx==='crit'?.25:0)+(v===6?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0);
+        let dmg=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*(.9+Math.random()*.2)*bonus*(1+.1*fl);if(fl)line+=` (combo ×${fl})`;
+        const cr=Math.random()<.08+(m.fx==='crit'?.25:0)+(v===6?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0)+(me.eyep?.1:0);
         if(cr)dmg*=1.5;
         if(foe.guard){dmg*=1-foe.guard;line+=' into a raised guard'}
+        if(foe.intim)dmg*=.95;
         dmg=Math.max(1,Math.round(dmg));
         let shown=dmg;
         if(tg==='body'){foe.hp=Math.max(0,foe.hp-dmg);line+=` for ${dmg} damage.`}
@@ -1419,12 +1444,14 @@ function act(i,plan,o){
           if(L.hp<=0){L.broken=true;line+=` ${foe.name}'s ${L.n.toLowerCase()} ${/s$/.test(L.n)?'are':'is'} crippled! It can no longer use it.`;if(tg==='extra'&&foe.t.extra==='mane')foe.dm*=.9;if(tg==='tail')foe.ev0-=.05}}
         if(cr)line+=' Critical hit!';
         if(dmg>=foe.max*.15||cr){foe.heavy++;foe.wounds++}
+        if(dmg>=foe.max*.22&&foe.hp>0){for(const k in foe.ch)foe.ch[k]=Math.min(6,foe.ch[k]+1);line+=` Adrenaline charges ${foe.name}'s moves.`}
         if(foe.veng&&dmg>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
         const g=gxOf(m);setTimeout(()=>{anim(1-i,'hit');hitfx(1-i,g);pop(1-i,cr?shown+'!':String(shown))},180);
         if(m.fx==='stun'&&foe.hp>0){if(foe.nostun||foe.sImm)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35){foe.stun=true;line+=` ${foe.name} is stunned!`}}
         if(m.fx==='bleed'&&foe.hp>0){foe.bleed=2+(v>=5?1:0);line+=` ${foe.name} is bleeding.`}
       }
     }else{line+='.';hitfx(i,gxOf(m))}
+    if(!isBrace){me.flow=fl;me.lastK=d.k}
     if(m.fx==='heal'){const h=Math.round(me.max*(.1+.03*v)*bonus);me.hp=Math.min(me.max,me.hp+h);line+=` Heals ${h} HP.`;pop(i,'+'+h,'heal')}
     if(m.fx==='dodge'){me.ev=Math.min(.5,(.1+.04*v)*bonus);line+=` ${Math.round(me.ev*100)}% harder to hit next turn.`}
     if(m.fx==='blind'){foe.bl=1;line+=` ${foe.name} can barely see.`}
@@ -1432,6 +1459,7 @@ function act(i,plan,o){
     if(m.fx==='defUp'){me.dm=Math.min(2.2,me.dm*(1+.07*v*bonus));line+=' Defence rises!'}
     if(m.fx==='atkDown'){foe.am=Math.max(.5,foe.am*(1-.04*v));line+=` ${foe.name}'s attack drops!`;setTimeout(()=>hitfx(1-i,'roar'),150)}
   }
+  tickCharge(me,o.used||null,o.bank||0);
   if(me.snare>0)me.snare--;
   me.sImm=false;
   alog(line);
