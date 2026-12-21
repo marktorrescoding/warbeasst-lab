@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warbeast Lab</title>
+<meta name="claude:search" content="A mad-scientist creature breeding and battle game: splice two real animals into a cartoon war beast, pay a creation cost that rises with how unlikely the cross is, then raise it in an arena where it earns levels, scars and personality traits. Fights are turn-based with stamina, guarding, potions from a shop and terrains that help or hurt different body parts. It also teaches biological classification, showing where the parents split from kingdom to species and building Latin names by real rules, with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121214);--ink:light-dark(#1b1517,#efe9e6);--soft:light-dark(#5e5458,#b3a8ab);--panel:light-dark(#ffffff,#1e1a1c);--line:light-dark(#e2dcd6,#352d30);--blood:light-dark(#3b0d16,#2a0910);--red:#e2304a;--haz:#ffcc1a;--chem:#1fb8cc;--vat1:light-dark(#e3f7f9,#163f47);--vat2:light-dark(#9fd6de,#0b2227)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:40px 0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--haz);outline-offset:2px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 10px;background:var(--panel);font-size:16px;width:100%}
+.go{background:var(--red);color:#fff;font-weight:700}
+.ghost{background:var(--panel);font-weight:600;border:1px solid var(--line)}
+.lede{color:var(--soft);margin:8px 0 18px;max-width:68ch}
+.tier{display:inline-block;padding:1px 9px;border-radius:999px;font:700 13px Barlow,sans-serif;font-style:normal;color:#1b1517}
+.t7,.t6{background:#d8d2cc}.t5{background:#8fd8e3}.t4{background:#8fb0ff}.t3{background:#c39bff}.t2{background:#ffa95c}.t1{background:var(--red);color:#fff}
+.it{font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blood);color:#fff;padding:20px 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+header h1{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:.5px}
+header h1 b{color:var(--haz)}
+header p{margin:4px 0 0;max-width:60ch;color:#f0c9cf}
+.hr{display:grid;gap:10px;justify-items:end}
+.wallet{font:800 30px "Saira Condensed",sans-serif;color:var(--haz)}
+.wallet small{font:600 14px Barlow,sans-serif;color:#f0c9cf;margin-right:6px}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;background:#ffffff1f;font-weight:600;font-size:15px}
+header nav a:hover{background:#ffffff38}
+</style>
+<header><div class="wrap">
+  <div><h1>Warbeast <b>Lab</b></h1><p>You are a scientist with a war chest and no ethics board. You start with four specimens. Splice them into war beasts, hunt the wild for new DNA, and bring down extinct legends.</p></div>
+  <div class="hr"><div class="wallet"><small>Funds</small><span class="fund"></span> <small style="margin-left:14px">DNA</small><span class="dnac" style="font-size:22px"></span></div>
+  <nav><a href="#lab">Lab</a><a href="#notes">Lab notes</a><a href="#roster">Roster</a><a href="#shop">Supplies</a><a href="#arena">Expeditions</a><a href="#quiz">Quiz</a></nav></div>
+</div></header>
+
+<style>
+#lab{padding:20px 0 34px}
+.pk{margin-bottom:10px}
+.pk h3{font-size:19px;font-weight:700;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.pk h3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 14px Barlow}
+.pa i{background:var(--chem)}.pb i{background:var(--red)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.strip button{flex:none;width:92px;padding:6px 4px 4px;background:var(--panel);border:2px solid transparent;display:grid;gap:2px;justify-items:center;font-size:13px;font-weight:600;line-height:1.2}
+.strip svg{width:76px;height:56px}
+.strip button.lock{cursor:not-allowed;opacity:.9}.strip button.lock svg{filter:brightness(0) opacity(.3)}.strip button.lock span{color:var(--soft)}
+.strip small{font-size:11px;color:var(--soft);font-weight:600;line-height:1.1}
+.pa button.on{border-color:var(--chem)}.pb button.on{border-color:var(--red)}
+.main{display:grid;gap:22px;margin-top:8px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.stage{border-radius:22px;background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));padding:14px;position:relative;border:3px solid light-dark(#7fc3cc,#1d5560)}
+#stg{width:100%;height:clamp(260px,40vw,420px);display:block}
+#stg svg{width:100%;height:100%;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.par{position:absolute;top:12px;left:16px;font-size:14px;font-weight:700;color:light-dark(#0e4b54,#a8ecf4)}
+.nm{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.nm input{flex:1 1 220px;font:700 clamp(26px,3.4vw,36px) "Saira Condensed",sans-serif;border:0;border-radius:12px;padding:4px 14px;background:light-dark(#ffffffd9,#0b1a1ed9);color:var(--ink);min-height:54px}
+.bi{margin:8px 4px 0;font-size:16px;color:light-dark(#0e4b54,#bdeef4)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cost{background:var(--panel);border-radius:18px;padding:16px;margin-top:14px;border:1px solid var(--line)}
+.cost .ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.cbig{font:800 30px "Saira Condensed",sans-serif;margin:8px 0 2px}
+.cbig b{color:var(--red)}
+.cost p{margin:4px 0}
+.sealed{display:flex;gap:10px;align-items:center;background:light-dark(#f4f2ee,#151214);border-radius:12px;padding:10px 12px;margin:10px 0;color:var(--soft);font-size:15px}
+.sealed svg{flex:none}
+.ok{color:light-dark(#0e6b77,#7fe0ec);font-weight:700}
+.traits h3{font-size:24px;font-weight:700;margin-bottom:4px}
+.traits>p{margin:0 0 10px;color:var(--soft);font-size:15px}
+.tr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.tr span{font-weight:600;font-size:15px}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{background:var(--panel);font-size:14px;font-weight:600;padding:0 12px;min-height:40px;border:1px solid var(--line)}
+.tg button.A.on{background:var(--chem);color:#04262b;border-color:var(--chem)}
+.tg button.B.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tg button.M.on{background:var(--haz);color:#3a2a00;border-color:var(--haz)}
+</style>
+<section id="lab"><div class="wrap">
+  <div class="pk pa"><h3><i>A</i>Specimen A</h3><div class="strip" id="pA"></div></div>
+  <div class="pk pb"><h3><i>B</i>Specimen B</h3><div class="strip" id="pB"></div></div>
+  <div class="main">
+    <div>
+      <div class="stage">
+        <div class="par" id="par"></div>
+        <div id="stg"></div>
+        <div class="nm"><input id="nm" aria-label="Name your creature" maxlength="28"><button class="ghost" id="shuf">New name</button></div>
+        <p class="bi" id="bi"></p>
+      </div>
+      <div class="acts">
+        <button class="ghost" id="cross">Reshuffle genes</button>
+        <button class="ghost" id="swap">Swap specimens</button>
+      </div>
+      <div class="cost" id="cost"></div>
+    </div>
+    <div class="traits">
+      <h3>Gene splicer</h3>
+      <p>Choose which specimen passes on each trait. Colours can also blend. Body parts decide the creature's moves and its strengths on each terrain.</p>
+      <div id="tr"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#notes{background:var(--blood);color:#fff}
+#notes .lede{color:#f0c9cf}
+.tg2{display:grid;gap:26px}
+@media(min-width:900px){.tg2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.lad{display:grid;gap:6px}
+.rw{display:grid;grid-template-columns:5.6em repeat(3,minmax(0,1fr));gap:6px}
+.rw>*{padding:8px 10px;border-radius:8px;background:#ffffff14;font-size:15px;overflow-wrap:anywhere}
+.rw b{background:none;padding-left:0;font:700 17px "Saira Condensed",sans-serif;align-self:center}
+.rw.hd>*{background:none;font-weight:700;font-size:13px;color:#f0c9cf;padding-bottom:0}
+.rw.sh>span{background:#ffffff2e}
+.rw .new{background:var(--red);color:#fff;font-weight:600}
+.split{display:flex;align-items:center;gap:10px;color:var(--haz);font-weight:700;font-size:14px;margin:4px 0}
+.split::before,.split::after{content:"";flex:1;border-top:2px dashed var(--haz)}
+.depth{display:flex;gap:4px;margin:6px 0 14px}
+.depth i{flex:1;height:14px;border-radius:3px;background:#ffffff22}
+.depth i.f{background:var(--haz)}
+.verdict{background:#ffffff12;border-radius:16px;padding:18px 20px}
+.verdict h3{font-size:clamp(26px,3vw,34px);color:var(--haz);margin-bottom:6px}
+.verdict p{margin:0 0 12px;color:#f6e3e6}
+.verdict ul{margin:0;padding-left:20px;color:#f6e3e6}
+.verdict li{margin:4px 0}
+.verdict code{font-family:inherit;font-weight:700;color:#fff}
+</style>
+<section id="notes"><div class="wrap">
+  <h2 id="tt">Where the family tree splits</h2>
+  <p class="lede">Living things are sorted into nested ranks, from kingdom down to species. Shaded rows are ranks both specimens share; the dashed line is where their lineages split. The further apart they are, the less likely the cross, so the more it costs and the stronger it comes out.</p>
+  <div class="tg2"><div class="lad" id="lad"></div><div class="verdict" id="ver"></div></div>
+</div></section>
+
+<style>
+.dos{display:grid;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px}
+@media(min-width:900px){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.dv{background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));border-radius:16px;min-height:240px;display:grid}
+.dv svg{width:100%;height:100%;min-height:240px}
+.di h3{font-size:clamp(30px,4vw,40px);font-weight:800}
+.dsub{margin:4px 0 10px;color:var(--soft)}
+.xp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:14px;margin-bottom:8px}
+.xp i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.xp u{display:block;height:100%;background:var(--chem)}
+.sb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.8em;gap:8px;align-items:center;font-size:15px;font-weight:600;margin:5px 0}
+.sb i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.sb u{display:block;height:100%}
+.sb.hp u{background:var(--red)}.sb.atk u{background:#ff7a1a}.sb.def u{background:#8b96a8}.sb.spd u{background:var(--haz)}
+.sb b{text-align:right}
+.dl{margin:10px 0 6px}
+.inj{color:var(--red);font-weight:700}
+.trs,.mv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.trs span,.mv span{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+.trs span.bad{background:light-dark(#fde3e7,#3a1219)}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dact .feed{background:var(--chem);color:#04262b;font-weight:700}
+.dact .sell{background:var(--bg);border:1px solid var(--line)}
+.dmsg{min-height:1.5em;margin:8px 0 0;font-weight:600}
+.rg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.rc{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:block;width:100%}
+.rc.on{border-color:var(--red)}
+.rc svg{width:100%;height:110px;display:block}
+.rc b{font:700 21px "Saira Condensed",sans-serif;display:block;margin-top:4px}
+.rc small{color:var(--soft);font-size:14px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.tags i{font-style:normal;font-size:12px;font-weight:700;background:var(--bg);border-radius:999px;padding:1px 8px}
+.tags i.inj{background:var(--red);color:#fff}
+.emp{color:var(--soft)}
+.splice{background:var(--bg);border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px}
+.splice small{color:var(--soft)}
+.sprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+@media(max-width:600px){.sprow{grid-template-columns:1fr}}
+.trs .ic svg{width:18px;height:18px}
+</style>
+<section id="roster"><div class="wrap">
+  <h2>Roster</h2>
+  <p class="lede">Your living creations. Select one to see its stats and limbs, splice on new body parts from DNA you have collected, feed it lab potions, or sell it to a collector.</p>
+  <div class="dos" id="dos" hidden></div>
+  <div class="rg" id="rg"></div>
+  <p class="emp" id="remp">No creatures yet. Create one in the lab above.</p>
+</div></section>
+
+<style>
+#shop{background:light-dark(#e9e4dd,#18151a)}
+.shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.pc{background:var(--panel);border-radius:16px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
+.pc svg{width:44px;height:56px;grid-row:span 3;color:var(--soft)}
+.pc h3{font-size:22px;font-weight:700}
+.pc p{margin:0;font-size:14px;color:var(--soft)}
+.pc .pr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pc .pr b{font:800 22px "Saira Condensed",sans-serif}
+.pc .pr span{font-size:14px;font-weight:600}
+.pc button{background:var(--chem);color:#04262b;font-weight:700}
+.where{font-size:12px;font-weight:700;color:var(--chem)}
+</style>
+<section id="shop"><div class="wrap">
+  <h2>Supplies</h2>
+  <p class="lede">Battle potions are used in the arena instead of attacking. Lab potions are fed to a creature from its roster page. Funds: <b class="fund"></b></p>
+  <div class="shop" id="shp"></div>
+</div></section>
+
+<style>
+#arena{background:#1a0a0f;color:#fff}
+#arena .lede{color:#e3c7cc}
+#arena select{background:#2c1219;border-color:#4a2530;color:#fff}
+.setup{display:grid;gap:14px}
+@media(min-width:900px){.setup{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}}
+.slot{background:#ffffff0d;border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start}
+.slot h3{font-size:22px;font-weight:700;color:var(--haz)}
+.slot label{display:grid;gap:4px;font-size:14px;font-weight:600;color:#e3c7cc}
+.slot .go,.slot .ghost{width:100%}
+.slot .ghost{background:#ffffff14;border-color:#ffffff22;color:#fff}
+.prev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;min-height:80px}
+.prev svg{width:96px;height:72px}
+.prev b{font:700 20px "Saira Condensed",sans-serif;display:block}
+.prev small{display:block;color:#e3c7cc;font-size:14px}
+.etags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.etags i{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#ffffff22}
+.etags i.g{background:#1fb8cc;color:#04262b}.etags i.b{background:var(--red)}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tgrid button{min-height:52px;padding:4px;font:700 15px "Saira Condensed",sans-serif;color:#fff;text-shadow:0 1px 2px #000a;border:2px solid transparent;line-height:1.1}
+.tgrid button.on{border-color:var(--haz)}
+.terr{border-radius:12px;padding:12px;color:#fff;text-shadow:0 1px 2px #0009}
+.terr b{font:800 26px "Saira Condensed",sans-serif;display:block}
+.terr p{margin:3px 0 0;font-size:14px}
+.nat{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.nat i{font-style:normal;font-size:12px;font-weight:700;background:#0008;border-radius:999px;padding:1px 8px}
+.nat i.boss{background:var(--red)}
+.ic{display:inline-flex;align-items:center;gap:2px;position:relative;vertical-align:middle}
+.ic svg{width:20px;height:20px;flex:none}
+.ic b{font:700 12px Barlow,sans-serif}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.trail{display:flex;align-items:center;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.trail span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff22}
+.trail span.done{background:#1fb8cc55;border-color:#1fb8cc}
+.trail span.now{border-color:var(--haz);background:#ffcc1a33}
+.trail i{flex:0 0 18px;height:2px;background:#ffffff33}
+.trail em{font-style:normal;color:#e3c7cc;font-size:14px;margin-left:6px}
+.evb{display:flex;gap:10px;align-items:center;background:#0009;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:600}
+.evb .ic svg{width:26px;height:26px}
+.ring{margin-top:14px;border-radius:22px;padding:14px}
+.fcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc{display:grid;gap:5px;align-content:start;background:#00000059;border-radius:14px;padding:10px}
+.fh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font:700 clamp(18px,2.4vw,24px) "Saira Condensed",sans-serif}
+.fh span{font:700 14px Barlow,sans-serif;color:#f3dfe2}
+.bar{height:12px;border-radius:6px;background:#ffffff26;overflow:hidden}
+.bar u{display:block;height:100%;transition:width .4s}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.bar.ct{height:8px}.bar.ct u{background:#1fb8cc}
+.fv{position:relative;height:clamp(130px,22vw,230px)}
+.fv svg{width:100%;height:100%}
+#f1 .fv svg{transform:scaleX(-1)}
+#f0 .fv{--d:40px}#f1 .fv{--d:-40px}
+.lunge{animation:lunge .35s}
+@keyframes lunge{50%{transform:translateX(var(--d))}}
+.hit{animation:hit .4s}
+@keyframes hit{20%,60%{transform:translateX(-7px);filter:brightness(1.7) saturate(.4)}40%,80%{transform:translateX(7px)}}
+.guarding svg{filter:drop-shadow(0 0 8px #1fb8cc)}
+.dmg{position:absolute;left:45%;top:12%;font:800 32px "Saira Condensed",sans-serif;color:var(--haz);animation:rise .9s forwards;pointer-events:none;text-shadow:0 2px 0 #000}
+@keyframes rise{to{transform:translateY(-44px);opacity:0}}
+.limbs{display:flex;flex-wrap:wrap;gap:4px}
+.lb{display:grid;gap:2px;background:#ffffff14;border:1px solid transparent;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:700;min-width:64px;text-align:left;min-height:0;color:#fff}
+.lb i{display:block;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}
+.lb i u{display:block;height:100%;background:#ffb347}
+.lb.br{opacity:.6;background:#e2304a33}
+button.lb{cursor:pointer}
+button.lb.sel{border-color:var(--red);background:#e2304a40}
+.sts{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}
+.intent{font-size:14px;background:#e2304a26;border-radius:8px;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.ctl{margin-top:14px;min-height:56px}
+.ctl p{margin:0 0 8px}
+.want{display:flex;gap:8px;align-items:center;background:#ffb3471f;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.tgts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.tgts button{min-height:38px;background:#ffffff14;font-weight:700;font-size:14px}
+.tgts button.on{background:var(--red)}
+.mvb{display:flex;flex-wrap:wrap;gap:8px}
+.mvb button{background:#4a1f2a;color:#fff;font-weight:700;display:grid;text-align:left;padding:8px 12px;line-height:1.25;border:2px solid transparent}
+.mvb button.match{border-color:#ffb347;background:#5a3416}
+.mvb button.gd{background:#13505a}
+.mvb button.ls{background:#ffb347;color:#2a1600}
+.mvb button.pt{background:#2c1219;border:1px solid #6b3442}
+.mvb button.gf{background:#3a1452;border:1px solid #8a4bbb}
+.mvb small{font-weight:600;opacity:.9;font-size:13px}
+.win{font:800 clamp(32px,4.4vw,46px) "Saira Condensed",sans-serif;color:var(--haz);margin:0 0 4px}
+.prize{font:700 22px "Saira Condensed",sans-serif;color:#7fe0ec;margin:0 0 8px}
+.res{margin:4px 0;color:#f3dfe2}
+.camp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.camp button{background:#13505a;color:#fff;font-weight:700;display:grid;text-align:left;padding:8px 14px;line-height:1.25}
+.camp button.rt{background:#ffffff14}
+.log{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:15px;color:#e3c7cc;max-height:240px;overflow:auto}
+.log li:first-child{color:#fff;font-weight:700}
+.key{margin-top:16px;color:#e3c7cc}
+.key summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.key div{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+</style>
+<section id="arena"><div class="wrap">
+  <h2>Expeditions</h2>
+  <p class="lede">Take a creature into the wild. Beat native creatures to collect their DNA and unlock them in the lab; survive four encounters and an extinct legend waits at the end. Your creature carries its wounds from fight to fight, so camp wisely. It also has a mind of its own: each turn it rolls what it wants to do. Order the same thing for a bonus, order something else and your control drains, or let it loose to win control back.</p>
+  <div class="setup">
+    <div class="slot"><h3>Your creature</h3><select id="s1" aria-label="Your creature"></select><div class="prev" id="p1"></div></div>
+    <div class="slot"><h3>Destination</h3><div class="tgrid" id="tg"></div><div class="terr" id="terr"></div></div>
+    <div class="slot"><h3>Go</h3>
+      <button class="go" id="exb">Start expedition<br><small>4 encounters, then the boss</small></button>
+      <button class="ghost" id="skb">Quick skirmish<br><small>One fight against a native</small></button>
+      <label>Spar against your own creature<select id="s2" aria-label="Sparring partner"></select></label>
+      <label>Partner played by<select id="c2"><option value="cpu">Computer</option><option value="you">Player 2</option></select></label>
+      <button class="ghost" id="spb">Start sparring match</button>
+    </div>
+  </div>
+  <div class="trail" id="trail" hidden></div>
+  <div class="ring" id="ring" hidden><div class="evb" id="evb" hidden></div><div class="fcs"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div></div>
+  <div class="ctl" id="ctl"></div>
+  <ol class="log" id="log"></ol>
+  <details class="key"><summary>Status symbols</summary><div id="key"></div></details>
+</div></section>
+
+<style>
+.ranks{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.rk{background:var(--panel);border-radius:14px;padding:14px 16px}
+.rk h3{font-size:22px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.rk h3 small{font:700 13px Barlow,sans-serif;color:var(--red)}
+.rk p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.rk p em{color:var(--ink)}
+.mn{font-size:18px;margin:10px 0 0}
+.mn b{color:var(--red)}
+.qz{background:var(--panel);border-radius:20px;padding:20px;display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){.qz{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}}
+.qp{display:flex;gap:10px;align-items:center;justify-content:center}
+.qp figure{margin:0;text-align:center;font-weight:600;flex:1}
+.qp svg{width:100%;max-width:180px;height:120px}
+.qp .x{font:800 32px "Saira Condensed",sans-serif;color:var(--red);flex:none}
+.qq h3{font-size:26px;margin-bottom:10px}
+.qb{display:flex;flex-wrap:wrap;gap:8px}
+.qb button{background:var(--bg);border:1px solid var(--line);font-weight:600}
+.qb button.ok{background:var(--chem);color:#04262b;border-color:var(--chem)}
+.qb button.no{background:var(--red);color:#fff;border-color:var(--red)}
+.qf{margin:12px 0 0;min-height:1.5em}
+.qs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-weight:600}
+.qs button{background:var(--haz);color:#3a2a00;font-weight:700}
+footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
+</style>
+<section id="quiz"><div class="wrap">
+  <h2>Research grants</h2>
+  <p class="lede">The funding board pays $15 for every correct answer. Pick the most specific rank the two animals share.</p>
+  <div class="qz">
+    <div class="qp"><figure id="qx"></figure><span class="x">×</span><figure id="qy"></figure></div>
+    <div class="qq"><h3>Last rank they share?</h3><div class="qb" id="qb"></div><p class="qf" id="qf"></p>
+      <div class="qs"><span id="qsc">Score 0 of 0</span><button id="qn">Next pair</button></div></div>
+  </div>
+  <h2 style="margin-top:40px">The seven classic ranks</h2>
+  <p class="mn">To remember the order: <b>K</b>ids <b>P</b>refer <b>C</b>heese <b>O</b>ver <b>F</b>ried <b>G</b>reen <b>S</b>pinach.</p>
+  <div class="ranks" id="ranks"></div>
+</div></section>
+<footer><div class="wrap">The specimens' classifications are real; the hybrids, their Latin names and their combat stats are invented for the game. Your funds, DNA, roster and supplies are saved in this browser only.</div></footer>
+
+<script>
+{
+// ================= species =================
+const AN=[
+{id:'lion',n:'Lion',pre:'Li',suf:'ion',tax:['Animalia','Chordata','Mammalia','Carnivora','Felidae','Panthera','leo'],colors:{main:'#d9a441',belly:'#f2d9a6',acc:'#7a4a1c'},pattern:'none',body:{shape:'oval',w:62,h:36},neck:8,head:{r:28,eyes:'dot'},ears:'round',snout:'muzzle',legs:{type:'quad',len:58},tail:'tuft',wings:'none',extra:'mane',tex:'fur'},
+{id:'tiger',n:'Tiger',pre:'Ti',suf:'iger',tax:['Animalia','Chordata','Mammalia','Carnivora','Felidae','Panthera','tigris'],colors:{main:'#e8792a',belly:'#f8ead4',acc:'#24170f'},pattern:'stripes',body:{shape:'oval',w:66,h:34},neck:6,head:{r:27,eyes:'dot'},ears:'round',snout:'muzzle',legs:{type:'quad',len:56},tail:'long',wings:'none',extra:'none',tex:'fur'},
+{id:'cat',n:'House cat',pre:'Ca',suf:'at',tax:['Animalia','Chordata','Mammalia','Carnivora','Felidae','Felis','catus'],colors:{main:'#9aa0a8',belly:'#eceae4',acc:'#454952'},pattern:'stripes',body:{shape:'oval',w:44,h:26},neck:6,head:{r:25,eyes:'dot'},ears:'pointed',snout:'muzzle',legs:{type:'quad',len:40},tail:'long',wings:'none',extra:'none',tex:'fur'},
+{id:'wolf',n:'Gray wolf',pre:'Wo',suf:'olf',tax:['Animalia','Chordata','Mammalia','Carnivora','Canidae','Canis','lupus'],colors:{main:'#8f877b',belly:'#ddd5c7',acc:'#4a443d'},pattern:'none',body:{shape:'oval',w:60,h:30},neck:12,head:{r:25,eyes:'dot'},ears:'pointed',snout:'long',legs:{type:'quad',len:62},tail:'bushy',wings:'none',extra:'none',tex:'fur'},
+{id:'fox',n:'Red fox',pre:'Fo',suf:'ox',tax:['Animalia','Chordata','Mammalia','Carnivora','Canidae','Vulpes','vulpes'],colors:{main:'#d9632b',belly:'#f7efe6',acc:'#2b2220'},pattern:'none',body:{shape:'oval',w:50,h:24},neck:8,head:{r:23,eyes:'dot'},ears:'pointed',snout:'long',legs:{type:'quad',len:40},tail:'bushy',wings:'none',extra:'none',tex:'fur'},
+{id:'horse',n:'Horse',pre:'Hor',suf:'orse',tax:['Animalia','Chordata','Mammalia','Perissodactyla','Equidae','Equus','caballus'],colors:{main:'#8b5a33',belly:'#9c6a42',acc:'#2b1b10'},pattern:'none',body:{shape:'oval',w:70,h:36},neck:48,head:{r:22,eyes:'dot'},ears:'tall',snout:'long',legs:{type:'quad',len:78,hoof:1},tail:'hair',wings:'none',extra:'none',tex:'fur'},
+{id:'zebra',n:'Plains zebra',pre:'Z',suf:'ebra',tax:['Animalia','Chordata','Mammalia','Perissodactyla','Equidae','Equus','quagga'],colors:{main:'#f5f2ea',belly:'#f5f2ea',acc:'#1c1c1f'},pattern:'stripes',body:{shape:'oval',w:66,h:34},neck:44,head:{r:22,eyes:'dot'},ears:'tall',snout:'long',legs:{type:'quad',len:72,hoof:1},tail:'hair',wings:'none',extra:'none',tex:'fur'},
+{id:'elephant',n:'Elephant',pre:'Ele',suf:'phant',tax:['Animalia','Chordata','Mammalia','Proboscidea','Elephantidae','Loxodonta','africana'],colors:{main:'#8e9196',belly:'#a6a9ad',acc:'#5d6066'},pattern:'none',body:{shape:'oval',w:82,h:50},neck:0,head:{r:40,eyes:'dot'},ears:'flap',snout:'trunk',legs:{type:'quad',len:60,thick:1.7},tail:'thin',wings:'none',extra:'tusks',tex:'skin'},
+{id:'giraffe',n:'Giraffe',pre:'Gira',suf:'affe',tax:['Animalia','Chordata','Mammalia','Artiodactyla','Giraffidae','Giraffa','camelopardalis'],colors:{main:'#efc171',belly:'#f7e6c2',acc:'#8a4b1c'},pattern:'patches',body:{shape:'oval',w:56,h:32},neck:92,head:{r:19,eyes:'dot'},ears:'ossicones',snout:'long',legs:{type:'quad',len:86,hoof:1},tail:'thin',wings:'none',extra:'none',tex:'fur'},
+{id:'bat',n:'Brown bat',pre:'Ba',suf:'at',tax:['Animalia','Chordata','Mammalia','Chiroptera','Vespertilionidae','Myotis','lucifugus'],colors:{main:'#5b4a44',belly:'#8a7469',acc:'#2e2421'},pattern:'none',body:{shape:'oval',w:28,h:22},neck:0,head:{r:19,eyes:'dot'},ears:'bat',snout:'muzzle',legs:{type:'biped',len:16},tail:'none',wings:'bat',extra:'none',tex:'fur'},
+{id:'eagle',n:'Bald eagle',pre:'Ea',suf:'agle',tax:['Animalia','Chordata','Aves','Accipitriformes','Accipitridae','Haliaeetus','leucocephalus'],colors:{main:'#5a3a22',belly:'#6e4a2c',acc:'#f2c230',head:'#f7f5ef'},pattern:'none',body:{shape:'oval',w:46,h:30,tilt:-18},neck:4,head:{r:21,eyes:'dot'},ears:'none',snout:'hook',legs:{type:'biped',len:30},tail:'fan',wings:'feather',extra:'none',tex:'feathers'},
+{id:'owl',n:'Horned owl',pre:'Ow',suf:'owl',tax:['Animalia','Chordata','Aves','Strigiformes','Strigidae','Bubo','virginianus'],colors:{main:'#8a6a48',belly:'#d9c7a6',acc:'#3a2a1c',head:'#9a7a56'},pattern:'spots',body:{shape:'oval',w:38,h:48,up:1},neck:0,head:{r:30,eyes:'big'},ears:'tufts',snout:'hook',legs:{type:'biped',len:14},tail:'none',wings:'feather',extra:'none',tex:'feathers'},
+{id:'penguin',n:'Emperor penguin',pre:'Pen',suf:'guin',tax:['Animalia','Chordata','Aves','Sphenisciformes','Spheniscidae','Aptenodytes','forsteri'],colors:{main:'#1f2430',belly:'#f4f4f2',acc:'#f19b2c',head:'#1f2430'},pattern:'none',body:{shape:'oval',w:38,h:58,up:1},neck:0,head:{r:25,eyes:'dot'},ears:'none',snout:'beak',legs:{type:'biped',len:6},tail:'none',wings:'flipper',extra:'none',tex:'feathers'},
+{id:'croc',n:'Nile crocodile',pre:'Cro',suf:'codile',tax:['Animalia','Chordata','Reptilia','Crocodilia','Crocodylidae','Crocodylus','niloticus'],colors:{main:'#5e7a3a',belly:'#c9c78e',acc:'#2e3d1c'},pattern:'none',body:{shape:'torpedo',w:88,h:22},neck:0,head:{r:22,eyes:'dot'},ears:'none',snout:'jaws',legs:{type:'quad',len:22},tail:'croc',wings:'none',extra:'spikes',tex:'scales'},
+{id:'frog',n:'Bullfrog',pre:'Fro',suf:'og',tax:['Animalia','Chordata','Amphibia','Anura','Ranidae','Lithobates','catesbeianus'],colors:{main:'#6e9a3b',belly:'#ece6b4',acc:'#33501b'},pattern:'spots',body:{shape:'oval',w:40,h:28,tilt:-14},neck:0,head:{r:27,eyes:'bulge'},ears:'none',snout:'wide',legs:{type:'frog',len:28},tail:'none',wings:'none',extra:'none',tex:'skin'},
+{id:'shark',n:'Great white shark',pre:'Sha',suf:'ark',tax:['Animalia','Chordata','Chondrichthyes','Lamniformes','Lamnidae','Carcharodon','carcharias'],colors:{main:'#6f8494',belly:'#eef1f3',acc:'#3c4954'},pattern:'none',body:{shape:'torpedo',w:92,h:28},neck:0,head:{r:25,eyes:'side'},ears:'none',snout:'jaws',legs:{type:'none',len:0},tail:'fin',wings:'flipper',extra:'dorsal',tex:'skin'},
+{id:'octopus',n:'Octopus',pre:'Octo',suf:'opus',tax:['Animalia','Mollusca','Cephalopoda','Octopoda','Octopodidae','Octopus','vulgaris'],colors:{main:'#c4475a',belly:'#e48a97',acc:'#7a2232'},pattern:'spots',body:{shape:'oval',w:34,h:26,up:1},neck:0,head:{r:38,eyes:'dot'},ears:'none',snout:'none',legs:{type:'tentacles',len:0},tail:'none',wings:'none',extra:'none',tex:'skin'},
+{id:'butterfly',n:'Monarch butterfly',pre:'Butter',suf:'fly',tax:['Animalia','Arthropoda','Insecta','Lepidoptera','Nymphalidae','Danaus','plexippus'],colors:{main:'#2a2220',belly:'#3a302c',acc:'#f08a1d'},pattern:'none',body:{shape:'segmented',w:34,h:10},neck:0,head:{r:10,eyes:'compound'},ears:'antennae',snout:'proboscis',legs:{type:'six',len:18},tail:'none',wings:'butterfly',extra:'none',tex:'chitin'},
+// extinct legends (bosses)
+{id:'smilodon',ext:1,n:'Smilodon',pre:'Smi',suf:'odon',tax:['Animalia','Chordata','Mammalia','Carnivora','Felidae','Smilodon','fatalis'],colors:{main:'#b98a4e',belly:'#e6cfa3',acc:'#5a3a1a'},pattern:'none',body:{shape:'oval',w:70,h:40},neck:8,head:{r:30,eyes:'dot'},ears:'round',snout:'sabre',legs:{type:'quad',len:52,thick:1.25},tail:'none',wings:'none',extra:'none',tex:'fur'},
+{id:'megalodon',ext:1,n:'Megalodon',pre:'Mega',suf:'odon',tax:['Animalia','Chordata','Chondrichthyes','Lamniformes','Otodontidae','Otodus','megalodon'],colors:{main:'#4d5b66',belly:'#dfe4e8',acc:'#232b31'},pattern:'none',body:{shape:'torpedo',w:124,h:38},neck:0,head:{r:34,eyes:'side'},ears:'none',snout:'jaws',legs:{type:'none',len:0},tail:'fin',wings:'flipper',extra:'dorsal',tex:'skin'},
+{id:'haast',ext:1,n:"Haast's eagle",pre:'Haa',suf:'ast',tax:['Animalia','Chordata','Aves','Accipitriformes','Accipitridae','Hieraaetus','moorei'],colors:{main:'#3d2b1f',belly:'#5a4030',acc:'#e0b030',head:'#4a3626'},pattern:'none',body:{shape:'oval',w:58,h:38,tilt:-18},neck:6,head:{r:25,eyes:'dot'},ears:'none',snout:'hook',legs:{type:'biped',len:34,thick:1},tail:'fan',wings:'feather',extra:'none',tex:'feathers'},
+{id:'mammoth',ext:1,n:'Woolly mammoth',pre:'Mam',suf:'moth',tax:['Animalia','Chordata','Mammalia','Proboscidea','Elephantidae','Mammuthus','primigenius'],colors:{main:'#6b4a2e',belly:'#7d5a3a',acc:'#3a2614'},pattern:'none',body:{shape:'oval',w:92,h:58},neck:0,head:{r:44,eyes:'dot'},ears:'round',snout:'trunk',legs:{type:'quad',len:62,thick:1.8},tail:'thin',wings:'none',extra:'tusks',tex:'fur'},
+{id:'megalania',ext:1,n:'Megalania',pre:'Megal',suf:'ania',tax:['Animalia','Chordata','Reptilia','Squamata','Varanidae','Varanus','priscus'],colors:{main:'#7a6a45',belly:'#c9b98a',acc:'#3a3020'},pattern:'spots',body:{shape:'torpedo',w:98,h:24},neck:0,head:{r:22,eyes:'dot'},ears:'none',snout:'long',legs:{type:'quad',len:26},tail:'croc',wings:'none',extra:'none',tex:'scales'},
+{id:'trex',ext:1,n:'Tyrannosaurus',pre:'Tyran',suf:'osaur',tax:['Animalia','Chordata','Reptilia','Saurischia','Tyrannosauridae','Tyrannosaurus','rex'],colors:{main:'#5f6b3a',belly:'#c9c08a',acc:'#2e3519'},pattern:'stripes',body:{shape:'oval',w:72,h:40,tilt:-12},neck:12,head:{r:34,eyes:'dot'},ears:'none',snout:'jaws',legs:{type:'biped',len:64,thick:1},tail:'croc',wings:'none',extra:'none',tex:'scales'},
+{id:'cavebear',ext:1,n:'Cave bear',pre:'Be',suf:'ear',tax:['Animalia','Chordata','Mammalia','Carnivora','Ursidae','Ursus','spelaeus'],colors:{main:'#5a3e2b',belly:'#7a5a40',acc:'#2a1c12'},pattern:'none',body:{shape:'oval',w:80,h:46},neck:4,head:{r:34,eyes:'dot'},ears:'round',snout:'long',legs:{type:'quad',len:52,thick:1.4},tail:'none',wings:'none',extra:'none',tex:'fur'},
+{id:'dodo',ext:1,n:'Dodo',pre:'Do',suf:'odo',tax:['Animalia','Chordata','Aves','Columbiformes','Columbidae','Raphus','cucullatus'],colors:{main:'#8a8f96',belly:'#c9cdd2',acc:'#e8c547',head:'#9aa0a8'},pattern:'none',body:{shape:'oval',w:48,h:46,up:1},neck:6,head:{r:25,eyes:'dot'},ears:'none',snout:'hook',legs:{type:'biped',len:20,thick:1},tail:'fan',wings:'flipper',extra:'none',tex:'feathers'}
+];
+const BY=Object.fromEntries(AN.map(a=>[a.id,a]));
+const STARTERS=['cat','fox','frog','eagle'];
+const SLOTS=[['body','Body'],['pattern','Coat & skin'],['colors','Colours'],['neck','Neck'],['head','Head & eyes'],['ears','Ears & horns'],['snout','Snout'],['legs','Legs'],['tail','Tail'],['wings','Wings & fins'],['extra','Special']];
+const RANKS=['Kingdom','Phylum','Class','Order','Family','Genus','Species'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const sh=(hex,p)=>{const n=parseInt(hex.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(p<0?v*(1+p):v+(255-v)*p))).toString(16).padStart(2,'0')).join('')};
+const mix=(a,b)=>{const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((x>>s&255)+(y>>s&255))/2).toString(16).padStart(2,'0')).join('')};
+const q=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+const F=n=>Math.round(n*10)/10;
+
+// ================= status icons =================
+const IC={
+ bleed:'<path d="M10 2C10 2 4 9 4 13a6 6 0 0 0 12 0C16 9 10 2 10 2Z" fill="#e2304a"/><path d="M7.5 13a2.5 2.5 0 0 0 2.5 2.5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>',
+ stun:'<path d="M10 1l2.4 5.6 6 .5-4.6 4 1.4 5.9L10 14l-5.2 3 1.4-5.9-4.6-4 6-.5Z" fill="#ffcc1a"/>',
+ blind:'<path d="M10 4C5 4 1.5 10 1.5 10S5 16 10 16s8.5-6 8.5-6S15 4 10 4Z" fill="none" stroke="#c9b8ff" stroke-width="2"/><circle cx="10" cy="10" r="2.6" fill="#c9b8ff"/><path d="M3 17L17 3" stroke="#e2304a" stroke-width="2.4" stroke-linecap="round"/>',
+ dodge:'<path d="M2 7h10a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M2 9.5h6" fill="none" stroke="#7fe0ec" stroke-width="2" stroke-linecap="round"/>',
+ atkUp:'<path d="M10 2l6 7h-4v9H8V9H4Z" fill="#ff7a1a"/>',
+ atkDown:'<path d="M10 18l6-7h-4V2H8v9H4Z" fill="#a8774f"/>',
+ defUp:'<path d="M10 1l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V4Z" fill="#8b96a8"/><path d="M10 14V6M6.5 9.5 10 6l3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none"/>',
+ guard:'<path d="M10 1l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V4Z" fill="#1fb8cc"/><path d="M6.5 10l2.5 2.5 4.5-5" stroke="#04262b" stroke-width="2" fill="none"/>',
+ broken:'<path d="M5.5 2.5a2 2 0 0 0-2.8 2.8 2 2 0 0 0 1.6 3.3L8 12M14.5 17.5a2 2 0 0 0 2.8-2.8 2 2 0 0 0-1.6-3.3L12 8" fill="none" stroke="#f4d3c4" stroke-width="2.6" stroke-linecap="round"/><path d="M8.2 11.8 9.6 9.4 8.8 8.9 11.6 8.2" stroke="#e2304a" stroke-width="1.6" fill="none"/>',
+ ctrl:'<path d="M11 1L3 12h6l-1 7 8-11h-6Z" fill="#1fb8cc"/>',
+ paw:'<ellipse cx="10" cy="13.5" rx="4.2" ry="3.6" fill="#ffb347"/><circle cx="4.5" cy="8.5" r="1.9" fill="#ffb347"/><circle cx="8" cy="5" r="1.9" fill="#ffb347"/><circle cx="12" cy="5" r="1.9" fill="#ffb347"/><circle cx="15.5" cy="8.5" r="1.9" fill="#ffb347"/>',
+ snare:'<path d="M2 15c4-8 8 4 12-4 2-4-2-6-3-3M4 18c3-2 4-6 7-6" fill="none" stroke="#6fbf73" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="4" r="2" fill="#6fbf73"/>',
+ burn:'<path d="M10 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 1 1 2 2 2 4 0-4 2-6 2-9Z" fill="#ff7a2f"/><path d="M10 10c.5 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5 1.5-2.5 2.5-5Z" fill="#ffcc1a"/>',
+ cold:'<path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9M7.5 2.5 10 5l2.5-2.5M7.5 17.5 10 15l2.5 2.5" stroke="#bfe6ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+ tide:'<path d="M1 8c3-3 6 3 9 0s6 3 9 0M1 14c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="#2fb3cf" stroke-width="2.2" stroke-linecap="round"/>',
+ cool:'<path d="M5 2h10v3l-4 5 4 5v3H5v-3l4-5-4-5Z" fill="#c9b8ff"/><path d="M7 16h6l-3-3Z" fill="#7b5cc4"/>',
+ heal:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5Z" fill="#5fd0a0"/>',
+ skull:'<path d="M10 2a7 7 0 0 0-7 7c0 2.5 1.3 4 2.5 5v3h9v-3c1.2-1 2.5-2.5 2.5-5a7 7 0 0 0-7-7Z" fill="#efe9e6"/><circle cx="7.3" cy="9.5" r="1.8" fill="#1a0a0f"/><circle cx="12.7" cy="9.5" r="1.8" fill="#1a0a0f"/><path d="M8 17v-2M10 17v-2M12 17v-2" stroke="#1a0a0f" stroke-width="1.2"/>',
+ target:'<circle cx="10" cy="10" r="7" fill="none" stroke="#e2304a" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="#e2304a"/><path d="M10 0v4M10 16v4M0 10h4M16 10h4" stroke="#e2304a" stroke-width="2"/>',
+ fight:'<path d="M3 3l9 9M17 3l-9 9M5 15l-2 2M15 15l2 2M11 13l2-2M9 13l-2-2" stroke="#efe9e6" stroke-width="2.2" stroke-linecap="round"/>',
+ enrage:'<path d="M2 16 6 4l3 6 2-8 3 8 4-4-2 10Z" fill="#e2304a"/>',
+ graft:'<path d="M3 17 17 3" stroke="#c39bff" stroke-width="2"/><path d="M5 11l4 4M8 8l4 4M11 5l4 4" stroke="#c39bff" stroke-width="1.6"/>'
+};
+const ico=(k,tt,n)=>`<span class="ic" title="${esc(tt)}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
+
+// ================= drawing =================
+function draw(t,uid,x){
+  x=x||{};
+  const c=t.colors,M=c.main,Bl=c.belly,Ac=c.acc,H=c.head||M,D='#241b19',O=sh(M,-.5),SC='#f4d3c4',BD='#f6f1e4';
+  const lv=x.lvl||1,gm=Math.min(1.25,1+.03*(lv-1));
+  const b=t.body,rx=b.w*gm,ry=b.h*gm,up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
+  const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len;
+  const cy=G-ll-ry*(up?.85:.7);
+  const r=t.head.r*Math.min(1.15,1+.015*(lv-1));
+  let hx,hy;
+  if(up){hx=cx+rx*.1;hy=cy-ry-r*.55-t.neck*.6}
+  else if(bs==='torpedo'&&t.neck<15){hx=cx+rx*.92+r*.2;hy=cy-ry*.15}
+  else if(t.neck>15){hx=cx+rx*.8+t.neck*.3;hy=cy-ry*.4-t.neck}
+  else{hx=cx+rx*.9+r*.3;hy=cy-ry*.35-t.neck}
+  const k=Math.max(.6,Math.min(1.7,Math.max(rx,ry)/45));
+  const o=[];
+  o.push(`<ellipse cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/>`);
+  const W=t.wings,wx=cx+rx*.15,wy=cy-ry*.45;
+  if(W==='feather')o.push(`<path transform="translate(${F(wx)} ${F(wy)}) scale(${F(k)})" d="M0 0C-5-40-35-70-90-80L-80-62-98-56-84-42-96-32-78-22-86-10C-60-4-25 4 0 0Z" fill="${sh(M,-.15)}" stroke="${sh(M,-.45)}" stroke-width="2" stroke-linejoin="round"/>`);
+  if(W==='bat')o.push(`<g transform="translate(${F(wx)} ${F(wy)}) scale(${F(k*1.1)})"><path d="M0 0C-10-40-30-70-60-88C-62-62-76-56-92-58C-86-42-96-32-108-30C-90-14-60-4 0 0Z" fill="${sh(M,-.2)}" stroke="${sh(M,-.5)}" stroke-width="2"/><path d="M0 0L-60-88M-18-18L-92-58M-24-10L-108-30" stroke="${sh(M,-.45)}" stroke-width="2.5" fill="none"/></g>`);
+  if(W==='butterfly'){const s=k*1.25;o.push(`<g transform="translate(${F(cx+rx*.1)} ${F(cy-ry*.3)}) scale(${F(s)})" stroke="${D}" stroke-width="4" stroke-linejoin="round"><path d="M0 0C-20-60-90-100-98-52C-100-20-50-4 0 0Z" fill="${Ac}"/><path d="M0 0C-50 6-82 30-62 58C-42 74-10 32 0 0Z" fill="${sh(Ac,-.1)}"/><path d="M0 0L-80-62M0 0L-60-30M0 0L-52 44" stroke-width="2.5" fill="none"/><g fill="#fff" stroke="none"><circle cx="-92" cy="-52" r="3.5"/><circle cx="-84" cy="-72" r="3.5"/><circle cx="-66" cy="-86" r="3"/><circle cx="-64" cy="56" r="3"/><circle cx="-74" cy="40" r="3"/></g></g>`)}
+  if(W==='stump')o.push(`<ellipse cx="${F(wx-6*k)}" cy="${F(wy-8*k)}" rx="${F(9*k)}" ry="${F(6*k)}" fill="${sh(M,-.2)}"/><path d="M${F(wx-13*k)} ${F(wy-12*k)}l${F(12*k)} ${F(7*k)}" stroke="${BD}" stroke-width="${F(3*k)}"/>`);
+  const tor=bs==='torpedo';
+  const tx=up?cx-rx*.8:tor?cx-rx*1.1:cx-rx*.95, ty=up?cy+ry*.5:tor?cy:cy-ry*.15, s=k, T=t.tail;
+  if(T==='tuft')o.push(`<path d="M${F(tx)} ${F(ty)}q${F(-30*s)} ${F(8*s)} ${F(-38*s)} ${F(42*s)}" stroke="${M}" stroke-width="${F(5*s)}" fill="none" stroke-linecap="round"/><circle cx="${F(tx-38*s)}" cy="${F(ty+44*s)}" r="${F(8*s)}" fill="${Ac}"/>`);
+  if(T==='long')o.push(`<path d="M${F(tx+4)} ${F(ty)}c${F(-30*s)} 0 ${F(-46*s)} ${F(-18*s)} ${F(-40*s)} ${F(-56*s)}" stroke="${M}" stroke-width="${F(9*s)}" fill="none" stroke-linecap="round"/>`);
+  if(T==='bushy')o.push(`<ellipse cx="${F(tx-26*s)}" cy="${F(ty+10*s)}" rx="${F(30*s)}" ry="${F(12*s)}" transform="rotate(-28 ${F(tx-26*s)} ${F(ty+10*s)})" fill="${M}" stroke="${O}" stroke-width="2"/><ellipse cx="${F(tx-50*s)}" cy="${F(ty+23*s)}" rx="${F(9*s)}" ry="${F(7*s)}" transform="rotate(-28 ${F(tx-50*s)} ${F(ty+23*s)})" fill="#f7f2ea"/>`);
+  if(T==='hair')for(let i=0;i<4;i++)o.push(`<path d="M${F(tx+3)} ${F(ty)}q${F(-14*s+i*3)} ${F(20*s)} ${F(-10*s-i*4)} ${F(55*s)}" stroke="${Ac}" stroke-width="${F(4*s)}" fill="none" stroke-linecap="round"/>`);
+  if(T==='fin')o.push(`<path d="M${F(tx+8)} ${F(ty)}L${F(tx-30*s)} ${F(ty-36*s)}L${F(tx-18*s)} ${F(ty)}L${F(tx-30*s)} ${F(ty+28*s)}Z" fill="${M}" stroke="${O}" stroke-width="2"/>`);
+  if(T==='croc')o.push(`<path d="M${F(tx+12)} ${F(ty-ry*.6)}L${F(tx-rx*.95)} ${F(ty+ry*.15)}L${F(tx+12)} ${F(ty+ry*.65)}Z" fill="${M}" stroke="${O}" stroke-width="2"/>`);
+  if(T==='fan')o.push(`<path d="M${F(tx+4)} ${F(ty)}L${F(tx-42*s)} ${F(ty-14*s)}L${F(tx-46*s)} ${F(ty+2*s)}L${F(tx-40*s)} ${F(ty+16*s)}Z" fill="${sh(M,-.1)}" stroke="${O}" stroke-width="2"/>`);
+  if(T==='thin')o.push(`<path d="M${F(tx)} ${F(ty)}q${F(-10*s)} ${F(20*s)} ${F(-8*s)} ${F(46*s)}" stroke="${M}" stroke-width="${F(3*s)}" fill="none"/><ellipse cx="${F(tx-8*s)}" cy="${F(ty+49*s)}" rx="${F(3.5*s)}" ry="${F(7*s)}" fill="${Ac}"/>`);
+  if(T==='stump')o.push(`<circle cx="${F(tx-3*s)}" cy="${F(ty)}" r="${F(7*s)}" fill="${M}" stroke="${O}" stroke-width="2"/><path d="M${F(tx-8*s)} ${F(ty-5*s)}l${F(9*s)} ${F(10*s)}" stroke="${BD}" stroke-width="${F(3*s)}"/>`);
+  if(L.type==='quad'){
+    const lw=Math.max(7,Math.min(rx,ry)*.34)*(L.thick||1),top=cy+ry*.2,h=G-top;
+    for(const[x0,far] of [[cx-rx*.62+8,1],[cx+rx*.5+8,1],[cx-rx*.5,0],[cx+rx*.62,0]]){
+      const f=far?sh(M,-.18):M;
+      o.push(`<rect x="${F(x0-lw/2)}" y="${F(top)}" width="${F(lw)}" height="${F(h)}" rx="${F(lw*.4)}" fill="${f}" stroke="${O}" stroke-width="2"/>`);
+      o.push(L.hoof?`<rect x="${F(x0-lw/2)}" y="${F(G-lw*.5)}" width="${F(lw)}" height="${F(lw*.5)}" rx="2" fill="${D}"/>`:`<ellipse cx="${F(x0+lw*.15)}" cy="${F(G-lw*.2)}" rx="${F(lw*.6)}" ry="${F(lw*.3)}" fill="${f}" stroke="${O}" stroke-width="1.5"/>`+[0,1,2].map(j=>`<path d="M${F(x0+lw*.4+j*lw*.14)} ${F(G-lw*.3)}l${F(lw*.2)} ${F(lw*.14)}l${F(-lw*.14)} ${F(lw*.1)}Z" fill="#f6efe0" stroke="${D}" stroke-width=".6"/>`).join(''));
+    }
+  }
+  if(L.type==='stump'){const lw=Math.max(8,Math.min(rx,ry)*.34);for(const x0 of [cx-rx*.45,cx+rx*.5])o.push(`<rect x="${F(x0-lw/2)}" y="${F(cy+ry*.3)}" width="${F(lw)}" height="${F(G-cy-ry*.3)}" rx="${F(lw*.4)}" fill="${M}" stroke="${O}" stroke-width="2"/><rect x="${F(x0-lw/2-1)}" y="${F(G-lw*.7)}" width="${F(lw+2)}" height="${F(lw*.45)}" rx="2" fill="${BD}"/>`)}
+  if(L.type==='biped')for(const x0 of [cx-rx*.12,cx+rx*.18]){
+    const sw=L.thick?Math.max(6,k*9):Math.max(3,k*3.5);
+    o.push(`<line x1="${F(x0)}" y1="${F(cy+ry*.4)}" x2="${F(x0)}" y2="${G}" stroke="${L.thick?M:Ac}" stroke-width="${F(sw)}" stroke-linecap="round"/>`);
+    o.push(L.len<12?`<ellipse cx="${F(x0+6*k)}" cy="${G-2}" rx="${F(11*k)}" ry="${F(4*k)}" fill="${Ac}"/>`:`<path d="M${F(x0)} ${G}l${F(11*k)} 0M${F(x0)} ${G}l${F(7*k)} ${F(-6*k)}M${F(x0)} ${G}l${F(-7*k)} 0" stroke="${Ac}" stroke-width="${F(Math.max(2.5,k*3))}" stroke-linecap="round"/>`);
+  }
+  if(L.type==='six')[[.3,14,22],[.05,2,4],[-.2,-12,-22]].forEach(([dx,kx,fx])=>{const x0=cx+rx*dx,y0=cy+ry*.5;o.push(`<polyline points="${F(x0)},${F(y0)} ${F(x0+kx*k)},${F(y0+(G-y0)*.35-6*k)} ${F(x0+fx*k)},${G}" stroke="${D}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`)});
+  if(L.type==='tentacles')for(let i=0;i<8;i++){const x0=cx-rx*.85+i*(rx*1.7/7),y0=cy+ry*.5,x1=x0+(i-3.5)*9*k,sd=i%2?1:-1;
+    o.push(`<path d="M${F(x0)} ${F(y0)}C${F(x0)} ${F(y0+(G-y0)*.5)} ${F(x1+sd*14*k)} ${F(G-(G-y0)*.2)} ${F(x1)} ${G-3}q${F(-sd*10*k)} 0 ${F(-sd*8*k)} ${F(-9*k)}" stroke="${i%2?sh(M,-.1):M}" stroke-width="${F(9*k)}" fill="none" stroke-linecap="round"/>`)}
+  if(t.extra==='dorsal')o.push(`<path d="M${F(cx)} ${F(cy-ry*.8)}L${F(cx-rx*.32)} ${F(cy-ry-34*k)}L${F(cx-rx*.5)} ${F(cy-ry*.7)}Z" fill="${M}" stroke="${O}" stroke-width="2"/>`);
+  if(t.extra==='spikes')for(let i=0;i<10;i++){const x0=cx-rx*.85+i*rx*.17,yy=cy-ry*Math.sqrt(Math.max(0,1-((x0-cx)/(rx*1.05))**2))*.95+3;o.push(`<path d="M${F(x0-5)} ${F(yy+4)}L${F(x0)} ${F(yy-9*k)}L${F(x0+5)} ${F(yy+4)}Z" fill="${Ac}"/>`)}
+  let S;
+  if(tor)S=`<path d="M${F(cx+rx)} ${F(cy)}Q${F(cx+rx*.6)} ${F(cy-ry*1.15)} ${F(cx-rx*.3)} ${F(cy-ry*.95)}Q${F(cx-rx*1.05)} ${F(cy-ry*.35)} ${F(cx-rx*1.15)} ${F(cy)}Q${F(cx-rx*1.05)} ${F(cy+ry*.35)} ${F(cx-rx*.3)} ${F(cy+ry*.95)}Q${F(cx+rx*.6)} ${F(cy+ry*1.15)} ${F(cx+rx)} ${F(cy)}Z"/>`;
+  else if(bs==='segmented')S=`<ellipse cx="${F(cx+rx*.55)}" cy="${F(cy)}" rx="${F(ry*1.3)}" ry="${F(ry*1.1)}"/><ellipse cx="${F(cx-rx*.25)}" cy="${F(cy+2)}" rx="${F(rx*.75)}" ry="${F(ry*.85)}"/>`;
+  else S=`<ellipse cx="${cx}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}"/>`;
+  const belly=up?`<ellipse cx="${F(cx+rx*.25)}" cy="${F(cy+ry*.15)}" rx="${F(rx*.7)}" ry="${F(ry*.8)}" fill="${Bl}"/>`:tor?`<ellipse cx="${cx}" cy="${F(cy+ry*.7)}" rx="${F(rx*1.1)}" ry="${F(ry*.55)}" fill="${Bl}"/>`:`<ellipse cx="${cx}" cy="${F(cy+ry*.7)}" rx="${F(rx*.9)}" ry="${F(ry*.55)}" fill="${Bl}"/>`;
+  let pt='';
+  if(t.pattern==='stripes')for(let i=-6;i<=6;i++){const x0=cx+i*rx*.2;pt+=`<path d="M${F(x0)} ${F(cy-ry*1.1)}q7 ${F(ry*.6)} -3 ${F(ry*1.4)}" stroke="${Ac}" stroke-width="${F(Math.max(3,rx*.06))}" fill="none" stroke-linecap="round"/>`}
+  if(t.pattern==='spots')for(let i=0;i<16;i++)pt+=`<circle cx="${F(cx+(q(i+1)-.5)*1.9*rx)}" cy="${F(cy+(q(i+50)-.5)*1.7*ry)}" r="${F(ry*(.1+q(i+99)*.1))}" fill="${Ac}" opacity=".8"/>`;
+  if(t.pattern==='patches'){const z=ry*.42;let n=0;for(let x0=cx-rx;x0<cx+rx;x0+=z*1.22)for(let y=cy-ry;y<cy+ry;y+=z*1.22){n++;pt+=`<rect x="${F(x0+(q(n)-.5)*3)}" y="${F(y+(q(n+40)-.5)*3)}" width="${F(z)}" height="${F(z)}" rx="${F(z*.3)}" fill="${Ac}"/>`}}
+  let tz='';const tc=sh(M,-.45);
+  if(t.tex==='fur')for(let i=0;i<46;i++){const x0=cx+(q(i+3)-.5)*2*rx,y=cy+(q(i+70)-.5)*2*ry;tz+=`<path d="M${F(x0)} ${F(y)}l-4 7M${F(x0+4)} ${F(y)}l-3 6" stroke="${tc}" stroke-width="1.4" opacity=".45"/>`}
+  if(t.tex==='scales'){let n=0;for(let y=cy-ry;y<cy+ry;y+=7){n++;for(let x0=cx-rx*1.2+(n%2)*5;x0<cx+rx*1.2;x0+=10)tz+=`<path d="M${F(x0)} ${F(y)}a5 5 0 0 0 10 0" stroke="${tc}" stroke-width="1.3" fill="none" opacity=".55"/>`}}
+  if(t.tex==='feathers'){let n=0;for(let y=cy-ry;y<cy+ry*.4;y+=10){n++;for(let x0=cx-rx+(n%2)*7;x0<cx+rx;x0+=14)tz+=`<path d="M${F(x0)} ${F(y)}a7 7 0 0 0 14 0" stroke="${tc}" stroke-width="1.5" fill="none" opacity=".5"/>`}}
+  if(t.tex==='skin')for(let i=0;i<24;i++){const x0=cx+(q(i+7)-.5)*1.8*rx,y=cy+(q(i+31)-.5)*1.6*ry;tz+=`<path d="M${F(x0)} ${F(y)}q3-3 7 0q3 3 7 0" stroke="${tc}" stroke-width="1.2" fill="none" opacity=".4"/>`}
+  if(t.tex==='chitin')for(let x0=cx-rx;x0<cx+rx;x0+=6)tz+=`<line x1="${F(x0)}" y1="${F(cy-ry*1.2)}" x2="${F(x0)}" y2="${F(cy+ry*1.2)}" stroke="#000" stroke-width="1" opacity=".35"/>`;
+  let scar='';const sc=Math.min(10,x.sc||0);
+  for(let i=0;i<sc;i++){const sx=cx+(q(i*7+1)-.5)*1.4*rx,sy=cy+(q(i*7+2)-.5)*1.1*ry,l=ry*(.35+q(i*7+3)*.3),dx=(q(i*7+4)>.5?1:-1)*l*.7;
+    scar+=i%2?`<path d="M${F(sx)} ${F(sy)}l${F(dx)} ${F(l)}M${F(sx+6)} ${F(sy-2)}l${F(dx)} ${F(l)}M${F(sx+12)} ${F(sy-4)}l${F(dx)} ${F(l)}" stroke="${SC}" stroke-width="2" stroke-linecap="round" opacity=".85"/>`:`<path d="M${F(sx)} ${F(sy)}l${F(dx*1.4)} ${F(l)}" stroke="${SC}" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M${F(sx+dx*.3-3)} ${F(sy+l*.2+2)}l6 -4M${F(sx+dx*.7-3)} ${F(sy+l*.55+2)}l6 -4M${F(sx+dx*1.05-3)} ${F(sy+l*.85+2)}l6 -4" stroke="${SC}" stroke-width="1.5" opacity=".85"/>`}
+  if(x.mut)scar+=`<path d="M${F(cx-rx*.7)} ${F(cy)}q${F(rx*.3)} ${F(-ry*.5)} ${F(rx*.6)} 0t${F(rx*.6)} 0M${F(cx-rx*.4)} ${F(cy+ry*.35)}q${F(rx*.25)} ${F(-ry*.4)} ${F(rx*.5)} 0" stroke="#39e6f5" stroke-width="2.4" fill="none" opacity=".95"/>`;
+  const gr=`<radialGradient id="g${uid}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>`;
+  o.push(`<g transform="rotate(${b.tilt||0} ${cx} ${F(cy)})"><defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs><g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${scar}<g fill="url(#g${uid})">${S}</g></g><g fill="none" stroke="${O}" stroke-width="2.5">${S}</g></g>`);
+  if(L.type==='frog')o.push(`<ellipse cx="${F(cx-rx*.25)}" cy="${G-4}" rx="${F(rx*.55)}" ry="6" fill="${sh(M,-.1)}"/><ellipse cx="${F(cx-rx*.5)}" cy="${F(cy+ry*.4)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="${M}" stroke="${O}" stroke-width="2"/><line x1="${F(cx+rx*.45)}" y1="${F(cy+ry*.4)}" x2="${F(cx+rx*.62)}" y2="${G-3}" stroke="${M}" stroke-width="${F(7*k)}" stroke-linecap="round"/><ellipse cx="${F(cx+rx*.72)}" cy="${G-3}" rx="${F(8*k)}" ry="3.5" fill="${M}"/>`);
+  if(t.neck>0)o.push(up?`<line x1="${F(cx+rx*.1)}" y1="${F(cy-ry*.7)}" x2="${F(hx)}" y2="${F(hy)}" stroke="${M}" stroke-width="${F(r*1.1)}" stroke-linecap="round"/>`:`<line x1="${F(cx+rx*.6)}" y1="${F(cy-ry*.35)}" x2="${F(hx-r*.2)}" y2="${F(hy+r*.25)}" stroke="${M}" stroke-width="${F(r*1.1)}" stroke-linecap="round"/>`);
+  if(t.extra==='mane'){let m=`<circle cx="${F(hx-r*.15)}" cy="${F(hy)}" r="${F(r*1.15)}" fill="${Ac}"/>`;for(let i=0;i<14;i++){const a=i/14*Math.PI*2;m+=`<circle cx="${F(hx-r*.15+Math.cos(a)*r*1.1)}" cy="${F(hy+Math.sin(a)*r*1.1)}" r="${F(r*.45)}" fill="${Ac}"/>`}o.push(m)}
+  const E=t.ears;
+  if(E==='round')for(const[ex,ey] of [[hx-r*.55,hy-r*.8],[hx+r*.1,hy-r*.95]])o.push(`<circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.33)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.17)}" fill="${Bl}"/>`);
+  if(E==='pointed'||E==='bat'){const hh=E==='bat'?1.9:1.35;for(const ex of [hx-r*.6,hx+r*.05])o.push(`<path d="M${F(ex-r*.32)} ${F(hy-r*.45)}L${F(ex+r*.02)} ${F(hy-r*hh)}L${F(ex+r*.36)} ${F(hy-r*.55)}Z" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2" stroke-linejoin="round"/><path d="M${F(ex-r*.14)} ${F(hy-r*.6)}L${F(ex+r*.02)} ${F(hy-r*(hh-.3))}L${F(ex+r*.2)} ${F(hy-r*.62)}Z" fill="${Bl}"/>`)}
+  if(E==='tall')for(const[ex,rt] of [[hx-r*.5,-20],[hx-r*.1,-5]])o.push(`<ellipse cx="${F(ex)}" cy="${F(hy-r*1.05)}" rx="${F(r*.2)}" ry="${F(r*.55)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.05)})" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/>`);
+  if(E==='ossicones')o.push(`<ellipse cx="${F(hx-r*.85)}" cy="${F(hy-r*.4)}" rx="${F(r*.42)}" ry="${F(r*.16)}" transform="rotate(20 ${F(hx-r*.85)} ${F(hy-r*.4)})" fill="${H}"/><path d="M${F(hx-r*.35)} ${F(hy-r*.6)}L${F(hx-r*.45)} ${F(hy-r*1.6)}M${F(hx-r*.02)} ${F(hy-r*.7)}L${F(hx-r*.02)} ${F(hy-r*1.65)}" stroke="${H}" stroke-width="${F(r*.24)}" stroke-linecap="round"/><circle cx="${F(hx-r*.45)}" cy="${F(hy-r*1.62)}" r="${F(r*.18)}" fill="${Ac}"/><circle cx="${F(hx-r*.02)}" cy="${F(hy-r*1.68)}" r="${F(r*.18)}" fill="${Ac}"/>`);
+  if(E==='flap')o.push(`<ellipse cx="${F(hx-r*.7)}" cy="${F(hy+r*.15)}" rx="${F(r*.85)}" ry="${F(r*1.05)}" fill="${sh(H,-.1)}" stroke="${sh(H,-.35)}" stroke-width="2"/>`);
+  if(E==='tufts')o.push(`<path d="M${F(hx-r*.55)} ${F(hy-r*.7)}L${F(hx-r*.72)} ${F(hy-r*1.45)}L${F(hx-r*.2)} ${F(hy-r*.85)}ZM${F(hx-r*.05)} ${F(hy-r*.85)}L${F(hx)} ${F(hy-r*1.5)}L${F(hx+r*.35)} ${F(hy-r*.8)}Z" fill="${sh(H,-.18)}"/>`);
+  if(E==='antennae')o.push(`<path d="M${F(hx)} ${F(hy-r*.6)}q${F(-r*.5)} ${F(-r*2)} ${F(-r*1.4)} ${F(-r*3)}M${F(hx+r*.3)} ${F(hy-r*.6)}q${F(r*.2)} ${F(-r*2)} ${F(-r*.4)} ${F(-r*3.2)}" stroke="${D}" stroke-width="2" fill="none"/><circle cx="${F(hx-r*1.4)}" cy="${F(hy-r*3.6)}" r="${F(Math.max(2.5,r*.25))}" fill="${D}"/><circle cx="${F(hx-r*.1)}" cy="${F(hy-r*3.8)}" r="${F(Math.max(2.5,r*.25))}" fill="${D}"/>`);
+  o.push(`<circle cx="${F(hx)}" cy="${F(hy)}" r="${F(r)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2.5"/><circle cx="${F(hx)}" cy="${F(hy)}" r="${F(r)}" fill="url(#g${uid})"/>`);
+  const N=t.snout;
+  if(N==='muzzle'||N==='sabre')o.push(`<ellipse cx="${F(hx+r*.55)}" cy="${F(hy+r*.3)}" rx="${F(r*.45)}" ry="${F(r*.32)}" fill="${Bl}"/><path d="M${F(hx+r*.72)} ${F(hy+r*.05)}l${F(r*.28)} 0l${F(-r*.14)} ${F(r*.18)}Z" fill="${D}"/>`);
+  if(N==='long')o.push(`<ellipse cx="${F(hx+r*.95)}" cy="${F(hy+r*.3)}" rx="${F(r*.8)}" ry="${F(r*.42)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/><circle cx="${F(hx+r*1.65)}" cy="${F(hy+r*.18)}" r="${F(r*.14)}" fill="${D}"/><path d="M${F(hx+r*.7)} ${F(hy+r*.55)}q${F(r*.4)} ${F(r*.05)} ${F(r*.8)} ${F(-r*.05)}" stroke="${D}" stroke-width="1.5" fill="none" opacity=".6"/>`);
+  if(N==='beak')o.push(`<path d="M${F(hx+r*.8)} ${F(hy-r*.15)}L${F(hx+r*1.6)} ${F(hy+r*.15)}L${F(hx+r*.8)} ${F(hy+r*.35)}Z" fill="${Ac}" stroke="${D}" stroke-width="1"/>`);
+  if(N==='hook')o.push(`<path d="M${F(hx+r*.75)} ${F(hy-r*.2)}Q${F(hx+r*1.5)} ${F(hy-r*.2)} ${F(hx+r*1.35)} ${F(hy+r*.55)}Q${F(hx+r*1.1)} ${F(hy+r*.2)} ${F(hx+r*.75)} ${F(hy+r*.3)}Z" fill="${Ac}" stroke="${D}" stroke-width="1"/>`);
+  if(N==='jaws'){let z='';for(let i=0;i<9;i++)z+=`${F(hx+r*.3+i*r*.22)},${F(hy+r*.28+(i%2?4:-2))} `;o.push(`<ellipse cx="${F(hx+r*1.1)}" cy="${F(hy+r*.25)}" rx="${F(r*1.3)}" ry="${F(r*.4)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/><polyline points="${z}" stroke="#fff" stroke-width="2" fill="none"/><circle cx="${F(hx+r*2.2)}" cy="${F(hy+r*.05)}" r="${F(r*.08)}" fill="${D}"/>`)}
+  if(N==='trunk')o.push(`<path d="M${F(hx+r*.7)} ${F(hy+r*.1)}C${F(hx+r*1.4)} ${F(hy+r*.3)} ${F(hx+r*1.4)} ${F(hy+r*1.4)} ${F(hx+r*1.1)} ${F(hy+r*1.9)}" stroke="${H}" stroke-width="${F(r*.42)}" fill="none" stroke-linecap="round"/>`);
+  if(N==='wide')o.push(`<path d="M${F(hx+r*.05)} ${F(hy+r*.35)}Q${F(hx+r*.65)} ${F(hy+r*.75)} ${F(hx+r)} ${F(hy+r*.12)}" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+  if(N==='proboscis')o.push(`<path d="M${F(hx+r*.8)} ${F(hy+r*.3)}c${F(r*.8)} 0 ${F(r*.9)} ${F(r*1.1)} ${F(r*.3)} ${F(r*1.1)}c${F(-r*.4)} 0 ${F(-r*.4)} ${F(-r*.5)} 0 ${F(-r*.5)}" stroke="${D}" stroke-width="1.8" fill="none"/>`);
+  if(N==='gone')o.push(`<path d="M${F(hx+r*.55)} ${F(hy+r*.05)}l${F(r*.4)} ${F(r*.35)}M${F(hx+r*.55)} ${F(hy+r*.4)}l${F(r*.4)} ${F(-r*.3)}" stroke="${BD}" stroke-width="${F(r*.14)}" stroke-linecap="round"/>`);
+  const fang=(x0,y0,l)=>`<path d="M${F(x0)} ${F(y0)}l${F(r*.08)} ${F(r*l)}l${F(r*.08)} ${F(-r*l)}Z" fill="#fffaf0" stroke="${D}" stroke-width=".8"/>`;
+  if(N==='muzzle')o.push(fang(hx+r*.45,hy+r*.5,.24)+fang(hx+r*.68,hy+r*.48,.24));
+  if(N==='sabre')o.push(fang(hx+r*.5,hy+r*.5,.85)+fang(hx+r*.72,hy+r*.48,.7));
+  if(N==='long')o.push(fang(hx+r*1.15,hy+r*.62,.24)+fang(hx+r*1.4,hy+r*.58,.24));
+  if(N==='wide')o.push(fang(hx+r*.75,hy+r*.42,.24));
+  const Y=t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
+  if(Y==='dot')o.push(`<circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.17)}" fill="#fff"/><circle cx="${F(ex+r*.04)}" cy="${F(ey)}" r="${F(r*.1)}" fill="${x.mut?'#0aa9bd':D}"/>`);
+  if(Y==='big')o.push(`<circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.34)}" fill="${Bl}"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.25)}" fill="${x.mut?'#39e6f5':'#ffb000'}"/><circle cx="${F(ex+r*.03)}" cy="${F(ey)}" r="${F(r*.15)}" fill="${D}"/><circle cx="${F(ex-r*.05)}" cy="${F(ey-r*.07)}" r="${F(r*.05)}" fill="#fff"/>`);
+  if(Y==='bulge')o.push(`<circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.75)}" r="${F(r*.36)}" fill="${H}" stroke="${sh(H,-.5)}" stroke-width="2"/><circle cx="${F(hx+r*.25)}" cy="${F(hy-r*.8)}" r="${F(r*.25)}" fill="${x.mut?'#39e6f5':'#e8c040'}"/><ellipse cx="${F(hx+r*.28)}" cy="${F(hy-r*.8)}" rx="${F(r*.16)}" ry="${F(r*.09)}" fill="${D}"/>`);
+  if(Y==='compound')o.push(`<ellipse cx="${F(hx+r*.3)}" cy="${F(hy-r*.05)}" rx="${F(r*.5)}" ry="${F(r*.55)}" fill="#111"/><circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.25)}" r="${F(r*.15)}" fill="#fff" opacity=".7"/>`);
+  if(Y==='side')o.push(`<circle cx="${F(ex+r*.1)}" cy="${F(hy-r*.25)}" r="${F(r*.11)}" fill="${D}"/>`);
+  if(sc>=3)o.push(`<path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="${SC}" stroke-width="3" stroke-linecap="round"/><path d="M${F(hx-r*.02)} ${F(hy-r*.45)}l7 -4M${F(hx+r*.2)} ${F(hy-r*.12)}l7 -4" stroke="${SC}" stroke-width="1.6"/>`);
+  if(sc>=6&&(Y==='dot'||Y==='big'||Y==='side'))o.push(`<path d="M${F(hx-r*.95)} ${F(hy-r*.55)}L${F(ex)} ${F(ey)}" stroke="#111" stroke-width="2.5"/><ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.28)}" ry="${F(r*.24)}" fill="#111"/>`);
+  if(Y!=='compound'){const by=Y==='bulge'?hy-r*1.15:ey-r*(Y==='big'?.42:.3),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.3)} ${F(by-r*.08)}L${F(bx+r*.25)} ${F(by+r*.1)}" stroke="${D}" stroke-width="${F(Math.max(2.5,r*.11))}" stroke-linecap="round"/>`)}
+  if(t.extra==='tusks')o.push(`<path d="M${F(hx+r*.6)} ${F(hy+r*.55)}Q${F(hx+r*1.1)} ${F(hy+r*1.25)} ${F(hx+r*1.65)} ${F(hy+r*.85)}" stroke="#f3ead8" stroke-width="${F(r*.18)}" fill="none" stroke-linecap="round"/>`);
+  if(W==='flipper')o.push(`<path transform="translate(${F(cx+rx*.15)} ${F(cy-ry*.1)}) scale(${F(k)})" d="M0 0C-6 18-22 42-42 54C-18 50-4 28 0 0Z" fill="${sh(M,-.22)}" stroke="${O}" stroke-width="2"/>`);
+  return `<g class="cr">${o.join('')}</g>`;
+}
+function svgOf(t,uid,x){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true">${draw(t,uid,x)}</svg>`}
+function fit(root){root.querySelectorAll('svg').forEach(s=>{const g=s.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2)}`)}catch(e){}})}
+
+// ================= genetics & taxonomy =================
+const cOf=x=>({...x.colors,head:x.colors.head||x.colors.main});
+function resolve(st){
+  const a=BY[st.a],b=BY[st.b],t={};
+  for(const[k] of SLOTS){const p=(st.p||{})[k]||'A';
+    if(k==='colors'){const ca=cOf(a),cb=cOf(b);t.colors=p==='M'?{main:mix(ca.main,cb.main),belly:mix(ca.belly,cb.belly),acc:mix(ca.acc,cb.acc),head:mix(ca.head,cb.head)}:(p==='B'?cb:ca)}
+    else t[k]=(p==='B'?b:a)[k]}
+  t.tex=(((st.p||{}).pattern||'A')==='B'?b:a).tex;
+  return t;
+}
+function resolveC(c){
+  const t=resolve(c);
+  for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d)t[k]=d[k]}
+  for(const k in c.lost||{}){if(k==='legs')t.legs={type:'stump',len:16};else if(k==='wings')t.wings='stump';else if(k==='tail')t.tail='stump';else if(k==='extra')t.extra='gone';else if(k==='snout')t.snout='gone'}
+  return t;
+}
+function randPicks(){
+  const p={};for(const[k] of SLOTS)p[k]=k==='colors'?pick(['A','B','M']):(Math.random()<.5?'A':'B');
+  const ks=SLOTS.map(s=>s[0]).filter(k=>k!=='colors');
+  if(ks.every(k=>p[k]==='A'))p[pick(ks)]='B';
+  if(ks.every(k=>p[k]==='B'))p[pick(ks)]='A';
+  return p;
+}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const join=(x,y)=>cap(x.slice(-1).toLowerCase()===y.charAt(0).toLowerCase()?x+y.slice(1):x+y);
+function genName(st){
+  const a=BY[st.a],b=BY[st.b];if(a===b)return a.n;
+  const sy=st.syl||'ra',v=[join(a.pre,b.suf),join(b.pre,a.suf),join(join(a.pre,sy),b.suf),join(join(b.pre,sy),a.suf)];
+  return v[(st.nv||0)%v.length];
+}
+const stem=s=>{const m=s.replace(/(ia|us|is|es|a|o|um|e)$/i,'');return m.length>=3?m:s};
+const lk=x=>/[aeiou]$/i.test(x)?'':'o';
+const blend=(x,y)=>{const sx=stem(x);return sx+lk(sx)+stem(y).toLowerCase()};
+function htax(a,b){
+  const ta=a.tax,tb=b.tax;let n=0;while(n<7&&ta[n]===tb[n])n++;
+  const out=ta.slice();if(n===7)return{out,n};
+  const g=n>=6?ta[5]:cap(blend(ta[5],tb[5]))+'us',gs=stem(g),sx=stem(ta[6]),sp=(sx+lk(sx)+tb[6]).toLowerCase();
+  const inv=[ta[0],cap(blend(ta[1],tb[1]))+'a',cap(blend(ta[2],tb[2]))+'ia',gs+'iformes',gs+'idae',g,sp];
+  for(let i=n;i<7;i++)out[i]=inv[i];
+  return{out,n};
+}
+const nOf=c=>htax(BY[c.a],BY[c.b]).n;
+const RB={7:1,6:1,5:1.04,4:1.08,3:1.12,2:1.16,1:1.2},RC={6:100,5:180,4:300,3:450,2:650,1:900},RT={7:'Pure species',6:'Common',5:'Uncommon',4:'Rare',3:'Epic',2:'Mythic',1:'Abomination'};
+const tierTag=n=>`<i class="tier t${n}">${RT[n]}</i>`;
+
+// ================= stats, limbs, moves =================
+function stats(t){
+  const b=t.body,L=t.legs;
+  let hp=40+b.w*b.h/25+(b.shape==='torpedo'?10:0),atk=10+t.head.r*.5,def=10,spd=10;
+  if(L.type==='quad'){spd+=10+L.len*.4;if(L.thick){spd-=14*L.thick/1.7;def+=12;hp+=20}}
+  else if(L.type==='biped'&&L.thick){spd+=10+L.len*.3;hp+=15}
+  else spd+={biped:14,frog:34,six:22,tentacles:20,none:32}[L.type]||0;
+  spd+={feather:30,bat:24,butterfly:20,flipper:10}[t.wings]||0;
+  atk+={jaws:34,sabre:36,muzzle:26,long:22,hook:26,trunk:20,beak:14,wide:12,proboscis:4,none:12}[t.snout]||0;
+  if(t.ears==='ossicones')atk+=6;if(t.ears==='bat'||t.ears==='tufts')spd+=4;
+  if(t.extra==='mane'){def+=12;hp+=10}if(t.extra==='tusks')atk+=14;if(t.extra==='spikes')def+=16;if(t.extra==='dorsal'){atk+=5;spd+=5}
+  def+={scales:18,feathers:4,fur:7,skin:3,chitin:8}[t.tex]||0;
+  if(t.pattern!=='none')spd+=4;
+  if(t.tail==='croc')atk+=8;if(t.tail==='fin')spd+=10;if(t.tail==='long')spd+=4;if(t.tail==='bushy')def+=3;if(t.tail==='fan')spd+=5;
+  atk+=t.neck*.12;
+  return{hp,atk,def,spd};
+}
+function cStats(c){
+  const s=stats(resolveC(c)),rm=RB[nOf(c)]||1,L=c.lvl||1,m=c.mut||{};
+  return{hp:Math.round(s.hp*rm*(1+.07*(L-1))+(m.hp||0)),atk:Math.round(s.atk*rm+2.5*(L-1)+(m.atk||0)),def:Math.round(s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)),spd:Math.round(s.spd*rm+1.5*(L-1)+(m.spd||0))};
+}
+const pw=s=>Math.round(s.hp*.4+s.atk+s.def+s.spd);
+const SN={jaws:['Death roll',1.35,'crit'],sabre:['Sabre stab',1.35,'bleed'],muzzle:['Pounce bite',1.15,''],long:['Snapping bite',1.05,''],hook:['Beak rip',1.1,'bleed'],trunk:['Trunk slam',1.2,'stun'],beak:['Peck flurry',.9,'crit'],wide:['Tongue lash',.8,'blind'],proboscis:['Nectar sip',.4,'heal'],none:['Hidden beak',.95,'']};
+const WG={feather:['Dive strike',1.25,'crit'],bat:['Sonar swoop',.95,'dodge'],butterfly:['Dust cloud',.6,'blind'],flipper:['Fin slash',.95,'bleed']};
+const TL={croc:['Tail whip',1.1,'stun'],fin:['Tidal rush',1,''],hair:['Tail flick',.7,'blind'],bushy:['Feint',0,'dodge'],long:['Tail lash',.8,''],tuft:['Tail swat',.75,''],fan:['Tail fan',0,'dodge'],thin:['Swish',.6,'blind']};
+const EXM={mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp']};
+const legMove=L=>L.type==='quad'?(L.thick?['Stampede',1.3,'stun']:L.hoof?['Hoof kick',1.1,'stun']:['Claw swipe',1.05,'bleed']):L.type==='biped'?(L.thick?['Stomp',1.2,'stun']:['Talon grab',1,'bleed']):{frog:['Leap kick',1,'dodge'],six:['Skitter',.7,'dodge'],tentacles:['Ink cloud',.5,'blind']}[L.type];
+const LIMB_KEYS=['snout','legs','wings','tail','extra'];
+function limbName(k,t){
+  if(k==='snout')return{trunk:'Trunk',beak:'Beak',hook:'Beak',proboscis:'Proboscis',wide:'Mouth',none:'Beak'}[t.snout]||'Jaws';
+  if(k==='legs')return t.legs.type==='tentacles'?'Tentacles':'Legs';
+  if(k==='wings')return t.wings==='flipper'?'Fins':'Wings';
+  if(k==='tail')return 'Tail';
+  return{mane:'Mane',tusks:'Tusks',spikes:'Spikes',dorsal:'Dorsal fin'}[t.extra]||'Special';
+}
+function limbMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
+function limbsOf(t){return LIMB_KEYS.filter(k=>!!limbMove(k,t))}
+const cdOf=(p,fx)=>p===0||fx==='heal'||p>=1.25?2:p>=1.05?1:0;
+function movesOf(t){return limbsOf(t).map(k=>{const[n,p,fx]=limbMove(k,t);return{id:k,limb:k,n,p,fx,cdn:cdOf(p,fx)}})}
+const STRIKE={id:'strike',limb:null,n:'Body slam',p:.6,fx:'',cdn:0},BRACE={id:'brace',limb:null,n:'Brace',p:0,fx:'guard',cdn:0};
+const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'dodge up',blind:'blinds foe',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',bleed:'causes bleeding',guard:'take 60% less damage from the next hit'};
+const mdesc=m=>[m.p?'Power '+Math.round(m.p*100):'',FX[m.fx]||''].filter(Boolean).join(' · ');
+const MX={hp:300,atk:110,def:80,spd:110},SL={hp:'Health',atk:'Attack',def:'Defence',spd:'Speed'};
+const statBars=s=>['hp','atk','def','spd'].map(k=>`<div class="sb ${k}"><span>${SL[k]}</span><i><u style="width:${Math.min(100,s[k]/MX[k]*100)}%"></u></i><b>${s[k]}</b></div>`).join('');
+const TR={
+  bloodthirsty:{n:'Bloodthirsty',d:'+10% attack, −5% defence. Craves big attacks and hates being reined in.',atk:1.1,def:.95},
+  hardened:{n:'Battle-hardened',d:'+10% defence, cannot be stunned, easier to command',def:1.1,nostun:1},
+  fearless:{n:'Fearless',d:'+20% crit chance below 30% health',fear:1},
+  vengeful:{n:'Vengeful',d:'Attack rises when hit hard',veng:1},
+  cunning:{n:'Cunning',d:'Starts every fight with +15 control',cun:1},
+  skittish:{n:'Skittish',d:'+8% dodge, −8% attack, wants to cower when hurt',ev:.08,atk:.92,bad:1},
+  broken:{n:'Broken',d:'−10% attack and defence',atk:.9,def:.9,bad:1},
+  unstable:{n:'Unstable',d:'Attack surges each turn; wild, random instincts',unst:1,bad:1}
+};
+const POT=[
+  {id:'tonic',n:'Healing tonic',price:60,col:'#e2304a',bat:1,lab:1,d:'Battle: heal 35% of max health. Lab: cures an injury.'},
+  {id:'splint',n:'Field splint',price:60,col:'#f4d3c4',bat:1,d:'Battle: repairs your most damaged crippled limb to half strength.'},
+  {id:'rage',n:'Rage serum',price:80,col:'#ff7a1a',bat:1,d:'Battle: attack ×1.35 for the rest of the fight.'},
+  {id:'iron',n:'Ironhide elixir',price:80,col:'#8b96a8',bat:1,d:'Battle: defence ×1.4 for the rest of the fight.'},
+  {id:'adren',n:'Neural sedative',price:70,col:'#1fb8cc',bat:1,d:'Battle: +35 control and harder to hit next turn.'},
+  {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
+  {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
+  {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
+  {id:'muta',n:'Mutagen',price:250,col:'#39e6f5',lab:1,d:'Lab: permanently boosts a random stat by 10%. 30% risk of a scar and the Unstable trait.'}
+];
+const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
+const flask=c=>`<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M15 4h10v12l10 22a6 6 0 0 1-5 9H10a6 6 0 0 1-5-9l10-22Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 30h23l3.3 7.5a5 5 0 0 1-4.5 7.5H9.7a5 5 0 0 1-4.5-7.5Z" fill="${c}"/><rect x="13" y="1" width="14" height="5" rx="2" fill="#6b4a2a"/></svg>`;
+
+// ================= terrains =================
+const flier=t=>['feather','bat','butterfly'].includes(t.wings);
+const swimmer=t=>t.legs.type==='none'||t.legs.type==='tentacles'||t.tail==='fin'||t.wings==='flipper';
+const coldB=t=>t.tex==='scales'||t.tex==='skin'||t.tex==='chitin';
+const darkS=t=>t.head.eyes==='big'||t.ears==='bat'||t.ears==='tufts';
+const TER=[
+  {id:'savanna',n:'Savanna',boss:'smilodon',nat:['lion','zebra','giraffe','elephant','horse'],ic:'blind',ev:'Dust storm: blinds every creature without a patterned coat.',d:'Open grassland. Long-legged runners thrive; sea creatures dry out.',bg:'linear-gradient(#e9a94c,#7a4c1a)',rules:[[t=>t.legs.type==='quad'&&t.legs.len>=50,'Long legs',{spd:1.2}],[t=>t.legs.type==='none'||t.legs.type==='tentacles','Drying out',{spd:.7,drain:.04}],[t=>t.pattern!=='none','Camouflage',{ev:.06}]]},
+  {id:'reef',n:'Coral reef',boss:'megalodon',nat:['shark','octopus','penguin'],ic:'tide',ev:'Tide shift: at high tide swimmers hit 20% harder and land legs slow down.',d:'Underwater. Swimmers rule; land legs flounder and air-breathers struggle.',bg:'linear-gradient(#2fb3cf,#0b3f5c)',rules:[[swimmer,'Swimmer',{spd:1.3,atk:1.15}],[t=>t.legs.type==='quad'||t.legs.type==='biped','Floundering legs',{spd:.75}],[flier,'Soggy wings',{spd:.8}],[t=>t.tex==='fur'||t.tex==='feathers','Holding breath',{drain:.03}]]},
+  {id:'cliffs',n:'Sky cliffs',boss:'haast',nat:['eagle','bat','horse','butterfly'],ic:'dodge',ev:'Gale: fliers ride the wind and dodge; grounded creatures get slammed into rock.',d:'Sheer rock and high wind. Fliers dominate; anything grounded is exposed.',bg:'linear-gradient(#9cc2ea,#3d5f8a)',rules:[[flier,'Flier',{spd:1.25,ev:.1}],[t=>t.legs.type==='none'||t.legs.type==='tentacles','Stranded',{spd:.6,drain:.04}],[t=>!!t.legs.hoof,'Sure-footed',{def:1.1}]]},
+  {id:'tundra',n:'Frozen tundra',boss:'mammoth',nat:['wolf','fox','penguin'],ic:'cold',ev:'Blizzard: cold-blooded creatures lose 8% health; everyone else 2%.',d:'Bitter cold. Fur and feathers keep warm; cold-blooded hides slow to a crawl.',bg:'linear-gradient(#cfe3ee,#5f7f96)',rules:[[t=>t.tex==='fur'||t.tex==='feathers','Warm coat',{def:1.15}],[t=>t.extra==='mane','Thick mane',{def:1.1}],[coldB,'Cold-blooded',{spd:.7,atk:.9}]]},
+  {id:'swamp',n:'Swamp',boss:'megalania',nat:['croc','frog','tiger'],ic:'bleed',ev:'Leeches: anything without scales or a shell starts bleeding.',d:'Mud and murky water. Ambush predators love it; hooves and heavy feet sink.',bg:'linear-gradient(#7d8f57,#2f3a1e)',rules:[[t=>t.legs.type==='frog'||t.tail==='croc'||t.snout==='jaws','Ambusher',{atk:1.2}],[t=>!!(t.legs.hoof||t.legs.thick),'Sinking',{spd:.75}],[t=>t.tex==='scales'||t.tex==='skin','Slick hide',{ev:.06}]]},
+  {id:'volcano',n:'Volcano',boss:'trex',nat:['croc','elephant','bat'],ic:'burn',ev:'Eruption: anything not braced is scorched for 9% (scales and shells half).',d:'Heat and ash. Armoured hides shrug it off; fur and feathers singe every turn.',bg:'linear-gradient(#ff7a2f,#4a120c)',rules:[[t=>t.tex==='scales'||t.tex==='chitin','Heat-proof',{def:1.2}],[t=>t.tex==='fur'||t.tex==='feathers','Singeing',{drain:.03}],[t=>t.wings==='butterfly','Fragile wings',{spd:.8}]]},
+  {id:'caves',n:'Night caves',boss:'cavebear',nat:['bat','owl','wolf'],ic:'blind',ev:'Bat swarm: blinds everything that cannot see in the dark.',d:'Pitch dark. Big eyes and big ears find their prey; everyone else swings blind.',bg:'linear-gradient(#3b3552,#0e0c18)',rules:[[darkS,'Sees in the dark',{acc:.15,atk:1.1}],[t=>!darkS(t),'Fighting blind',{acc:-.12}]]},
+  {id:'jungle',n:'Jungle',boss:'dodo',nat:['tiger','butterfly','frog','owl'],ic:'snare',ev:'Strangling vines: the bigger creature is snared, halving speed and locking its legs.',d:'Dense and tangled. Patterned coats vanish; huge bodies get stuck in the vines.',bg:'linear-gradient(#5fae63,#173f24)',rules:[[t=>t.pattern!=='none','Camouflage',{ev:.12}],[t=>t.body.w*t.body.h>2600,'Too big for the trees',{spd:.8}],[t=>t.tail==='long'||t.tail==='bushy','Climber',{spd:1.1}]]}
+];
+const TB=Object.fromEntries(TER.map(x=>[x.id,x]));
+const FOUND={};TER.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});FOUND[T.boss]=['Boss of the '+T.n.toLowerCase()]});
+function envOf(t,T){
+  const m={atk:1,def:1,spd:1,ev:0,acc:0,drain:0},tags=[];
+  for(const[f,l,e] of T.rules)if(f(t)){for(const k in e){if(k==='atk'||k==='def'||k==='spd')m[k]*=e[k];else m[k]+=e[k]}
+    tags.push({l,good:Object.entries(e).every(([k,v])=>k==='drain'?false:(k==='ev'||k==='acc')?v>0:v>1)})}
+  return{m,tags};
+}
+const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}">${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
+
+// ================= game state =================
+const KEY='warbeast.v1';
+let GS={money:1000,roster:[],inv:{tonic:2,splint:1},nid:1,grant:0,dna:{},terr:'savanna'};
+function mkC(e,id){return{id,a:e.a,b:e.b,p:{...(e.p||{})},name:e.name||genName(e),lvl:e.lvl||1,xp:0,scars:e.scars||0,wins:0,losses:0,streakL:0,traits:[],injured:false,mut:{hp:0,atk:0,def:0,spd:0},muts:0,lost:{},graft:{}}}
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(sv&&Array.isArray(sv.roster))GS={...GS,...sv,roster:sv.roster.filter(c=>BY[c.a]&&BY[c.b])};
+  else{const old=JSON.parse(localStorage.getItem('hybridlab.v1')||'[]');if(Array.isArray(old))old.filter(e=>BY[e.a]&&BY[e.b]&&e.a!==e.b).forEach(e=>GS.roster.push(mkC(e,GS.nid++)))}
+}catch(e){}
+GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
+GS.roster.forEach(c=>{c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};GS.dna[c.a]=1;GS.dna[c.b]=1});
+if(!TB[GS.terr])GS.terr='savanna';
+const has=id=>!!GS.dna[id];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
+const cSvg=(c,uid)=>svgOf(resolveC(c),uid,{lvl:c.lvl,sc:c.scars,mut:c.muts>0});
+function updFunds(){document.querySelectorAll('.fund').forEach(e=>e.textContent='$'+GS.money.toLocaleString());const n=Object.keys(GS.dna).length;document.querySelectorAll('.dnac').forEach(e=>e.textContent=`${n} of ${AN.length}`)}
+function checkGrant(){if(!GS.roster.length&&GS.money<100){GS.money+=200;GS.grant++;save();return true}return false}
+
+// ================= lab =================
+let S={a:'cat',b:'fox',p:{},name:'',ed:false,nv:0,syl:'ra'};
+let labMsg='';
+function buildPickers(){
+  for(const side of ['A','B'])$('p'+side).innerHTML=AN.map(a=>has(a.id)?`<button data-s="${side}" data-id="${a.id}" aria-label="Specimen ${side}: ${esc(a.n)}">${svgOf(a,'t'+side+a.id)}<span>${esc(a.n)}</span></button>`:`<button class="lock" disabled aria-label="Locked specimen, found in ${esc(FOUND[a.id].join(', '))}">${svgOf(a,'t'+side+a.id)}<span>${a.ext?'Extinct ???':'???'}</span><small>${esc(FOUND[a.id][0])}</small></button>`).join('');
+  fit($('pA'));fit($('pB'));
+}
+function markPickers(){for(const side of ['A','B'])$('p'+side).querySelectorAll('button[data-id]').forEach(b=>{const on=b.dataset.id===S[side.toLowerCase()];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function renderStage(){
+  const a=BY[S.a],b=BY[S.b];
+  $('stg').innerHTML=svgOf(resolve(S),'st');fit($('stg'));
+  $('par').textContent=`${a.n} × ${b.n}`;
+  if(!S.ed)S.name=genName(S);
+  if(document.activeElement!==$('nm'))$('nm').value=S.name;
+  const{out,n}=htax(a,b);
+  $('bi').innerHTML=n===7?`<em>${esc(out[5])} ${esc(out[6])}</em>, the same species`:n>=6?`Hybrid formula <em>${esc(a.tax[5])} ${esc(a.tax[6])}</em> × <em>${esc(b.tax[5])} ${esc(b.tax[6])}</em>, or as a new species <em>${esc(out[5])} ${esc(out[6])}</em>`:`New species: <em>${esc(out[5])} ${esc(out[6])}</em>`;
+  renderCost();
+}
+const LIKE={6:'Same genus: crosses like this really happen, so it is cheap.',5:'Same family, different genus: rare in nature.',4:'Same order only: impossible in nature.',3:'Same class only: very hard to splice.',2:'Same phylum only: barely compatible.',1:'Different phyla: an abomination against nature.'};
+function renderCost(){
+  const{n}=htax(BY[S.a],BY[S.b]);
+  if(n===7){$('cost').innerHTML=`<div class="ch"><span>${tierTag(7)}</span><span>Funds <b class="fund"></b></span></div><p class="cbig">Nothing to splice</p><p>Both specimens are the same species. Pick two different animals.</p>`;updFunds();return}
+  const cost=RC[n],bon=Math.round((RB[n]-1)*100),short=GS.money<cost;
+  $('cost').innerHTML=`<div class="ch"><span>${tierTag(n)}</span><span>Funds <b class="fund"></b></span></div>
+  <p class="cbig">Creation cost <b>$${cost}</b></p>
+  <p>${LIKE[n]} ${bon?`Rarity bonus: <b>+${bon}%</b> to every stat.`:'No rarity bonus.'}</p>
+  <div class="sealed"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="3" y="12" width="20" height="16" rx="3" fill="currentColor"/><path d="M7 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>Stats and moves stay sealed until the creature is born.</div>
+  <div class="acts" style="margin:0"><button class="go" id="mk" ${short?'disabled':''}>Create for $${cost}</button></div>
+  ${short?'<p style="color:var(--red);font-weight:600">Not enough funds. Win fights on expeditions or earn research grants in the quiz.</p>':''}
+  ${labMsg?`<p class="ok">${labMsg}</p>`:''}`;
+  updFunds();
+}
+function renderTraits(){
+  const a=BY[S.a],b=BY[S.b];
+  $('tr').innerHTML=SLOTS.map(([k,l])=>{const p=S.p[k]||'A',opts=[['A',a.n],['B',b.n]].concat(k==='colors'?[['M','Blend']]:[]);
+    return `<div class="tr"><span>${l}</span><div class="tg">${opts.map(([v,t])=>`<button class="${v}${p===v?' on':''}" data-k="${k}" data-v="${v}" aria-pressed="${p===v}">${esc(t)}</button>`).join('')}</div></div>`}).join('');
+}
+function verdict(n,a,out){
+  const V={
+    7:['Same animal','Both specimens are the same species. Pick two different animals to make a hybrid.'],
+    6:['Could happen in real life',`Both are in the genus <em>${esc(a.tax[5])}</em>. Close relatives in one genus can sometimes have offspring together: lion × tiger makes the liger, and horse × zebra makes the zorse. Those hybrids are usually sterile, one reason biologists still count the parents as separate species.`],
+    5:['Very unlikely',`Both are in the family ${esc(a.tax[4])}, but in different genera. Crosses between genera are rare; the Savannah cat, a serval × house cat, is a well-known exception.`],
+    4:['Fantasy creature',`Both belong to the order ${esc(a.tax[3])}, so their bodies follow a similar plan. But their families split tens of millions of years ago, and their chromosomes no longer pair up.`],
+    3:['Pure fantasy',`Both are in the class ${esc(a.tax[2])}, but their orders are far apart. Nothing like this could be born naturally.`],
+    2:['Wildly impossible',`All they share is the phylum ${esc(a.tax[1])}, the most basic layout of an animal body.`],
+    1:['Across the animal kingdom',`They only share the kingdom Animalia. Their last common ancestor lived more than 500 million years ago, before most of today's animal groups existed.`]
+  }[n];
+  const rules=[];
+  if(n<7){
+    if(n<6)rules.push(`<li>A genus name is capitalised and in italics: <code class="it">${esc(out[5])}</code>. Here it joins the stems of both genera.</li>`);
+    rules.push(`<li>A species name has two parts, genus then a lowercase epithet: <code class="it">${esc(out[5])} ${esc(out[6])}</code>.</li>`);
+    if(n<5)rules.push(`<li>Animal family names end in <b>-idae</b>, built from the type genus: ${esc(out[4])}.</li>`);
+    if(n<4)rules.push(`<li>Bird and fish orders end in <b>-formes</b> (like Strigiformes, the owls), so we borrowed it: ${esc(out[3])}.</li>`);
+    if(n<3)rules.push(n<2?`<li>The class and phylum are blended too: ${esc(out[2])} and ${esc(out[1])}.</li>`:`<li>The class is blended too: ${esc(out[2])}.</li>`);
+  }
+  return `<h3>${V[0]}</h3><div class="depth" aria-label="Shared ranks: ${n} of 7">${RANKS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div><p>${V[1]}</p>${n<7?`<p>Rarity: ${tierTag(n)} · cost $${RC[n]} · stat bonus +${Math.round((RB[n]-1)*100)}%</p>`:''}${rules.length?`<p style="margin-bottom:6px"><b>How the new name was built</b></p><ul>${rules.join('')}</ul>`:''}`;
+}
+function renderTax(){
+  const a=BY[S.a],b=BY[S.b],{out,n}=htax(a,b);
+  let h=`<div class="rw hd"><b></b><span>${esc(a.n)}</span><span>${esc(b.n)}</span><span>${esc(S.name||'Hybrid')}</span></div>`;
+  RANKS.forEach((r,i)=>{const it=i>=5?' it':'',shd=i<n;
+    h+=`<div class="rw${shd?' sh':''}"><b>${r}</b><span class="${it}">${esc(a.tax[i])}</span><span class="${it}">${esc(b.tax[i])}</span><span class="${shd?'':'new'}${it}">${esc(out[i])}</span></div>`;
+    if(i===n-1&&n<7)h+=`<div class="split">Lineages split here</div>`});
+  $('lad').innerHTML=h;
+  $('tt').textContent=n===7?'Same species':`They split at the ${RANKS[n].toLowerCase()} level`;
+  $('ver').innerHTML=verdict(n,a,out);
+}
+function renderLab(){markPickers();renderStage();renderTraits();renderTax()}
+function create(){
+  const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
+  const cost=RC[n];if(GS.money<cost)return;
+  GS.money-=cost;
+  const c=mkC({a:S.a,b:S.b,p:S.p,name:S.name},GS.nid++);
+  GS.roster.unshift(c);SEL=c.id;save();
+  labMsg=`${esc(c.name)} is alive and waiting in your <a href="#roster">roster</a>.`;
+  refresh();
+}
+
+// ================= roster & limb clinic =================
+let SEL=null,sellArm=null;
+function renderRoster(){
+  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.scars?`<i>${c.scars} scar${c.scars>1?'s':''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
+  fit($('rg'));
+  $('remp').style.display=GS.roster.length?'none':'';
+  renderDossier();
+}
+const sellPrice=c=>Math.round(RC[nOf(c)]*.4+20*(c.lvl-1));
+const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
+const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
+function renderDossier(msg){
+  const c=GS.roster.find(x=>x.id===SEL),d=$('dos');
+  if(!c){d.hidden=true;return}d.hidden=false;
+  const s=cStats(c),a=BY[c.a],b=BY[c.b],t=resolveC(c);
+  const feeds=POT.filter(p=>p.lab&&(GS.inv[p.id]||0)>0);
+  const limbRows=LIMB_KEYS.map(k=>{
+    if(c.lost[k])return `<span class="bad">${ico('broken','Lost')} <b>${LKN[k]}</b> lost · regrows after ${c.lost[k]} more win${c.lost[k]>1?'s':''}</span>`;
+    if(!limbMove(k,t))return '';
+    return `<span><b>${limbName(k,t)}</b>${c.graft[k]?` (spliced from ${esc(BY[c.graft[k]].n)})`:''}</span>`}).join('');
+  const sk=d.dataset.sk||'legs',donors=AN.filter(x=>has(x.id)&&donorOK(sk,x.id));
+  const spCost=c.lost[sk]?60:120;
+  d.innerHTML=`<div class="dv">${cSvg(c,'dos')}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
+  <div class="xp"><span>XP ${c.xp} / ${c.lvl*100}</span><i><u style="width:${Math.min(100,c.xp/(c.lvl*100)*100)}%"></u></i></div>
+  ${statBars(s)}
+  <p class="dl">Record ${c.wins} wins, ${c.losses} losses · ${c.scars} scar${c.scars===1?'':'s'} (+${String(+(c.scars*1.5).toFixed(1))} defence)${c.muts?` · ${c.muts} mutation${c.muts>1?'s':''}`:''}${c.injured?' · <span class="inj">Injured: −15% health next fight</span>':''}</p>
+  <div class="trs">${limbRows}</div>
+  <div class="trs">${c.traits.length?c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join(''):'<span>No mental traits yet. Fighting will shape its mind.</span>'}</div>
+  <div class="mv">${movesOf(t).map(m=>`<span><b>${esc(m.n)}</b> (${limbName(m.limb,t)}) ${esc(mdesc(m))}${m.cdn?` · recharge ${m.cdn}`:''}</span>`).join('')}</div>
+  <div class="splice"><b>Limb splicing</b><div class="sprow"><select id="spk" aria-label="Limb to splice">${LIMB_KEYS.map(k=>`<option value="${k}" ${k===sk?'selected':''}>${LKN[k]}${c.lost[k]?' (lost)':''}</option>`).join('')}</select><select id="spd" aria-label="Donor species">${donors.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select><button class="feed" id="spg" ${GS.money<spCost||!donors.length?'disabled':''}>Splice for $${spCost}</button></div><small>Replace or add a body part using DNA you have collected. Lost limbs are cheaper to replace.</small></div>
+  <div class="dact"><button class="go" data-arena="${c.id}">Send on expedition</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}">Feed ${p.n} (${GS.inv[p.id]})</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell for $'+sellPrice(c)}</button></div>
+  <p class="dmsg">${msg||''}</p></div>`;
+  fit(d);
+}
+function feed(id){
+  const c=GS.roster.find(x=>x.id===SEL);if(!c||!(GS.inv[id]>0))return;
+  let msg='';
+  if(id==='tonic'){if(!c.injured)return renderDossier(`${esc(c.name)} isn't injured.`);c.injured=false;msg=`${esc(c.name)}'s wounds are patched up.`}
+  if(id==='calm'){const bad=c.traits.filter(k=>TR[k].bad);if(!bad.length)return renderDossier(`${esc(c.name)} has nothing to calm down.`);c.traits=c.traits.filter(k=>!TR[k].bad);msg=`${esc(c.name)} settles down. Removed: ${bad.map(k=>TR[k].n).join(', ')}.`}
+  if(id==='regrow'){const l=Object.keys(c.lost);if(!l.length)return renderDossier(`${esc(c.name)} has all its limbs.`);c.lost={};msg=`Flesh knits and bone grows: ${esc(c.name)} regrows its ${l.map(k=>LKN[k].toLowerCase()).join(', ')}.`}
+  if(id==='muta'){const k=pick(['hp','atk','def','spd']),s=cStats(c),g=Math.max(2,Math.round(s[k]*.1));c.mut[k]+=g;c.muts++;msg=`Mutation! ${SL[k]} +${g}.`;
+    if(Math.random()<.3){c.scars=Math.min(12,c.scars+1);if(!c.traits.includes('unstable'))c.traits.push('unstable');msg+=' Side effect: a new scar and the Unstable trait.'}}
+  GS.inv[id]--;save();refresh(msg);
+}
+function splice(){
+  const c=GS.roster.find(x=>x.id===SEL),k=$('spk').value,sp=$('spd').value;if(!c||!sp)return;
+  const cost=c.lost[k]?60:120;if(GS.money<cost)return;
+  GS.money-=cost;c.graft[k]=sp;delete c.lost[k];save();
+  refresh(`Spliced ${esc(BY[sp].n)} ${LKN[k].toLowerCase()} onto ${esc(c.name)}.`);
+}
+
+// ================= shop =================
+function renderShop(){
+  $('shp').innerHTML=POT.map(p=>`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><span class="where">${p.bat&&p.lab?'Battle and lab':p.bat?'Battle':'Lab'}</span><p>${p.d}</p><div class="pr"><b>$${p.price}</b><span>Owned: ${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<p.price?'disabled':''}>Buy</button></div></div>`).join('');
+}
+
+// ================= expedition setup =================
+let EXP=null,BT=null,BID=0;
+const TERR=()=>TB[GS.terr];
+function genWild(L,T,boss){
+  if(boss){const c=mkC({a:T.boss,b:T.boss,name:BY[T.boss].n,lvl:L+2,scars:2+rnd(4)},0);c.wild=1;c.boss=1;return c}
+  const a=pick(T.nat);let b=pick(T.nat);let g=0;while(b===a&&g++<10)b=pick(T.nat);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a)).id;
+  const lvl=Math.max(1,L+rnd(2)),e={a,b,p:randPicks(),nv:rnd(4),syl:pick(['zo','ra','ki','mu'])};
+  const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;return c;
+}
+const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
+function fillArena(){
+  const s1=$('s1'),s2=$('s2'),c1=s1.value,c2=s2.value;
+  s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)} (Lv ${c.lvl}${c.injured?', injured':''})</option>`).join(''):'<option value="">No creatures yet</option>';
+  if(GS.roster.some(c=>'c'+c.id===c1))s1.value=c1;
+  s2.innerHTML=GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">No creatures</option>';
+  if([...s2.options].some(o=>o.value===c2))s2.value=c2;
+  if(s2.value===s1.value){const o=[...s2.options].find(o=>o.value!==s1.value);if(o)s2.value=o.value}
+  $('tg').innerHTML=TER.map(T=>`<button data-t="${T.id}" class="${T.id===GS.terr?'on':''}" style="background:${T.bg}" aria-pressed="${T.id===GS.terr}">${T.n}</button>`).join('');
+  renderPreviews();
+}
+function renderPreviews(){
+  const me=myPick(),T=TERR();
+  $('p1').innerHTML=me?`${cSvg(me,'pv1')}<div><b>${esc(me.name)}</b><small>${tierTag(nOf(me))} Lv ${me.lvl} · Power ${pw(cStats(me))}${me.injured?' · <span class="inj">injured</span>':''}</small>${etags(envOf(resolveC(me),T))}</div>`:'<p style="margin:0;color:#e3c7cc">Create a creature in the lab first.</p>';
+  fit($('p1'));
+  $('terr').style.background=T.bg;
+  $('terr').innerHTML=`<b>${T.n}</b><p>${T.d}</p><p>${ico(T.ic,'Terrain event')} Every 3 rounds: ${T.ev}</p><div class="nat">${T.nat.map(s=>`<i>${has(s)?esc(BY[s].n):'??? new DNA'}</i>`).join('')}<i class="boss">Boss: ${has(T.boss)?esc(BY[T.boss].n):'??? extinct legend'}</i></div>`;
+  const busy=BT&&!BT.over||!!EXP;
+  const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
+  $('exb').disabled=!me||busy;$('skb').disabled=!me||busy;$('spb').disabled=!me||!sp||sp===me||busy;
+}
+function trail(){
+  const t=$('trail');if(!EXP){t.hidden=true;return}t.hidden=false;
+  t.innerHTML=[0,1,2,3,4].map(i=>`<span class="${i<EXP.node?'done':i===EXP.node?'now':''}" title="${i===4?'Boss':'Encounter '+(i+1)}">${ico(i===4?'skull':'fight',i===4?'Boss':'Encounter '+(i+1))}</span>`).join('<i></i>')+`<em>${esc(TERR().n)} expedition · loot $${EXP.loot}${EXP.dna.length?` · new DNA: ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}</em>`;
+}
+
+// ================= battle engine =================
+function mkF(c,o){
+  const t=resolveC(c),s=cStats(c),E=envOf(t,TERR()),tr=c.traits||[];
+  let am=1,dm=1,ev=0,cun=false,nostun=false,fear=false,veng=false,unst=false;
+  for(const k of tr){const x=TR[k];am*=x.atk||1;dm*=x.def||1;ev+=x.ev||0;cun=cun||!!x.cun;nostun=nostun||!!x.nostun;fear=fear||!!x.fear;veng=veng||!!x.veng;unst=unst||!!x.unst}
+  const B=o.boss?{hp:2.3,atk:1.25,def:1.2}:{hp:1,atk:1,def:1};
+  const max=Math.round(s.hp*(c.injured?.85:1)*B.hp);
+  const LF={snout:.35,legs:.3,wings:.25,tail:.25,extra:.25},limbs={};
+  for(const k of limbsOf(t))limbs[k]={n:limbName(k,t),max:Math.round(max*LF[k]),hp:Math.round(max*LF[k]),broken:false};
+  const f={c,t,name:c.name,lvl:c.lvl,mine:!!o.mine,wild:!!c.wild,boss:!!o.boss,cpu:!!o.cpu,max,hp:max,
+    st:{atk:s.atk*am*E.m.atk*B.atk,def:s.def*dm*E.m.def*B.def,spd:s.spd*E.m.spd},limbs,mv:movesOf(t),graft:[],grafted:false,
+    am:1,dm:1,ev0:ev+E.m.ev,acc:E.m.acc,drain:E.m.drain,ev:0,bl:0,stun:false,bleed:0,guard:false,snare:0,
+    nostun,fear,veng,unst,bt:tr.includes('bloodthirsty'),skit:tr.includes('skittish'),ctrl:Math.min(100,60+(cun?15:0)),
+    conf:15+(tr.includes('bloodthirsty')||unst?10:0)-(tr.includes('hardened')?5:0)-(c.lvl>=8?5:0),cd:{},heavy:0,E,intent:null,want:null,enraged:false};
+  if(o.carry){f.hp=Math.max(1,Math.min(max,o.carry.hp));f.ctrl=o.carry.ctrl;for(const k of o.carry.broken||[])if(f.limbs[k]){f.limbs[k].broken=true;f.limbs[k].hp=0}}
+  return f;
+}
+const avail=f=>[STRIKE,...f.mv.filter(m=>!f.limbs[m.limb]?.broken),...f.graft,BRACE].filter(m=>!(f.cd[m.id]>0)&&!(m.limb==='legs'&&f.snare>0));
+const tgtsOf=f=>['body',...Object.keys(f.limbs).filter(k=>!f.limbs[k].broken)];
+const spdOf=f=>f.st.spd*(f.limbs.legs?.broken?.6:1)*(f.limbs.wings?.broken?.8:1)*(f.snare>0?.5:1)*(BT&&BT.tide&&!swimmer(f.t)?.8:1);
+const atkOf=f=>f.st.atk*f.am*(BT&&BT.tide&&swimmer(f.t)?1.2:1);
+function instinct(f,foe){
+  const A=avail(f);
+  const W=A.map(m=>{let w;
+    if(m.id==='brace')w=f.skit?(f.hp<f.max*.4?24:10):(f.hp<f.max*.3?8:3);
+    else if(m.fx==='heal')w=f.hp<f.max*.4?22:1;
+    else if(m.p===0)w=7;
+    else{w=m.p*10;if(f.bt&&m.p>=1)w*=1.7;if(f.veng&&f.hp<f.max*.5)w*=1.4}
+    if(f.unst)w=5;return w});
+  let r=Math.random()*W.reduce((a,b)=>a+b,0),m=A[0];
+  for(let i=0;i<A.length;i++){r-=W[i];if(r<=0){m=A[i];break}}
+  let tgt='body';
+  if(m.p>0){const ts=tgtsOf(foe);
+    if(f.cpu){const weak=ts.filter(k=>k!=='body'&&foe.limbs[k].hp<foe.limbs[k].max*.5);tgt=weak.length&&Math.random()<.6?pick(weak):Math.random()<.55?'body':pick(ts)}
+    else tgt=Math.random()<.5?'body':pick(ts)}
+  return{m,tgt};
+}
+function validIntent(f,foe,it){if(!it||!avail(f).some(m=>m.id===it.m.id))return null;if(it.tgt!=='body'&&(!foe.limbs[it.tgt]||foe.limbs[it.tgt].broken))it.tgt='body';return it}
+const tgtName=(foe,tg)=>tg==='body'?'body':foe.limbs[tg].n.toLowerCase();
+function alog(s){const li=document.createElement('li');li.textContent=s;$('log').prepend(li);while($('log').children.length>18)$('log').lastChild.remove()}
+function anim(i,c){const v=$('f'+i).querySelector('.fv');v.classList.remove(c);void v.offsetWidth;v.classList.add(c)}
+function pop(i,txt){const v=$('f'+i).querySelector('.fv'),d=document.createElement('span');d.className='dmg';d.textContent=txt;v.append(d);setTimeout(()=>d.remove(),900)}
+function dmgFrac(f,fr){const d=Math.max(1,Math.round(f.max*fr));f.hp=Math.max(0,f.hp-d);return d}
+function startBattle(me,op,o){
+  const T=TERR();
+  const f=[mkF(me,{mine:true,cpu:false,carry:o.carry}),mkF(op,{mine:!!o.spar,cpu:o.cpu2,boss:!!op.boss})];
+  const first=spdOf(f[1])>spdOf(f[0])?1:spdOf(f[1])<spdOf(f[0])?0:rnd(2);
+  BT={f,turn:first,over:false,busy:false,id:++BID,rnd:0,tn:0,tide:false,mode:o.mode,first};
+  f.forEach((x,i)=>{if(x.cpu)x.intent=instinct(x,f[1-i])});
+  $('ring').hidden=false;$('ring').style.background=T.bg;$('log').innerHTML='';$('evb').hidden=true;
+  f.forEach((x,i)=>{$('f'+i).innerHTML=`<div class="fh">${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''}<span>Lv ${x.lvl}</span></div><div class="bar hp"><u></u></div><div class="crow"><span class="hpt"></span><span></span><span></span></div>${x.cpu?'':`<div class="crow">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><span class="ctt"></span></div>`}<div class="fv">${svgOf(x.t,'ar'+i,{lvl:x.c.lvl,sc:x.c.scars,mut:x.c.muts>0})}</div>${etags(x.E)}<div class="limbs"></div><div class="sts"></div>${x.cpu?'<div class="intent"></div>':''}`});
+  fit($('ring'));
+  alog(`${op.boss?'BOSS FIGHT! ':''}${f[0].name} vs ${f[1].name} in the ${T.n.toLowerCase()}. ${f[first].name} is quicker and moves first.`);
+  trail();renderPreviews();
+  $('ring').scrollIntoView({behavior:'smooth',block:'start'});
+  beginTurn();
+}
+function upd(){
+  BT.f.forEach((x,i)=>{
+    const c=$('f'+i),r=x.hp/x.max,foe=BT.f[1-i];
+    c.querySelector('.hpt').textContent=`${x.hp} / ${x.max} HP`;
+    const u=c.querySelector('.bar.hp u');u.style.width=r*100+'%';u.style.background=r>.5?'#1fb8cc':r>.25?'#ffcc1a':'#e2304a';
+    const ct=c.querySelector('.bar.ct u');if(ct){ct.style.width=x.ctrl+'%';c.querySelector('.ctt').textContent=`${x.ctrl}`}
+    c.querySelector('.fv').classList.toggle('guarding',x.guard);
+    const humanFoe=!foe.cpu&&!BT.over&&BT.turn===1-i&&!BT.busy;
+    c.querySelector('.limbs').innerHTML=Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i>`;
+      return humanFoe&&!L.broken?`<button class="lb${BT.tgt===k?' sel':''}" data-tg="${k}" title="Target the ${esc(L.n.toLowerCase())}">${inner}</button>`:`<span class="lb${L.broken?' br':''}">${inner}</span>`}).join('')+(x.graft.length?`<span class="lb">${ico('graft','Grafted')} ${esc(x.graft.map(g=>g.n).join(', '))}</span>`:'');
+    const st=[];
+    if(x.guard)st.push(ico('guard','Guarding'));
+    if(x.bleed)st.push(ico('bleed','Bleeding',x.bleed));
+    if(x.stun)st.push(ico('stun','Stunned'));
+    if(x.bl)st.push(ico('blind','Blinded'));
+    if(x.ev)st.push(ico('dodge','Evasive'));
+    if(x.snare)st.push(ico('snare','Snared',x.snare));
+    if(x.am>1.01)st.push(ico('atkUp','Attack up','×'+x.am.toFixed(2)));
+    if(x.am<.99)st.push(ico('atkDown','Attack down','×'+x.am.toFixed(2)));
+    if(x.dm>1.01)st.push(ico('defUp','Defence up','×'+x.dm.toFixed(2)));
+    if(x.enraged)st.push(ico('enrage','Enraged'));
+    if(BT.tide&&swimmer(x.t))st.push(ico('tide','High tide: +20% attack'));
+    if(x.drain)st.push(ico(TERR().id==='volcano'?'burn':TERR().id==='reef'?'tide':'cold','Terrain drain each turn'));
+    for(const[k,v] of Object.entries(x.cd))if(v>0){const m=[...x.mv,...x.graft].find(z=>z.id===k);if(m)st.push(ico('cool',`${m.n} recharging`,v))}
+    c.querySelector('.sts').innerHTML=st.join('')||'<span style="font-size:13px;opacity:.7">No effects</span>';
+    const it=c.querySelector('.intent');
+    if(it){const v=validIntent(x,foe,x.intent);it.innerHTML=v&&!BT.over?`${ico('target','Next move')} Next: <b>${esc(v.m.n)}</b>${v.m.p>0?` → your ${esc(tgtName(foe,v.tgt))}`:''}`:'';it.hidden=!it.innerHTML}
+  });
+}
+function roundEvent(){
+  const T=TERR(),f=BT.f;
+  const u=((2-BT.rnd%3)+3)%3;
+  if(u){$('evb').hidden=false;$('evb').innerHTML=`${ico(T.ic,'Terrain event')} <span>Round ${BT.rnd}. ${esc(T.n)} event in ${u} round${u>1?'s':''}: ${esc(T.ev)}</span>`;return}
+  let msg='';
+  if(T.id==='savanna'){f.forEach(x=>{if(x.t.pattern==='none')x.bl=Math.max(x.bl,1)});msg='A dust storm sweeps the plain. Creatures without patterned coats are blinded.'}
+  if(T.id==='reef'){BT.tide=!BT.tide;msg=BT.tide?'High tide! Swimmers hit 20% harder and land legs slow down.':'Low tide. The water drains back.'}
+  if(T.id==='cliffs'){const hit=[];f.forEach((x,i)=>{if(flier(x.t)&&!x.limbs.wings?.broken)x.ev=.3;else{const d=dmgFrac(x,.06);hit.push(`${x.name} −${d}`);pop(i,d)}});msg='A gale howls across the cliffs. Fliers ride it; grounded creatures are slammed into rock'+(hit.length?` (${hit.join(', ')})`:'')+'.'}
+  if(T.id==='tundra'){const h=f.map((x,i)=>{const d=dmgFrac(x,coldB(x.t)?.08:.02);pop(i,d);return `${x.name} −${d}`});msg=`Blizzard! (${h.join(', ')})`}
+  if(T.id==='swamp'){f.forEach(x=>{if(x.t.tex!=='scales'&&x.t.tex!=='chitin')x.bleed=Math.max(x.bleed,2)});msg='Leeches rise from the mud and latch on to soft hides.'}
+  if(T.id==='volcano'){const h=[];f.forEach((x,i)=>{if(x.guard){h.push(`${x.name} braced`);return}const d=dmgFrac(x,(x.t.tex==='scales'||x.t.tex==='chitin')?.045:.09);pop(i,d);h.push(`${x.name} −${d}`)});msg=`The volcano erupts! (${h.join(', ')})`}
+  if(T.id==='caves'){f.forEach(x=>{if(!darkS(x.t))x.bl=Math.max(x.bl,1)});msg="A bat swarm fills the cave, blinding anything that can't see in the dark."}
+  if(T.id==='jungle'){const big=f[0].t.body.w*f[0].t.body.h>=f[1].t.body.w*f[1].t.body.h?f[0]:f[1];big.snare=2;msg=`Strangling vines snare ${big.name}.`}
+  $('evb').hidden=false;$('evb').innerHTML=`${ico(T.ic,'Terrain event')} <span>${esc(msg)}</span>`;
+  alog(msg);
+}
+function beginTurn(){
+  if(!BT||BT.over)return;
+  const i=BT.turn,me=BT.f[i],foe=BT.f[1-i];
+  if(BT.tn%2===0){BT.rnd++;roundEvent()}
+  BT.tn++;
+  for(const k in me.cd)if(me.cd[k]>0)me.cd[k]--;
+  me.guard=false;
+  if(me.bleed>0){const d=dmgFrac(me,.05);me.bleed--;alog(`${me.name} bleeds for ${d}.`);pop(i,d)}
+  if(me.drain){const d=dmgFrac(me,me.drain);alog(`${me.name} loses ${d} to the ${TERR().n.toLowerCase()}.`)}
+  if(me.unst){const up=Math.random()<.5;me.am=Math.max(.6,Math.min(1.8,me.am*(up?1.15:.88)));alog(`${me.name}'s unstable genes surge (${up?'attack up':'attack down'}).`)}
+  if(me.boss&&!me.enraged&&me.hp<me.max*.5){me.enraged=true;me.am*=1.3;alog(`${me.name} is ENRAGED! Its attacks grow stronger.`)}
+  upd();
+  if(foe.hp<=0)return endFight(i);
+  if(me.hp<=0)return endFight(1-i);
+  if(me.stun){me.stun=false;alog(`${me.name} is stunned and loses its turn.`);upd();return pass(i)}
+  if(me.cpu){
+    const it=validIntent(me,foe,me.intent)||instinct(me,foe);
+    $('ctl').innerHTML=`<p>${esc(me.name)} is moving…</p>`;
+    const id=BT.id;setTimeout(()=>{if(BT&&BT.id===id)act(i,it.m,it.tgt,{})},950);return;
+  }
+  me.want=instinct(me,foe);
+  BT.tgt=me.want.m.p>0?me.want.tgt:'body';
+  controls();
+}
+function controls(){
+  const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],w=me.want,A=avail(me);
+  const all=[STRIKE,...me.mv,...me.graft,BRACE];
+  const pots=me.mine?POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0):[];
+  const graftable=me.mine&&!me.grafted?Object.entries(foe.limbs).filter(([k,L])=>L.broken&&!me.mv.some(m=>m.limb===k&&!me.limbs[k]?.broken)).map(([k])=>k):[];
+  $('ctl').innerHTML=`<p>${BT.f.every(x=>!x.cpu)?`Player ${i+1}: `:''}<b>${esc(me.name)}</b>'s turn · ${ico('ctrl','Control')} Control ${me.ctrl}/100</p>
+  <div class="want">${ico('paw','Instinct')}<span>Instinct: wants to use <b>${esc(w.m.n)}</b>${w.m.p>0?` on the ${esc(tgtName(foe,w.tgt))}`:''}. Ordering this gives <b>+15%</b> and +5 control. Anything else costs <b>${me.conf}</b> control${me.ctrl<me.conf?' and it may disobey':''}.</span></div>
+  <div class="tgts">${ico('target','Target')} <span>Target:</span>${tgtsOf(foe).map(k=>`<button data-tg="${k}" class="${BT.tgt===k?'on':''}">${k==='body'?'Body':esc(foe.limbs[k].n)}</button>`).join('')}</div>
+  <div class="mvb">${all.map(m=>{const ok=A.includes(m),brk=m.limb&&me.limbs[m.limb]?.broken,match=ok&&m.id===w.m.id;
+    const why=brk?'limb crippled':me.cd[m.id]>0?`recharging ${me.cd[m.id]}`:m.limb==='legs'&&me.snare?'legs snared':'';
+    return `<button data-m="${m.id}" class="${match?'match':''}${m.id==='brace'?' gd':''}" ${ok?'':'disabled'}>${match?ico('paw','Matches instinct'):''}${m.id==='brace'?ico('guard','Brace'):''}${esc(m.n)}<small>${ok?esc(mdesc(m)||'Basic attack')+(m.cdn?` · recharge ${m.cdn}`:'')+` · ${match?'in sync +15%':`−${me.conf} control`}`:esc(why)}</small></button>`}).join('')}
+  <button class="ls" data-loose="1">${ico('paw','Let it loose')}Let it loose<small>Do what it wants · +20 control</small></button>
+  ${graftable.map(k=>`<button class="gf" data-graft="${k}" ${me.ctrl<25?'disabled':''}>${ico('graft','Graft')}Graft severed ${esc(foe.limbs[k].n.toLowerCase())}<small>Gain its move for this fight · −25 control</small></button>`).join('')}
+  ${pots.map(p=>`<button class="pt" data-p="${p.id}">${p.n} ×${GS.inv[p.id]}<small>${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}</small></button>`).join('')}</div>`;
+  upd();
+}
+function pass(i){const id=BT.id;BT.turn=1-i;setTimeout(()=>{if(BT&&BT.id===id)beginTurn()},450)}
+function command(mid){
+  const i=BT.turn,me=BT.f[i],w=me.want,m=avail(me).find(x=>x.id===mid);if(!m)return;
+  if(m.id===w.m.id){me.ctrl=Math.min(100,me.ctrl+5);return act(i,m,BT.tgt,{bonus:1.15,note:'in sync'})}
+  const cost=me.conf;
+  if(me.ctrl>=cost){me.ctrl-=cost;return act(i,m,BT.tgt,{})}
+  const ok=Math.random()<me.ctrl/cost;me.ctrl=0;
+  if(ok)return act(i,m,BT.tgt,{note:'barely obeys'});
+  alog(`${me.name} ignores your command!`);
+  act(i,w.m,w.tgt,{note:'disobeys'});
+}
+function act(i,m,tgt,o){
+  if(!BT||BT.over||BT.busy||BT.turn!==i||!m)return;
+  const me=BT.f[i],foe=BT.f[1-i];BT.busy=true;$('ctl').innerHTML='';
+  const bonus=o.bonus||1;
+  let line=`${me.name}${o.note?` (${o.note})`:''} uses ${m.n}`;
+  if(o.pot){
+    const p=PB[o.pot];GS.inv[o.pot]--;save();line=`${me.name} is given a ${p.n.toLowerCase()}.`;
+    if(o.pot==='tonic'){const h=Math.round(me.max*.35);me.hp=Math.min(me.max,me.hp+h);line+=` Heals ${h} HP.`}
+    if(o.pot==='splint'){const br=Object.values(me.limbs).filter(L=>L.broken);if(br.length){const L=br[0];L.broken=false;L.hp=Math.round(L.max/2);line+=` Its ${L.n.toLowerCase()} works again.`}else line+=' Nothing to splint.'}
+    if(o.pot==='rage'){me.am=Math.min(2,me.am*1.35);line+=' Attack surges!'}
+    if(o.pot==='iron'){me.dm=Math.min(2.2,me.dm*1.4);line+=' Its hide hardens!'}
+    if(o.pot==='adren'){me.ctrl=Math.min(100,me.ctrl+35);me.ev=.35;line+=' It calms and listens.'}
+    if(o.pot==='salts'){me.bleed=0;me.bl=0;me.nostun=true;line+=' Its head clears.'}
+  }else if(o.graft){
+    const L=foe.limbs[o.graft],[n,p,fx]=limbMove(o.graft,foe.t);me.ctrl-=25;me.grafted=true;
+    me.graft.push({id:'g_'+o.graft,limb:null,n:n+' (grafted)',p,fx,cdn:cdOf(p,fx)});
+    line=`Mad science! You stitch ${foe.name}'s severed ${L.n.toLowerCase()} onto ${me.name}. It can now use ${n}.`;
+  }else if(m.id==='brace'){me.guard=true;line=`${me.name}${o.note?` (${o.note})`:''} braces for impact.`}
+  else{
+    if(m.cdn)me.cd[m.id]=m.cdn+1;
+    if(m.p>0){
+      anim(i,'lunge');
+      let tg=tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
+      const miss=Math.min(.6,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc+(tg!=='body'?.08:0)));
+      if(me.bl>0)me.bl--;foe.ev=0;
+      if(Math.random()<miss){line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>pop(1-i,'Miss'),180)}
+      else{
+        let d=m.p*atkOf(me)*.6*50/(50+foe.st.def*foe.dm)*(.85+Math.random()*.3)*bonus;
+        const cr=Math.random()<.08+(m.fx==='crit'?.25:0)+(me.fear&&me.hp<me.max*.3?.2:0);
+        if(cr)d*=1.5;
+        if(foe.guard){d*=.4;line+=' into a raised guard'}
+        d=Math.max(1,Math.round(d));
+        let shown=d;
+        if(tg==='body'){foe.hp=Math.max(0,foe.hp-d);line+=` for ${d} damage.`}
+        else{const L=foe.limbs[tg],ld=Math.round(d*1.25),bd=Math.round(d*.5);L.hp=Math.max(0,L.hp-ld);foe.hp=Math.max(0,foe.hp-bd);shown=ld;
+          line+=` on the ${L.n.toLowerCase()} for ${ld} (${bd} to the body).`;
+          if(L.hp<=0){L.broken=true;line+=` ${foe.name}'s ${L.n.toLowerCase()} ${/s$/.test(L.n)?'are':'is'} crippled!`;if(tg==='extra'&&foe.t.extra==='mane')foe.dm*=.9;if(tg==='tail')foe.ev0-=.05;if(foe.cpu&&foe.intent&&foe.intent.m.limb===tg){foe.intent=null;line+=' Its planned attack is ruined.'}}}
+        if(cr)line+=' Critical hit!';
+        if(d>=foe.max*.2||cr)foe.heavy++;
+        if(foe.veng&&d>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
+        setTimeout(()=>{anim(1-i,'hit');pop(1-i,cr?shown+'!':String(shown))},180);
+        if(m.fx==='stun'&&foe.hp>0){if(foe.nostun)line+=` ${foe.name} shrugs off the stun.`;else if(Math.random()<.35){foe.stun=true;line+=` ${foe.name} is stunned!`}}
+        if(m.fx==='bleed'&&foe.hp>0){foe.bleed=3;line+=` ${foe.name} is bleeding.`}
+      }
+    }else line+='.';
+    if(m.fx==='heal'){const h=Math.round(me.max*.25*bonus);me.hp=Math.min(me.max,me.hp+h);line+=` Heals ${h} HP.`}
+    if(m.fx==='dodge'){me.ev=.3*bonus;line+=' Harder to hit next turn.'}
+    if(m.fx==='blind'){foe.bl=1;line+=` ${foe.name} can barely see.`}
+    if(m.fx==='atkUp'){me.am=Math.min(1.8,me.am*1.3*bonus);line+=' Attack rises!'}
+    if(m.fx==='defUp'){me.dm=Math.min(2.2,me.dm*1.4*bonus);line+=' Defence rises!'}
+    if(m.fx==='atkDown'){foe.am=Math.max(.5,foe.am*.75);line+=` ${foe.name}'s attack drops!`}
+  }
+  if(me.snare>0)me.snare--;
+  alog(line);
+  const id=BT.id;
+  setTimeout(()=>{if(!BT||BT.id!==id)return;
+    if(me.cpu)me.intent=instinct(me,foe);
+    BT.busy=false;upd();
+    if(foe.hp<=0)return endFight(i);
+    if(me.hp<=0)return endFight(1-i);
+    pass(i)},560);
+}
+
+// ================= after the fight =================
+function settleLimbs(c,broken,lines){
+  for(const k of broken){if(Math.random()<.45&&!c.lost[k]){c.lost[k]=3;lines.push(`Lost its ${LKN[k].toLowerCase()}! It regrows after 3 wins, or splice a replacement`)}}
+}
+function progress(f,won,opp,spar,final){
+  const c=f.c,lines=[];
+  let xp=won?60+10*opp.lvl+(opp.boss?80:0):25;if(spar)xp=Math.round(xp/2);
+  c.xp+=xp;lines.push(`+${xp} XP`);
+  while(c.xp>=c.lvl*100&&c.lvl<20){c.xp-=c.lvl*100;c.lvl++;lines.push(`Level up! Now level ${c.lvl}, and a little bigger`)}
+  let ns=0;for(let k=0;k<Math.min(2,f.heavy);k++)if(Math.random()<.6)ns++;
+  ns=Math.min(ns,12-c.scars);if(ns>0){c.scars+=ns;lines.push(`${ns} new scar${ns>1?'s':''} (tougher hide)`)}
+  if(won){c.wins++;c.streakL=0;if(c.injured){c.injured=false;lines.push('Shook off its injury')}
+    for(const k of Object.keys(c.lost)){c.lost[k]--;if(c.lost[k]<=0){delete c.lost[k];lines.push(`Regrew its ${LKN[k].toLowerCase()}`)}}}
+  else{c.losses++;c.streakL++;c.injured=true;lines.push('Injured')}
+  if(final)settleLimbs(c,Object.keys(f.limbs).filter(k=>f.limbs[k].broken),lines);
+  const add=k=>{if(!c.traits.includes(k)){c.traits.push(k);lines.push(`New trait: ${TR[k].n}`)}};
+  if(won&&c.wins>=3&&Math.random()<.6)add('bloodthirsty');
+  if(won&&f.hp<f.max*.15)add('fearless');
+  if(!won&&c.streakL>=2&&!c.traits.includes('skittish')&&!c.traits.includes('vengeful'))add(Math.random()<.5?'skittish':'vengeful');
+  if(!won&&c.losses>=3&&Math.random()<.4)add('broken');
+  if(c.scars>=5)add('hardened');
+  if(c.lvl>=5)add('cunning');
+  return{name:c.name,lines};
+}
+function dropDNA(wildC,lines){
+  const got=[];
+  const sp=wildC.boss?[wildC.a]:[wildC.a,wildC.b].filter((s,j)=>j===0||Math.random()<.35);
+  for(const s of sp){if(!has(s)){GS.dna[s]=1;got.push(s);lines.push(`New DNA: ${BY[s].n}! It is now unlocked in the lab.`)}else{GS.money+=20;lines.push(`Spare ${BY[s].n} DNA sold for $20`)}}
+  if(got.length)buildPickers();
+  return got;
+}
+function prizeOf(c,mode){const n=nOf(c);return c.boss?400+60*c.lvl:mode==='exp'?90+20*c.lvl+25*Math.max(0,6-n):60+15*c.lvl+20*Math.max(0,6-n)}
+function endFight(wi){
+  BT.over=true;BT.busy=false;
+  const w=BT.f[wi],l=BT.f[1-wi],mode=BT.mode,spar=mode==='spar';
+  alog(`${l.name} is knocked out. ${w.name} wins!`);
+  upd();
+  const iWon=w.mine&&!w.cpu&&wi===0||spar&&w.mine;
+  const meF=BT.f[0];
+  const expLast=mode==='exp'&&(wi!==0||EXP.node===4);
+  const res=BT.f.filter(f=>f.mine).map(f=>progress(f,f===w,f===w?l:w,spar,mode!=='exp'||expLast));
+  const extra=[];let prize=0;
+  if(wi===0&&l.wild){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1));GS.money+=prize;const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
+  save();
+  let html=`<p class="win">${esc(w.name)} wins!</p>${prize?`<p class="prize">Prize money +$${prize}</p>`:''}${res.map(r=>`<p class="res"><b>${esc(r.name)}:</b> ${esc(r.lines.join(' · '))}</p>`).join('')}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}`;
+  if(mode==='exp'){
+    if(wi===0&&EXP.node<4){
+      EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
+      const br=EXP.carry.broken.map(k=>meF.limbs[k].n.toLowerCase());
+      html+=`<h3 style="margin-top:14px;color:var(--haz);font-size:28px">Camp</h3><p>${esc(meF.name)} has ${meF.hp}/${meF.max} HP and ${meF.ctrl} control${br.length?`. Crippled: ${esc(br.join(', '))}`:''}. Next up: ${EXP.node===4?'<b>the boss</b>':`encounter ${EXP.node+1} of 5`}. Choose one:</p>
+      <div class="camp"><button data-camp="rest">Rest<small>Heal 30% and +20 control</small></button>${br.length?`<button data-camp="patch">Patch a limb<small>Repair your ${esc(br[0])}</small></button>`:''}<button data-camp="forage">Forage<small>Find a potion, money or DNA</small></button><button data-camp="press">Press on<small>+25% prize next fight</small></button><button class="rt" data-camp="retreat">Retreat home<small>Keep your loot, end the run</small></button></div>`;
+    }else{
+      html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">Your creature was dragged home. You keep $${EXP.loot}${EXP.dna.length?` and the DNA you collected`:''}.</p>`;
+      EXP=null;html+=`<button class="go" id="again">Back to camp setup</button>`;
+    }
+  }else html+=`<button class="go" id="again">Fight again</button>`;
+  $('ctl').innerHTML=html;
+  trail();refresh();
+}
+function camp(kind){
+  if(!EXP)return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){EXP=null;return refresh()}
+  const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
+  if(kind==='rest'){c.hp=Math.min(mx,c.hp+Math.round(mx*.3));c.ctrl=Math.min(100,c.ctrl+20);note='You rest by the fire.'}
+  if(kind==='patch'){c.broken.shift();note='You splint the injured limb.'}
+  if(kind==='forage'){const r=Math.random();
+    if(r<.4){const p=pick(POT.filter(x=>x.bat));GS.inv[p.id]=(GS.inv[p.id]||0)+1;note=`You find a ${p.n.toLowerCase()}.`}
+    else if(r<.7){const m=50+rnd(60);GS.money+=m;EXP.loot+=m;note=`You find $${m} of salvage.`}
+    else{const T=TERR(),s=pick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find a ${BY[s].n} feather, hair or scale. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
+  if(kind==='press'){EXP.press=1.25;note='You push deeper without resting.'}
+  if(kind==='retreat'){const lines=[];settleLimbs(me,c.broken,lines);save();$('ctl').innerHTML=`<p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Back to camp setup</button>`;EXP=null;trail();refresh();return}
+  save();alog(note);nextEncounter();
+}
+function nextEncounter(){
+  const me=GS.roster.find(x=>x.id===EXP.cid);if(!me){EXP=null;return refresh()}
+  const op=genWild(me.lvl+Math.floor(EXP.node/2),TERR(),EXP.node===4);
+  startBattle(me,op,{mode:'exp',cpu2:true,carry:EXP.carry});
+  if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}
+}
+function startExp(){const me=myPick();if(!me)return;EXP={cid:me.id,node:0,loot:0,dna:[],carry:null};nextEncounter()}
+function startSkirmish(){const me=myPick();if(!me)return;EXP=null;startBattle(me,genWild(me.lvl,TERR(),false),{mode:'sk',cpu2:true})}
+function startSpar(){const me=myPick(),op=GS.roster.find(c=>'c'+c.id===$('s2').value);if(!me||!op||me===op)return;EXP=null;startBattle(me,op,{mode:'spar',spar:true,cpu2:$('c2').value==='cpu'})}
+
+// ================= quiz & ranks =================
+const RD=[['Kingdom','Animalia','Many-celled living things that eat other organisms for energy. Plants, fungi and others have kingdoms of their own.'],
+['Phylum','Chordata','The body plan. Chordates have a nerve cord along the back. Octopuses (Mollusca) and insects (Arthropoda) are built differently.'],
+['Class','Mammalia','A big branch such as mammals (fur, milk), birds (Aves, feathers) or reptiles.'],
+['Order','Carnivora','Groups families that share key features. Carnivora covers cats, dogs, bears and seals.'],
+['Family','Felidae','Family names for animals end in <b>-idae</b>. Felidae is all cats, big and small, including the extinct Smilodon.'],
+['Genus','<em>Panthera</em>','Close relatives. Always capitalised and written in italics.'],
+['Species','<em>Panthera leo</em>','Genus plus a lowercase epithet: the lion. Members of a species can usually breed and have fertile young.']];
+$('ranks').innerHTML=RD.map(([r,e,d],i)=>`<div class="rk"><h3>${r} <small>${i+1} of 7</small></h3><p>Example: <em>${e}</em></p><p>${d}</p></div>`).join('');
+const Q={x:null,y:null,ok:0,tot:0,done:false};
+function newQ(){
+  let x,y;do{x=pick(AN);y=pick(AN)}while(x===y);
+  Object.assign(Q,{x,y,done:false});
+  $('qx').innerHTML=svgOf(x,'qx')+`<figcaption>${esc(x.n)}</figcaption>`;
+  $('qy').innerHTML=svgOf(y,'qy')+`<figcaption>${esc(y.n)}</figcaption>`;
+  fit($('qx'));fit($('qy'));
+  $('qb').innerHTML=RANKS.slice(0,6).map((r,i)=>`<button data-i="${i}">${r}</button>`).join('');
+  $('qf').textContent='';
+}
+function answerQ(i){
+  if(Q.done)return;Q.done=true;Q.tot++;
+  let n=0;while(n<7&&Q.x.tax[n]===Q.y.tax[n])n++;
+  const c=n-1,ok=i===c;if(ok){Q.ok++;GS.money+=15;save();updFunds();renderCost();renderShop()}
+  $('qb').querySelectorAll('button').forEach(b=>{const j=+b.dataset.i;if(j===c)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+  $('qf').innerHTML=`${ok?'<b>Right. Grant +$15.</b> ':'<b>Not quite.</b> '}Both are in the ${RANKS[c].toLowerCase()} <b class="${c>=5?'it':''}">${esc(Q.x.tax[c])}</b>, then split: ${esc(Q.x.n)} is in ${esc(Q.x.tax[c+1])} and ${esc(Q.y.n)} is in ${esc(Q.y.tax[c+1])}.`;
+  $('qsc').textContent=`Score ${Q.ok} of ${Q.tot}`;
+}
+$('key').innerHTML=[['bleed','Bleeding: loses 5% health each turn'],['stun','Stunned: loses its next turn'],['blind','Blinded: next attack is much more likely to miss'],['dodge','Evasive: harder to hit next attack'],['guard','Braced: next hit does 60% less'],['snare','Snared: half speed, legs locked'],['atkUp','Attack raised'],['atkDown','Attack lowered'],['defUp','Defence raised'],['broken','Crippled limb: its moves are gone'],['cool','Move recharging'],['enrage','Boss enraged'],['tide','High tide bonus'],['burn','Volcano heat'],['cold','Blizzard cold'],['ctrl','Control: your hold over the creature'],['paw','Instinct: what the creature wants to do'],['target','Enemy intent'],['graft','Grafted limb']].map(([k,t])=>`<span>${ico(k,t)} ${t}</span>`).join('');
+
+// ================= refresh & events =================
+function refresh(msg){
+  if(checkGrant())msg=(msg?msg+' ':'')+'The funding board sent an emergency grant of $200.';
+  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();
+}
+function setParent(side,id){if(!has(id))return;S[side]=id;S.p=randPicks();S.ed=false;S.nv=0;labMsg='';renderLab()}
+$('lab').addEventListener('click',e=>{
+  const pb=e.target.closest('.strip button[data-id]');if(pb){setParent(pb.dataset.s.toLowerCase(),pb.dataset.id);return}
+  const tb=e.target.closest('.tg button');if(tb){S.p[tb.dataset.k]=tb.dataset.v;labMsg='';renderStage();renderTraits()}
+  if(e.target.closest('#mk'))create();
+});
+$('cross').onclick=()=>{S.p=randPicks();labMsg='';renderStage();renderTraits()};
+$('swap').onclick=()=>{[S.a,S.b]=[S.b,S.a];for(const k in S.p)S.p[k]=S.p[k]==='A'?'B':S.p[k]==='B'?'A':'M';if(!S.ed)S.nv=0;renderLab()};
+$('shuf').onclick=()=>{S.ed=false;S.nv++;S.syl=pick(['ra','zo','ki','mu','lo','ba','ti','go','ne','vu']);$('nm').value=genName(S);renderStage();renderTax()};
+$('nm').addEventListener('input',e=>{S.name=e.target.value.trim()||genName(S);S.ed=!!e.target.value.trim();renderTax()});
+document.querySelectorAll('.strip').forEach(st=>st.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...st.querySelectorAll('button:not([disabled])')],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[i+(e.key==='ArrowRight'?1:-1)];if(n){n.focus();n.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault()}}));
+$('rg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;SEL=+b.dataset.c;sellArm=null;renderRoster();$('dos').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('dos').addEventListener('change',e=>{if(e.target.id==='spk'){$('dos').dataset.sk=e.target.value;renderDossier()}});
+$('dos').addEventListener('click',e=>{
+  if(e.target.closest('#spg')){splice();return}
+  const f=e.target.closest('[data-feed]');if(f){feed(f.dataset.feed);return}
+  const a=e.target.closest('[data-arena]');if(a){fillArena();$('s1').value='c'+a.dataset.arena;renderPreviews();$('arena').scrollIntoView({behavior:'smooth'});return}
+  const s=e.target.closest('[data-sell]');if(s){const id=+s.dataset.sell;
+    if(BT&&!BT.over&&BT.f.some(x=>x.c.id===id)||EXP&&EXP.cid===id)return renderDossier('It is out on an expedition or in a fight.');
+    if(sellArm!==id){sellArm=id;renderDossier();return}
+    const c=GS.roster.find(x=>x.id===id);GS.money+=sellPrice(c);GS.roster=GS.roster.filter(x=>x.id!==id);SEL=null;sellArm=null;save();refresh();return}
+});
+$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(GS.money<p.price)return;GS.money-=p.price;GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
+$('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
+$('s2').addEventListener('change',renderPreviews);
+$('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||(BT&&!BT.over)||EXP)return;GS.terr=b.dataset.t;save();fillArena()});
+$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
+function onCtl(e){
+  const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
+  if(e.target.closest('#again')){$('ctl').innerHTML='';$('arena').scrollIntoView({behavior:'smooth'});return}
+  const cp=e.target.closest('[data-camp]');if(cp){camp(cp.dataset.camp);return}
+  if(!BT||BT.over||BT.busy)return;const i=BT.turn,me=BT.f[i];if(me.cpu)return;
+  const b=e.target.closest('[data-m]');if(b){command(b.dataset.m);return}
+  if(e.target.closest('[data-loose]')){me.ctrl=Math.min(100,me.ctrl+20);act(i,me.want.m,me.want.tgt,{note:'let loose'});return}
+  const g=e.target.closest('[data-graft]');if(g&&me.ctrl>=25){act(i,BRACE,null,{graft:g.dataset.graft});return}
+  const p=e.target.closest('[data-p]');if(p&&(GS.inv[p.dataset.p]||0)>0)act(i,BRACE,null,{pot:p.dataset.p});
+}
+$('ctl').addEventListener('click',onCtl);
+$('ring').addEventListener('click',onCtl);
+$('qb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answerQ(+b.dataset.i)});
+$('qn').onclick=newQ;
+
+// ================= boot =================
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+function start(d){
+  if(d&&BY[d.a]&&BY[d.b]&&has(d.a)&&has(d.b)&&d.p)S={...S,...d};else S.p=randPicks();
+  buildPickers();renderLab();newQ();refresh();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+
+</script>
+</body>
+</html>
