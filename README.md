@@ -20,3 +20,11 @@ Base sprites for every species live in `art/` (`art/base/<id>.png` plus `art/man
 ## Deploying
 
 Every push or merged pull request on `main` runs `.github/workflows/deploy-pages.yml`, which checks that the game script parses and publishes `index.html` to GitHub Pages. One-time setup: in the repository's Settings → Pages, set **Source** to **GitHub Actions**.
+
+## Mutations, destinations and the graveyard
+
+- **Birth mutations:** the rarer the cross, the likelier a mutation (5% for same-genus up to 55% for Abominations). Most are gifts: a signature attack (Venom bite, Thunder stomp, Acid spit, Spike burst, Sonic howl), a passive (Regeneration, Armoured hide, Second heart, Reflexes, Predator sense) or a terrain adaptation (Gills, Gliding membranes, Thermal coat, Night eyes). About 1 in 8 is a defect. Rarity's raw stat bonus is now smaller (up to +10%).
+- **Destinations:** a random drop is free; choosing a terrain costs $40, $70 or $100 by danger.
+- **Graveyard:** every death is recorded with the killer, the killing move, the place and the date.
+- **Nemesis:** a creature killed by a wild animal leaves a nemesis that ambushes your next expedition (encounter 3). Beat it to recover the body: bury it with honours (insurance plus the Avenger trait) or harvest a limb, kept on ice and spliced on for free.
+- **Ink layer:** outlines and eyes are drawn crisp on top of the pixel bodies.
