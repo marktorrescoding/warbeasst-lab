@@ -49,7 +49,7 @@ header nav a:hover{background:#ffffff38}
 <header><div class="wrap">
   <div><h1>Warbeast <b>Lab</b></h1><p>You are a scientist with a war chest and no ethics board. You start with four gentle herbivores. Splice them into war beasts, hunt the wild for new DNA, and bring down extinct legends.</p></div>
   <div class="hr"><div class="wallet"><small>Funds</small><span class="fund"></span> <small style="margin-left:14px">DNA</small><span class="dnac" style="font-size:22px"></span></div>
-  <nav><a href="#lab">Lab</a><a href="#notes">Lab notes</a><a href="#roster">Roster</a><a href="#shop">Supplies</a><a href="#arena">Expeditions</a><a href="#quiz">Quiz</a></nav></div>
+  <nav><a href="#lab">Lab</a><a href="#notes">Lab notes</a><a href="#roster">Roster</a><a href="#shop">Supplies</a><a href="#arena">Expeditions</a><a href="#quiz">Quiz</a><a href="#art">Your art</a></nav></div>
 </div></header>
 
 <style>
@@ -459,6 +459,23 @@ footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
   <p class="mn">To remember the order: <b>K</b>ids <b>P</b>refer <b>C</b>heese <b>O</b>ver <b>F</b>ried <b>G</b>reen <b>S</b>pinach.</p>
   <div class="ranks" id="ranks"></div>
 </div></section>
+<style>
+.artg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-top:16px}
+.at{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start;text-align:center;font-weight:600}
+.at.on{border-color:var(--chem)}
+.at svg{width:100%;height:110px}
+.at div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.at button{padding:0 10px;font-size:14px}
+.artb{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+</style>
+<section id="art"><div class="wrap">
+  <h2>Your art</h2>
+  <p class="lede">Swap the drawings for your own pictures, one full-body side view per animal. Name each file after its animal (lion.png, bald-eagle.webp) to load them all at once. For a hybrid, name both parents (lion-eagle.png): that picture is used for every lion and eagle cross, whichever parts you pick. Crosses without a picture keep the spliced drawing.</p>
+  <div class="artb"><button class="go" id="artadd">Add pictures</button><label><input type="checkbox" id="artbg" checked> Remove plain backgrounds</label></div>
+  <input type="file" id="artf" accept="image/*" multiple hidden>
+  <p id="artm" role="status"></p>
+  <div class="artg" id="artg"></div>
+</div></section>
 <footer><div class="wrap">The specimens' classifications are real; the hybrids, their Latin names and their combat stats are invented for the game. Your funds, DNA, roster and supplies are saved in this browser only.</div></footer>
 
 <script>
@@ -686,7 +703,22 @@ function draw(t,uid,x){
   if(W==='flipper')o.push(`<path transform="translate(${F(cx+rx*.15)} ${F(cy-ry*.1)}) scale(${F(k)})" d="M0 0C-6 18-22 42-42 54C-18 50-4 28 0 0Z" fill="${sh(M,-.22)}" stroke="${O}" stroke-width="2"/>`);
   return `<g class="cr">${o.join('')}</g>`;
 }
-function svgOf(t,uid,x){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true">${draw(t,uid,x)}</svg>`}
+// Pictures that replace drawings: 'lion' for a pure animal, 'eagle+lion' (ids sorted) for a cross -> {src,w,h,flip}. Add entries here to ship art inside the file.
+const ART={};
+function drawArt(p,t,uid,x){
+  x=x||{};
+  const k=Math.min(300/p.w,220/p.h),w=p.w*k,h=p.h*k,X=180-w/2,Y=250-h,fl=p.flip?` transform="matrix(-1 0 0 1 360 0)"`:'';
+  const im=`<image href="${esc(p.src)}" x="${F(X)}" y="${F(Y)}" width="${F(w)}" height="${F(h)}"${fl}/>`;
+  let m='';const cut=(n,o,col,lw,a)=>{for(let i=0;i<n;i++){const sx=X+w*(.25+q(i*7+o)*.5),sy=Y+h*(.25+q(i*7+o+1)*.35),l=h*(.08+q(i*7+o+2)*.08),d=q(i*7+o+3)>.5?l*.7:-l*.7;
+    m+=`<path d="M${F(sx)} ${F(sy)}l${F(d)} ${F(l)}M${F(sx+7)} ${F(sy-2)}l${F(d)} ${F(l)}M${F(sx+14)} ${F(sy-4)}l${F(d)} ${F(l)}" stroke="${col}" stroke-width="${lw}" stroke-linecap="round" opacity="${a}"/>`}};
+  cut(Math.min(10,x.sc||0),1,'#f4d3c4',2.4,.85);cut(Math.min(6,x.fresh||0),50,'#b3122e',3,1);
+  if(x.mut)m+=`<path d="M${F(X+w*.25)} ${F(Y+h*.5)}q${F(w*.12)} ${F(-h*.15)} ${F(w*.25)} 0t${F(w*.25)} 0" stroke="#39e6f5" stroke-width="3" fill="none"/>`;
+  // crippled or lost parts get a bandage, animals facing right
+  const bd=[[t.legs.type==='stump',.6,.85],[t.legs.type==='stump',.35,.85],[t.tail==='stump',.12,.5],[t.wings==='stump',.42,.3],[t.snout==='gone',.86,.3],[t.extra==='gone',.7,.15]]
+    .filter(b=>b[0]).map(([,u,v])=>`<g class="band" transform="translate(${F(X+w*u)} ${F(Y+h*v)}) rotate(-35)"><rect x="-17" y="-7" width="34" height="14" rx="5" fill="#f6f1e4" stroke="#241b19" stroke-width="1.5"/><path d="M-5-4 5 4M5-4-5 4" stroke="#b3122e" stroke-width="2.6" stroke-linecap="round"/></g>`).join('');
+  return `<g class="cr"><ellipse cx="180" cy="250" rx="${F(w*.42)}" ry="7" opacity=".15"/>${im}${m?`<mask id="m${uid}" style="mask-type:alpha">${im}</mask><g mask="url(#m${uid})">${m}</g>`:''}${bd}</g>`;
+}
+function svgOf(t,uid,x){const p=ART[t.id||t.art];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true">${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
 function fit(root){root.querySelectorAll('svg').forEach(s=>{const g=s.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2)}`)}catch(e){}})}
 
 // ================= genetics & taxonomy =================
@@ -697,11 +729,12 @@ function resolve(st){
     if(k==='colors'){const ca=cOf(a),cb=cOf(b);t.colors=p==='M'?{main:mix(ca.main,cb.main),belly:mix(ca.belly,cb.belly),acc:mix(ca.acc,cb.acc),head:mix(ca.head,cb.head)}:(p==='B'?cb:ca)}
     else t[k]=(p==='B'?b:a)[k]}
   t.tex=(((st.p||{}).pattern||'A')==='B'?b:a).tex;
+  t.art=a===b?a.id:[a.id,b.id].sort().join('+');
   return t;
 }
 function resolveC(c){
   const t=resolve(c);
-  for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d)t[k]=d[k]}
+  for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d){t[k]=d[k];delete t.art}}
   for(const k in c.lost||{}){if(k==='legs')t.legs={type:'stump',len:16};else if(k==='wings')t.wings='stump';else if(k==='tail')t.tail='stump';else if(k==='extra')t.extra='gone';else if(k==='snout')t.snout='gone'}
   return t;
 }
@@ -1417,12 +1450,16 @@ const RD=[['Kingdom','Animalia','Many-celled living things that eat other organi
 ['Species','<em>Panthera leo</em>','Genus plus a lowercase epithet: the lion. Members of a species can usually breed and have fertile young.']];
 $('ranks').innerHTML=RD.map(([r,e,d],i)=>`<div class="rk"><h3>${r} <small>${i+1} of 7</small></h3><p>Example: <em>${e}</em></p><p>${d}</p></div>`).join('');
 const Q={x:null,y:null,ok:0,tot:0,done:false};
-function newQ(){
-  let x,y;do{x=pick(AN);y=pick(AN)}while(x===y);
-  Object.assign(Q,{x,y,done:false});
+function drawQ(){
+  const{x,y}=Q;
   $('qx').innerHTML=svgOf(x,'qx')+`<figcaption>${esc(x.n)}</figcaption>`;
   $('qy').innerHTML=svgOf(y,'qy')+`<figcaption>${esc(y.n)}</figcaption>`;
   fit($('qx'));fit($('qy'));
+}
+function newQ(){
+  let x,y;do{x=pick(AN);y=pick(AN)}while(x===y);
+  Object.assign(Q,{x,y,done:false});
+  drawQ();
   $('qb').innerHTML=RANKS.slice(0,6).map((r,i)=>`<button data-i="${i}">${r}</button>`).join('');
   $('qf').textContent='';
 }
@@ -1499,13 +1536,79 @@ document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-tip
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el);else tipEl.hidden=true});
 document.addEventListener('scroll',()=>{tipEl.hidden=true},true);
 
+// ================= your art =================
+const ARTAL={cat:['house cat'],wolf:['gray wolf','grey wolf'],croc:['crocodile'],frog:['bullfrog'],butterfly:['monarch'],smilodon:['sabre tooth tiger','saber tooth tiger','sabretooth tiger','sabertooth tiger','sabre tooth','saber tooth','sabre','saber','sabretooth','sabertooth'],megalodon:['megalodon shark'],haast:['haast eagle','haast s eagle','haasts eagle'],trex:['t rex','tyrannosaurus','tyrannosaur'],cavebear:['cave bear'],megalania:['giant monitor']};
+const words=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[^a-z]+/g,' ').trim();
+// extinct animals first, so "haast eagle" is not taken for the bald eagle; then the longest name wins
+const ARTK=AN.flatMap(a=>[a.id,words(a.n),...(ARTAL[a.id]||[])].map(k=>[k,a.id,a.ext?1:0])).sort((x,y)=>y[2]-x[2]||y[0].length-x[0].length);
+// one animal gives its id, two give the cross
+function artId(name){let f=` ${words(name.replace(/\.\w+$/,'')).replace(/ /g,'  ')} `;const ids=[];
+  for(const[k,id] of ARTK)for(const v of [k,k+'s']){const n=` ${v.replace(/ /g,'  ')} `;if(f.includes(n)){f=f.replaceAll(n,' | ');if(!ids.includes(id))ids.push(id)}}
+  return ids.length&&ids.length<3?ids.sort().join('+'):null}
+const artOK=id=>id.split('+').every(x=>BY[x]);
+const artN=id=>id.split('+').map(x=>BY[x].n).join(' × ');
+const artDB=new Promise(ok=>{try{const r=indexedDB.open('warbeast.art',1);r.onupgradeneeded=()=>r.result.createObjectStore('art');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function artTx(mode,fn){const db=await artDB;if(!db)return null;return new Promise(ok=>{try{const t=db.transaction('art',mode),r=fn(t.objectStore('art'));t.oncomplete=()=>ok(r.result===undefined?true:r.result);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}})}
+// clears a plain backdrop, working inwards from the edges so matching colours inside the animal stay
+function clearBg(d,w,h){
+  const at=i=>[d[i*4],d[i*4+1],d[i*4+2]],cs=[0,w-1,(h-1)*w,h*w-1],c=at(0);
+  if(cs.some(i=>d[i*4+3]<250||at(i).some((v,j)=>Math.abs(v-c[j])>14)))return;
+  const seen=new Uint8Array(w*h),st=[],add=i=>{if(!seen[i]&&at(i).every((v,j)=>Math.abs(v-c[j])<=26)){seen[i]=1;st.push(i)}};
+  for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+  while(st.length){const i=st.pop(),x=i%w;d[i*4+3]=0;if(x)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(h-1))add(i+w)}
+}
+async function readArt(file){
+  const u=URL.createObjectURL(file),im=new Image();
+  try{
+    im.src=u;await im.decode();
+    const W=im.naturalWidth||600,H=im.naturalHeight||600,k=Math.min(1,900/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);
+    const px=g.getImageData(0,0,w,h),d=px.data;if($('artbg').checked)clearBg(d,w,h);g.putImageData(px,0,0);
+    let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>12){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
+    if(r<0)throw Error('empty picture');
+    const o=document.createElement('canvas');o.width=r-l+1;o.height=b-t+1;o.getContext('2d').drawImage(c,-l,-t);
+    const blob=await new Promise(ok=>o.toBlob(ok,'image/webp',.9));if(!blob)throw Error('could not convert');
+    return{blob,w:o.width,h:o.height,flip:false};
+  }finally{URL.revokeObjectURL(u)}
+}
+const artSrc={};
+function useArt(id,r){if(artSrc[id])URL.revokeObjectURL(artSrc[id]);ART[id]={src:artSrc[id]=URL.createObjectURL(r.blob),w:r.w,h:r.h,flip:r.flip,blob:r.blob}}
+const keepArt=id=>{const{blob,w,h,flip}=ART[id];return artTx('readwrite',s=>s.put({blob,w,h,flip},id))};
+function renderArt(){
+  $('artg').innerHTML=[...Object.keys(ART).filter(k=>k.includes('+')),...AN.map(a=>a.id)].map(id=>{const on=!!ART[id],n=esc(artN(id));
+    return `<div class="at${on?' on':''}">${svgOf(BY[id]||{art:id,legs:{}},'my'+id.replace('+','_'))}<span>${n}</span><div><button class="ghost" data-art="add" data-id="${id}" aria-label="${on?'Replace':'Add'} picture: ${n}">${on?'Replace':'Add'}</button>${artSrc[id]?`<button class="ghost" data-art="flip" data-id="${id}" aria-label="Flip picture: ${n}">Flip</button><button class="ghost" data-art="del" data-id="${id}" aria-label="Remove picture: ${n}">Remove</button>`:''}</div></div>`}).join('');
+  fit($('artg'));
+}
+function artChanged(){renderArt();buildPickers();renderLab();refresh();if(Q.x)drawQ();if(!$('dos').hidden)renderDossier()}
+let artFor=null;
+async function addArt(files,only){
+  const done=[],odd=[],bad=[];let kept=true;$('artm').textContent='Loading pictures…';
+  for(const f of files){const id=only||artId(f.name);if(!id){odd.push(f.name);continue}
+    try{useArt(id,await readArt(f));if(!await keepArt(id))kept=false;if(!done.includes(artN(id)))done.push(artN(id))}catch(e){bad.push(f.name)}}
+  artChanged();
+  $('artm').textContent=[done.length&&`Now using your art for: ${done.join(', ')}. Creatures should face right; use Flip if one does not.`,odd.length&&`No animal matches these file names: ${odd.join(', ')}. Rename them after one animal, or two for a hybrid.`,bad.length&&`Could not read: ${bad.join(', ')}.`,!kept&&'This browser would not save the pictures, so they will be gone after a reload.'].filter(Boolean).join(' ');
+}
+$('artadd').onclick=()=>{artFor=null;$('artf').multiple=true;$('artf').click()};
+$('artf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addArt(fs,artFor)};
+$('artg').addEventListener('click',async e=>{const b=e.target.closest('[data-art]');if(!b)return;const id=b.dataset.id,k=b.dataset.art;
+  if(k==='add'){artFor=id;$('artf').multiple=false;$('artf').click();return}
+  if(k==='flip'){ART[id].flip=!ART[id].flip;artChanged();await keepArt(id)}
+  else{URL.revokeObjectURL(artSrc[id]);delete artSrc[id];if(BUILTIN[id])ART[id]=BUILTIN[id];else delete ART[id];artChanged();await artTx('readwrite',s=>s.delete(id))}
+});
+const BUILTIN={...ART};
+async function loadArt(){
+  const ks=await artTx('readonly',s=>s.getAllKeys()),vs=await artTx('readonly',s=>s.getAll());
+  if(!Array.isArray(ks)||!Array.isArray(vs)||!ks.length)return;
+  ks.forEach((id,i)=>{if(artOK(id)&&vs[i]&&vs[i].blob)useArt(id,vs[i])});artChanged();
+}
+
 // ================= boot =================
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 function start(d){
   if(d&&BY[d.a]&&BY[d.b]&&has(d.a)&&has(d.b)&&d.p)S={...S,...d};else S.p=randPicks();
   if(!(has(S.a)&&has(S.b))){const u=AN.filter(x=>has(x.id));S.a=u[0].id;S.b=u[1].id}
-  buildPickers();renderLab();newQ();refresh();
+  buildPickers();renderLab();newQ();refresh();renderArt();loadArt();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
