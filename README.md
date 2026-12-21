@@ -9,5 +9,6 @@ A mad-scientist creature breeding and battle game that also teaches biological c
 - **Instinct dice:** every intact limb gives one die, plus a core die for slamming or bracing. Each turn the dice are rolled and the creature wants its best one. Ordering that die gives a bonus; ordering another costs control and may be ignored; letting it loose wins control back; control can also buy rerolls. Losing a limb loses its die.
 - **Full-screen battles:** every fight opens in a full-screen view with stat icons, move graphics, hit effects, blood drops, stun stars, fresh wounds that heal into scars, and crippled limbs drawn in place.
 - **Terrains:** eight environments with standing effects and an event every three rounds.
+- **Your art:** load your own picture for any animal (`lion.png`) or cross (`lion-eagle.png`). Everything without a picture keeps its drawing. Pictures are saved in that browser (IndexedDB).
 
 Single self-contained file: open `index.html` in a browser. Progress is saved in the browser's local storage.
