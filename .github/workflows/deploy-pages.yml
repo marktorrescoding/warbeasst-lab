@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+# Runs whenever something lands on main (including merged pull requests),
+# and can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push cancels an older one still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the game script parses
+        run: |
+          python3 - <<'EOF'
+          import re
+          page = open('index.html', encoding='utf-8').read()
+          scripts = re.findall(r'<script>(.*?)</script>', page, re.S)
+          assert scripts, 'no inline script found in index.html'
+          open('game-check.js', 'w', encoding='utf-8').write(scripts[-1])
+          EOF
+          node --check game-check.js
+
+      - name: Build the site folder
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

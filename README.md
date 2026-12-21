@@ -12,3 +12,7 @@ A mad-scientist creature breeding and battle game that also teaches biological c
 - **Your art:** load your own picture for any animal (`lion.png`) or cross (`lion-eagle.png`). Everything without a picture keeps its drawing. Pictures are saved in that browser (IndexedDB).
 
 Single self-contained file: open `index.html` in a browser. Progress is saved in the browser's local storage.
+
+## Deploying
+
+Every push or merged pull request on `main` runs `.github/workflows/deploy-pages.yml`, which checks that the game script parses and publishes `index.html` to GitHub Pages. One-time setup: in the repository's Settings → Pages, set **Source** to **GitHub Actions**.
