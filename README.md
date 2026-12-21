@@ -13,6 +13,10 @@ A mad-scientist creature breeding and battle game that also teaches biological c
 
 Single self-contained file: open `index.html` in a browser. Progress is saved in the browser's local storage.
 
+## Pixel art
+
+Base sprites for every species live in `art/` (`art/base/<id>.png` plus `art/manifest.json` with each animal's palette and real-life size). Rebuild them with `python tools/generate_art.py`. The game requests the manifest at start-up; hybrids, scarred or crippled creatures are pixelated in the browser from their spliced body parts using both parents' palettes. Sprites in the lab and in battle are scaled to the animals' real sizes. Turn pixel art off under *Your art*.
+
 ## Deploying
 
 Every push or merged pull request on `main` runs `.github/workflows/deploy-pages.yml`, which checks that the game script parses and publishes `index.html` to GitHub Pages. One-time setup: in the repository's Settings → Pages, set **Source** to **GitHub Actions**.

@@ -471,7 +471,7 @@ footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 <section id="art"><div class="wrap">
   <h2>Your art</h2>
   <p class="lede">Swap the drawings for your own pictures, one full-body side view per animal. Name each file after its animal (lion.png, bald-eagle.webp) to load them all at once. For a hybrid, name both parents (lion-eagle.png): that picture is used for every lion and eagle cross, whichever parts you pick. Crosses without a picture keep the spliced drawing.</p>
-  <div class="artb"><button class="go" id="artadd">Add pictures</button><label><input type="checkbox" id="artbg" checked> Remove plain backgrounds</label></div>
+  <div class="artb"><label><input type="checkbox" id="pxon"> Pixel art style</label><button class="go" id="artadd">Add pictures</button><label><input type="checkbox" id="artbg" checked> Remove plain backgrounds</label></div>
   <input type="file" id="artf" accept="image/*" multiple hidden>
   <p id="artm" role="status"></p>
   <div class="artg" id="artg"></div>
@@ -718,8 +718,70 @@ function drawArt(p,t,uid,x){
     .filter(b=>b[0]).map(([,u,v])=>`<g class="band" transform="translate(${F(X+w*u)} ${F(Y+h*v)}) rotate(-35)"><rect x="-17" y="-7" width="34" height="14" rx="5" fill="#f6f1e4" stroke="#241b19" stroke-width="1.5"/><path d="M-5-4 5 4M5-4-5 4" stroke="#b3122e" stroke-width="2.6" stroke-linecap="round"/></g>`).join('');
   return `<g class="cr"><ellipse cx="180" cy="250" rx="${F(w*.42)}" ry="7" opacity=".15"/>${im}${m?`<mask id="m${uid}" style="mask-type:alpha">${im}</mask><g mask="url(#m${uid})">${m}</g>`:''}${bd}</g>`;
 }
-function svgOf(t,uid,x){const p=ART[t.id||t.art];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true">${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
-function fit(root){root.querySelectorAll('svg').forEach(s=>{const g=s.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2)}`)}catch(e){}})}
+// ================= pixel art =================
+// Base sprites live in a reusable folder: art/manifest.json lists every species with its palette, size
+// and file (art/base/<id>.png). tools/generate_art.py rebuilds them. Hybrids, scarred or crippled
+// creatures are pixelated on the fly from their spliced body parts, painted with both parents'
+// palettes requested from the manifest, and cached for the session.
+const SZ={rabbit:.4,goat:.6,deer:.75,horse:.85,lion:.78,tiger:.8,cat:.42,wolf:.65,fox:.5,zebra:.82,elephant:1,giraffe:.95,bat:.38,eagle:.52,owl:.44,penguin:.5,croc:.85,frog:.36,shark:.9,octopus:.5,butterfly:.32,smilodon:.82,megalodon:1,haast:.62,mammoth:1,megalania:.86,trex:1,cavebear:.86,dodo:.52};
+AN.forEach(a=>{a.sz=SZ[a.id]||.6;a.pal=[a.id]});
+const PXW=88;
+let ARTLIB=null,PIX=true;
+try{PIX=localStorage.getItem('wb.pixel')!=='0'}catch(e){}
+const artReady=fetch('art/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ARTLIB=j&&j.species?j:null;return ARTLIB}).catch(()=>null);
+const pxCache=new Map(),pxQ=[];let pxBusy=false;
+const hashStr=v=>{let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette)}return P.length?P.map(hex2):null}
+function quantize(d,P){
+  const a=d.data,w=d.width,h=d.height,op=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++){const j=i*4;if(a[j+3]<110){a[j+3]=0;continue}op[i]=1;a[j+3]=255;let r=a[j],g=a[j+1],b=a[j+2];
+    if(P){let best=1e9,bi=0;for(let k=0;k<P.length;k++){const c=P[k],dd=(c[0]-r)**2*.3+(c[1]-g)**2*.59+(c[2]-b)**2*.11;if(dd<best){best=dd;bi=k}}[r,g,b]=P[bi]}
+    else{r=Math.min(255,Math.round(r/36)*36);g=Math.min(255,Math.round(g/36)*36);b=Math.min(255,Math.round(b/36)*36)}
+    a[j]=r;a[j+1]=g;a[j+2]=b}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(op[i])continue;
+    if((x>0&&op[i-1])||(x<w-1&&op[i+1])||(y>0&&op[i-w])||(y<h-1&&op[i+w])){const j=i*4;a[j]=26;a[j+1]=18;a[j+2]=20;a[j+3]=255}}
+  return d;
+}
+function cropOf(svg){const b=svg.querySelector('.cr').getBBox(),p=Math.max(b.width,b.height)*.06;return{x:b.x-p,y:b.y-p,w:b.width+p*2,h:b.height+p*2}}
+async function rasterize(svg,P,R,gwide){
+  const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
+  const c=svg.cloneNode(true);c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
+  try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
+    const big=document.createElement('canvas');big.width=gw*4;big.height=gh*4;big.getContext('2d').drawImage(img,0,0);
+    const cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(big,0,0,gw,gh);
+    const d=cx.getImageData(0,0,gw,gh);cx.putImageData(quantize(d,P),0,0);return cv}
+  finally{URL.revokeObjectURL(u)}
+}
+function pxImage(svg,url,R){svg.innerHTML=`<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/></g>`;svg.dataset.px='done'}
+function queuePx(root){if(!PIX)return;root.querySelectorAll('svg[data-pk]:not([data-px])').forEach(v=>{v.dataset.px='q';pxQ.push(v)});if(!pxBusy)pxRun()}
+async function pxRun(){
+  pxBusy=true;await artReady;
+  while(pxQ.length){const v=pxQ.shift();if(!v.isConnected)continue;
+    try{const R=cropOf(v),base=v.dataset.base,e=base&&ARTLIB&&ARTLIB.species[base];let url;
+      if(e)url='art/'+e.file;
+      else{const gwide=Math.round(PXW*(+v.dataset.sz||1)),key=hashStr(v.querySelector('.cr').innerHTML+gwide);url=pxCache.get(key);
+        if(!url){const cv=await rasterize(v,palOf((v.dataset.pal||'').split(',').filter(Boolean)),R,gwide);url=cv.toDataURL('image/png');pxCache.set(key,url)}}
+      if(v.isConnected)pxImage(v,url,R)}catch(err){v.dataset.px='skip'}}
+  pxBusy=false;
+}
+function svgOf(t,uid,x){const p=ART[t.id||t.art],prop=x&&x.prop;
+  const at=p?'':` data-pk="1" data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true"${prop?` data-sz="${t.sz||.6}" preserveAspectRatio="xMidYMax meet"`:''}${at}>${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
+function fit(root){root.querySelectorAll('svg').forEach(v=>{if(v.dataset.px==='done')return;const g=v.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06,sz=+v.dataset.sz;
+  if(sz){const side=Math.max(b.width+p*2,(b.height+p*2)*1.3)/sz,H=side/1.3;v.setAttribute('viewBox',`${F(b.x+b.width/2-side/2)} ${F(b.y+b.height+p-H)} ${F(side)} ${F(H)}`)}
+  else v.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2)}`)}catch(e){}});queuePx(root)}
+// Hook used by tools/generate_art.py to build the base sprites in art/.
+window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
+  const a=BY[id],box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:300px';box.innerHTML=svgOf(a,'gen'+id);document.body.append(box);
+  const v=box.querySelector('svg');v.removeAttribute('data-pk');fit(box);const R=cropOf(v);
+  const c0=await rasterize(v,null,R,PXW),d0=c0.getContext('2d').getImageData(0,0,c0.width,c0.height).data,cnt=new Map();
+  for(let i=0;i<d0.length;i+=4){if(!d0[i+3]||(d0[i]===26&&d0[i+1]===18&&d0[i+2]===20))continue;const k='#'+[d0[i],d0[i+1],d0[i+2]].map(n=>n.toString(16).padStart(2,'0')).join('');cnt.set(k,(cnt.get(k)||0)+1)}
+  const palette=[...cnt.entries()].sort((x,y)=>y[1]-x[1]).slice(0,14).map(e=>e[0]);
+  const c1=await rasterize(v,palette.map(hex2),R,PXW);box.remove();
+  return{id,name:a.n,png:c1.toDataURL('image/png'),palette,w:c1.width,h:c1.height,size:a.sz};
+}};
 
 // ================= genetics & taxonomy =================
 const cOf=x=>({...x.colors,head:x.colors.head||x.colors.main});
@@ -730,6 +792,7 @@ function resolve(st){
     else t[k]=(p==='B'?b:a)[k]}
   t.tex=(((st.p||{}).pattern||'A')==='B'?b:a).tex;
   t.art=a===b?a.id:[a.id,b.id].sort().join('+');
+  t.pal=a===b?[a.id]:[a.id,b.id];t.sz=a===b?a.sz:(a.sz+b.sz)/2;
   return t;
 }
 function resolveC(c){
@@ -876,7 +939,7 @@ GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.gr
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
-const cSvg=(c,uid)=>svgOf(resolveC(c),uid,{lvl:c.lvl,sc:c.scars,mut:c.muts>0});
+const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{lvl:c.lvl,sc:c.scars,mut:c.muts>0,prop:!!prop});
 function updFunds(){document.querySelectorAll('.fund').forEach(e=>e.textContent='$'+GS.money.toLocaleString());const n=Object.keys(GS.dna).length;document.querySelectorAll('.dnac').forEach(e=>e.textContent=`${n} of ${AN.length}`)}
 function checkGrant(){if(!GS.roster.length&&GS.money<100){GS.money+=200;GS.grant++;save();return true}return false}
 
@@ -893,7 +956,7 @@ function buildPickers(){
 function markPickers(){for(const side of ['A','B'])$('p'+side).querySelectorAll('button[data-id]').forEach(b=>{const on=b.dataset.id===S[side.toLowerCase()];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function renderStage(){
   const a=BY[S.a],b=BY[S.b];
-  $('stg').innerHTML=svgOf(resolve(S),'st');fit($('stg'));
+  $('stg').innerHTML=svgOf(resolve(S),'st',{prop:true});fit($('stg'));
   $('par').textContent=`${a.n} × ${b.n}`;
   S.name=genName({a:S.a,b:S.b,nv:0});$('nm').textContent=S.name;
   if(!S.nick)S.nick=randName();
@@ -987,7 +1050,7 @@ function renderDossier(msg){
     return `<span><b>${limbName(k,t)}</b>${c.graft[k]?` (spliced from ${esc(BY[c.graft[k]].n)})`:''}</span>`}).join('');
   const sk=d.dataset.sk||'legs',donors=AN.filter(x=>has(x.id)&&donorOK(sk,x.id));
   const spCost=c.lost[sk]?60:120;
-  d.innerHTML=`<div class="dv">${cSvg(c,'dos')}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">Species <b>${esc(c.sp)}</b> (<em>${esc(htax(a,b).out[5])} ${esc(htax(a,b).out[6])}</em>) · ${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
+  d.innerHTML=`<div class="dv">${cSvg(c,'dos',1)}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">Species <b>${esc(c.sp)}</b> (<em>${esc(htax(a,b).out[5])} ${esc(htax(a,b).out[6])}</em>) · ${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
   <div class="rnrow"><label class="nl2">Nickname<input id="rn" value="${esc(c.nick)}" maxlength="24" placeholder="Give it a name"></label><button class="feed" id="rnb">Save</button></div>
   <div class="xp"><span>XP ${c.xp} / ${c.lvl*100}</span><i><u style="width:${Math.min(100,c.xp/(c.lvl*100)*100)}%"></u></i></div>
   ${statBars(s)}
@@ -1138,7 +1201,7 @@ function drawF(i){
   const f=BT.f[i],br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),key=f.wounds+'|'+br.join(',');
   if(f.drawn===key)return;f.drawn=key;
   const a=fvOf(i).querySelector('.art');
-  a.innerHTML=svgOf(applyLost(f.t,br),'ar'+i,{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0,fresh:f.wounds});
+  a.innerHTML=svgOf(applyLost(f.t,br),'ar'+i,{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0,fresh:f.wounds,prop:true});
   fit(a);
 }
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
@@ -1221,7 +1284,7 @@ function beginTurn(){
   upd();
   if(foe.hp<=0)return endFight(i);
   if(me.hp<=0)return endFight(1-i);
-  if(me.stun){me.stun=false;alog(`${me.name} is stunned and loses its turn.`);if(me.cpu){roll(me);me.intent=pickDie(me,foe)}upd();return pass(i)}
+  if(me.stun){me.stun=false;me.sImm=true;alog(`${me.name} is stunned and loses its turn.`);if(me.cpu){roll(me);me.intent=pickDie(me,foe)}upd();return pass(i)}
   if(me.cpu){
     const p=validPlan(me,foe,me.intent)||pickDie(me,foe);
     $('ctl').innerHTML=`<p class="wait">${esc(me.name)} follows its instincts…</p>`;
@@ -1335,7 +1398,7 @@ function act(i,plan,o){
         if(dmg>=foe.max*.15||cr){foe.heavy++;foe.wounds++}
         if(foe.veng&&dmg>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
         const g=gxOf(m);setTimeout(()=>{anim(1-i,'hit');hitfx(1-i,g);pop(1-i,cr?shown+'!':String(shown))},180);
-        if(m.fx==='stun'&&foe.hp>0){if(foe.nostun)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35){foe.stun=true;line+=` ${foe.name} is stunned!`}}
+        if(m.fx==='stun'&&foe.hp>0){if(foe.nostun||foe.sImm)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35){foe.stun=true;line+=` ${foe.name} is stunned!`}}
         if(m.fx==='bleed'&&foe.hp>0){foe.bleed=2+(v>=5?1:0);line+=` ${foe.name} is bleeding.`}
       }
     }else{line+='.';hitfx(i,gxOf(m))}
@@ -1347,6 +1410,7 @@ function act(i,plan,o){
     if(m.fx==='atkDown'){foe.am=Math.max(.5,foe.am*(1-.04*v));line+=` ${foe.name}'s attack drops!`;setTimeout(()=>hitfx(1-i,'roar'),150)}
   }
   if(me.snare>0)me.snare--;
+  me.sImm=false;
   alog(line);
   const id=BT.id;
   setTimeout(()=>{if(!BT||BT.id!==id)return;
@@ -1579,6 +1643,8 @@ function renderArt(){
     return `<div class="at${on?' on':''}">${svgOf(BY[id]||{art:id,legs:{}},'my'+id.replace('+','_'))}<span>${n}</span><div><button class="ghost" data-art="add" data-id="${id}" aria-label="${on?'Replace':'Add'} picture: ${n}">${on?'Replace':'Add'}</button>${artSrc[id]?`<button class="ghost" data-art="flip" data-id="${id}" aria-label="Flip picture: ${n}">Flip</button><button class="ghost" data-art="del" data-id="${id}" aria-label="Remove picture: ${n}">Remove</button>`:''}</div></div>`}).join('');
   fit($('artg'));
 }
+$('pxon').checked=PIX;
+$('pxon').addEventListener('change',e=>{PIX=e.target.checked;try{localStorage.setItem('wb.pixel',PIX?'1':'0')}catch(err){}artChanged()});
 function artChanged(){renderArt();buildPickers();renderLab();refresh();if(Q.x)drawQ();if(!$('dos').hidden)renderDossier()}
 let artFor=null;
 async function addArt(files,only){
