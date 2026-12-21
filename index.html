@@ -54,7 +54,7 @@ section[data-hide]{display:none!important}
 <header><div class="wrap">
   <div><h1>Warbeast <b>Lab</b></h1><p>You are a scientist with a war chest and no ethics board. You start with four gentle herbivores. Splice them into war beasts, hunt the wild for new DNA, and bring down extinct legends.</p></div>
   <div class="hr"><div class="wallet"><small>Funds</small><span class="fund"></span> <small style="margin-left:14px">DNA</small><span class="dnac" style="font-size:22px"></span></div>
-  <nav><a href="#lab">Lab</a><a href="#roster">Roster</a><a href="#arena">Expeditions</a><a href="#shop">Supplies</a><a href="#cem">Graveyard</a><a href="#quiz">Grants</a><a href="#notes">Lab notes</a><a href="#art">Your art</a></nav></div>
+  <nav><a href="#lab">Lab</a><a href="#roster">Roster</a><a href="#arena">Expeditions</a><a href="#shop">Supplies</a><a href="#cem">Graveyard</a><a href="#quiz">Grants</a><a href="#notes">Lab notes</a><a href="#art">Your art</a><a href="#saves">Saves</a></nav></div>
 </div></header>
 
 <style>
@@ -198,6 +198,8 @@ section[data-hide]{display:none!important}
 .emp{color:var(--soft)}
 .splice{background:var(--bg);border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px}
 .splice small{color:var(--soft)}
+.brd{background:var(--panel);border:1px solid var(--line);padding:14px;margin-top:20px}.brd h3{font-size:26px}.brd p{margin:0}
+.tags i.vet,.dsub .vet{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#ffcc1a;color:#1b1517}
 .sprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
 @media(max-width:600px){.sprow{grid-template-columns:1fr}}
 .ic{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.ic svg{width:20px;height:20px}.ic b{font:700 13px Barlow,sans-serif}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -209,6 +211,7 @@ section[data-hide]{display:none!important}
   <div class="dos" id="dos" hidden></div>
   <div class="rg" id="rg"></div>
   <p class="emp" id="remp">No creatures yet. Create one in the lab above.</p>
+  <div class="splice brd" id="brd"></div>
 </div></section>
 
 <style>
@@ -553,6 +556,17 @@ footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
   <p id="artm" role="status"></p>
   <div class="artg" id="artg"></div>
 </div></section>
+<style>
+.slots{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.svslot{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.svslot.on{border-color:var(--chem)}.svslot h3{font-size:26px}.svslot p{margin:0}.svslot small{color:var(--soft)}
+</style>
+<section id="saves"><div class="wrap">
+  <h2>Saves</h2>
+  <p class="lede">Three separate games. Each slot has its own money, creatures, DNA and graveyard, and the game saves itself as you play. Pictures you added under Your art are shared by all three.</p>
+  <div class="slots" id="slots"></div>
+  <p class="dmsg" id="slotm" role="status"></p>
+</div></section>
 <footer><div class="wrap">The specimens' classifications are real; the hybrids, their Latin names and their combat stats are invented for the game. Your funds, DNA, roster and supplies are saved in this browser only.</div></footer>
 
 <script>
@@ -881,10 +895,11 @@ async function inkLayer(svg,R,gw){
     cx.putImageData(d,0,0);return cv.toDataURL('image/png')}
   finally{URL.revokeObjectURL(u)}
 }
-function queuePx(root){if(!PIX)return;root.querySelectorAll('svg[data-pk]:not([data-px])').forEach(v=>{v.dataset.px='q';pxQ.push(v)});if(!pxBusy)pxRun()}
+function queuePx(root){if(!PIX)return;root.querySelectorAll('svg[data-pk]:not([data-px])').forEach(v=>{if(!v.getClientRects().length)return;v.dataset.px='q';pxQ.push(v)});if(!pxBusy)pxRun()}
 async function pxRun(){
   pxBusy=true;await artReady;
   while(pxQ.length){const v=pxQ.shift();if(!v.isConnected)continue;
+    if(!v.getClientRects().length){delete v.dataset.px;continue}   // its tab was closed: fit() queues it again when shown
     try{const R=cropOf(v),base=v.dataset.base,e=base&&ARTLIB&&ARTLIB.species[base];let url;
       if(e)url='art/'+e.file;
       else{const gwide=Math.round(PXW*(+v.dataset.sz||1)),key=hashStr(v.querySelector('.cr').innerHTML+gwide);url=pxCache.get(key);
@@ -914,13 +929,14 @@ window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
 // ================= genetics & taxonomy =================
 const cOf=x=>({...x.colors,head:x.colors.head||x.colors.main});
 function resolve(st){
-  const a=BY[st.a],b=BY[st.b],t={};
+  const a=BY[st.a],b=BY[st.b],d=BY[st.c3],t={},src=p=>p==='C'&&d?d:p==='B'?b:a;
   for(const[k] of SLOTS){const p=(st.p||{})[k]||'A';
-    if(k==='colors'){const ca=cOf(a),cb=cOf(b);t.colors=p==='M'?{main:mix(ca.main,cb.main),belly:mix(ca.belly,cb.belly),acc:mix(ca.acc,cb.acc),head:mix(ca.head,cb.head)}:(p==='B'?cb:ca)}
-    else t[k]=(p==='B'?b:a)[k]}
-  t.tex=(((st.p||{}).pattern||'A')==='B'?b:a).tex;
+    if(k==='colors'){const ca=cOf(a),cb=cOf(b);t.colors=p==='M'?{main:mix(ca.main,cb.main),belly:mix(ca.belly,cb.belly),acc:mix(ca.acc,cb.acc),head:mix(ca.head,cb.head)}:cOf(src(p))}
+    else t[k]=src(p)[k]}
+  t.tex=src((st.p||{}).pattern).tex;
   t.art=a===b?a.id:[a.id,b.id].sort().join('+');
   t.pal=a===b?[a.id]:[a.id,b.id];t.sz=a===b?a.sz:(a.sz+b.sz)/2;
+  if(d){t.art=[a.id,b.id,d.id].sort().join('+');t.pal.push(d.id);t.sz=(a.sz+b.sz+d.sz)/3}
   return t;
 }
 function resolveC(c){
@@ -955,7 +971,10 @@ function htax(a,b){
   for(let i=n;i<7;i++)out[i]=inv[i];
   return{out,n};
 }
-const nOf=c=>htax(BY[c.a],BY[c.b]).n;
+// the animals a creature is made of: two, or three for a rare bred combo
+const kinds=c=>[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);
+const mixN=c=>kinds(c).map(x=>BY[x].n).join(' × ');
+const nOf=c=>{const K=kinds(c);let n=7;for(const x of K)for(const y of K)if(x!==y)n=Math.min(n,htax(BY[x],BY[y]).n);return n};
 const RB={7:1,6:1,5:1.02,4:1.04,3:1.06,2:1.08,1:1.1},RC={6:100,5:180,4:300,3:450,2:650,1:900},RT={7:'Pure species',6:'Common',5:'Uncommon',4:'Rare',3:'Epic',2:'Mythic',1:'Abomination'};
 // Birth mutations: rarer crosses are more likely to come out mutated. Mostly gifts, rarely a flaw.
 const MCH={7:0,6:.05,5:.1,4:.18,3:.28,2:.4,1:.55};
@@ -1138,19 +1157,22 @@ const effDesc=e=>Object.entries(e).map(([k,v])=>k==='drain'?`loses ${Math.round(
 const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="${esc(`${x.l} (terrain ${x.good?'bonus':'penalty'}): ${effDesc(x.e)}`)}">${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
 
 // ================= game state =================
-const KEY='warbeast.v1';
+// Three save slots. Slot 1 keeps the original key, so older saves carry over into it.
+const slotKey=n=>n===1?'warbeast.v1':'warbeast.v1.s'+n;
+const SLOT=(()=>{try{const n=+localStorage.getItem('wb.slot');return n===2||n===3?n:1}catch(e){return 1}})();
+const KEY=slotKey(SLOT);let noSave=false;
 let GS={money:1000,roster:[],inv:{tonic:2,splint:1},nid:1,grant:0,dna:{},terr:'savanna'};
 function mkC(e,id){const sp=e.sp||genName(e);return{id,a:e.a,b:e.b,p:{...(e.p||{})},sp,nick:e.nick||'',name:e.nick||e.name||sp,lvl:e.lvl||1,xp:0,scars:e.scars||0,wins:0,losses:0,streakL:0,traits:[],injured:false,mut:{hp:0,atk:0,def:0,spd:0},muts:0,lost:{},graft:{}}}
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
   if(sv&&Array.isArray(sv.roster))GS={...GS,...sv,roster:sv.roster.filter(c=>BY[c.a]&&BY[c.b])};
-  else{const old=JSON.parse(localStorage.getItem('hybridlab.v1')||'[]');if(Array.isArray(old))old.filter(e=>BY[e.a]&&BY[e.b]&&e.a!==e.b).forEach(e=>GS.roster.push(mkC(e,GS.nid++)))}
+  else if(SLOT===1){const old=JSON.parse(localStorage.getItem('hybridlab.v1')||'[]');if(Array.isArray(old))old.filter(e=>BY[e.a]&&BY[e.b]&&e.a!==e.b).forEach(e=>GS.roster.push(mkC(e,GS.nid++)))}
 }catch(e){}
 if((GS.dnaV||0)<2){GS.dna={};GS.dnaV=2}
 GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
 GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
+function save(){if(noSave)return;GS.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
 const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{lvl:c.lvl,sc:c.scars,mut:c.muts>0||(c.bm||[]).some(k=>BMUT[k]&&BMUT[k].kind!=='bad'),prop:!!prop});
 function updFunds(){document.querySelectorAll('.fund').forEach(e=>e.textContent='$'+GS.money.toLocaleString());const n=Object.keys(GS.dna).length;document.querySelectorAll('.dnac').forEach(e=>e.textContent=`${n} of ${AN.length}`)}
 function checkGrant(){if(!GS.roster.length&&GS.money<100){GS.money+=200;GS.grant++;save();return true}return false}
@@ -1251,17 +1273,18 @@ function create(){
 // ================= roster & limb clinic =================
 let SEL=null,sellArm=null;
 function renderRoster(){
-  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b>${c.nick?`<small class="spn">${esc(c.sp)}${sspOf(c)?' · ssp. '+esc(sspOf(c).common):''}</small>`:''}<span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${(c.bm||[]).map(mutChip).join('')}${c.scars?`<i class="scr" data-tip="${esc(scarTip(c))}">${ico('scar','Scars')}${c.scars}${scarFx(c.scars).length>1?' · '+scarFx(c.scars).slice(1).map(x=>x.n).join(' · '):''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const s=cStats(c),lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b>${c.nick?`<small class="spn">${esc(c.sp)}${sspOf(c)?' · ssp. '+esc(sspOf(c).common):''}</small>`:''}<span class="tags">${tierTag(nOf(c))}<i>Lv ${c.lvl}</i>${c.vet?VET:''}${(c.bm||[]).map(mutChip).join('')}${c.scars?`<i class="scr" data-tip="${esc(scarTip(c))}">${ico('scar','Scars')}${c.scars}${scarFx(c.scars).length>1?' · '+scarFx(c.scars).slice(1).map(x=>x.n).join(' · '):''}</i>`:''}${lost?`<i class="inj">${lost} lost limb${lost>1?'s':''}</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span><small>${c.wins}W ${c.losses}L · Power ${pw(s)}</small></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
   renderGrave();
   renderDossier();
+  renderBreed();
 }
 const GST={lost:['lost','Body lost in the field'],buried:['buried','Recovered and buried with honours'],harv:['harv','Recovered: limb harvested'],gone:['gone','Body not recovered']};
 function renderGrave(){
   const gr=GS.grave||[];
   $('grave').innerHTML=gr.length?gr.map((x,i)=>{const st=GST[x.status]||GST.gone,nem=GS.nemesis&&GS.nemesis.gid===x.gid;
-    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,p:x.p||{},graft:x.graft||{},lost:x.lost||{}}),'gv'+i,{lvl:x.lvl,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp)+' · ':''}${esc(BY[x.a].n)} × ${esc(BY[x.b].n)}</p>
+    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,p:x.p||{},graft:x.graft||{},lost:x.lost||{}}),'gv'+i,{lvl:x.lvl,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp)+' · ':''}${esc(mixN(x))}</p>
     <dl><dt>Record</dt><dd>Lv ${x.lvl} · ${x.wins||0}W ${x.losses||0}L${x.scars?` · ${x.scars} scars`:''}</dd>
     <dt>Killed by</dt><dd class="kb">${esc(x.by)}</dd><dt>Cause</dt><dd>${esc(x.move?x.move.charAt(0).toUpperCase()+x.move.slice(1):'Unknown')}</dd><dt>Where</dt><dd>${esc(x.terr)}${x.when?` · ${esc(x.when)}`:''}</dd>
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>
@@ -1269,6 +1292,52 @@ function renderGrave(){
   fit($('grave'));
   const ice=GS.ice||[];$('icebox').innerHTML=ice.length?`<div class="ice"><b>❄ Parts freezer:</b> ${ice.map(partLabel).join(' · ')}. Splice them on from a creature's roster page.</div>`:'';
 }
+// ================= breeding =================
+// Two veterans that share a parent animal get one attempt between expeditions.
+// A pair can only ever have one young.
+const BREED={ok:.25,three:.1};
+const VET='<i class="vet" data-tip="Veteran: finished an expedition, so it can breed">★ Veteran</i>';
+let brdMsg='',brdA=null,brdB=null;
+const pairKey=(x,y)=>[x.id,y.id].sort((m,n)=>m-n).join('-');
+const canPair=(x,y)=>x!==y&&x.vet&&y.vet&&kinds(x).some(k=>kinds(y).includes(k))&&!(GS.bredPairs||[]).includes(pairKey(x,y));
+function mixYoung(x,y){
+  const a=pick(kinds(x)),others=kinds(y).filter(k=>k!==a),b=others.length?pick(others):kinds(x).find(k=>k!==a)||a;
+  const e={a,b,p:randPicks()},rest=[...new Set([...kinds(x),...kinds(y)])].filter(k=>k!==a&&k!==b);
+  if(rest.length&&Math.random()<BREED.three){
+    const c3=pick(rest),same=(k,z)=>JSON.stringify(BY[c3][k])===JSON.stringify(BY[z][k]);
+    // give the third animal two body parts that neither of the others has
+    const ks=shuffle(['head','ears','snout','legs','tail','wings','extra','body'].filter(k=>!same(k,a)&&!same(k,b))).slice(0,2);
+    if(ks.length){e.c3=c3;ks.forEach(k=>e.p[k]='C')}
+  }
+  return e;
+}
+function breed(){
+  const x=GS.roster.find(c=>c.id===brdA),y=GS.roster.find(c=>c.id===brdB);
+  if(!x||!y||GS.bredTry||EXP||BT&&!BT.over||!canPair(x,y))return;
+  GS.bredTry=true;
+  if(Math.random()>=BREED.ok){brdMsg=`${esc(x.name)} and ${esc(y.name)} showed no interest. Try again after your next expedition.`;save();refresh();return}
+  const e=mixYoung(x,y),c=mkC({...e,nick:randName(),sp:genName(e)},GS.nid++);
+  if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
+  c.par=[x.name,y.name];c.cost=costOf(e)?.total||RC[nOf(c)];
+  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];c.bio=bioOf(c);
+  (GS.bredPairs=GS.bredPairs||[]).push(pairKey(x,y));GS.roster.unshift(c);SEL=c.id;
+  brdMsg=`${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)} (${esc(mixN(c))}).${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
+  save();refresh();
+}
+function renderBreed(){
+  const V=GS.roster.filter(c=>c.vet),A=V.filter(x=>V.some(y=>canPair(x,y)));
+  if(!A.some(c=>c.id===brdA))brdA=A.length?A[0].id:null;
+  const x=A.find(c=>c.id===brdA),B=x?V.filter(y=>canPair(x,y)):[];
+  if(!B.some(c=>c.id===brdB))brdB=B.length?B[0].id:null;
+  const y=B.find(c=>c.id===brdB),opt=(L,sel)=>L.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)} (${esc(mixN(c))})</option>`).join('');
+  const why=V.length<2?`You have ${V.length} veteran${V.length===1?'':'s'}. You need two.`:!A.length?'None of your veterans can pair up. They must share an animal, and each pair can only have one young.':'';
+  const three=x&&y&&new Set([...kinds(x),...kinds(y)]).size>2;
+  $('brd').innerHTML=`<h3>Breeding</h3><p>Pair two veterans that share an animal, such as two part-goats. A creature becomes a veteran by finishing an expedition. You get one attempt between expeditions, and each pair can only ever have one young.</p>`+
+    (why?`<p><b>${why}</b></p>`:`<div class="sprow"><select id="bra" aria-label="First parent">${opt(A,brdA)}</select><select id="brb" aria-label="Second parent">${opt(B,brdB)}</select><button class="feed" id="brgo"${GS.bredTry?' disabled':''}>Try to breed</button></div><small>${Math.round(BREED.ok*100)}% chance of success. The young one is a random mix of its parents' animals${three?`, with a ${Math.round(BREED.three*100)}% chance of combining three`:''}.${GS.bredTry?' You have used this attempt. The next one comes after an expedition where you win at least one fight.':''}</small>`)+
+    `<p class="dmsg" role="status">${brdMsg}</p>`;
+}
+$('brd').addEventListener('change',e=>{if(e.target.id==='bra')brdA=+e.target.value;else if(e.target.id==='brb')brdB=+e.target.value;else return;brdMsg='';const id=e.target.id;renderBreed();$(id).focus()});
+$('brd').addEventListener('click',e=>{if(e.target.closest('#brgo'))breed()});
 const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1));
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
@@ -1284,7 +1353,7 @@ function renderDossier(msg){
     return `<span class="lrow"><b>${limbName(k,t)}</b>${c.graft[k]?` <small>spliced from ${c.heir&&c.heir[k]?esc(c.heir[k])+', a '+esc(BY[c.graft[k]].n):esc(BY[c.graft[k]].n)}</small>`:''}<em>${fmtC(dc)||'no stat change'}</em>${u?`<i class="upg">⚙ ${esc(upgName(k,t))}</i>`:`<button class="feed up" data-upg="${k}" ${GS.money<UPG[k].price?'disabled':''} data-tip="${esc(upgName(k,t)+': '+UPG[k].d)}">⚙ ${esc(upgName(k,t))} $${UPG[k].price}</button>`}</span>`}).join('');
   const parts=(GS.ice||[]).map((x,i)=>({...x,i})),sk=d.dataset.sk||(parts[0]?parts[0].k:'legs');
   const spCost=40,ss=sspOf(c);
-  d.innerHTML=`<div class="dv">${cSvg(c,'dos',1)}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">Species <b>${esc(c.sp)}</b> (<em>${esc(htax(a,b).out[5])} ${esc(htax(a,b).out[6])}</em>)${ss?` · Subspecies <em>${esc(ss.lat)}</em> <span class="ssp">${esc(ss.common)}</span>`:''} · ${esc(a.n)} × ${esc(b.n)} · ${tierTag(nOf(c))} · Level ${c.lvl}</p>
+  d.innerHTML=`<div class="dv">${cSvg(c,'dos',1)}</div><div class="di"><h3>${esc(c.name)}</h3><p class="dsub">Species <b>${esc(c.sp)}</b> (<em>${esc(htax(a,b).out[5])} ${esc(htax(a,b).out[6])}</em>)${ss?` · Subspecies <em>${esc(ss.lat)}</em> <span class="ssp">${esc(ss.common)}</span>`:''} · ${esc(mixN(c))} · ${tierTag(nOf(c))} · Level ${c.lvl}${c.vet?' · '+VET:''}</p>${c.par?`<p class="dsub">Bred from ${esc(c.par[0])} and ${esc(c.par[1])}</p>`:''}
   <p class="bio">“${esc(c.bio||(c.bio=bioOf(c)))}”</p>
   <div class="rnrow"><label class="nl2">Nickname<input id="rn" value="${esc(c.nick)}" maxlength="24" placeholder="Give it a name"></label><button class="feed" id="rnb">Save</button></div>
   <div class="xp"><span>XP ${c.xp} / ${c.lvl*100}</span><i><u style="width:${Math.min(100,c.xp/(c.lvl*100)*100)}%"></u></i></div>
@@ -1738,7 +1807,7 @@ function progress(f,won,opp,spar,final){
 }
 const PSUF={snout:['odon','jawed'],legs:['pes','legged'],wings:['pterus','winged'],tail:['urus','tailed'],extra:['ceros','horned']};
 function partSp(c,k){if(c.graft&&c.graft[k])return c.graft[k];const t=resolveC(c),f=k==='snout'?'snout':k==='legs'?'legs':k==='wings'?'wings':k==='tail'?'tail':'extra';
-  const same=x=>JSON.stringify(BY[x][f])===JSON.stringify(t[f]);return [c.a,c.b].find(same)||c.a}
+  const same=x=>JSON.stringify(BY[x][f])===JSON.stringify(t[f]);return kinds(c).find(same)||c.a}
 // Subspecies: grafted parts give the creature a third Latin name
 function sspOf(c){const g=Object.entries(c.graft||{}).filter(([k,sp])=>BY[sp]&&!(c.lost||{})[k]);if(!g.length)return null;
   const stem=x=>BY[x].tax[6].replace(/(us|um|is|es|ii|ae|a|i|e|o)$/,'');
@@ -1760,7 +1829,7 @@ const TOMB='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 66V28a20 20
 function resCard(r,j){return `<div class="rcard"><div class="rart">${cSvg(r.c,'res'+j)}</div><div><b>${esc(r.name)}</b>${r.newScars?`<span class="scarnote">${ico('broken','New scars')} New scars carved into its hide</span>`:''}<ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}
 const tierPay=()=>(BT&&BT.tier?BT.tier.pay:1);
 function recordDeath(f,w){const c=f.c;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
-  const g={gid:GS.gid,name:c.name,sp:c.sp,a:c.a,b:c.b,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
+  const g={gid:GS.gid,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
     by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss?'lost':'gone'};
   GS.grave.unshift(g);GS.grave=GS.grave.slice(0,40);if(SEL===c.id)SEL=null;alog(`${c.name} has died.`);f.dead=true;
   if(w.wild&&!w.boss)GS.nemesis={gid:g.gid,killer:{a:w.c.a,b:w.c.b,p:w.c.p,sp:w.c.sp,name:w.c.name,lvl:w.c.lvl,scars:w.c.scars}}}
@@ -1775,6 +1844,13 @@ function koOrEnd(wi){
   const id=BT.id;setTimeout(()=>{if(!BT||BT.id!==id)return;
     BT.f[li]=next;buildCard(li);if(next.cpu){roll(next);next.intent=pickDie(next,W)}
     alog(`${next.name} ${li===0?'leaps in to take its place':'charges out of the pack'}!`);BT.busy=false;BT.tgt='body';upd();pass(wi)},1100);
+}
+// An expedition is over. Creatures that beat the boss become veterans; any run that got past
+// the first encounter gives you a new breeding attempt.
+function expOver(won){
+  if(won)for(const id of EXP.ids){const c=GS.roster.find(x=>x.id===id);if(c)c.vet=true}
+  if(won||EXP.node>0)GS.bredTry=false;
+  brdMsg='';save();
 }
 function endFight(wi){
   BT.over=true;BT.busy=false;$('flee').hidden=true;
@@ -1805,7 +1881,7 @@ function endFight(wi){
       <div class="camp"><button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>${(BT.team?BT.team[0].some(x=>!x.dead&&Object.values(x.limbs).some(L=>L.broken)):br.length)?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${br.length?'the '+esc(br[0]):'a crippled limb'}</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div></div>`;
     }else{
       html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
-      EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
+      expOver(wi===0);EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
     }
   }else html+=`<button class="go" id="again">Return to the lab</button>`;
   $('ctl').innerHTML=html+'</div>';fit($('ctl'));
@@ -1814,7 +1890,7 @@ function endFight(wi){
 function recover(how){
   if(!EXP||EXP.rec==null)return;const g=(GS.grave||[]).find(x=>x.gid===EXP.rec),me=GS.roster.find(x=>x.id===EXP.cid);EXP.rec=null;if(!g)return;let note;
   if(how==='bury'){const ins=Math.round((g.cost||200)*.4);GS.money+=ins;EXP.loot+=ins;g.status='buried';if(me&&!me.traits.includes('avenger'))me.traits.push('avenger');note=`You bury ${g.name} with honours. Insurance pays $${ins}. ${me?me.name:'Your creature'} is now an Avenger.`}
-  else{const k=how.split(':')[1],t=resolveC(g);const sp=(g.graft&&g.graft[k])||[g.a,g.b].find(x=>donorOK(k,x))||g.a;
+  else{const k=how.split(':')[1],t=resolveC(g);const sp=(g.graft&&g.graft[k])||kinds(g).find(x=>donorOK(k,x))||g.a;
     GS.ice=GS.ice||[];GS.ice.push({k,sp,from:g.name,up:!!(g.up&&g.up[k])});g.status='harv';g.harvK=k;note=`You harvest ${g.name}'s ${limbName(k,t).toLowerCase()} and pack it on ice.`}
   save();updFunds();$('recov').innerHTML=`<p class="prize">${esc(note)}</p>`;$('campbox').hidden=false;alog(note);fit($('ctl'));refresh();
 }
@@ -1824,7 +1900,7 @@ function camp(kind){
   if(EXP.party){for(const id in EXP.carryMap){const cc=EXP.carryMap[id],m=GS.roster.find(x=>x.id===+id);if(!m)continue;const mm=Math.round(cStats(m).hp*(m.injured?.85:1));
       if(kind==='rest'){cc.hp=Math.min(mm,cc.hp+Math.round(mm*.3));cc.ctrl=Math.min(100,cc.ctrl+20)}}
     if(kind==='patch'){const cc=Object.values(EXP.carryMap).find(x=>x.broken.length);if(cc)cc.broken.shift()}
-    if(kind==='retreat'){const lines=[];for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)settleLimbs(m,EXP.carryMap[id].broken,lines)}save();$('ctl').innerHTML=`<div class="result"><p class="prize">Your party heads home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;EXP=null;trail();refresh();return}}
+    if(kind==='retreat'){const lines=[];for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)settleLimbs(m,EXP.carryMap[id].broken,lines)}save();$('ctl').innerHTML=`<div class="result"><p class="prize">Your party heads home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}}
   if(kind==='rest'){c.hp=Math.min(mx,c.hp+Math.round(mx*.3));c.ctrl=Math.min(100,c.ctrl+20);note=EXP.party?'Your party rests by the fire.':'You rest by the fire.'}
   if(kind==='patch'){c.broken.shift();note='You splint the injured limb.'}
   if(kind==='forage'){const r=Math.random();
@@ -1832,7 +1908,7 @@ function camp(kind){
     else if(r<.7){const m=50+rnd(60);GS.money+=m;EXP.loot+=m;note=`You find $${m} of salvage.`}
     else{const s=pick(TERR().nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find ${BY[s].n} hair, feathers or scales. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
   if(kind==='press'){EXP.press=1.25;note='You push deeper without resting.'}
-  if(kind==='retreat'){const lines=[];settleLimbs(me,c.broken,lines);save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;EXP=null;trail();refresh();return}
+  if(kind==='retreat'){const lines=[];settleLimbs(me,c.broken,lines);save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}
   save();nextEncounter();alog(note);
 }
 function nextEncounter(){
@@ -1914,12 +1990,35 @@ function grIntro(){$('gr').innerHTML=`<div class="gstart"><p class="gq">Ready to
 $('key').innerHTML=[['bleed','Bleeding: loses 5% health each turn'],['stun','Stunned: loses its next turn'],['blind','Blinded: next attack is much more likely to miss'],['dodge','Evasive: harder to hit next attack'],['guard','Braced: next hit does 60% less'],['snare','Snared: half speed, legs locked'],['atkUp','Attack raised'],['atkDown','Attack lowered'],['defUp','Defence raised'],['broken','Crippled limb: its moves are gone'],['crit','High crit chance'],['heal','Heal'],['enrage','Boss enraged'],['tide','High tide bonus'],['burn','Volcano heat'],['cold','Blizzard cold'],['ctrl','Control: your hold over the creature'],['paw','Instinct: what the creature wants to do'],['target','Target, and enemy intent'],['hp','Health'],['atk','Attack'],['def','Defence'],['spd','Speed'],['power','Move power'],['graft','Grafted limb']].map(([k,t])=>`<span>${ico(k,t)} ${t}</span>`).join('');
 
 // ================= refresh & events =================
+// ================= save slots =================
+let wipeArm=false;
+function renderSaves(){
+  $('slots').innerHTML=[1,2,3].map(n=>{const on=n===SLOT;let g=null;
+    if(on)g=GS;else try{g=JSON.parse(localStorage.getItem(slotKey(n))||'null')}catch(e){}
+    const L=g&&Array.isArray(g.roster)?g:null,dna=L?Object.keys(L.dna||{}).length:0,k=L?L.roster.length:0;
+    return `<div class="svslot${on?' on':''}"><h3>Slot ${n}</h3>${L?`<p><b>$${Number(L.money||0).toLocaleString()}</b> · ${k} creature${k===1?'':'s'} · ${dna} of ${AN.length} DNA · ${(L.grave||[]).length} fallen</p>${L.at?`<small>Last saved ${esc(new Date(L.at).toLocaleString())}</small>`:''}`:'<p>Empty</p>'}
+    ${on?`<small>You are playing this one.</small><button class="${wipeArm?'go':'ghost'}" id="wipe">${wipeArm?'Click again to erase this game':'Start over'}</button>${wipeArm?'<button class="ghost" id="keep">Keep playing</button>':''}`:`<button class="go" data-slot="${n}">${L?'Play this game':'Start a new game'}</button>`}</div>`}).join('');
+}
+$('slots').addEventListener('click',e=>{
+  const b=e.target.closest('[data-slot]');
+  try{
+    if(b){save();localStorage.setItem('wb.slot',b.dataset.slot);noSave=true;goLab();return}
+    if(e.target.closest('#keep')){wipeArm=false;$('slotm').textContent='';renderSaves();$('wipe').focus();return}
+    if(!e.target.closest('#wipe'))return;
+    if(!wipeArm){wipeArm=true;renderSaves();$('wipe').focus();$('slotm').textContent=`This erases everything in slot ${SLOT}: money, creatures, DNA and graveyard. It cannot be undone.`;return}
+    localStorage.removeItem(KEY);if(SLOT===1)localStorage.removeItem('hybridlab.v1');
+    noSave=true;goLab();
+  }catch(err){$('slotm').textContent='This browser is blocking saved data, so slots do not work here.'}
+});
+function goLab(){if(history.replaceState)history.replaceState(null,'','#lab');location.reload()}
+
 // ================= tabs: one section at a time =================
-const TABS=['lab','roster','arena','shop','cem','quiz','notes','art'];
+const TABS=['lab','roster','arena','shop','cem','quiz','notes','art','saves'];
 function showTab(id,noScroll){if(!TABS.includes(id))id='lab';document.body.dataset.tab=id;
   TABS.forEach(t=>{const el=$(t);if(el){if(t===id)el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}});
   document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   if(history.replaceState)history.replaceState(null,'','#'+id);if(!noScroll)window.scrollTo({top:0});
+  if(id==='saves'){wipeArm=false;$('slotm').textContent='';renderSaves()}
   const s=$(id);if(s)fit(s)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(TABS.includes(id)){e.preventDefault();showTab(id)}});
 function refresh(msg){
