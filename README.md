@@ -308,3 +308,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Inherited traits
 - Things a parent went through can show up in its young (35% each): **Roid baby** (parent on Anabolic serum: +10% attack and bulkier, 10 less control), **Overspliced** (many spliced parts: +6% to every stat, limbs break sooner), **Battle-born** (veteran or 10+ wins: +5% attack and defence), **Scar-tough hide** (5+ scars: +8% defence), **Unstable genes** (Mutagen-dosed: an extra mutation) and **Chrome-born** (cybernetics: +10% speed, a little less trusting).
+
+### Gene check before creating
+- If you click Create without changing any genes (and have edits left), a quick prompt offers to fine-tune first or create as is. It asks once per combo.

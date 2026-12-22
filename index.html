@@ -832,6 +832,7 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .stc{max-width:520px;width:100%;background:linear-gradient(165deg,#1d3a4e,#10202c);border:1px solid #4a7c9c;border-radius:18px;padding:22px 24px;box-shadow:0 20px 60px #000c;text-align:center}
 .stc .stch{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--haz)}.stc .ste,.jvex .ste,.jup .ste{font-size:48px;line-height:1.1;margin:6px 0}.stc h3{font-size:28px;margin:2px 0 10px}.stc p{text-align:left;line-height:1.5;font-size:16px;margin:0 0 16px}
 .jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.jtabs button{background:var(--panel);border:1px solid var(--line);font-weight:700;min-height:40px;padding:0 14px;border-radius:10px}.jtabs button.on{background:var(--haz);color:#1b1517;border-color:var(--haz)}
+.gask .gab{display:flex;gap:10px;justify-content:center}.gask p{text-align:center}
 .jobj{background:linear-gradient(135deg,#1f4a5e,#17303f);border:1px solid var(--chem);border-radius:12px;padding:10px 14px;margin-bottom:10px}.jobj small{display:block;color:var(--chem);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:11px}.jobj b{font-size:18px}
 .jfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}.jfile{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.jfile .jsp{flex:none;width:96px;border:0;background:none}.jfile small{display:block;color:var(--soft)}.jfile p{margin:4px 0 0;font-size:14px;line-height:1.35}.jfile.unk{opacity:.7}
 .jmsg{background:#1f6b4a55;border:1px solid #3ccf8e66;border-radius:10px;padding:8px 12px;font-weight:700}.jint{color:var(--soft);margin:0 0 10px}
@@ -2773,6 +2774,12 @@ const bornNote=c=>`${c.abo?`${esc(c.name)} is extremely strong, but it gets wors
 
 function createRabbit(){if(GS.money<1)return;GS.money-=1;const nick=randName(['rabbit']),c=mkC({a:'rabbit',b:'rabbit',p:randPicks(),sp:'Rabbit',nick},GS.nid++);c.cost=1;c.temp=$('tmp')?.value||'skittish';c.bm=[];c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;save();labMsg=`${esc(c.name)} the rabbit hops into your roster. <a href="#roster">Go to your beasts</a>`;refresh();dishScene({a:'rabbit',b:'rabbit',ok:true,c,title:`${esc(c.name)} is alive!`,note:bornNote(c)})}
+// before creating, offer the gene edits once if none have been used on this combo
+let genesAsked='';
+function askGenes(){const key=[S.a,S.b,S.c3].join('+'),left=GENE_EDITS-editsUsed();
+  if(genesAsked===key||editsUsed()>0||!left||(GS.labUp&&!hasUp('seq'))||$('mk').disabled)return create();
+  genesAsked=key;const m=$('stm');m.innerHTML=`<div class="stc gask" role="dialog" aria-modal="true" aria-labelledby="gat"><div class="ste">🧬</div><h3 id="gat">Fine-tune its genes first?</h3><p>You haven't changed any genes yet. You have <b>${left} free edit${left>1?'s':''}</b> to swap parts between the parents before it's born. Once it's created, its genes are set.</p><div class="gab"><button class="go" id="gatune">Tune genes</button><button class="ghost" id="gamake">Create as is</button></div></div>`;m.hidden=false;$('gatune').focus()}
+document.addEventListener('click',e=>{if(e.target.closest('#gatune')){$('stm').hidden=true;const t=$('trbox');if(t){t.open=true;t.scrollIntoView({block:'nearest',behavior:'smooth'})}}else if(e.target.closest('#gamake')){$('stm').hidden=true;create()}});
 function create(){
   const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
   const cost=costOf(S).total;if(GS.money<cost)return;
@@ -4538,7 +4545,7 @@ $('lab').addEventListener('click',e=>{
     if(newChange&&editsUsed()>=GENE_EDITS){labMsg=`<span class="mbad">No gene edits left. Change a gene back, reshuffle, or create this one.</span>`;renderCost();renderTraits();return}
     S.p[k]=v;labMsg='';renderStage();renderTraits();$('tr').querySelector(`[data-gk="${k}"][data-gv="${v}"]`)?.focus()}
   if(e.target.closest('#shuf')){S.nick=randName([S.a,S.b]);$('nk').value=S.nick;return}
-  if(e.target.closest('#mk'))create();
+  if(e.target.closest('#mk'))askGenes();
   if(e.target.closest('#rabbit1')){createRabbit();return}
 });
 $('cross').onclick=()=>{const R=rollOf();if(R.rr>=GENE_REROLLS){labMsg=`<span class="mbad">No reshuffles left for this pair.</span>`;renderCost();return}R.rr++;R.p=randPicks();S.p={...R.p};save();labMsg='';renderStage();renderTraits()};
