@@ -97,3 +97,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Every eye style draws a second, slightly smaller far eye (three-quarter view) with its own brow, and it squints in pain too.
 - Tusks are tapered and outlined, a near and a far one rooted at the corner of the mouth, so they sit right on any head. Mammoth tusks are longer and curl more.
 - Muscle builds with level (up to level 11) and with the new **Anabolic serum** (shop, $140, lab use, up to 3 doses): a bigger chest, thicker bulging legs, muscle lines and, on serum, veins. Each dose gives +7% attack and +5% health but −3% speed, and risks Roid rage (Unstable). Doses are saved in share codes.
+
+### Limited gene edits
+- Each parent pair rolls its genes at random. In the builder you can change up to 3 genes away from that roll (colours are free) and reshuffle the whole roll twice. Changing a gene back gives the edit back. The roll stays with the pair until you create, so switching parents doesn't reroll it. Edited genes are outlined, locked ones dim, and the Genes header shows edits and reshuffles left. Tune with `GENE_EDITS` and `GENE_REROLLS`.
+
+### Better fog
+- Fog is layered, noise-textured mist that drifts slowly at two speeds, replacing the flat band. The swamp gets green-grey mist and the caves a dark violet one. The Thick fog encounter now shows a dense grey-white fog in any biome.
