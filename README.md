@@ -172,7 +172,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Creating or breeding plays a short petri dish scene: a drop from each parent, mixing, then the creature rises or the culture dies. Tap or press Escape to skip. Reduced motion goes straight to the result.
 
 ### Plants and fungi
-- Plants, algae, fungi and slime molds are never parents or body parts. They are a **graft**: one per creature, added on the **Botany** tab of the Beasts page for $250 (reputation changes the price).
+- Plants, algae, fungi and slime molds are never parents or body parts. They are a **graft**: one per creature, added on the **Botany** tab of the Beasts page for $250 (reputation changes the price). It is permanent: it can't be replaced or removed, a second click confirms it, and the tab greys out afterwards.
 - It needs a mix of two animals, at level 4 or higher, and two different bosses beaten. You also need the plant's DNA, won from the wild creatures that carry one (about a quarter of them where plants grow, `WILD_FLO`).
 - A graft tints the coat and grows leaves, vines, flowers or caps on it. It adds no limbs and no stats, can't be broken, and isn't passed on by breeding.
 - **Plants** give one passive: Spines (cactus) return 35% of the damage and can cause bleeding, Pollen (sunflower) blinds and heals 4% a turn, Sweet scent (rose) charms, Poison coat (flytrap) poisons, Regeneration (pitcher plant) heals 5% a turn, Tangling vines (kelp) snare and weaken.
