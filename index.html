@@ -1223,6 +1223,69 @@ function draw(t,uid,x){t=harmonize(t);
       fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12)}${off(-z*.7,-z*1.5,'#140a1e',.2)}${off(-z*.35,-z*.7,'#140a1e',.24)}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
   const put=(P,fill,e)=>{const f=form(P,fill,e);o.push(f.ink+f.fill)};
   const at=(P,X,Y,sx,sy)=>P.map(v=>[X+v[0]*sx,Y+v[1]*(sy||sx)]);
+  // ---- plants, algae and fungi on their own are drawn as real plants: the body gene picks the growth form, the head gene what grows on top ----
+  if(floraOnlyT(t)){
+    const sp=k=>(t.from&&t.from[k])||(t.pal||[t.id])[0],FK=FLORA[sp('body')]||FLORA.sunflower,CR=(FLORA[sp('head')]||FK).crown,LV=(FLORA[sp('legs')]||FK);
+    const sd=seedOfT(t),Q=i=>q(sd*.37+i*3.1),h=Math.max(105,Math.min(205,150*Math.sqrt(t.sz||1)))*gm,X0=cx+10,gr=sh(M,-.18);
+    const line=(d,w,col)=>o.push(`<path d="${d}" stroke="${col||O}" stroke-width="${F(w)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+    // a tapered tube along a smooth path, for stems, stalks and fronds
+    const tube=(P,w0,w1,fill,e)=>{const n=P.length,L=[],Rr=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b2=P[Math.min(n-1,i+1)],dx=b2[0]-a[0],dy=b2[1]-a[1],m=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(n-1))/2;L.push([P[i][0]-dy/m*w,P[i][1]+dx/m*w]);Rr.push([P[i][0]+dy/m*w,P[i][1]-dx/m*w])}put([...L,...Rr.reverse()],fill,e)};
+    const bez=(x0,y0,x1,y1,bx,by,n)=>Array.from({length:n||9},(_,i)=>{const u=i/((n||9)-1),v=1-u;return[v*v*x0+2*v*u*bx+u*u*x1,v*v*y0+2*v*u*by+u*u*y1]});
+    const leaf=(x,y,Ln,a,w,fill,vein)=>{const c=Math.cos(a),s=Math.sin(a),P=[];for(let i=0;i<=10;i++){const u=i/10,wd=Math.sin(Math.PI*Math.pow(u,.8))*w;P.push([x+c*Ln*u-s*wd,y+s*Ln*u+c*wd])}for(let i=9;i>=1;i--){const u=i/10,wd=Math.sin(Math.PI*Math.pow(u,.8))*w;P.push([x+c*Ln*u+s*wd,y+s*Ln*u-c*wd])}
+      put(P,fill||M,{in:vein===0?'':`<path d="M${F(x)} ${F(y)}L${F(x+c*Ln*.92)} ${F(y+s*Ln*.92)}" stroke="${sh(fill||M,-.3)}" stroke-width="${F(Math.max(1.4,w*.13))}"/>`})};
+    const soil=w=>put([[X0-w,G+3],[X0-w*.7,G-7],[X0-w*.2,G-11],[X0+w*.35,G-10],[X0+w*.8,G-5],[X0+w,G+3]],'#6b4a32',{w:4,in:[...Array(6)].map((_,i)=>`<circle cx="${F(X0-w*.7+i*w*.28)}" cy="${F(G-3-Q(i)*5)}" r="1.6" fill="#4a3222"/>`).join('')});
+    const tops=[];   // where crowns go: [x,y,size,angle]
+    const f=FK.form;
+    if(f==='column'){const w=h*.25,top=G-h;
+      const ribs=x0=>[-.25,0,.25].map(v=>`<path d="M${F(x0+v*w)} ${F(top+w*.4)}V${F(G)}" stroke="${sh(M,-.28)}" stroke-width="2.2"/>`).join('');
+      const arm=(sx,y0,out,upv)=>{const ax=X0+sx*(w*.4),P=[[ax,y0],[ax+sx*out*.6,y0+4],[ax+sx*out,y0-6],[ax+sx*out,y0-upv]];tube(P.concat([[ax+sx*out,y0-upv-1]]),w*.62,w*.6,M,{in:''});tops.push([ax+sx*out,y0-upv-w*.28,.55,0])};
+      arm(-1,G-h*.42,w*1.05,h*.32);arm(1,G-h*.6,w*.95,h*.24);
+      put([[X0-w/2,G-2],[X0-w/2,G-h*.5],[X0-w/2,top+w*.45],[X0-w*.35,top+w*.08],[X0,top],[X0+w*.35,top+w*.08],[X0+w/2,top+w*.45],[X0+w/2,G-h*.5],[X0+w/2,G-2],[X0,G-1]],M,{in:ribs(X0)});
+      for(let i=0;i<14;i++){const y=top+w*.5+Q(i)*(h-w*.8),sx=i%2?1:-1;line(`M${F(X0+sx*w*.5)} ${F(y)}l${F(sx*5)} ${F(-3)}`,1.6,'#f4ecd0')}
+      tops.push([X0,top-w*.08,.75,0])}
+    else if(f==='stem'){const top=G-h,bend=(Q(1)-.5)*h*.35,P=bez(X0,G,X0+bend*.4,top,X0+bend,G-h*.55,12);
+      tube(P,9,5.5,gr);
+      const lv=[.28,.48,.66];lv.forEach((u,i)=>{const p=P[Math.round(u*11)],sx=i%2?1:-1;leaf(p[0],p[1],h*(.34-u*.12),sx>0?-.35-Q(i+5)*.25:Math.PI+.35+Q(i+5)*.25,h*.085,M)});
+      if(FK.thorns)for(let i=2;i<10;i+=2){const p=P[i];line(`M${F(p[0]+3)} ${F(p[1])}l5 -3`,2.4,'#6b2a2a')}
+      tops.push([P[11][0],P[11][1],1,0])}
+    else if(f==='rosette'){const n=6;for(let i=0;i<n;i++){const a=Math.PI+.25+i*(Math.PI-.5)/(n-1);leaf(X0,G-4,h*(.32+Q(i)*.08),a,h*.07,i%2?M:sh(M,.08),FK.crown==='trap'?0:1)}
+      const k2=FK.crown==='pitcher'?3:3;for(let i=0;i<k2;i++){const sx=(i-1)*h*.22+(Q(i+9)-.5)*8,ht=h*(.62+Q(i+3)*.32)*(i===1?1.08:.85),P=bez(X0,G-6,X0+sx,G-ht,X0+sx*.3,G-ht*.5,9);tube(P,5,3.5,gr);tops.push([P[8][0],P[8][1],i===1?.9:.72,sx*.004])}}
+    else if(f==='frond'){for(let i=0;i<3;i++){const sx=(i-1)*h*.2,ht=h*(.85+Q(i)*.3),P=Array.from({length:14},(_,j)=>{const u=j/13;return[X0+sx*u+Math.sin(u*6+i*2.1)*h*.08*u,G-ht*u]});
+        tube(P.slice(0,5),4,3.4,sh(M,-.2));
+        // a long rippled blade with a frilly edge
+        const B=P.slice(4),L2=[],R2=[];B.forEach((p,j)=>{const a=B[Math.max(0,j-1)],b2=B[Math.min(B.length-1,j+1)],dx=b2[0]-a[0],dy=b2[1]-a[1],m=Math.hypot(dx,dy)||1,u=j/(B.length-1),w=h*.1*Math.sin(Math.PI*Math.min(1,u*1.15+.08))+(j%2?h*.018:0);L2.push([p[0]-dy/m*w,p[1]+dx/m*w]);R2.push([p[0]+dy/m*w*.8,p[1]-dx/m*w*.8])});
+        put([...L2,...R2.reverse()],i===1?M:sh(M,.1),{in:`<path d="${'M'+B.map(p=>F(p[0])+' '+F(p[1])).join('L')}" stroke="${sh(M,-.3)}" stroke-width="2" fill="none"/>`});
+        tops.push([P[4][0],P[4][1],.55,0])}
+      put([[X0-h*.12,G+2],[X0-h*.05,G-9],[X0+h*.08,G-9],[X0+h*.13,G+2]],sh(M,-.25))}
+    else if(f==='stipe'){const top=G-h*.72,w=h*.13;
+      put([[X0-w*.9,G+2],[X0-w*.85,G-w*.5],[X0-w*.5,G-w*.9],[X0-w*.42,top+h*.12],[X0-w*.45,top],[X0+w*.45,top],[X0+w*.42,top+h*.12],[X0+w*.5,G-w*.9],[X0+w*.85,G-w*.5],[X0+w*.9,G+2]],Bl,{in:`<path d="M${F(X0-w*.2)} ${F(top+8)}V${F(G-10)}" stroke="${sh(Bl,-.12)}" stroke-width="2"/>`});
+      put([[X0-w*.48,top+h*.1],[X0+w*.48,top+h*.1],[X0+w*.8,top+h*.19],[X0+w*.55,top+h*.17],[X0,top+h*.155],[X0-w*.55,top+h*.17],[X0-w*.8,top+h*.19]],sh(Bl,.05),{w:3.4,hard:1});
+      tops.push([X0,top+4,1.15,0])}
+    else if(f==='cluster'){[[-.2,.55,.75],[.15,.78,1],[.42,.4,.6]].forEach(([dx,hh,z],i)=>{const x1=X0+dx*h,top=G-h*hh,w=h*.07*z;put([[x1-w,G-3],[x1-w*.85,(G+top)/2],[x1-w*.7,top],[x1+w*.7,top],[x1+w*.85,(G+top)/2],[x1+w,G-3],[x1,G-2]],Bl);tops.push([x1,top+3,z*.75,0])})}
+    else if(f==='clubs'){for(let i=0;i<5;i++){const sx=(i-2)*h*.09,ht=h*(.45+Q(i)*.5),P=bez(X0+sx,G,X0+sx*1.6+(Q(i+4)-.5)*14,G-ht,X0+sx*1.2,G-ht*.5,9);tube(P,h*.05,h*.035,Ac);tops.push([P[8][0],P[8][1],.5+Q(i+2)*.3,0])}}
+    soil(h*.32);
+    // what grows on top
+    const crown=(x0,y0,z,a)=>{const s2=h*.2*z;
+      if(CR==='cflower'){for(let i=0;i<5;i++){const an=i*1.2566-1.57;put([[x0,y0],[x0+Math.cos(an-.35)*s2*.5,y0+Math.sin(an-.35)*s2*.5],[x0+Math.cos(an)*s2*.62,y0+Math.sin(an)*s2*.62],[x0+Math.cos(an+.35)*s2*.5,y0+Math.sin(an+.35)*s2*.5]],'#fbf3e6',{w:3.4})}o.push(`<circle cx="${F(x0)}" cy="${F(y0)}" r="${F(s2*.2)}" fill="#f2c230" stroke="${O}" stroke-width="2"/>`)}
+      else if(CR==='sunflower'){const R=s2*1.15;for(let i=0;i<14;i++){const an=i*Math.PI/7;put([[x0+Math.cos(an-.16)*R*.5,y0+Math.sin(an-.16)*R*.5],[x0+Math.cos(an)*R,y0+Math.sin(an)*R],[x0+Math.cos(an+.16)*R*.5,y0+Math.sin(an+.16)*R*.5]],i%2?'#f7c21b':'#ffd84a',{w:3.2})}
+        put([...Array(14)].map((_,i)=>[x0+Math.cos(i*.4488)*R*.5,y0+Math.sin(i*.4488)*R*.5]),'#6b3d1e',{in:[...Array(16)].map((_,i)=>`<circle cx="${F(x0+Math.cos(i*2.4)*R*.32*Math.sqrt(i/16))}" cy="${F(y0+Math.sin(i*2.4)*R*.32*Math.sqrt(i/16))}" r="${F(R*.04)}" fill="#3a1f0e"/>`).join('')})}
+      else if(CR==='trap'){const R=s2*.95,c1=sh(M,.05);
+        put([[x0,y0],[x0+R*.3,y0-R*.75],[x0+R*.95,y0-R*.95],[x0+R*1.35,y0-R*.55],[x0+R*.9,y0-R*.18]],c1,{in:`<path d="M${F(x0+R*.15)} ${F(y0-R*.15)}Q${F(x0+R*.7)} ${F(y0-R*.55)} ${F(x0+R*1.2)} ${F(y0-R*.5)}" stroke="#d8342c" stroke-width="${F(R*.32)}" fill="none"/>`});
+        put([[x0,y0],[x0+R*.9,y0-R*.05],[x0+R*1.45,y0+R*.3],[x0+R*1.05,y0+R*.75],[x0+R*.35,y0+R*.6]],sh(M,-.05),{in:`<path d="M${F(x0+R*.15)} ${F(y0+R*.05)}Q${F(x0+R*.7)} ${F(y0+R*.12)} ${F(x0+R*1.25)} ${F(y0+R*.35)}" stroke="#d8342c" stroke-width="${F(R*.32)}" fill="none"/>`});
+        for(let i=0;i<7;i++){line(`M${F(x0+R*(.95+i*.07))} ${F(y0-R*(.92-i*.06))}l${F(R*.12)} ${F(-R*.18)}`,1.6,'#e9f2a0');line(`M${F(x0+R*(1.05+i*.06))} ${F(y0+R*(.4+i*.05))}l${F(R*.15)} ${F(R*.1)}`,1.6,'#e9f2a0')}}
+      else if(CR==='pitcher'){const R=s2*.85;put([[x0-R*.25,y0+4],[x0-R*.42,y0-R*.9],[x0-R*.32,y0-R*1.6],[x0-R*.42,y0-R*1.95],[x0+R*.42,y0-R*1.95],[x0+R*.32,y0-R*1.6],[x0+R*.5,y0-R*.8],[x0+R*.25,y0+4]],sh(M,.05),{in:[...Array(4)].map((_,i)=>`<path d="M${F(x0-R*.3+i*R*.2)} ${F(y0-R*1.8)}q${F(R*.05)} ${F(R*.8)} 0 ${F(R*1.7)}" stroke="#a8302a" stroke-width="2" fill="none"/>`).join('')});
+        put([[x0-R*.5,y0-R*1.95],[x0+R*.5,y0-R*1.95],[x0+R*.38,y0-R*2.15],[x0-R*.38,y0-R*2.15]],'#b8402f');put([[x0-R*.2,y0-R*2.12],[x0+R*.55,y0-R*2.6],[x0+R*.62,y0-R*2.25],[x0+R*.25,y0-R*2.08]],sh(M,-.08))}
+      else if(CR==='rose'){const R=s2*.9;put([[x0-R*.6,y0+R*.2],[x0-R*.2,y0+R*.55],[x0+R*.3,y0+R*.5],[x0+R*.65,y0+R*.15]],gr);
+        put([[x0-R*.7,y0],[x0-R*.75,y0-R*.6],[x0-R*.3,y0-R*.95],[x0+R*.3,y0-R*.95],[x0+R*.75,y0-R*.55],[x0+R*.7,y0],[x0,y0+R*.35]],'#c8202f',{in:`<path d="M${F(x0-R*.4)} ${F(y0-R*.2)}q${F(R*.4)} ${F(-R*.6)} ${F(R*.8)} 0M${F(x0-R*.25)} ${F(y0-R*.5)}q${F(R*.3)} ${F(-R*.3)} ${F(R*.5)} ${F(R*.05)}M${F(x0-R*.55)} ${F(y0+R*.05)}q${F(R*.55)} ${F(R*.25)} ${F(R*1.1)} 0" stroke="#7a0d18" stroke-width="2.2" fill="none"/>`})}
+      else if(CR==='bladder'){put([[x0-s2*.35,y0],[x0,y0-s2*.32],[x0+s2*.35,y0],[x0,y0+s2*.32]],sh(Ac,.15),{w:3})}
+      else if(CR==='amanita'||CR==='glow'){const R=s2*(CR==='glow'?1:1.25),col=CR==='glow'?(BY.glowcap?BY.glowcap.colors.main:'#7df9c8'):'#d62a1f';
+        if(CR==='glow')o.push(`<ellipse cx="${F(x0)}" cy="${F(y0-R*.35)}" rx="${F(R*1.6)}" ry="${F(R*1.1)}" fill="${col}" opacity=".22"/>`);
+        put([[x0-R*1.05,y0+R*.05],[x0-R*.95,y0-R*.45],[x0-R*.55,y0-R*.88],[x0,y0-R*1.02],[x0+R*.55,y0-R*.88],[x0+R*.95,y0-R*.45],[x0+R*1.05,y0+R*.05],[x0,y0+R*.12]],col,{in:[[-.5,-.45,.13],[.05,-.75,.16],[.55,-.4,.12],[-.15,-.25,.1],[.35,-.15,.09],[-.75,-.1,.08]].map(([a1,b1,r1])=>`<ellipse cx="${F(x0+a1*R)}" cy="${F(y0+b1*R)}" rx="${F(r1*R)}" ry="${F(r1*R*.8)}" fill="${CR==='glow'?'#eafff6':'#fbf3e6'}"/>`).join('')});
+        put([[x0-R*.95,y0+R*.06],[x0,y0+R*.2],[x0+R*.95,y0+R*.06],[x0,y0+R*.02]],sh(Bl,-.08),{w:3,in:[...Array(9)].map((_,i)=>`<path d="M${F(x0)} ${F(y0+R*.12)}L${F(x0-R*.85+i*R*.21)} ${F(y0+R*.06)}" stroke="${sh(Bl,-.3)}" stroke-width="1.2"/>`).join('')})}
+      else if(CR==='club'){const R=s2*.55;put([[x0-R*.45,y0+R*.6],[x0-R*.55,y0-R*.3],[x0,y0-R*.95],[x0+R*.55,y0-R*.3],[x0+R*.45,y0+R*.6]],sh(Ac,.12),{in:[...Array(8)].map((_,i)=>`<circle cx="${F(x0+(Q(i+20)-.5)*R*.8)}" cy="${F(y0+(Q(i+30)-.6)*R*1.1)}" r="1.4" fill="${sh(Ac,-.35)}"/>`).join('')})}};
+    // flytraps and pitchers on stalks, everything else as listed
+    tops.forEach(([x1,y1,z,a])=>crown(x1,y1,z,a));
+    return `<g class="cr">${o.join('')}</g>`}
   const uInk=[],uLeg=[],uTop=[];                       // parts that merge with the body
   // cyber parts: hard-edged plates bolted on top of the body, dark joints, cyan light
   const late=[],MT='#a9b6c6',MF='#66748a',MJ='#3f4a5a',GL='#39e6f5';
@@ -1615,7 +1678,10 @@ function texFx(d,tex,wet){const w=d.width,h=d.height,a=d.data,op=i=>a[i*4+3]>0,i
   return d}
 async function rasterize(svg,P,R,gwide){
   const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());
+  // outlines live only in the crisp ink layer: leaving their strokes out of the pixel body stops jagged dark pixels poking out past the smooth line
+  c.querySelectorAll('.cr *').forEach(el=>{const st=el.getAttribute('stroke');if(st&&isInk(st))el.setAttribute('stroke','none');if(el.style&&el.style.stroke&&isInk(el.style.stroke))el.style.stroke='none'});
+  c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
   try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
     const big=document.createElement('canvas');big.width=gw*4;big.height=gh*4;big.getContext('2d').drawImage(img,0,0);
@@ -1625,13 +1691,21 @@ async function rasterize(svg,P,R,gwide){
 }
 // soft contact shadow under the feet for a grounded, 3D feel
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
-function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
+let silN=0;
+function pxImage(svg,url,R,lines,sil){const keepW=svg.querySelector(':scope>.wndg'),sm='sil'+(++silN);svg.innerHTML=`${shadowOf(R)}<g class="cr">${sil?`<defs><mask id="${sm}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${sil}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask></defs>`:''}<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"${sil?` mask="url(#${sm})"`:''}/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
     svg.querySelector('.cr').insertAdjacentHTML('beforebegin',`<g class="genfx" aria-hidden="true"><defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="${gc}"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="${F(R.w/28)}"/></filter></defs><g filter="url(#${id}f)" class="aura">${im}${im}${im}</g></g>`);
     svg.insertAdjacentHTML('beforeend',`<g class="genfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}">${im}</mask><pattern id="${id}p" patternUnits="userSpaceOnUse" width="${F(sw*2.2)}" height="${F(sw*2.2)}" patternTransform="rotate(32)"><path d="M0 ${F(sw*.5)}L${F(sw*1.1)} 0L${F(sw*2.2)} ${F(sw*.5)}" stroke="${gc}" stroke-width="${F(sw*.28)}" fill="none" stroke-linecap="round"/></pattern></defs><rect class="runes" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}p)" mask="url(#${id}m)"/>${Array.from({length:4+2*(+svg.dataset.gen)},(_,i)=>{const cx=R.x+R.w*(.08+.84*q(i*7.3+R.w)),cy=R.y+R.h*(.15+.7*q(i*3.1+R.h)),r=Math.max(1.6,R.w/90);return `<circle class="spk" cx="${F(cx)}" cy="${F(cy)}" r="${F(r)}" fill="#fff" stroke="${gc}" stroke-width="${F(r*.8)}" style="animation-delay:${(i*.37%2.4).toFixed(2)}s"/>`}).join('')}</g>`)}
   if(keepW){svg.append(keepW);syncWoundMask(svg)}svg.dataset.px='done'}
 // Crisp ink layer: outlines and eyes stay sharp vector-quality on top of the pixel body.
 // Every colour that isn't black ink is painted magenta so it hides lines underneath it, then magenta is cut away.
 const isInk=c=>{if(!c||c==='none')return false;const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim());if(!m)return false;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r*.3+g*.59+b*.11<34};
+// the creature's exact smooth silhouette (outline included), used to trim the pixel body so no stair-steps cross the outline
+async function silLayer(svg,R,gw){const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
+  try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.drawImage(img,0,0);
+    const d=cx.getImageData(0,0,W,H),a=d.data;for(let j=0;j<a.length;j+=4){a[j]=a[j+1]=a[j+2]=255}cx.putImageData(d,0,0);return cv.toDataURL('image/png')}
+  finally{URL.revokeObjectURL(u)}}
 async function inkLayer(svg,R,gw){
   const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
   const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
@@ -1663,7 +1737,8 @@ async function pxRun(){
         if(!url){const cv=await rasterize(v,palOf((v.dataset.pal||'').split(',').filter(Boolean)),R,gwide);url=cv.toDataURL('image/png');pxCache.set(key,url)}}
       const gw=Math.round(PXW*(+v.dataset.sz||1)),ik='ink'+hashStr(v.querySelector('.cr').innerHTML+gw);let ink=pxCache.get(ik);
       if(!ink){ink=await inkLayer(v,R,gw);pxCache.set(ik,ink)}
-      if(v.isConnected)pxImage(v,url,R,ink)}catch(err){v.dataset.px='skip'}}
+      const sk='sil'+ik;let sil=pxCache.get(sk);if(!sil){sil=await silLayer(v,R,gw);pxCache.set(sk,sil)}
+      if(v.isConnected)pxImage(v,url,R,ink,sil)}catch(err){v.dataset.px='skip'}}
   pxBusy=false;
 }
 const wetOf=t=>!!t.slick||t.legs.type==='frog'||(t.legs.type==='tentacles'&&!t.legs.roots)||(t.extra==='shell'&&t.tex==='skin')||(t.tex==='skin'&&t.legs.type==='none'&&t.tail!=='fin'&&t.wings!=='flipper');
@@ -1738,10 +1813,14 @@ function htax(a,b){
 // the animals a creature is made of: two, or three for a rare bred combo
 const kinds=c=>[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);
 // A creature made only of plants has no face and can't move or fight on its own: it needs an animal spliced in
-const isPlantSp=k=>!!(BY[k]&&['Plantae','Chromista'].includes(BY[k].tax[0]));
+const isPlantSp=k=>!!(BY[k]&&['Plantae','Chromista','Fungi'].includes(BY[k].tax[0]));
 const plantOnly=c=>{const K=[...kinds(c),...Object.values(c.graft||{})];return K.length>0&&K.every(isPlantSp)};
 const plantOnlyT=t=>{const ids=t.tax?[t.id]:[...(t.pal||[]),...Object.values(t.from||{})].filter(k=>BY[k]);return ids.length>0&&ids.every(isPlantSp)};
-const PLANTMSG=n=>`${n} is all plant: it can't move or fight on its own. Splice it with an animal first.`;
+const PLANTMSG=n=>`${n} is all plant or fungus: it can't move or fight on its own. Splice it with an animal first.`;
+const floraOnlyT=plantOnlyT;
+// growth form (from the body gene) and what grows on top (from the head gene) for each plant, alga and fungus
+const FLORA={cactus:{form:'column',crown:'cflower'},sunflower:{form:'stem',crown:'sunflower'},flytrap:{form:'rosette',crown:'trap'},pitcher:{form:'rosette',crown:'pitcher'},
+  rose:{form:'stem',crown:'rose',thorns:1},kelp:{form:'frond',crown:'bladder'},flyagaric:{form:'stipe',crown:'amanita'},glowcap:{form:'cluster',crown:'glow'},cordyceps:{form:'clubs',crown:'club'}};
 const mixN=c=>kinds(c).map(x=>BY[x].n).join(' × ');
 // the breakdown shown next to a species name; pure animals need none
 const brk=c=>kinds(c).length>1?` <span class="brk">(${esc(mixN(c))})</span>`:'';
@@ -3282,7 +3361,7 @@ function beginTurn(){
     const id=BT.id;setTimeout(()=>{if(BT&&BT.id===id)act(i,p,{})},1000);return;
   }
   roll(me);me.want=pickDie(me,foe);BT.rolled=true;BT.rr=false;
-  BT.tgt=dieAct(me.dice[me.want.di],me.want.mode).p>0?me.want.tgt:'body';
+  {const k=foe.myTg;BT.tgt=k&&(k==='body'||foe.limbs[k]&&!foe.limbs[k].broken)?k:dieAct(me.dice[me.want.di],me.want.mode).p>0?me.want.tgt:'body'}
   {const b=bandOf(me);if(b.berserk&&Math.random()<b.berserk||b.auto&&Math.random()<b.auto){const zerk=!!b.berserk,id=BT.id;
     $('ctl').innerHTML=`<p class="wait ${b.k}">${esc(me.name)} ${zerk?'goes berserk and ignores you!':'is restless and acts on its own!'}</p>`;alog(`${me.name} ${zerk?'goes berserk':'acts on its own'}.`);
     setTimeout(()=>{if(BT&&BT.id===id)act(i,me.want,{note:zerk?'berserk':'on its own',berserk:zerk})},900);return}}
@@ -3984,7 +4063,7 @@ $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b|
 $('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
-  const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
+  const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;const fo=BT.f[1-BT.turn];if(fo)fo.myTg=BT.tgt;controls();return}
   if(e.target.closest('#again')){closeBT();return}
   const rc=e.target.closest('[data-rec]');if(rc){recover(rc.dataset.rec);return}
   const fm=e.target.closest('.fm');if(fm&&BT&&BT.team&&!BT.over&&!BT.busy&&!e.target.closest('[data-tg]')){const[sd,j]=fm.dataset.fi.split(':').map(Number),x=BT.team[sd][j],me=BT.f[BT.turn];

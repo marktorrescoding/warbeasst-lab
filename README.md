@@ -229,3 +229,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Plants
 - A creature made only of plants (or algae) has no face and can't move or fight on its own; splice in an animal to make a fighter. Pure plants are still useful for breeding and parts. Wild foes always include an animal.
+
+### Crisp outlines, real plants
+- **Outlines:** creatures keep their pixel-art bodies, but the black outline is drawn only by the smooth high-resolution layer, and the pixel body is trimmed to the creature's exact silhouette. No jagged dark pixels poke past the line.
+- **Plants and fungi:** a creature made only of plants, algae or fungi is drawn as a real plant. The body gene picks the growth form (saguaro column, leafy stalk, basal rosette, kelp blades, mushroom on a stipe, mushroom cluster, cordyceps clubs) and the head gene picks what grows on top (cactus flowers, sunflower, flytrap jaws, pitchers, rose, kelp floats, fly agaric cap, glowing caps, club tips), so a cactus × sunflower is a saguaro crowned with sunflowers. Fungus-only creatures, like plant-only ones, can't move or fight on their own.
+
+### Fixes
+- Your chosen target on a foe now stays selected across turns until that limb breaks, instead of jumping back to the body.
