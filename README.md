@@ -119,3 +119,15 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Permadeath
 - Rookie protection is off (`ROOKIE=0`): a knockout in any real fight (skirmish, expedition, party) kills the creature for good and sends it to the graveyard. Fleeing, sparring your own creatures and PvP never kill. Set `ROOKIE` above 0 to spare new creatures' first fights again.
+
+### Faces
+- Every creature carries a face seed (`fs`, saved in share codes) that picks its eye style (round, bean, sparkly, sleepy, lashed, button, googly, coloured iris), iris colour, eye size and spacing, nose (triangle, button, heart, oval, piggy, in dark, pink or brown), mouth (smile, cat, open with tongue, smirk, buck teeth, grin, none), optional fangs and blush. The face shown in the builder is the one the creature keeps.
+
+### Feeding
+- Each creature has food (0-100). Every real fight burns 14-31, more for bosses and bigger creatures. Under 40 it's Hungry (−10% attack and defence, starts fights with 10 less control); under 15 it's Starving (−25%, 25 less control) and won't start an expedition until fed. Feed it on its page with a snack, meal or feast in its own diet: raw meat, fresh greens, fertiliser or compost, priced by size. A feast also cures an injury. Forage at camp gives +15 food. A food badge shows on every creature.
+
+### Steady battle layout
+- The control panel, narration box and event banner have fixed sizes in battle, so the creature windows never resize between turns.
+
+### Proportions and idle motion
+- When drawing hybrids, the head, legs and neck are fitted to the body they ended up on, so mismatched parts stay believable. Streamlined bodies get shorter legs, and heavy bodies on two legs get sturdier ones. Stats are unchanged. In the builder and on creature pages, creatures breathe from the feet instead of floating.
