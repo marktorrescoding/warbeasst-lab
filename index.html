@@ -1073,7 +1073,7 @@ function draw(t,uid,x){
   const form=(P,fill,e)=>{e=e||{};const d=e.hard?'M'+P.map(v=>F(v[0])+' '+F(v[1])).join('L')+'Z':curve(P),id=`p${uid}_${pc++}`,X=P.map(v=>v[0]),Y=P.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=e.z||Math.max(1.6,Math.min(x1-x0,y1-y0)*.13),m=z+3;
     const off=(dx,dy,col,op)=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(x0-m)} ${F(y0-m)}H${F(x1+m)}V${F(y1+m)}H${F(x0-m)}Z${d}" fill="${col}" opacity="${op}"/>`;
     return{ink:`<path d="${d}" fill="${O}" stroke="${O}" stroke-width="${e.w||5.6}" stroke-linejoin="round"/>`,
-      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*.7,-z*1.5,'#140a1e',.17)}${off(-z*.35,-z*.7,'#140a1e',.2)}${off(z*.35,z*.65,'#fff6dc',.34)}</g></g>`}};
+      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12)}${off(-z*.7,-z*1.5,'#140a1e',.2)}${off(-z*.35,-z*.7,'#140a1e',.24)}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
   const put=(P,fill,e)=>{const f=form(P,fill,e);o.push(f.ink+f.fill)};
   const at=(P,X,Y,sx,sy)=>P.map(v=>[X+v[0]*sx,Y+v[1]*(sy||sx)]);
   const uInk=[],uLeg=[],uTop=[];                       // parts that merge with the body
@@ -1084,7 +1084,7 @@ function draw(t,uid,x){
   const wire=(list,d,w,col)=>list.push(`<path d="${d}" stroke="${col||GL}" stroke-width="${F(w)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`);
   const join2=(P,fill,list,e)=>{const f=form(P,fill,e);uInk.push(f.ink);list.push(f.fill)};
   const stripeCol=t.pattern==='stripes'?Ac:null;
-  o.push(`<ellipse cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/>`);
+  o.push(`<ellipse cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/><defs><linearGradient id="ao${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a1e" stop-opacity=".42"/><stop offset="1" stop-color="#140a1e" stop-opacity="0"/></linearGradient></defs>`);
   const W=t.wings,wx=cx+rx*.15,wy=cy-ry*.45;
   if(W==='feather'||W==='bat')for(const far of [1,0]){
     const w=[],keep=o.length,col=far?sh(M,-.34):sh(M,-.1);
@@ -1143,7 +1143,7 @@ function draw(t,uid,x){
       const Z=(pil?[1.3,1.05,1.12]:low?[1.5,1.2,.85]:hind?[2.3,1.45,fw,fw*.95]:[1.7,1.05,fw*1.05,fw*.95]).map((v,j)=>v*lw*(j<2?1+.35*bulk:1));
       let mk='';if(stripeCol)for(const v of [.35,.5,.65,.8])mk+=`<path d="M${F(x0-lw*1.3)} ${F(yt+h*v)}q${F(lw*1.2)} ${F(lw*.35)} ${F(lw*1.5)} 0" stroke="${stripeCol}" stroke-width="${F(Math.max(2.4,lw*.2))}" fill="none"/>`;
       const l2=[],i2=[],add=(Q,c2,e)=>{const g=form(Q,c2,e);i2.push(g.ink);l2.push(g.fill)};
-      add(tube(P,Z),f,{in:mk});
+      add(tube(P,Z),f,{in:mk+`<rect x="${F(x0-lw*3)}" y="${F(yt-lw)}" width="${F(lw*6)}" height="${F(h*.42+lw)}" fill="url(#ao${uid})"/>`});
       if(L.hoof)add([[x0-lw*.38,G-lw*.62],[x0+lw*.38,G-lw*.62],[x0+lw*.62,G-1],[x0-lw*.45,G-1]],'#4a3b34',{w:4});
       else if(pil)l2.push([-.32,0,.32].map(v=>`<ellipse cx="${F(x0+lw*v)}" cy="${F(G-3)}" rx="${F(lw*.14)}" ry="${F(lw*.12)}" fill="#e9dfc9"/>`).join(''));
       else{const fl=L.hop&&hind?1.9:1;add([[x0-lw*.5,G-lw*.5],[x0+lw*.35*fl,G-lw*.62],[x0+lw*1.02*fl,G-lw*.25],[x0+lw*.9*fl,G],[x0-lw*.5,G]],f,{w:4.4});
@@ -1187,6 +1187,14 @@ function draw(t,uid,x){
   else if(t.extra==='shell'){const R=Math.max(ry*1.35,rx*.62),X=cx-rx*.12,Y=cy-ry*.55-R*.45;put(Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2;return[X+Math.cos(a)*R,Y+Math.sin(a)*R*.92]}),Ac,{in:`<path d="M${F(X)} ${F(Y)}m${F(R*.12)} 0a${F(R*.12)} ${F(R*.12)} 0 1 0 ${F(-R*.24)} 0a${F(R*.3)} ${F(R*.3)} 0 1 0 ${F(R*.6)} 0a${F(R*.52)} ${F(R*.52)} 0 1 0 ${F(-R*1.04)} 0a${F(R*.74)} ${F(R*.7)} 0 1 0 ${F(R*1.48)} 0" stroke="${O}" stroke-width="2.6" fill="none"/>`})}
   let S,BP=null;
   if(BOUT[b.o]){BP=at(BOUT[b.o],cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
+  else if(bs!=='segmented'){
+    // shoulder hump and deep chest at the front, tucked belly, rounded rump; streamlined for swimmers, egg-shaped when upright
+    const GS0=Array.from({length:22},(_,i)=>{const A=i/22*Math.PI*2,c=Math.cos(A),sn=Math.sin(A),bump=(ang,w,amt)=>amt*Math.exp(-((((A-ang+Math.PI*3)%(Math.PI*2))-Math.PI)**2)/(2*w*w));
+      if(up){const r=1+bump(Math.PI*.5,.7,.06);return[c*r*(1+(sn>0?.1*sn:0)),sn*r]}
+      if(tor){const r=1+bump(-Math.PI*.45,.5,.05);return[c*r*(c<0?1+.12*-c:1),sn*r*(c<0?1-.32*-c:1)]}
+      const r=1+bump(-Math.PI*.32,.38,.07)+bump(Math.PI*.12,.45,.05)+bump(Math.PI*.5,.32,-.07)+bump(Math.PI*.78,.35,.04)+bump(-Math.PI*.78,.45,.03);return[c*r,sn*r]});
+    const sd=[...(t.art||t.id||'x')].reduce((m,ch)=>m+ch.charCodeAt(0),0);
+    BP=at(GS0.map(([u,v],i)=>[u*(1+(q(i+sd)-.5)*.03),v*(1+(q(i+sd*3)-.5)*.05)]),cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
   else if(bs==='segmented')S=`<ellipse cx="${F(cx+rx*.55)}" cy="${F(cy)}" rx="${F(ry*1.3)}" ry="${F(ry*1.1)}"/><ellipse cx="${F(cx-rx*.25)}" cy="${F(cy+2)}" rx="${F(rx*.75)}" ry="${F(ry*.85)}"/>`;
   else S=`<ellipse cx="${cx}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}"/>`;
   // shoulder and haunch: a soft light with a shadow behind it
@@ -1219,13 +1227,13 @@ function draw(t,uid,x){
     scar+=`<path d="M${F(sx)} ${F(sy)}l${F(dx)} ${F(l)}M${F(sx+6)} ${F(sy-2)}l${F(dx)} ${F(l)}M${F(sx+12)} ${F(sy-4)}l${F(dx)} ${F(l)}" stroke="#b3122e" stroke-width="2.8" stroke-linecap="round"/><circle cx="${F(sx+dx+6)}" cy="${F(sy+l+4)}" r="2.4" fill="#b3122e"/>`}
   scar=scar.replace(/<path ([^>]*?)stroke="#f4d3c4" stroke-width="([\d.]+)"([^>]*)\/>/g,(m,a,w,b)=>`<path ${a}stroke="#5a1f24" stroke-width="${+w+2.2}"${b}/>`+m);
   if(x.mut)scar+=`<path d="M${F(cx-rx*.7)} ${F(cy)}q${F(rx*.3)} ${F(-ry*.5)} ${F(rx*.6)} 0t${F(rx*.6)} 0M${F(cx-rx*.4)} ${F(cy+ry*.35)}q${F(rx*.25)} ${F(-ry*.4)} ${F(rx*.5)} 0" stroke="#39e6f5" stroke-width="2.4" fill="none" opacity=".95"/>`;
-  const gr=`<radialGradient id="g${uid}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>`;
+  const gr=`<radialGradient id="g${uid}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></radialGradient><linearGradient id="v${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#140a1e" stop-opacity="0"/><stop offset=".8" stop-color="#140a1e" stop-opacity=".22"/><stop offset="1" stop-color="#140a1e" stop-opacity=".1"/></linearGradient>`;
   // the body, near legs, neck and (on fish and reptiles) head share one outline
   const rot=g=>`<g transform="rotate(${b.tilt||0} ${cx} ${F(cy)})">${g}</g>`,bz=Math.max(3,ry*.17);
-  const cel=BP?[[-bz*.5,-bz*1.5,'#140a1e',.15],[-bz*.25,-bz*.75,'#140a1e',.19],[bz*.25,bz*.6,'#fff6dc',.36]].map(([dx,dy,c2,op])=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(cx-rx*1.3)} ${F(cy-ry*1.5)}H${F(cx+rx*1.25)}V${F(cy+ry*1.35)}H${F(cx-rx*1.3)}Z${curve(BP)}" fill="${c2}" opacity="${op}"/>`).join(''):'';
+  const cel=BP?[[-bz*1.1,-bz*2.6,'#140a1e',.13],[-bz*.5,-bz*1.5,'#140a1e',.2],[-bz*.25,-bz*.75,'#140a1e',.24],[bz*.3,bz*.7,'#fff6dc',.42],[bz*.12,bz*.28,'#ffffff',.22],[0,-bz*.34,'#bfe3ff',.2]].map(([dx,dy,c2,op])=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(cx-rx*1.3)} ${F(cy-ry*1.5)}H${F(cx+rx*1.25)}V${F(cy+ry*1.35)}H${F(cx-rx*1.3)}Z${curve(BP)}" fill="${c2}" opacity="${op}"/>`).join(''):'';
   uInk.push(rot(`<g fill="${O}" stroke="${O}" stroke-width="6" stroke-linejoin="round">${S}</g>`));
   if(b.o==='mammoth'){let z='';for(let i=0;i<12;i++){const X=cx-rx*.85+i*rx*.155;z+=`L${F(X)} ${F(cy+ry*(1.18+q(i+5)*.22))}L${F(X+rx*.07)} ${F(cy+ry*.98)}`}const d=`M${F(cx-rx*.95)} ${F(cy+ry*.7)}${z}L${F(cx+rx*.95)} ${F(cy+ry*.7)}Z`;uLeg.push(`<path d="${d}" fill="${sh(M,-.2)}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`)}
-  uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs><g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${scar}</g>`));
+  uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs><g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${scar}</g>`));
   if(L.type==='frog'){
     const X=cx-rx*.5,f=(P,c2,e)=>join2(P,c2,uTop,e);
     f([[X-rx*.35,G-7],[X+rx*.3,G-9],[X+rx*.85,G-5],[X+rx*.9,G],[X-rx*.35,G]],sh(M,-.08),{w:4.4});

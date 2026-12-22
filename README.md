@@ -103,3 +103,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Better fog
 - Fog is layered, noise-textured mist that drifts slowly at two speeds, replacing the flat band. The swamp gets green-grey mist and the caves a dark violet one. The Thick fog encounter now shows a dense grey-white fog in any biome.
+
+### Better shaping and shading
+- Bodies without a hand-made outline now use a rounded anatomical silhouette instead of a plain ellipse: a slight shoulder rise, fuller chest, tucked belly and haunch. Swimmers taper toward the tail and upright creatures are egg-shaped, each with a small per-species variation.
+- Every body and limb gets stronger volume shading: a broad form shadow, a darker rim, a bright highlight edge, a soft reflected light along the bottom and a darker underside. Legs darken where they meet the body.
