@@ -155,3 +155,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Fungus and slime** moves inflict status effects: poison, charm, snare, blindness and weaker attacks.
 - **Poison:** 4% of max health a turn for 3 turns, stacking up to 3 times (half on bosses). **Charm:** for 2 turns, a 60% chance not to attack (30% for bosses), then a short immunity.
 - The effects follow the part, so splicing or grafting a plant limb brings its passive. Upgrades and robotic parts strengthen a passive and never remove it. Tune in `BOT`, `PAS`, `POISON` and `CHARM`.
+
+### Bosses beaten
+- On the Hunt page every terrain shows a skull: dim until its boss is beaten, green with a tick after. The boss in the terrain panel also changes to "Beaten". It follows the chosen Set, because each Set has its own bosses. Set III clears its ticks each time you finish a loop.
