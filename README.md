@@ -87,6 +87,11 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Spare parts live on the Inventory page, and each limb card on the Beasts page has a dropdown of the spares that fit. See Inventory.
 - The breeding panel shows both chosen parents side by side.
 
+### Reputation and the black market
+- Reputation runs from −50 to 100 and is shown at the top of the shop. Beating a boss gives +12 the first time and +6 after, Dr. Vex's Chimera +15. Fleeing costs 6 and going home early from camp costs 4. Retreating after a Lizard tail drop is free. Older saves start with 6 per boss already beaten, up to 60.
+- Every point changes prices by 0.25%: potions, limb upgrades, implants, gear, lab upgrades and the black market get cheaper, and spare parts sell for more. Below 0 it works against you. Tune it in `REP`.
+- The black market opens at 30 reputation, with more parts at 50 and 75. It sells six A-grade designs that never drop (`BMKT`, with `blk:1` in `FUSE`).
+
 ### Fusion parts
 - When a creature is created in the lab (6%) or bred (10%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. They never form from splicing spare limbs, drops or combining.
 - There are 25 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
@@ -124,8 +129,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Control is a live state in every fight:
   - **Locked in (80+):** +10% accuracy, takes 8% less, and ordered moves cost 25% less and hit 20% harder with +8% crit.
   - **Steady (50+):** normal.
-  - **Restless (25+):** −4% accuracy, takes 6% more, ordered moves cost 40% more, and 22% of turns it acts on its own.
-  - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and 38% of turns it goes berserk and hurts itself for 7%.
+  - **Restless (25+):** −4% accuracy, takes 6% more, ordered moves cost 40% more, and it has a 12% chance each turn to act on its own.
+  - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and it has a 25% chance each turn to go berserk and hurt itself for 7% of its health.
+  - A creature never acts alone two turns in a row. The Unstable trait adds its own 8% chance at any control level. The prompt names the cause: the trait, or low control and what wore it down. Tune it in `CBANDS` and `ZERK`.
+  - **Calming spray ($180):** +40 control without using a turn, and it stops a creature that is about to act alone. With none in stock, an emergency spray costs 50% more on the spot.
 - **Hit chance:** the percentage on a card is exactly what gets rolled, even if the move's control cost drops the creature into a worse control state. It never goes below 30%.
 - **Dodge and blind last one round.** Dodge works against every attack until the creature's next turn. Blind covers the victim's whole next turn, then wears off whether or not it attacked. Two rounds instead: octopus and squid ink, the fox's Feint, and the Mirage plume and Prism wings fusions. Tune it in `LONG`, `LONG_FZ` and `LONG_R`.
 - **Accuracy moves (ACC+):** raise a creature's accuracy for the rest of the fight, by 4% per charge for a pure buff and 2% per charge for an attack that hits, up to +35% in total. Pure buffs: Steady stance (tufted tails), Blood frenzy (dorsal fins, along with attack) and Lock on (the Hawk eyes birth mutation). Attacks: Tail lash (long tails) and the eagle's beak, owl's wings, chameleon's tongue and mantis shrimp's jaws. Tune it in `AIM` and `KEEN`.
@@ -151,10 +158,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Every animal has a Small, Medium or Large body, worked out from its drawn body (`SIZE_FIX` corrects the few that mislead). A hybrid takes the size of the parent its body comes from, so the Body gene changes it.
 - **Small:** +14% dodge and 40% more base health than before, still far less than a big body. **Medium:** +3% dodge. **Large:** −10% dodge, which can push the total below zero.
 - Sizes counter each other: small beats large, large beats medium, medium beats small.
-  - Small against large: 45% more damage, +18% crit, 5% more likely to hit.
-  - Large against medium: 22% more damage.
-  - Medium against small: 30% more damage, 13% more likely to hit.
-  - Large against small: 18% less likely to hit, but 25% more damage when it does.
+  - Small against large: 30% more damage, +12% crit, 5% more likely to hit.
+  - Large against medium: 15% more damage.
+  - Medium against small: 20% more damage, 13% more likely to hit.
+  - Large against small: 18% less likely to hit, but 15% more damage when it does.
 - Badges show the size everywhere, and the fight panel shows a Size edge or Outsized tag. Tune in `SIZES` and `SIZEVS`.
 
 ### Distrust
