@@ -2838,7 +2838,7 @@ function beginTurn(){
   if(me.cpu){
     if(BT.team){roll(me);me.intent=pickDie(me,foe)}
     const p=validPlan(me,foe,me.intent)||pickDie(me,foe);
-    $('ctl').innerHTML=`<p class="wait">${esc(me.name)} follows its instincts…</p>`;
+    $('ctl').innerHTML=`<p class="wait" aria-hidden="true">&nbsp;</p>`;
     const id=BT.id;setTimeout(()=>{if(BT&&BT.id===id)act(i,p,{})},1000);return;
   }
   roll(me);me.want=pickDie(me,foe);BT.rolled=true;BT.rr=false;
