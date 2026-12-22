@@ -148,3 +148,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Splicing scene
 - Creating or breeding plays a short petri dish scene: a drop from each parent, mixing, then the creature rises or the culture dies. Tap or press Escape to skip. Reduced motion goes straight to the result.
+
+### Plants and fungi
+- **Plant** parts are mostly passives: always on, no move, and gone when the limb is broken. Each plant keeps one modest attack.
+  - Deep roots heal 5% a turn. Spines (cactus) return 35% of the damage and can cause bleeding. Briar roots (rose) return 30% and bleed. Toxic sap (flytrap, pitcher) poisons attackers. Pollen (sunflower) blinds them and heals. Sweet scent (rose) charms them. Tangling fronds (kelp) snare and weaken them.
+- **Fungus and slime** moves inflict status effects: poison, charm, snare, blindness and weaker attacks.
+- **Poison:** 4% of max health a turn for 3 turns, stacking up to 3 times (half on bosses). **Charm:** for 2 turns, a 60% chance not to attack (30% for bosses), then a short immunity.
+- The effects follow the part, so splicing or grafting a plant limb brings its passive. Upgrades and robotic parts strengthen a passive and never remove it. Tune in `BOT`, `PAS`, `POISON` and `CHARM`.
