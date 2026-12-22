@@ -1172,7 +1172,7 @@ const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'}
 const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
 const statLine=s=>`${ico('hp','Health',s.hp)} ${ico('atk','Attack',s.atk)} ${ico('def','Defence',s.def)} ${ico('spd','Speed',s.spd)}`;
-const TIP={charm:'Has a 60% chance not to attack on each of its turns (bosses 30%)',bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its next attack is 30% more likely to miss',dodge:'Harder to hit on the next attack against it',guard:'The next hit against it is reduced',snare:'Speed halved and its legs move is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its move is lost',ctrl:'Your hold over the creature. Locked in (80+) sharpens ordered moves; Steady (50+) is normal; Restless (25+) sometimes acts on its own; Rampage (under 25) hits harder but drops its guard and may go berserk. Ordering moves it does not want, taking hits and bleeding cost control; letting it loose and moves in sync win it back',paw:'Instinct: the move your creature wants to make. Ordering it gives +15% and +5 control',target:'What you are aiming at',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own move',skull:'Boss fight',fight:'Wild encounter'};
+const TIP={charm:'Has a 60% chance not to attack on each of its turns (bosses 30%)',bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its attacks are 30% more likely to miss on its next turn, then it wears off',dodge:'Works against every attack until its next turn',guard:'The next hit against it is reduced',snare:'Speed halved and its legs move is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its move is lost',ctrl:'Your hold over the creature. Locked in (80+) sharpens ordered moves; Steady (50+) is normal; Restless (25+) sometimes acts on its own; Rampage (under 25) hits harder but drops its guard and may go berserk. Ordering moves it does not want, taking hits and bleeding cost control; letting it loose and moves in sync win it back',paw:'Instinct: the move your creature wants to make. Ordering it gives +15% and +5 control',target:'What you are aiming at',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own move',skull:'Boss fight',fight:'Wild encounter'};
 const tipOf=(k,tt)=>TIP[k]&&tt!==TIP[k]?`${tt}: ${TIP[k]}`:tt;
 const ico=(k,tt,n)=>`<span class="ic" data-tip="${esc(tipOf(k,tt))}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
 
@@ -2118,6 +2118,10 @@ const WG={feather:['Dive strike',1.25,'crit'],bat:['Sonar swoop',.95,'dodge'],bu
 const TL={stinger:['Venom sting',1.15,'bleed'],croc:['Tail whip',1.1,'stun'],fin:['Tidal rush',1,''],hair:['Tail flick',.7,'blind'],bushy:['Feint',0,'dodge'],long:['Tail lash',.8,'accUp'],tuft:['Steady stance',0,'accUp'],fan:['Tail fan',0,'dodge'],thin:['Swish',.6,'blind'],puff:['Flash tail',0,'dodge']};
 const EXM={leaves:['Leaf slice',.95,'bleed'],pincers:['Pincer crush',1.3,'crit'],shell:['Shell up',0,'defUp'],cap:['Spore burst',.8,'blind'],petals:['Sunbathe',0,'heal'],mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp','accUp'],horns:['Headbutt',1.2,'stun'],antlers:['Antler charge',1.25,'bleed']};
 const legMove=L=>L.roots?(L.myc?['Mycelium web',.7,'atkDown']:['Root lash',.85,'stun']):L.type==='quad'?(L.thick?['Stampede',1.3,'stun']:L.hoof?['Hoof kick',1.1,'stun']:L.hop?['Hind kick',1.05,'stun']:['Claw swipe',1.05,'bleed']):L.type==='biped'?(L.thick?['Stomp',1.2,'stun']:['Talon grab',1,'bleed']):{frog:['Leap kick',1,'dodge'],six:['Skitter',.7,'dodge'],tentacles:['Ink cloud',.5,'blind']}[L.type];
+// Dodge and blind last one round. The moves of these parts last LONG_R rounds: species -> limb, and fusion recipes.
+const LONG={octopus:'legs',squid:'legs',fox:'tail'},LONG_FZ=['mirage','prism'],LONG_R=2;
+function longOf(k,t){const sp=t.from?t.from[k]:t.id,z=fzT(t,k);return LONG[sp]===k||!!z&&(LONG_FZ.includes(z.f)||LONG[z.o]===k)}
+const fxR=(m,x)=>m.long&&(x==='dodge'||x==='blind')?LONG_R:1;
 // Keen-eyed species also aim better with the move of this limb.
 const AIM={max:.35,move:.04,hit:.02},KEEN={eagle:'snout',owl:'wings',chameleon:'snout',mantisshrimp:'snout'};
 const LIMB_KEYS=['snout','legs','wings','tail','extra'];
@@ -2184,16 +2188,16 @@ function limbsOf(t){return LIMB_KEYS.filter(k=>!!limbMove(k,t))}
 const cdOf=(p,fx)=>p===0||fx==='heal'||p>=1.25?2:p>=1.05?1:0;
 function movesOf(t,up){return limbsOf(t).map(k=>{const[n,p,fx,fx2,en,pas]=limbMove(k,t),u=up&&up[k],fxs=[fx,fx2,u&&k==='tail'&&p?'bleed':''].flat().filter((x,i,a)=>x&&a.indexOf(x)===i);
   const ub=u===2?1.45:u?UPBOOST:1;
-  return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas,gx:!isCy(k,t)&&fzT(t,k)?FUSE[t.fz[k].f].gx:undefined}})}
+  return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas,long:longOf(k,t),gx:!isCy(k,t)&&fzT(t,k)?FUSE[t.fz[k].f].gx:undefined}})}
 const hf=(m,x)=>m.fxs?m.fxs.includes(x):m.fx===x;   // does this move have that effect?
 const fxOf=m=>m.fxs||(m.fx?[m.fx]:[]);
 const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',accUp:'ACC+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK'};
-const fxTags=(m,max)=>(m.pas?`<i class="fxw pasv" data-tip="${esc(PAS[m.pas].d)}">PASSIVE${PAS[m.pas].fx?' · '+FXW[PAS[m.pas].fx]:PAS[m.pas].heal?' · HEAL':''}</i>`:'')+fxOf(m).map(x=>`<i class="fxw${max?' w':''}" data-tip="${esc(FX[x]||x)}">${FXW[x]||x}</i>`).join('');
+const fxTags=(m,max)=>(m.pas?`<i class="fxw pasv" data-tip="${esc(PAS[m.pas].d)}">PASSIVE${PAS[m.pas].fx?' · '+FXW[PAS[m.pas].fx]:PAS[m.pas].heal?' · HEAL':''}</i>`:'')+fxOf(m).map(x=>`<i class="fxw${max?' w':''}" data-tip="${esc((FX[x]||x)+(fxR(m,x)>1?` (lasts ${LONG_R} rounds)`:''))}">${FXW[x]||x}${fxR(m,x)>1?` ${LONG_R} ROUNDS`:''}</i>`).join('');
 const mvCard=(m,t)=>`<div class="mvc" data-tip="${esc(mdesc(m))}">${gx(gxOf(m))}<span><b>${esc(m.n)}</b><small>${limbName(m.limb,t)}</small> ${fxTags(m)}</span><em>${m.p?Math.round(m.p*100):''}</em></div>`;
 const cyTag=c=>{const n=cybOn(c).length;return n?`<i class="cyt r${n>3?4:n}" data-tip="${esc(CSET.filter(x=>x.at<=n).map(x=>x.n+': '+x.d).join('. '))}">${cyRank(n)}</i>`:''};
 const STRIKE={id:'strike',limb:null,n:'Body slam',p:.6,fx:'',cdn:0},BRACE={id:'brace',limb:null,n:'Brace',p:0,fx:'guard',cdn:0};
-const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'dodge up',blind:'blinds foe',accUp:'accuracy up for the rest of the fight',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',poison:'poisons: 4% of health a turn for 3 turns, stacks up to 3 times',charm:'charms: for 2 turns the foe has a 60% chance not to attack',snare:'snares: half speed and no leg move',bleed:'causes bleeding',burn:'sets the foe on fire',shock:'drains the charge of every enemy move, may stun',pierce:'ignores half the defence',guard:'take 60% less damage from the next hit'};
-const mdesc=m=>[m.pas?'Always on. '+PAS[m.pas].d+(m.en>1?` (${Math.round(m.en*100-100)}% stronger)`:''):'',m.p?'Power '+Math.round(m.p*100):'',...fxOf(m).map(x=>FX[x])].filter(Boolean).join(' · ');
+const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'harder to hit for a full round',blind:'blinds foe for a round',accUp:'accuracy up for the rest of the fight',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',poison:'poisons: 4% of health a turn for 3 turns, stacks up to 3 times',charm:'charms: for 2 turns the foe has a 60% chance not to attack',snare:'snares: half speed and no leg move',bleed:'causes bleeding',burn:'sets the foe on fire',shock:'drains the charge of every enemy move, may stun',pierce:'ignores half the defence',guard:'take 60% less damage from the next hit'};
+const mdesc=m=>[m.pas?'Always on. '+PAS[m.pas].d+(m.en>1?` (${Math.round(m.en*100-100)}% stronger)`:''):'',m.p?'Power '+Math.round(m.p*100):'',...fxOf(m).map(x=>FX[x]+(fxR(m,x)>1?` (lasts ${LONG_R} rounds)`:''))].filter(Boolean).join(' · ');
 const MX={hp:300,atk:110,def:80,spd:110,ev:30},SL={hp:'Health',atk:'Attack',def:'Defence',spd:'Speed',ev:'Dodge'};
 // ================= body sizes =================
 // A hybrid takes the size of the parent its body comes from. Small bodies are frail but hard to hit,
@@ -2296,7 +2300,7 @@ const POT=[
   {id:'splint',n:'Field splint',price:60,col:'#f4d3c4',bat:1,d:'Battle: repairs your most damaged crippled limb to half strength.'},
   {id:'rage',n:'Rage serum',price:80,col:'#ff7a1a',bat:1,d:'Battle: attack ×1.35 for the rest of the fight. One dose per creature per fight.'},
   {id:'iron',n:'Ironhide elixir',price:80,col:'#8b96a8',bat:1,d:'Battle: defence ×1.4 for the rest of the fight. One dose per creature per fight.'},
-  {id:'adren',n:'Neural sedative',price:70,col:'#1fb8cc',bat:1,d:'Battle: +35 control and harder to hit next turn.'},
+  {id:'adren',n:'Neural sedative',price:70,col:'#1fb8cc',bat:1,d:'Battle: +35 control and harder to hit for a round.'},
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
@@ -3418,7 +3422,7 @@ function upd(){
     const ct=c.querySelector('.bar.ct u');if(ct){ct.style.width=x.ctrl+'%';c.querySelector('.ctt').textContent=x.cap<100?`${x.ctrl}/${x.cap}`:x.ctrl;ct.parentElement.style.setProperty('--cap',x.cap+'%');ct.parentElement.dataset.band=bandOf(x).k}
     c.querySelector('.stl').innerHTML=[['atk','Attack',atkOf(x)],['def','Defence',x.st.def*x.dm],['spd','Speed',spdOf(x)]].map(([k,n,v])=>`<span class="${v<x.s0[k]*.97?'dn':v>x.s0[k]*1.03?'upg2':''}">${ico(k,n,Math.round(v))}</span>`).join(' ');
     const fv=c.querySelector('.fv');
-    fv.classList.toggle('guarding',x.guard>0);fv.classList.toggle('bleeding',x.bleed>0);fv.classList.toggle('stunned',x.stun);fv.classList.toggle('blinded',x.bl>0);fv.classList.toggle('downed',x.hp<=0);fv.classList.toggle('raging',!!x.enraged);fv.classList.toggle('snared',x.snare>0);fv.classList.toggle('burning',x.burn>0);fv.classList.toggle('poisoned',x.psn>0);fv.classList.toggle('charmed',x.chm>0);
+    fv.classList.toggle('guarding',x.guard>0);fv.classList.toggle('bleeding',x.bleed>0);fv.classList.toggle('stunned',x.stun);fv.classList.toggle('blinded',x.bl>0||!!x.blNow);fv.classList.toggle('downed',x.hp<=0);fv.classList.toggle('raging',!!x.enraged);fv.classList.toggle('snared',x.snare>0);fv.classList.toggle('burning',x.burn>0);fv.classList.toggle('poisoned',x.psn>0);fv.classList.toggle('charmed',x.chm>0);
     drawF(x);
     const humanFoe=!foe.cpu&&!BT.over&&BT.turn===1-i&&!BT.busy&&(!BT.team||x===BT.f[i]);
     c.querySelector('.limbs').innerHTML=(humanFoe?`<button class="lb bd${BT.tgt==='body'?' sel':''}" data-tg="body" data-tip="Full damage to health">Body</button>`:'')+Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):L.cy?ico('cyb','Robotic limb'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i><small>${chips(L.val||{},1)}</small>`;
@@ -3434,8 +3438,8 @@ function upd(){
     if(x.shield)st.push(ico('guard','Force shield: absorbs 65% of the next hit'));
     if(x.hud)st.push(ico('target','Targeting HUD: +5% accuracy and crit'));
     if(x.stun)st.push(ico('stun','Stunned'));
-    if(x.bl)st.push(ico('blind','Blinded'));
-    if(x.ev)st.push(ico('dodge','Evasive'));
+    {const n=x.bl+(x.blNow?1:0);if(n)st.push(ico('blind','Blinded',n>1?n:null))}
+    if(x.ev)st.push(ico('dodge',`Evasive: ${Math.round(x.ev*100)}% harder to hit`,x.evT>1&&!x.evR?x.evT:null));
     if(x.snare)st.push(ico('snare','Snared',x.snare));
     if(x.am>1.01)st.push(ico('atkUp','Attack up','×'+x.am.toFixed(2)));
     if(x.aim)st.push(ico('target','Accuracy up','+'+Math.round(x.aim*100)+'%'));
@@ -3456,7 +3460,7 @@ function roundEvent(){
   let msg='';const safe=new Set(f.filter(x=>atEase(x,T)));
   if(T.id==='savanna'){f.forEach(x=>{if(x.t.pattern==='none'&&!safe.has(x))x.bl=Math.max(x.bl,1)});msg='A dust storm sweeps the plain. Creatures without patterned coats are blinded.'}
   if(T.id==='reef'){BT.tide=!BT.tide;msg=BT.tide?'High tide! Swimmers hit 20% harder and land legs slow down.':'Low tide. The water drains back.'}
-  if(T.id==='cliffs'){const hit=[];f.forEach((x,i)=>{if(flier(x.t)&&!x.limbs.wings?.broken)x.ev=.3;else if(!safe.has(x)){const d=dmgFrac(x,.06);hit.push(`${x.name} −${d}`);pop(x,d);hitfx(x,'impact')}});msg='A gale howls across the cliffs. Fliers ride it; grounded creatures are slammed into rock'+(hit.length?` (${hit.join(', ')})`:'')+'.'}
+  if(T.id==='cliffs'){const hit=[];f.forEach((x,i)=>{if(flier(x.t)&&!x.limbs.wings?.broken)giveEv(x,.3,1,true);else if(!safe.has(x)){const d=dmgFrac(x,.06);hit.push(`${x.name} −${d}`);pop(x,d);hitfx(x,'impact')}});msg='A gale howls across the cliffs. Fliers ride it; grounded creatures are slammed into rock'+(hit.length?` (${hit.join(', ')})`:'')+'.'}
   if(T.id==='tundra'){const h=f.filter(x=>!safe.has(x)).map((x,i)=>{const d=dmgFrac(x,coldB(x.t)?.08:.02);pop(x,d);return `${x.name} −${d}`});msg=`Blizzard!${h.length?` (${h.join(', ')})`:''}`}
   if(T.id==='swamp'){f.forEach(x=>{if(x.t.tex!=='scales'&&x.t.tex!=='chitin'&&!safe.has(x))x.bleed=Math.max(x.bleed,2)});msg='Leeches rise from the mud and latch on to soft hides.'}
   if(T.id==='volcano'){const h=[];f.forEach((x,i)=>{if(safe.has(x))return;if(x.guard){h.push(`${x.name} braced`);return}const d=dmgFrac(x,(x.t.tex==='scales'||x.t.tex==='chitin')?.045:.09);pop(x,d);h.push(`${x.name} −${d}`)});msg=`The volcano erupts!${h.length?` (${h.join(', ')})`:''}`}
@@ -3467,11 +3471,15 @@ function roundEvent(){
   $('evb').innerHTML=`${encTag()}${ico(T.ic,'Terrain event')} <span><b>${esc(T.n)} event:</b> ${esc(msg)}</span>`;
   alog(msg);
 }
+// Dodge covers every attack until the creature's next turn (or n turns). One given by the terrain ends with the round.
+function giveEv(f,v,n,rnd){if(rnd&&f.ev>=v)return;f.ev=Math.max(f.ev,v);f.evT=Math.max(f.ev&&!f.evR&&f.evT||0,n);f.evR=!!rnd}
 function beginTurn(){
   if(!BT||BT.over)return;
   const i=BT.turn,me=BT.f[i];let foe=BT.f[1-i];
-  if(BT.team?BT.newRound:BT.tn%2===0){BT.newRound=false;BT.rnd++;roundEvent()}
+  if(me.ev&&!me.evR&&--me.evT<=0)me.ev=0;
+  if(BT.team?BT.newRound:BT.tn%2===0){BT.newRound=false;BT.rnd++;for(const x of allF())if(x.evR){x.ev=0;x.evR=false}roundEvent()}
   BT.tn++;
+  me.blNow=me.bl>0;me.bl=Math.max(0,me.bl-1);   // blindness covers this whole turn, then wears off
   me.guard=0;
   if(me.regen&&me.hp>0&&me.hp<me.max){const h=Math.max(1,Math.round(me.max*.04));me.hp=Math.min(me.max,me.hp+h);pop(i,'+'+h,'heal')}
   if(me.clot&&me.bleed>1)me.bleed=1;
@@ -3483,7 +3491,7 @@ function beginTurn(){
   if(me.drain){const d=dmgFrac(me,me.drain);alog(`${me.name} loses ${d} to the ${TERR().n.toLowerCase()}.`);if(me.hp<=0)BT.koMove=`the ${TERR().n.toLowerCase()}`}
   if(me.unst){const up=Math.random()<.5;me.am=Math.max(.6,Math.min(1.8,me.am*(up?1.15:.88)));alog(`${me.name}'s unstable genes surge (${up?'attack up':'attack down'}).`)}
   if(me.boss&&!me.enraged&&me.hp<me.max*.5){me.enraged=1;me.am*=1.3;const h=Math.round(me.max*.1);me.hp=Math.min(me.max,me.hp+h);me.stun=false;alog(`${me.name} flies into a RAGE! +30% attack, shakes off stuns and heals ${h}.`);pop(i,'RAGE!','crit');$('evb').innerHTML=`${ico('enrage','Rage')} <span><b>Boss rage:</b> ${esc(me.name)} hits 30% harder now.</span>`}
-  else if(me.boss&&me.enraged===1&&me.hp<me.max*.2){me.enraged=2;me.am*=1.15;me.ev=Math.max(me.ev||0,.2);alog(`${me.name} makes a LAST STAND! Even stronger and harder to hit.`);pop(i,'LAST STAND','crit');$('evb').innerHTML=`${ico('enrage','Last stand')} <span><b>Last stand:</b> ${esc(me.name)} is at its most dangerous. Finish it!</span>`}
+  else if(me.boss&&me.enraged===1&&me.hp<me.max*.2){me.enraged=2;me.am*=1.15;giveEv(me,.2,1);alog(`${me.name} makes a LAST STAND! Even stronger and harder to hit.`);pop(i,'LAST STAND','crit');$('evb').innerHTML=`${ico('enrage','Last stand')} <span><b>Last stand:</b> ${esc(me.name)} is at its most dangerous. Finish it!</span>`}
   upd();
   if(BT.team){if(fieldCheck()==='end')return;if(!up2(me))return pass(i);if(!up2(foe)){foe=BT.f[1-i]=pickTarget(me);upd()}}
   else{if(foe.hp<=0)return koOrEnd(i);if(me.hp<=0)return koOrEnd(1-i)}
@@ -3505,7 +3513,7 @@ function beginTurn(){
 }
 // Hit chance stays between 30% and 100%. Accuracy moves raise f.aim for the rest of the fight, up to AIM.max.
 // f.accL holds the accuracy shown on the card while an order is carried out, so paying its control cost can't lower it.
-const missOf=(me,foe,tg)=>Math.min(.7,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-(me.aim||0)-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)));
+const missOf=(me,foe,tg)=>Math.min(.7,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0||me.blNow?.3:0)-me.acc-(me.aim||0)-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)));
 function preview(me,foe,m,v,tgt,bonus){
   let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
   const miss=missOf(me,foe,tg);
@@ -3540,7 +3548,7 @@ function controls(){
   BT.rolled=false;
   upd();
 }
-function pass(i){const id=BT.id;if(BT.team){setTimeout(()=>{if(BT&&BT.id===id)nextTurn()},450);return}BT.turn=1-i;setTimeout(()=>{if(BT&&BT.id===id)beginTurn()},500)}
+function pass(i){const id=BT.id;for(const x of allF())x.blNow=false;if(BT.team){setTimeout(()=>{if(BT&&BT.id===id)nextTurn()},450);return}BT.turn=1-i;setTimeout(()=>{if(BT&&BT.id===id)beginTurn()},500)}
 function pickTarget(a){const op=BT.team[1-a.side].filter(up2);if(!op.length)return BT.f[1-a.side];
   if(!a.cpu){return BT.selT&&up2(BT.selT)&&BT.selT.side!==a.side?BT.selT:op[0]}
   if(Math.random()<.55)return op.reduce((m,x)=>x.hp/x.max<m.hp/m.max?x:m);return pick(op)}
@@ -3599,14 +3607,14 @@ function act(i,plan,o){
     if(o.pot==='splint'){const br=Object.keys(me.limbs).filter(k=>me.limbs[k].broken);if(br.length){const L=me.limbs[br[0]];L.broken=false;L.hp=Math.round(L.max/2);const g=relimb(me);line+=` Its ${L.n.toLowerCase()} works again: ${lossT(Object.fromEntries(Object.entries(g).map(([k,v])=>[k,-v])))}.`;pop(i,lossT(Object.fromEntries(Object.entries(g).map(([k,v])=>[k,-v]))),'heal')}else line+=' Nothing to splint.';hitfx(i,'heal')}
     if(o.pot==='rage'){dose(me,'rage');line+=' Attack surges!';hitfx(i,'buff')}
     if(o.pot==='iron'){dose(me,'iron');line+=' Its hide hardens!';hitfx(i,'shield')}
-    if(o.pot==='adren'){me.ctrl=Math.min(me.cap,me.ctrl+35);me.ev=.35;line+=' It calms and listens.';hitfx(i,'dodge')}
-    if(o.pot==='salts'){me.bleed=0;me.burn=0;me.bl=0;me.psn=0;me.psnS=0;me.chm=0;me.nostun=true;line+=' Its head clears.';hitfx(i,'heal')}
+    if(o.pot==='adren'){me.ctrl=Math.min(me.cap,me.ctrl+35);giveEv(me,.35,1);line+=' It calms and listens.';hitfx(i,'dodge')}
+    if(o.pot==='salts'){me.bleed=0;me.burn=0;me.bl=0;me.blNow=false;me.psn=0;me.psnS=0;me.chm=0;me.nostun=true;line+=' Its head clears.';hitfx(i,'heal')}
   }else if(o.tag!=null){
     const nx=BT.team[i][o.tag];BT.f[i]=nx;line=`${me.name} falls back to the pack. ${nx.name} tags in!`;buildCard(i);if(nx.cpu){roll(nx);nx.intent=pickDie(nx,foe)}
   }else if(o.graft){
     const L=foe.limbs[o.graft],[n,p,fx,fx2,ge,gp]=limbMove(o.graft,foe.t);me.ctrl-=25;me.grafted=true;
     if(gp)me.pas.push({k:gp,limb:null,en:ge||1});
-    if(p||fx)me.graft.push({id:'g_'+o.graft,limb:null,n:n+' (grafted)',p,fx,fxs:[fx,fx2].flat().filter(Boolean),en:ge||1});
+    if(p||fx)me.graft.push({id:'g_'+o.graft,limb:null,n:n+' (grafted)',p,fx,long:longOf(o.graft,foe.t),fxs:[fx,fx2].flat().filter(Boolean),en:ge||1});
     line=`Mad science! You stitch ${foe.name}'s severed ${L.n.toLowerCase()} onto ${me.name}. ${p||fx?`It can now use ${n}`:`It gains ${n}: ${PAS[gp].d.toLowerCase()}`}.`;hitfx(i,'buff');
   }else{
     const d=me.dice[plan.di],v=d.v,m=dieAct(d,plan.mode),isBrace=m.id==='brace',en=m.en||1;let tg0=plan.tgt||'body';if(tg0!=='body'&&(!foe.limbs[tg0]||foe.limbs[tg0].broken))tg0='body';const fl=m.p>0?flowNext(me,tg0):0;
@@ -3617,7 +3625,6 @@ function act(i,plan,o){
       anim(i,'lunge');
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
       const miss=missOf(me,foe,tg);
-      if(me.bl>0)me.bl--;foe.ev=0;
       if(Math.random()<miss){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
       else{
         let dmg=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm*(hf(m,'pierce')?.5:1))*(.9+Math.random()*.2)*bonus*(1+.1*fl);if(fl)line+=` (combo ×${fl})`;
@@ -3658,9 +3665,9 @@ function act(i,plan,o){
       }
     }else{line+='.';hitfx(i,gxOf(m))}
     if(hf(m,'heal')){const h=Math.round(me.max*(.1+.03*v)*bonus*en);me.hp=Math.min(me.max,me.hp+h);line+=` Heals ${h} HP.`;pop(i,'+'+h,'heal')}
-    if(hf(m,'dodge')){me.ev=Math.min(.5,(.1+.04*v)*bonus*en);line+=` ${Math.round(me.ev*100)}% harder to hit next turn.`}
+    if(hf(m,'dodge')){giveEv(me,Math.min(.5,(.1+.04*v)*bonus*en),fxR(m,'dodge'));line+=` ${Math.round(me.ev*100)}% harder to hit for ${fxR(m,'dodge')>1?LONG_R+' rounds':'a round'}.`}
     if(landed)for(const k of['poison','charm','snare'])if(hf(m,k)){const L=inflict(foe,k);line+=L;if(L&&k!=='snare'&&!/resists/.test(L)){const F=foe;setTimeout(()=>pop(F,k==='charm'?'♥ Charmed':'Poisoned',k==='charm'?'charm':'toxin'),320)}}
-    if(hf(m,'blind')){foe.bl=1;line+=` ${foe.name} can barely see.`}
+    if(hf(m,'blind')){foe.bl=Math.max(foe.bl,fxR(m,'blind'));line+=` ${foe.name} can barely see${fxR(m,'blind')>1?` for ${LONG_R} rounds`:''}.`}
     if(hf(m,'atkUp')){me.am=Math.min(1.8,me.am*(1+.05*v*bonus*en));line+=' Attack rises!'}
     if(hf(m,'accUp')&&landed){const a0=me.aim||0;me.aim=Math.min(AIM.max,a0+(m.p?AIM.hit:AIM.move)*v*bonus*en);const up=Math.round((me.aim-a0)*100);if(up){line+=` Its aim sharpens: +${up}% accuracy.`;setTimeout(()=>pop(me,`+${up}% ACC`,'heal'),m.p?420:120)}else line+=' Its aim is already at its best.'}
     if(hf(m,'defUp')){me.dm=Math.min(2.2,me.dm*(1+.07*v*bonus*en));line+=' Defence rises!'}
@@ -3837,7 +3844,7 @@ function shedK(f){const c=f&&f.c;if(!f||!f.mine||!c||c.guest||f.shed||!BT||BT.fl
   return SHED_K.find(k=>f.limbs[k]&&!f.limbs[k].broken&&bodyMove(k,f.t))||null}
 function shedLimb(f){const k=shedK(f);if(!k)return false;const c=f.c,L=f.limbs[k];
   c.lost[k]=3;c.shed=k;f.shed=k;if(c.up)c.up[k]=false;if(c.cyb&&c.cyb[k])cyDrop(c,k);L.broken=true;L.hp=0;L.gone=1;relimb(f);
-  f.hp=Math.max(1,Math.round(f.max*SHED.heal));f.bleed=f.burn=f.psn=f.psnS=f.chm=f.snare=f.bl=0;f.stun=false;f.decimated=false;
+  f.hp=Math.max(1,Math.round(f.max*SHED.heal));f.bleed=f.burn=f.psn=f.psnS=f.chm=f.snare=f.bl=0;f.blNow=false;f.stun=false;f.decimated=false;
   alog(`${f.name} drops its ${L.n.toLowerCase()} and slips away from death with ${f.hp} HP!`);pop(f,`${L.n.toUpperCase()} DROPPED`,'limb');setTimeout(()=>{if(BT){pop(f,'+'+f.hp,'heal');hitfx(f,'heal')}},350);save();fightLock();return true}
 // the player's choice after a limb was dropped: control does not matter here
 let slipGo=null;
@@ -4125,7 +4132,7 @@ function grAnswer(j){
 }
 function grOver(){GS.rushes=[...(GS.rushes||[]),Date.now()];save();$('gr').innerHTML=`<div class="gstart"><p class="gq">The board walks out. Grant awarded: <em>$${G.pot}</em></p><p><small>The board is getting tired of you: the next rush pays ${Math.round(rushMult()*100)}%. It recovers over 30 minutes.</small></p><p>Answered ${G.n} questions, best streak ${G.best}. Record grant: $${GS.qbest||0}.</p><button id="grgo">Pitch again</button></div>`;G.best=0}
 function grIntro(){$('gr').innerHTML=`<div class="gstart"><p class="gq">Ready to pitch the funding board?</p><p>$10 to $22 per answer. Streaks pay ×1.5, ×2, ×3.${GS.qbest?` Record grant: $${GS.qbest}.`:''}</p><button id="grgo">Start the Grant Rush</button></div>`}
-$('key').innerHTML=[['bleed','Bleeding: loses 5% health each turn'],['stun','Stunned: loses its next turn'],['blind','Blinded: next attack is much more likely to miss'],['dodge','Evasive: harder to hit next attack'],['guard','Braced: next hit does 60% less'],['snare','Snared: half speed, legs locked'],['atkUp','Attack raised'],['atkDown','Attack lowered'],['defUp','Defence raised'],['broken','Crippled limb: its moves are gone'],['crit','High crit chance'],['heal','Heal'],['enrage','Boss enraged'],['tide','High tide bonus'],['burn','Volcano heat'],['cold','Blizzard cold'],['ctrl','Control: your hold over the creature'],['paw','Instinct: what the creature wants to do'],['target','Target, and enemy intent'],['hp','Health'],['atk','Attack'],['def','Defence'],['spd','Speed'],['power','Move power'],['graft','Grafted limb']].map(([k,t])=>`<span>${ico(k,t)} ${t}</span>`).join('');
+$('key').innerHTML=[['bleed','Bleeding: loses 5% health each turn'],['stun','Stunned: loses its next turn'],['blind','Blinded: much more likely to miss for a round'],['dodge','Evasive: harder to hit for a round'],['guard','Braced: next hit does 60% less'],['snare','Snared: half speed, legs locked'],['atkUp','Attack raised'],['atkDown','Attack lowered'],['defUp','Defence raised'],['broken','Crippled limb: its moves are gone'],['crit','High crit chance'],['heal','Heal'],['enrage','Boss enraged'],['tide','High tide bonus'],['burn','Volcano heat'],['cold','Blizzard cold'],['ctrl','Control: your hold over the creature'],['paw','Instinct: what the creature wants to do'],['target','Target, and enemy intent'],['hp','Health'],['atk','Attack'],['def','Defence'],['spd','Speed'],['power','Move power'],['graft','Grafted limb']].map(([k,t])=>`<span>${ico(k,t)} ${t}</span>`).join('');
 
 // ================= refresh & events =================
 // ================= save slots =================
