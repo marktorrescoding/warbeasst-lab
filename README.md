@@ -131,3 +131,27 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Proportions and idle motion
 - When drawing hybrids, the head, legs and neck are fitted to the body they ended up on, so mismatched parts stay believable. Streamlined bodies get shorter legs, and heavy bodies on two legs get sturdier ones. Stats are unchanged. In the builder and on creature pages, creatures breathe from the feet instead of floating.
+
+### Body sizes
+- Every animal has a Small, Medium or Large body, worked out from its drawn body (`SIZE_FIX` corrects the few that mislead). A hybrid takes the size of the parent its body comes from, so the Body gene changes it.
+- **Small:** +14% dodge and 40% more base health than before, still far less than a big body. **Medium:** +3% dodge. **Large:** −10% dodge, which can push the total below zero.
+- Sizes counter each other: small beats large, large beats medium, medium beats small.
+  - Small against large: 45% more damage, +18% crit, 5% more likely to hit.
+  - Large against medium: 22% more damage.
+  - Medium against small: 30% more damage, 13% more likely to hit.
+  - Large against small: 18% less likely to hit, but 25% more damage when it does.
+- Badges show the size everywhere, and the fight panel shows a Size edge or Outsized tag. Tune in `SIZES` and `SIZEVS`.
+
+### Distrust
+- Fleeing a real fight adds 12 distrust. Fighting hungry adds 5 and fighting starving adds 12. Each point lowers the most control the creature can have by 1, down to a cap of 40.
+- Feeding it (4, 8 or 15 for a snack, meal or feast) and winning while it is fed (5) earn trust back. Sparring, PvP and heading home from camp don't count. Tune in `DISTRUST`.
+
+### Splicing scene
+- Creating or breeding plays a short petri dish scene: a drop from each parent, mixing, then the creature rises or the culture dies. Tap or press Escape to skip. Reduced motion goes straight to the result.
+
+### Plants and fungi
+- **Plant** parts are mostly passives: always on, no move, and gone when the limb is broken. Each plant keeps one modest attack.
+  - Deep roots heal 5% a turn. Spines (cactus) return 35% of the damage and can cause bleeding. Briar roots (rose) return 30% and bleed. Toxic sap (flytrap, pitcher) poisons attackers. Pollen (sunflower) blinds them and heals. Sweet scent (rose) charms them. Tangling fronds (kelp) snare and weaken them.
+- **Fungus and slime** moves inflict status effects: poison, charm, snare, blindness and weaker attacks.
+- **Poison:** 4% of max health a turn for 3 turns, stacking up to 3 times (half on bosses). **Charm:** for 2 turns, a 60% chance not to attack (30% for bosses), then a short immunity.
+- The effects follow the part, so splicing or grafting a plant limb brings its passive. Upgrades and robotic parts strengthen a passive and never remove it. Tune in `BOT`, `PAS`, `POISON` and `CHARM`.
