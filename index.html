@@ -770,6 +770,7 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 @media(max-width:700px){.fzr{grid-template-columns:auto minmax(0,1fr)}.fzb{grid-column:2}}
 .brpair{flex-basis:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.brc{margin:0;background:var(--bg);border-radius:12px;padding:8px;text-align:center;container-type:inline-size}.brc svg{width:100%;height:auto;max-height:180px}.brc figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}.brc small{color:var(--soft)}.brx{font-size:26px;color:#e2304a}
 #ctl:has(>.cpuw),#ctl:empty{visibility:hidden}
+.res.rooksave{border:2px solid #1f9a7a;background:#1f6b5a33;border-radius:10px;padding:8px 10px}
 .cband{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:1px 8px;margin-left:2px}.cband.rampage{background:#e2304a;color:#fff;animation:cbp 1s ease-in-out infinite}.cband.restless{background:#ff9a3a;color:#1b1517}.cband.steady{background:#ffffff22;color:#dfe9ec}.cband.locked{background:#39e6f5;color:#06181c;box-shadow:0 0 8px #39e6f588}@keyframes cbp{50%{opacity:.6}}
 .bar.ct[data-band="rampage"] u{background:#e2304a}.bar.ct[data-band="restless"] u{background:#ff9a3a}.bar.ct[data-band="locked"] u{background:#39e6f5;box-shadow:0 0 6px #39e6f5}
 .wait.restless{color:#ffb36b;font-weight:700}.wait.rampage{color:#ff6b7a;font-weight:800}
@@ -2933,7 +2934,7 @@ function fieldCheck(){
   if(!BT||!BT.team||BT.over)return '';let any=false;
   for(const sd of[0,1])for(const x of BT.team[sd])if(x.hp<=0&&!x.down){
     x.down=true;any=true;const killer=up2(BT.f[1-sd])?BT.f[1-sd]:BT.team[1-sd].find(up2)||BT.f[1-sd];
-    anim(x,'ko');pop(x,'KO');alog(`${x.name} goes down!`);
+    anim(x,'ko');pop(x,rookieSave(x)?'🛟 Saved':'KO',rookieSave(x)?'heal':undefined);alog(`${x.name} goes down!`);
     if(x.mine&&!BT.fled&&BT.mode!=='spar'){if(isRookie(x.c)){(BT.spared=BT.spared||[]).push(x);alog(`${x.name} is knocked out cold, but rookies are dragged to safety.`)}else{x.killedBy=killer.name;recordDeath(x,killer);BT.deadList.push(x)}}
     if(x.wild&&sd===1){const pr=Math.round(prizeOf(x.c,BT.mode)*(BT.pressBonus||1)*tierPay()*.6);GS.money+=pr;const ex=[];dropPart(x,ex);const got=dropDNA(x.c,ex);if(EXP){EXP.loot+=pr;EXP.dna.push(...got)}BT.packPrize=(BT.packPrize||0)+pr;BT.extraL.push(...ex);alog(`+$${pr}. ${ex.join(' ')}`)}
     BT.lastDown=BT.lastDown||{};BT.lastDown[sd]=x}
@@ -3018,7 +3019,7 @@ function act(i,plan,o){
         if(dmg>=foe.max*.22&&foe.hp>0){for(const k in foe.ch)foe.ch[k]=Math.min(6,foe.ch[k]+1);line+=` Adrenaline charges ${foe.name}'s moves.`}
         if(foe.veng&&dmg>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
         const g=gxOf(m),tgW=tg,frW=dmg/foe.max,over=foe.hp<=0?(dmg-hp0)/foe.max:0,foeRef=foe;
-        if(foe.hp<=0&&(over>=.25||(cr&&over>=.1))){line+=` ${foe.name} is decimated!`;foe.decimated=true}
+        if(foe.hp<=0&&(over>=.25||(cr&&over>=.1))&&!rookieSave(foe)){line+=` ${foe.name} is decimated!`;foe.decimated=true}
         setTimeout(()=>{anim(foeRef,'hit');hitfx(foeRef,g);pop(foeRef,cr?shown+'!':String(shown));woundFx(foeRef,wk,frW,cr,tgW);if(foeRef.decimated)decimate(foeRef,over)},180);
         if(hf(m,'stun')&&foe.hp>0){if(foe.nostun||foe.sImm)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35*en){foe.stun=true;line+=` ${foe.name} is stunned!`}}
         if(hf(m,'burn')&&foe.hp>0){foe.burn=3;line+=` ${foe.name} is on fire!`}
@@ -3057,6 +3058,7 @@ function settleLimbs(c,broken,lines){for(const k of broken){if(c.lost[k])continu
   if(own){c.lost[k]=3;if(c.up)c.up[k]=false}if(cy)delete c.cyb[k];
   lines.push(`Lost its ${own?[LKN[k].toLowerCase(),...also].join(' and '):also[0]}: ${lossT(d)}${own?'. Regrows after 3 wins, or fit a new part':''}`)}}
 const lossT=d=>Object.entries(d||{}).map(([s,v])=>`${v>0?'−':'+'}${Math.abs(v)}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')||'no stat change';
+const rookieSave=f=>!!(f&&f.mine&&BT&&!BT.fled&&BT.mode!=='spar'&&BT.mode!=='pvp'&&isRookie(f.c));
 const ROOKIE=3,fightsOf=c=>c.fights!=null?c.fights:(c.wins||0)+(c.losses||0),isRookie=c=>!c.wild&&!c.guest&&fightsOf(c)<ROOKIE;
 function progress(f,won,opp,spar,final){
   if(!spar)f.c.fights=fightsOf(f.c)+1;
@@ -3198,7 +3200,7 @@ function endFight(wi){
   BT.over=true;try{notoAfter(wi)}catch(e){}BT.busy=false;$('flee').hidden=true;
   const w=BT.f[wi],l=BT.f[1-wi],mode=BT.mode,spar=mode==='spar';
   alog(`${l.name} is knocked out. ${w.name} wins!`);
-  upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':'KO');
+  upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':rookieSave(l)?'🛟 Saved':'KO',rookieSave(l)?'heal':undefined);if(rookieSave(l)){alog(`${l.name} is knocked out cold. Rookie protection: it's dragged to safety.`);setTimeout(()=>hitfx(1-wi,'stun'),200)}
   const meF=BT.f[0];
   const expLast=mode==='exp'&&(wi!==0||EXP.node===4);
   const dead=BT.team?[]:!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w&&!isRookie(f.c)):[];
@@ -3209,7 +3211,7 @@ function endFight(wi){
   const extra=BT.team?[...BT.extraL]:[];let prize=0;
   if(wi===0&&l.wild&&!BT.team){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1)*tierPay()*(BT.team?.6:1));GS.money+=prize;dropPart(l,extra);const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>`<p class="res">🛟 ${esc(f.c.name)} was a rookie (first ${ROOKIE} fights), so it was dragged home alive. Next time it won't be so lucky.</p>`).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
+  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4){
       EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
@@ -3230,7 +3232,7 @@ function endFight(wi){
   }else html+=`<button class="go" id="again">Return to the lab</button>`;
   // let the killing blow, KO fall and any decimation finish before the results slide up
   const dec=allF().some(x=>x.decimated),wait=BT.fled?300:dec?2300:1600,bid=BT.id;
-  $('ctl').innerHTML=`<p class="wait">${esc(BT.fled?'Fleeing…':l.name+' falls…')}</p>`;refresh();
+  $('ctl').innerHTML=`<p class="wait">${esc(BT.fled?'Fleeing…':rookieSave(l)?l.name+' is knocked out cold…':l.name+' falls…')}</p>`;refresh();
   setTimeout(()=>{if(!BT||BT.id!==bid)return;$('ctl').innerHTML=html+'</div>';$('ctl').classList.remove('slideup');void $('ctl').offsetWidth;$('ctl').classList.add('slideup');fit($('ctl'));trail();refresh()},wait);
 }
 function recover(how){
