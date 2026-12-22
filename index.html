@@ -830,7 +830,7 @@ const AN=[
 {id:'jellyfish',n:'Moon jellyfish',pre:'Jelly',suf:'fish',tax:['Animalia','Cnidaria','Scyphozoa','Semaeostomeae','Ulmaridae','Aurelia','aurita'],colors:{main:'#b9a6e6',belly:'#e6dcff',acc:'#7d64c4'},pattern:'none',body:{shape:'oval',w:30,h:22,up:1},neck:0,head:{r:32,eyes:'dot'},ears:'none',snout:'wide',legs:{type:'tentacles',len:0},tail:'none',wings:'none',extra:'none',tex:'skin'},
 {id:'snail',n:'Garden snail',pre:'Sna',suf:'ail',tax:['Animalia','Mollusca','Gastropoda','Stylommatophora','Helicidae','Cornu','aspersum'],colors:{main:'#c9b48a',belly:'#e9dcc0',acc:'#8a5a2a'},pattern:'none',body:{shape:'oval',w:46,h:14},neck:6,head:{r:14,eyes:'dot'},ears:'antennae',snout:'nibble',legs:{type:'none',len:0},tail:'none',wings:'none',extra:'shell',tex:'skin'},
 {id:'starfish',n:'Common starfish',pre:'Star',suf:'fish',tax:['Animalia','Echinodermata','Asteroidea','Forcipulatida','Asteriidae','Asterias','rubens'],colors:{main:'#e0703a',belly:'#f3b083',acc:'#9a3a18'},pattern:'spots',body:{shape:'oval',w:34,h:20},neck:0,head:{r:18,eyes:'dot'},ears:'none',snout:'wide',legs:{type:'tentacles',len:0},tail:'none',wings:'none',extra:'spikes',tex:'skin'},
-{id:'flytrap',n:'Venus flytrap',pre:'Fly',suf:'trap',tax:['Plantae','Tracheophyta','Magnoliopsida','Caryophyllales','Droseraceae','Dionaea','muscipula'],colors:{main:'#5f9e3a',belly:'#c9e39a',acc:'#c43a3a'},pattern:'none',body:{shape:'oval',w:24,h:36,up:1},neck:12,head:{r:30,eyes:'dot'},ears:'none',snout:'jaws',legs:{type:'tentacles',len:0,roots:1},tail:'none',wings:'none',extra:'none',tex:'skin'},
+{id:'flytrap',n:'Venus flytrap',pre:'Fly',suf:'trap',tax:['Plantae','Tracheophyta','Magnoliopsida','Caryophyllales','Droseraceae','Dionaea','muscipula'],colors:{main:'#5f9e3a',belly:'#c9e39a',acc:'#c43a3a'},pattern:'none',body:{shape:'oval',w:24,h:36,up:1},neck:18,head:{r:20,eyes:'dot'},ears:'none',snout:'trap',legs:{type:'tentacles',len:0,roots:1},tail:'none',wings:'none',extra:'leaves',tex:'skin'},
 {id:'cactus',n:'Saguaro cactus',pre:'Cac',suf:'tus',tax:['Plantae','Tracheophyta','Magnoliopsida','Caryophyllales','Cactaceae','Carnegiea','gigantea'],colors:{main:'#4f8f4a',belly:'#8fc27a',acc:'#2d5a2a'},pattern:'stripes',body:{shape:'oval',w:28,h:46,up:1},neck:0,head:{r:24,eyes:'dot'},ears:'none',snout:'wide',legs:{type:'tentacles',len:0,roots:1},tail:'none',wings:'none',extra:'spikes',tex:'skin'},
 {id:'sunflower',n:'Sunflower',pre:'Sun',suf:'flower',tax:['Plantae','Tracheophyta','Magnoliopsida','Asterales','Asteraceae','Helianthus','annuus'],colors:{main:'#5e9a3a',belly:'#a6cf6a',acc:'#f2c21b',head:'#7a4a1c'},pattern:'none',body:{shape:'oval',w:20,h:40,up:1},neck:16,head:{r:26,eyes:'dot'},ears:'none',snout:'wide',legs:{type:'tentacles',len:0,roots:1},tail:'none',wings:'none',extra:'petals',tex:'skin'},
 {id:'flyagaric',n:'Fly agaric',pre:'Aga',suf:'aric',tax:['Fungi','Basidiomycota','Agaricomycetes','Agaricales','Amanitaceae','Amanita','muscaria'],colors:{main:'#efe8d8',belly:'#ffffff',acc:'#d0281e'},pattern:'none',body:{shape:'oval',w:24,h:32,up:1},neck:0,head:{r:26,eyes:'dot'},ears:'none',snout:'wide',legs:{type:'tentacles',len:0,roots:1,myc:1},tail:'none',wings:'none',extra:'cap',tex:'skin'},
@@ -974,7 +974,7 @@ const GX={
  shield:'<path d="M20 3l14 6v9c0 9-6 16-14 19C12 34 6 27 6 18V9Z" fill="#1fb8cc" stroke="#e6fbff" stroke-width="2"/>',
  dodge:'<path d="M3 13h22a5 5 0 1 0-5-5M3 24h27a5 5 0 1 1-5 5M3 18.5h12" fill="none" stroke="#7fe0ec" stroke-width="3.2" stroke-linecap="round"/>'
 };
-const GXM={'Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
+const GXM={'Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
 const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'};
 const gxOf=m=>m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
@@ -1118,6 +1118,7 @@ function draw(t,uid,x){
     if(far)o.push(f.ink+f.fill);else{uInk.push(f.ink);uLeg.push(f.fill)}}
   if(t.extra==='dorsal')put([[cx+rx*.12,cy-ry*.7],[cx-rx*.04,cy-ry-16*k],[cx-rx*.27,cy-ry-38*k],[cx-rx*.27,cy-ry-16*k],[cx-rx*.4,cy-ry*.6]],M);
   if(t.extra==='spikes')for(let i=0;i<11;i++){const x0=cx-rx*.9+i*rx*.17,yy=cy-ry*Math.sqrt(Math.max(0,1-((x0-cx)/(rx*1.05))**2))*.95+3;o.push(`<path d="M${F(x0-5)} ${F(yy+4)}L${F(x0-2)} ${F(yy-(i%2?10:7)*k)}L${F(x0+5)} ${F(yy+4)}Z" fill="${sh(Ac,.12)}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`)}
+  if(t.extra==='leaves')for(const sd of [-1,1]){const X=cx+sd*rx*.35,Y=cy+ry*.85,L2=Math.max(rx,ry)*1.25;o.push(`<path d="M${F(X)} ${F(Y)}C${F(X+sd*L2*.35)} ${F(Y-L2*.55)} ${F(X+sd*L2*1.05)} ${F(Y-L2*.35)} ${F(X+sd*L2*1.15)} ${F(Y+L2*.05)}C${F(X+sd*L2*.8)} ${F(Y+L2*.12)} ${F(X+sd*L2*.35)} ${F(Y+L2*.12)} ${F(X)} ${F(Y)}Z" fill="${sh(M,.08)}" stroke="${O}" stroke-width="3"/><path d="M${F(X)} ${F(Y)}Q${F(X+sd*L2*.6)} ${F(Y-L2*.18)} ${F(X+sd*L2*1.1)} ${F(Y)}" stroke="${sh(M,-.3)}" stroke-width="2" fill="none"/>`)}
   if(t.extra==='shell'){const R=Math.max(ry*1.35,rx*.62),X=cx-rx*.12,Y=cy-ry*.55-R*.45;put(Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2;return[X+Math.cos(a)*R,Y+Math.sin(a)*R*.92]}),Ac,{in:`<path d="M${F(X)} ${F(Y)}m${F(R*.12)} 0a${F(R*.12)} ${F(R*.12)} 0 1 0 ${F(-R*.24)} 0a${F(R*.3)} ${F(R*.3)} 0 1 0 ${F(R*.6)} 0a${F(R*.52)} ${F(R*.52)} 0 1 0 ${F(-R*1.04)} 0a${F(R*.74)} ${F(R*.7)} 0 1 0 ${F(R*1.48)} 0" stroke="${O}" stroke-width="2.6" fill="none"/>`})}
   let S,BP=null;
   if(BOUT[b.o]){BP=at(BOUT[b.o],cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
@@ -1212,6 +1213,11 @@ function draw(t,uid,x){
     else{const rex=t.head.sh==='rex',U=rex?[[.1,-.62],[.9,-.58],[1.6,-.36],[1.92,0],[1.8,.28],[1,.34],[.1,.34]]:[[.2,-.32],[1,-.16],[1.85,-.04],[2.3,-.16],[2.52,.12],[1.8,.28],[.2,.32]],B2=rex?[[.1,.36],[1,.46],[1.68,.36],[1.62,.74],[.9,.92],[.1,.82]]:[[.2,.32],[1.5,.36],[2.32,.28],[2.25,.5],[1,.68],[.2,.62]];
       put(at(B2,hx,hy,r),sh(H,-.14),{w:4.4,in:`<path d="M${F(hx)} ${F(hy+r*.62)}H${F(hx+r*2.6)}V${F(hy+r*1.1)}H${F(hx)}Z" fill="${Bl}"/>`});o.push(teeth(.7,rex?1.6:2.2,.42,rex?5:8,.15,0));put(at(U,hx,hy,r),H,{w:4.4});o.push(teeth(.6,rex?1.75:2.35,.26,rex?6:9,rex?.24:.17,1)+`<ellipse cx="${F(hx+r*(rex?1.66:2.28))}" cy="${F(hy-r*(rex?.14:.04))}" rx="${F(r*.08)}" ry="${F(r*.06)}" fill="${D}"/>`)}
   }
+  if(N==='trap'){const R2=r*1.6,ox=hx-r*.45,lobe=(up)=>{const s2=up?-1:1;return [[.25,0],[.55,s2*.55],[1.05,s2*.95],[1.65,s2*1.02],[2.05,s2*.7],[2.15,s2*.25],[1.9,s2*.06],[.9,s2*.04]]};
+    for(const up of [1,0]){const P=at(lobe(up),ox,hy,R2),s2=up?-1:1;
+      let ci='';for(let k2=0;k2<=13;k2++){const f2=k2/13,a2=Math.PI*(1.1-f2*1.05),bx=ox+R2*(1.15+Math.cos(a2)*.95),by=hy+R2*s2*(.04+Math.sin(a2)*.95);ci+=`M${F(bx)} ${F(by)}l${F(Math.cos(a2)*R2*.3)} ${F(s2*Math.sin(a2)*R2*.3)}`}
+      o.push(`<path d="${ci}" stroke="#16100f" stroke-width="${F(Math.max(2.6,R2*.075)+1.6)}" stroke-linecap="round"/><path d="${ci}" stroke="#e4f59a" stroke-width="${F(Math.max(1.6,R2*.075))}" stroke-linecap="round"/>`);
+      put(P,H,{w:3.6,in:`<path d="M${F(ox+R2*.45)} ${F(hy+R2*s2*.06)}Q${F(ox+R2*1.2)} ${F(hy+R2*s2*.82)} ${F(ox+R2*1.95)} ${F(hy+R2*s2*.2)}Q${F(ox+R2*1.2)} ${F(hy+R2*s2*.3)} ${F(ox+R2*.45)} ${F(hy+R2*s2*.06)}Z" fill="#d23a3a"/>${[.9,1.25,1.55].map(v=>`<circle cx="${F(ox+R2*v)}" cy="${F(hy+R2*s2*.32)}" r="${F(R2*.045)}" fill="#7a1420"/>`).join('')}`})}}
   if(N==='trunk')put(tube([[hx+r*.6,hy+r*.05],[hx+r*1.18,hy+r*.42],[hx+r*1.3,hy+r*1.05],[hx+r*1.12,hy+r*1.65],[hx+r*1.4,hy+r*1.98]],[r*.72,r*.58,r*.44,r*.34,r*.26]),H,{in:[.55,.85,1.15,1.45,1.7].map(v=>`<path d="M${F(hx+r*.8)} ${F(hy+r*v)}q${F(r*.3)} ${F(r*.14)} ${F(r*.8)} ${F(-r*.05)}" stroke="${sh(H,-.45)}" stroke-width="1.8" fill="none" opacity=".7"/>`).join('')});
   if(N==='wide')o.push(`<path d="M${F(hx+r*.05)} ${F(hy+r*.35)}Q${F(hx+r*.65)} ${F(hy+r*.75)} ${F(hx+r)} ${F(hy+r*.12)}" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
   if(N==='proboscis')o.push(`<path d="M${F(hx+r*.8)} ${F(hy+r*.3)}c${F(r*.8)} 0 ${F(r*.9)} ${F(r*1.1)} ${F(r*.3)} ${F(r*1.1)}c${F(-r*.4)} 0 ${F(-r*.4)} ${F(-r*.5)} 0 ${F(-r*.5)}" stroke="${D}" stroke-width="1.8" fill="none"/>`);
@@ -1326,25 +1332,37 @@ function quantize(d,P){
   return d;
 }
 function cropOf(svg){const b=svg.querySelector('.cr').getBBox(),p=Math.max(b.width,b.height)*.06;return{x:b.x-p,y:b.y-p,w:b.width+p*2,h:b.height+p*2}}
+// pixel-level surface detail: fuzzy edges for fur and feathers, scale rows for scaly hides, gloss on slimy skin
+function texFx(d,tex,wet){const w=d.width,h=d.height,a=d.data,op=i=>a[i*4+3]>0,isDetail=i=>{const r=a[i*4],g=a[i*4+1],b=a[i*4+2];return(r+g+b<90)||(r>235&&g>235&&b>235)};
+  if(tex==='fur'||tex==='feathers'){const add=[];let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(op(i))continue;const nb=[i-1,i+1,i-w,i+w].filter(op);if(nb.length&&R()<(tex==='fur'?.62:.42)){const s2=nb[Math.floor(R()*nb.length)];if(!isDetail(s2))add.push([i,s2])}}
+    for(const[i,s2] of add){for(let k=0;k<4;k++)a[i*4+k]=a[s2*4+k]}
+    if(tex==='fur'){const add2=[];for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(op(i))continue;const nb=[i-1,i+1,i-w].filter(op);if(nb.length&&R()<.22&&!isDetail(nb[0]))add2.push([i,nb[0]])}for(const[i,s2] of add2)for(let k=0;k<4;k++)a[i*4+k]=a[s2*4+k]}
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!op(i)||isDetail(i))continue;if((x*7+y*13)%(tex==='fur'?9:11)===0){for(let k=0;k<3;k++)a[i*4+k]=Math.max(0,a[i*4+k]*.82)}}}
+  if(tex==='scales'||tex==='chitin'){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!op(i)||isDetail(i))continue;const row=Math.floor(y/3),u=(x+(row%2)*2)%4,v=y%3;
+      const f=tex==='chitin'?(v===2?.84:1):(v===2&&u!==0?.72:v===0&&u===1?1.2:1);if(f!==1)for(let k=0;k<3;k++)a[i*4+k]=Math.min(255,a[i*4+k]*f)}}
+  if(wet){for(let x=0;x<w;x++){let n=0;for(let y=0;y<h&&n<3;y++){const i=y*w+x;if(!op(i))continue;n++;if(n>1&&!isDetail(i))for(let k=0;k<3;k++)a[i*4+k]=Math.min(255,a[i*4+k]+(255-a[i*4+k])*(n===2?.45:.22))}}
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(op(i)&&!isDetail(i)&&(x*11+y*17)%37===0&&op(i-w)&&op(i+w))for(let k=0;k<3;k++)a[i*4+k]=Math.min(255,a[i*4+k]+(255-a[i*4+k])*.7)}}
+  return d}
 async function rasterize(svg,P,R,gwide){
   const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
   try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
     const big=document.createElement('canvas');big.width=gw*4;big.height=gh*4;big.getContext('2d').drawImage(img,0,0);
     const cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(big,0,0,gw,gh);
-    const d=cx.getImageData(0,0,gw,gh);cx.putImageData(quantize(d,P),0,0);return cv}
+    const d=cx.getImageData(0,0,gw,gh);cx.putImageData(P?texFx(quantize(d,P),svg.dataset.tex,svg.dataset.wet==='1'):quantize(d,P),0,0);return cv}
   finally{URL.revokeObjectURL(u)}
 }
 // soft contact shadow under the feet for a grounded, 3D feel
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
-function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(keepW)svg.append(keepW);svg.dataset.px='done'}
+function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(keepW)svg.append(keepW);svg.dataset.px='done'}
 // Crisp ink layer: outlines and eyes stay sharp vector-quality on top of the pixel body.
 // Every colour that isn't black ink is painted magenta so it hides lines underneath it, then magenta is cut away.
 const isInk=c=>{if(!c||c==='none')return false;const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim());if(!m)return false;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r*.3+g*.59+b*.11<34};
 async function inkLayer(svg,R,gw){
   const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   c.querySelectorAll('.cr, .cr *').forEach(el=>{if(el.closest('.eye')||/^(defs|linearGradient|radialGradient|stop|pattern|clipPath|mask|filter)$/i.test(el.tagName)||el.closest('defs'))return;
     const op=+(el.getAttribute('opacity')||1),fo=+(el.getAttribute('fill-opacity')||1);
     if(el.style){for(const a of['fill','stroke']){const v=el.style[a];if(v&&v!=='none'&&!isInk(v))el.style[a]='#ff00ff'}}
@@ -1376,8 +1394,9 @@ async function pxRun(){
       if(v.isConnected)pxImage(v,url,R,ink)}catch(err){v.dataset.px='skip'}}
   pxBusy=false;
 }
+const wetOf=t=>t.legs.type==='frog'||(t.legs.type==='tentacles'&&!t.legs.roots)||t.extra==='shell'||(t.tex==='skin'&&t.legs.type==='none'&&t.tail!=='fin'&&t.wings!=='flipper');
 function svgOf(t,uid,x){const p=ART[t.id||t.art],prop=x&&x.prop;
-  const at=p?'':` data-pk="1" data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
+  const at=p?'':` data-pk="1" data-tex="${t.tex||''}"${wetOf(t)?' data-wet="1"':''} data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true"${t.cyb?` class="cy cy${t.cyb}"`:''}${prop?` data-sz="${F(100*(.72+.28*(t.sz||.6)))/100}" preserveAspectRatio="xMidYMax meet"`:''}${at}>${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
 function fit(root){root.querySelectorAll('svg').forEach(v=>{if(v.dataset.px==='done')return;const g=v.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06,sz=+v.dataset.sz;
   if(sz){const m=p*.5,sb=b.width*.06,W=(b.width+m*2)/sz,H=(b.height+m*2+sb)/sz;v.setAttribute('viewBox',`${F(b.x+b.width/2-W/2)} ${F(b.y+b.height+m+sb-H)} ${F(W)} ${F(H)}`)}
@@ -1389,7 +1408,7 @@ window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
   const c0=await rasterize(v,null,R,PXW),d0=c0.getContext('2d').getImageData(0,0,c0.width,c0.height).data,cnt=new Map();
   for(let i=0;i<d0.length;i+=4){if(!d0[i+3]||(d0[i]===26&&d0[i+1]===18&&d0[i+2]===20))continue;const k='#'+[d0[i],d0[i+1],d0[i+2]].map(n=>n.toString(16).padStart(2,'0')).join('');cnt.set(k,(cnt.get(k)||0)+1)}
   const palette=[...cnt.entries()].sort((x,y)=>y[1]-x[1]).slice(0,30).map(e=>e[0]);
-  const c1=await rasterize(v,palette.map(hex2).concat(DETAIL),R,PXW);box.remove();
+  v.dataset.tex=a.tex;if(wetOf(a))v.dataset.wet='1';const c1=await rasterize(v,palette.map(hex2).concat(DETAIL),R,PXW);box.remove();
   return{id,name:a.n,png:c1.toDataURL('image/png'),palette,w:c1.width,h:c1.height,size:a.sz};
 }};
 
@@ -1518,10 +1537,10 @@ function stats(t){
   else if(L.type==='biped'&&L.thick){spd+=10+L.len*.3;hp+=15}
   else spd+={biped:14,frog:34,six:22,tentacles:20,none:32}[L.type]||0;
   spd+={feather:30,bat:24,butterfly:20,flipper:10}[t.wings]||0;
-  atk+={jaws:34,sabre:36,muzzle:26,long:22,hook:26,trunk:20,beak:14,wide:12,proboscis:4,none:12,nibble:10}[t.snout]||0;
+  atk+={trap:30,jaws:34,sabre:36,muzzle:26,long:22,hook:26,trunk:20,beak:14,wide:12,proboscis:4,none:12,nibble:10}[t.snout]||0;
   if(t.extra==='horns'){atk+=8;def+=4}if(t.extra==='antlers')atk+=10;if(t.tail==='puff')spd+=3;
   if(t.ears==='ossicones')atk+=6;if(t.ears==='bat'||t.ears==='tufts')spd+=4;
-  if(t.extra==='pincers'){atk+=14;def+=6}if(t.extra==='shell'){def+=24;spd-=24}if(t.extra==='cap'){hp+=18;def+=4}if(t.extra==='petals'){hp+=12;spd+=4}if(t.tail==='stinger')atk+=12;
+  if(t.extra==='leaves'){hp+=8;def+=4}if(t.extra==='pincers'){atk+=14;def+=6}if(t.extra==='shell'){def+=24;spd-=24}if(t.extra==='cap'){hp+=18;def+=4}if(t.extra==='petals'){hp+=12;spd+=4}if(t.tail==='stinger')atk+=12;
   if(t.extra==='mane'){def+=12;hp+=10}if(t.extra==='tusks')atk+=14;if(t.extra==='spikes')def+=16;if(t.extra==='dorsal'){atk+=5;spd+=5}
   def+={scales:18,feathers:4,fur:7,skin:3,chitin:8}[t.tex]||0;
   if(t.pattern!=='none')spd+=4;
@@ -1564,20 +1583,20 @@ const cybOn=c=>LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k]&&!(c.lost||{})[k]);
 // Set bonuses for the number of working cyber parts
 const CSET=[{at:1,n:'Cyborg',d:'Robotic parts are 30% tougher'},{at:2,n:'Targeting HUD',d:'+10% accuracy, +10% crit'},{at:3,n:'Overdrive',d:'Once per fight: every move fully charged, +25% attack'},{at:4,n:'Omega',d:'+5% to all stats, and a force shield eats the first hit'}];
 const cyRank=n=>['','Cyborg','Hunter-killer','War machine','Omega','Omega'][n];
-const SN={jaws:['Death roll',1.35,'crit'],sabre:['Sabre stab',1.35,'bleed'],muzzle:['Pounce bite',1.15,''],long:['Snapping bite',1.05,''],hook:['Beak rip',1.1,'bleed'],trunk:['Trunk slam',1.2,'stun'],beak:['Peck flurry',.9,'crit'],wide:['Tongue lash',.8,'blind'],proboscis:['Nectar sip',.4,'heal'],none:['Hidden beak',.95,''],nibble:['Gnaw',.85,'bleed']};
+const SN={trap:['Snap trap',1.3,'crit'],jaws:['Death roll',1.35,'crit'],sabre:['Sabre stab',1.35,'bleed'],muzzle:['Pounce bite',1.15,''],long:['Snapping bite',1.05,''],hook:['Beak rip',1.1,'bleed'],trunk:['Trunk slam',1.2,'stun'],beak:['Peck flurry',.9,'crit'],wide:['Tongue lash',.8,'blind'],proboscis:['Nectar sip',.4,'heal'],none:['Hidden beak',.95,''],nibble:['Gnaw',.85,'bleed']};
 const WG={feather:['Dive strike',1.25,'crit'],bat:['Sonar swoop',.95,'dodge'],butterfly:['Dust cloud',.6,'blind'],flipper:['Fin slash',.95,'bleed']};
 const TL={stinger:['Venom sting',1.15,'bleed'],croc:['Tail whip',1.1,'stun'],fin:['Tidal rush',1,''],hair:['Tail flick',.7,'blind'],bushy:['Feint',0,'dodge'],long:['Tail lash',.8,''],tuft:['Tail swat',.75,''],fan:['Tail fan',0,'dodge'],thin:['Swish',.6,'blind'],puff:['Flash tail',0,'dodge']};
-const EXM={pincers:['Pincer crush',1.3,'crit'],shell:['Shell up',0,'defUp'],cap:['Spore burst',.8,'blind'],petals:['Sunbathe',0,'heal'],mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp'],horns:['Headbutt',1.2,'stun'],antlers:['Antler charge',1.25,'bleed']};
+const EXM={leaves:['Leaf slice',.95,'bleed'],pincers:['Pincer crush',1.3,'crit'],shell:['Shell up',0,'defUp'],cap:['Spore burst',.8,'blind'],petals:['Sunbathe',0,'heal'],mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp'],horns:['Headbutt',1.2,'stun'],antlers:['Antler charge',1.25,'bleed']};
 const legMove=L=>L.roots?(L.myc?['Mycelium web',.7,'atkDown']:['Root lash',.85,'stun']):L.type==='quad'?(L.thick?['Stampede',1.3,'stun']:L.hoof?['Hoof kick',1.1,'stun']:L.hop?['Hind kick',1.05,'stun']:['Claw swipe',1.05,'bleed']):L.type==='biped'?(L.thick?['Stomp',1.2,'stun']:['Talon grab',1,'bleed']):{frog:['Leap kick',1,'dodge'],six:['Skitter',.7,'dodge'],tentacles:['Ink cloud',.5,'blind']}[L.type];
 const LIMB_KEYS=['snout','legs','wings','tail','extra'];
 const isCy=(k,t)=>!!(t.cy&&t.cy[k]);
 function limbName(k,t){
   if(isCy(k,t)&&!bodyMove(k,t))return {extra:'Railgun',wings:'Jet wings',tail:'Tesla tail',legs:'Piston legs'}[k]||CYB[k].n;
-  if(k==='snout')return{trunk:'Trunk',beak:'Beak',hook:'Beak',proboscis:'Proboscis',wide:'Mouth',none:'Beak'}[t.snout]||'Jaws';
+  if(k==='snout')return{trap:'Trap',trunk:'Trunk',beak:'Beak',hook:'Beak',proboscis:'Proboscis',wide:'Mouth',none:'Beak'}[t.snout]||'Jaws';
   if(k==='legs')return t.legs.roots?(t.legs.myc?'Mycelium':'Roots'):t.legs.type==='tentacles'?'Tentacles':'Legs';
   if(k==='wings')return t.wings==='flipper'?'Fins':'Wings';
   if(k==='tail')return t.tail==='stinger'?'Stinger':'Tail';
-  return{mane:'Mane',tusks:'Tusks',spikes:'Spikes',dorsal:'Dorsal fin',horns:'Horns',antlers:'Antlers',pincers:'Pincers',shell:'Shell',cap:'Cap',petals:'Petals'}[t.extra]||'Special';
+  return{mane:'Mane',tusks:'Tusks',spikes:'Spikes',dorsal:'Dorsal fin',horns:'Horns',antlers:'Antlers',pincers:'Pincers',shell:'Shell',cap:'Cap',petals:'Petals',leaves:'Leaves'}[t.extra]||'Special';
 }
 function bodyMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
@@ -1602,7 +1621,7 @@ const MX={hp:300,atk:110,def:80,spd:110,ev:30},SL={hp:'Health',atk:'Attack',def:
 const dodgeOf=t=>({fan:6,bushy:5,puff:6,long:3,fin:3,hair:2,tuft:2,thin:3,croc:1}[t.tail]||0)+({bat:5,butterfly:6,feather:3,flipper:2}[t.wings]||0)+(t.legs.hop?3:0)+(t.legs.type==='six'?4:0);
 // Lab upgrades, one per limb
 const UPG_T={stinger:'Hypodermic stinger'};
-const UPG={snout:{n:'Adamantium teeth',alt:{beak:'Adamantium beak',hook:'Adamantium beak',trunk:'Steel-plated trunk',proboscis:'Hypodermic proboscis'},d:'+12 attack, its move hits 25% harder',st:{atk:12},price:320},
+const UPG={snout:{n:'Adamantium teeth',alt:{trap:'Steel-jaw trap',beak:'Adamantium beak',hook:'Adamantium beak',trunk:'Steel-plated trunk',proboscis:'Hypodermic proboscis'},d:'+12 attack, its move hits 25% harder',st:{atk:12},price:320},
  legs:{n:'Titanium tendons',alt:{tentacles:'Titanium suckers'},d:'+14 speed, its move hits 25% harder',st:{spd:14},price:280},
  wings:{n:'Kevlar membranes',alt:{flipper:'Carbon-fibre fins'},d:'+6 speed, +3% dodge, wings take 50% more punishment',st:{spd:6,ev:3},price:260},
  tail:{n:'Barbed tail',alt:{stinger:'Hypodermic stinger'},d:'+4% dodge, its move hits 25% harder and causes bleeding',st:{ev:4},price:240},
