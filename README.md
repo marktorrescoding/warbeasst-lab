@@ -276,3 +276,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Eyes:** always drawn in front of everything else.
 - **Plants and fungi:** spliced with an animal, they never reshape it. Body, legs, neck, head and size come from the animal; the plant adds colours, skin and add-ons. The builder shows those switches as locked.
 - The Profile tab is now **Traits**, with a small PvP code line at the bottom.
+
+### Counter-beasts and captures
+- **Counter-beasts:** win too easily (70%+ health left) and your creature builds a reputation. Once it dominates, a Consortium scientist studies it and builds a counter-beast: a species that defends against its best stat (armour against a heavy hitter, venom against a tank, keen senses against a speedster, bleeding against a big body), spliced with one that exploits its weakest. It's boosted against your creature's numbers and ambushes it a couple of fights later, with a dossier in the battle log. The creature shows a 🎯 Hunted tag while it's being built. Beating it pays a big bonus.
+- **Captures:** losing to a rival scientist's creature or a counter-beast (or occasionally Helix poachers on an expedition) can mean being captured instead of killed. Rescue it from the Hunt tab within 3 fights by sending another creature to fight the guard beast. Miss the deadline and it's rebuilt as a cyborg that can turn up against you later; beat it and it remembers you and comes home.
+
+### Fixes
+- Floating battle text (damage, statuses, limb hits) appears over the creature's body and stacks instead of overlapping. Three animations that shared one name were renamed, so the battle text and a background bubble effect animate as intended again.

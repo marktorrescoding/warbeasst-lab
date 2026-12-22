@@ -352,7 +352,7 @@ section[data-hide]{display:none!important}
     <div class="slot gs"><h3>Threat <button class="q" data-tip="Beasts killed in the wild stay dead. Flee to save one: it comes home injured." aria-label="Help">?</button></h3>
       <div class="wsets" id="wsets"></div><div class="tiers" id="tiers"></div><div class="noto" id="noto"></div><div id="threat"></div>
       <details class="hazb" id="hazb"><summary>Hazard contracts <small id="hazp"></small></summary><div id="haz"></div></details>
-      <p class="msg inj" id="amsg" hidden></p>
+      <div id="rescues"></div><p class="msg inj" id="amsg" hidden></p>
       <button class="go big" id="exb">Expedition<small>4 fights, then the boss<span id="exup"></span></small></button>
       <button class="ghost" id="skb">Single fight<small id="skbs"></small></button>
       <details id="sparbox"><summary>Spar at home</summary><select id="s2" aria-label="Sparring partner"></select>
@@ -448,9 +448,9 @@ section[data-hide]{display:none!important}
 .hitfx{position:absolute;inset:15% 25%;display:grid;place-items:center;pointer-events:none;animation:fx .7s forwards}
 .hitfx svg{width:100%;height:100%;max-width:45cqmin;max-height:45cqmin;filter:drop-shadow(0 0 6px #000)}
 @keyframes fx{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1.3);opacity:0}}
-.dmg{position:absolute;left:45%;top:8%;font:800 clamp(16px,11cqmin,60px) "Saira Condensed",sans-serif;color:var(--haz);animation:rise 1s forwards;pointer-events:none;text-shadow:0 2px 0 #000;z-index:2}
+.dmg{position:absolute;left:45%;top:8%;white-space:nowrap;font:800 clamp(16px,11cqmin,60px) "Saira Condensed",sans-serif;color:var(--haz);animation:dmgrise 1s forwards;pointer-events:none;text-shadow:0 2px 0 #000;z-index:2}
 .dmg.blood{color:#ff6b7f}.dmg.heal{color:#5fd0a0}
-@keyframes rise{to{transform:translateY(-44px);opacity:0}}
+@keyframes gfrise{to{transform:translateY(-44px);opacity:0}}@keyframes dmgrise{0%{transform:translate(-50%,6px) scale(.8);opacity:0}15%{transform:translate(-50%,0) scale(1.08);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-40px);opacity:0}}
 .limbs{display:flex;flex-wrap:wrap;gap:4px}
 .lb{display:grid;gap:2px;background:#ffffff18;border:1px solid transparent;border-radius:8px;padding:3px 7px;font-size:12px;font-weight:700;min-width:62px;text-align:left;min-height:0;color:#fff;grid-template-columns:auto 1fr;align-items:center}
 .lb i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}
@@ -565,7 +565,7 @@ button.die{min-height:0}
 .gpic{display:flex;gap:10px;justify-content:center;align-items:center}.gpic figure{margin:0;text-align:center;font-weight:700;flex:1;max-width:220px}.gpic svg{width:100%;height:130px}
 .gfb{min-height:1.4em;margin:0}.gfb b.g{color:#14a3b5}.gfb b.r{color:var(--red)}
 .gstart{display:grid;gap:10px;justify-items:start}.gstart button,.gnext{background:var(--red);color:#fff;font:800 20px "Saira Condensed",sans-serif;padding:10px 22px;border-radius:12px}
-.gflash{position:absolute;right:16px;top:46px;font:800 30px "Saira Condensed",sans-serif;color:#14a3b5;animation:rise 1s forwards;pointer-events:none}
+.gflash{position:absolute;right:16px;top:46px;font:800 30px "Saira Condensed",sans-serif;color:#14a3b5;animation:gfrise 1s forwards;pointer-events:none}
 .qz{background:var(--panel);border-radius:20px;padding:20px;display:grid;gap:16px;margin-top:16px}
 @media(min-width:900px){.qz{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}}
 .qp{display:flex;gap:10px;align-items:center;justify-content:center}
@@ -745,15 +745,15 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .pts{position:absolute;inset:0}
 .ptc{position:absolute;left:var(--x);top:var(--y);display:block;border-radius:50%;animation:var(--an) var(--d) linear var(--dl) infinite}
 .ptc.dust{--an:drift;width:calc(5px*var(--s));height:calc(5px*var(--s));background:#fff1c9;opacity:.55}
-.ptc.bubble{--an:rise;width:calc(10px*var(--s));height:calc(10px*var(--s));border:2px solid #dffaff;background:#dffaff22;top:100%}
+.ptc.bubble{--an:riseold;width:calc(10px*var(--s));height:calc(10px*var(--s));border:2px solid #dffaff;background:#dffaff22;top:100%}
 .ptc.wind{--an:streak;width:calc(160px*var(--s));height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0,#ffffffb0,#fff0)}
 .ptc.snow{--an:fall;width:calc(7px*var(--s));height:calc(7px*var(--s));background:#fff;top:-5%;opacity:.9}
 .ptc.firefly{--an:float;width:6px;height:6px;background:#e8ff7a;box-shadow:0 0 10px 3px #d8ff4a;animation-timing-function:ease-in-out}
-.ptc.ember{--an:rise;width:calc(5px*var(--s));height:calc(5px*var(--s));background:#ffb347;box-shadow:0 0 8px 2px #ff6a1a;top:100%}
+.ptc.ember{--an:riseold;width:calc(5px*var(--s));height:calc(5px*var(--s));background:#ffb347;box-shadow:0 0 8px 2px #ff6a1a;top:100%}
 .ptc.drip{--an:fall;width:4px;height:12px;border-radius:2px 2px 4px 4px;background:#8fd6ff;opacity:.7;top:-5%}
 .ptc.leaf{--an:fall;width:calc(16px*var(--s));height:calc(9px*var(--s));border-radius:0 80% 0 80%;background:#5fae3a;top:-5%}
 @keyframes drift{from{transform:translate(-40vw,0)}to{transform:translate(60vw,-30px)}}
-@keyframes rise{from{transform:translate(0,0)}50%{transform:translate(20px,-55vh)}to{transform:translate(-10px,-110vh)}}
+@keyframes riseold{from{transform:translate(0,0)}50%{transform:translate(20px,-55vh)}to{transform:translate(-10px,-110vh)}}
 @keyframes fall{from{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,55vh) rotate(180deg)}to{transform:translate(-20px,110vh) rotate(360deg)}}
 @keyframes streak{from{transform:translateX(-60vw);opacity:0}20%{opacity:1}to{transform:translateX(110vw);opacity:0}}
 @keyframes float{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(40px,-60px);opacity:1}}
@@ -834,6 +834,8 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .jups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.jup{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.jup .ste{flex:none;width:52px;text-align:center;font-size:38px;margin:0}.jup button{min-height:36px;padding:0 16px}.jup small{display:block;color:var(--soft);margin:2px 0 8px}.jup.own{border-color:#3ccf8e88}.jup em{font-style:normal;font-weight:800;color:#3ccf8e}.jup .jor{margin:6px 0 0;font-size:12px}
 .jbk h4{margin:12px 0 6px}.jbk h4 small{color:var(--soft)}.jspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.jsp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;text-align:center;font-size:12px;font-weight:700}.jsp svg{width:100%;height:72px;display:block}.jsp.unk svg{filter:brightness(0) opacity(.45)}.jsp.unk span{color:var(--soft)}
 .pvpl{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:8px;border-top:1px solid var(--line);color:var(--soft)}.pvpl small{font-size:12px}.pvpb{min-height:28px;padding:0 10px;font-size:12px;font-weight:700;border-radius:8px;background:transparent;border:1px solid var(--line);color:var(--soft);cursor:pointer}.pvpb:hover{border-color:var(--chem);color:var(--ink)}
+.captc{font-style:normal;font-weight:800;background:#5a1a1a;color:#ffd0d0;border-radius:99px;padding:1px 8px}.cbc{font-style:normal;font-weight:800;background:#4a2a00;color:#ffd38a;border-radius:99px;padding:1px 8px}
+.rescue{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#4a1420,#1c0d14);border:1px solid #ff6b6b88;border-radius:12px;padding:8px 10px;margin:8px 0}.rescue .rsv{flex:none;width:84px}.rescue .rsv svg{width:100%;height:70px;display:block;filter:grayscale(.4)}.rescue p{margin:2px 0 6px;font-size:14px}.rescue select{min-height:36px}
 .inbc{font-style:normal;font-weight:800;font-size:12px;background:#5a2a3a;color:#ffc9d6;border-radius:99px;padding:1px 8px}.inbc.pure{background:#2a4a6a;color:#cfe8ff}
 .inbw{background:#5a2a1a66;border:1px solid #ff9f4388;border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.4}
 .fam .famh{margin:0 0 8px}.ftree{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.fcol{display:flex;flex-direction:column;gap:6px;min-width:128px}.fnodes{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}.fcol h5{margin:0 0 2px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;text-align:center}
@@ -875,7 +877,7 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .cells circle{opacity:0;animation:cell .5s both;transform-box:fill-box;transform-origin:center}@keyframes cell{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 .dish .res{opacity:0;transition:opacity .4s}.dish.win .res{fill:#5fffb0}.dish.bust .res{fill:#23262a}.dish .ring{fill:none;stroke:#5fffb0;stroke-width:6;opacity:0;transform-box:fill-box;transform-origin:center}.dish .crk,.dish .smk{opacity:0}
 .dish .dmix{font:700 22px "Saira Condensed",sans-serif;height:0;overflow:visible}.dish .dres{visibility:hidden;display:grid;gap:10px;justify-items:center;max-width:560px}.dish.done .dres{visibility:visible;animation:zoomin .35s both}.dish.done .dmix{visibility:hidden}.dish.done .drp{display:none}.dish.done .blob{animation:none;transform:scale(1.7)}.dish.done .cells circle{animation:none;opacity:1}
-.dish.win.done .res{opacity:.65}.dish.win.done .dcr{animation:rise .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes rise{from{opacity:0;transform:translateY(45%) scale(.15)}to{opacity:1;transform:none}}.dish.win.done .ring{animation:ring 1s}@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
+.dish.win.done .res{opacity:.65}.dish.win.done .dcr{animation:dishrise .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes dishrise{from{opacity:0;transform:translateY(45%) scale(.15)}to{opacity:1;transform:none}}.dish.win.done .ring{animation:ring 1s}@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
 .dish.bust.done .res{opacity:.85}.dish.bust.done .crk{opacity:1}.dish.bust.done .cells{fill:#5a6066}.dish.bust.done .dsv{animation:hit .4s}.dish.bust.done .smk{animation:smk 1.8s both}@keyframes smk{0%{opacity:.8;transform:none}100%{opacity:0;transform:translateY(-110px)}}.dish.bust h3{text-shadow:0 0 22px #e2304a;color:#ff8a96}
 @media(prefers-reduced-motion:reduce){.dish *{animation:none!important;transition:none!important}.dish.win.done .dcr{opacity:1}}
 /* bigger fighters: the art runs up behind the name and stat lines */
@@ -2642,7 +2644,7 @@ function create(){
 let SEL=null,sellArm=null;
 function renderRoster(){
   if(!GS.roster.some(c=>c.id===SEL))SEL=GS.roster[0]?GS.roster[0].id:null;
-  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${foodTag(c)}${disTag(c)}${genTag(c)}${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${c.capt?`<i class="captc" data-tip="Held by ${esc(c.capt.sci)}. Rescue it from the Hunt tab">⛓ Captured</i>`:''}${GS.counter&&GS.counter.cid===c.id?`<i class="cbc" data-tip="${esc(GS.counter.sci)} is building a counter-beast for it">🎯 Hunted</i>`:''}${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${foodTag(c)}${disTag(c)}${genTag(c)}${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
   fit($('rg'));renderFeedAll();
   $('remp').style.display=GS.roster.length?'none':'';
   renderGrave();renderSold();
@@ -2931,7 +2933,7 @@ function renderDossier(msg){
     ${c.traits.length?`<div class="trs">${c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join('')}</div>`:''}
     <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p>
     <p class="pvpl"><button class="pvpb" data-share="${c.id}" data-tip="Copy a code a friend can paste into PvP to fight this creature">PvP code</button><small>PvP record ${(c.pvp||{}).w||0}W ${(c.pvp||{}).l||0}L</small></p><textarea class="shcode" id="shcode" readonly hidden></textarea></div>`;
-  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${sizeChip(resolveC(c))}${disTag(c)}${inbChip(c)}${genTag(c)}${tierTag(nOf(c),c)}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
+  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${c.capt?`<i class="captc" data-tip="Held by ${esc(c.capt.sci)}. Rescue it from the Hunt tab">⛓ Captured</i>`:''}${GS.counter&&GS.counter.cid===c.id?`<i class="cbc" data-tip="${esc(GS.counter.sci)} is building a counter-beast for it">🎯 Hunted</i>`:''}${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${sizeChip(resolveC(c))}${disTag(c)}${inbChip(c)}${genTag(c)}${tierTag(nOf(c),c)}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
     <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3||p.id==='roid'&&(c.roid||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:p.id==='roid'?` (${c.roid||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
@@ -3273,7 +3275,7 @@ function feedFood(id){const c=GS.roster.find(x=>x.id===id);if(!c)return;
   if(!atHome(c))return renderDossier('It is out on an expedition or in a fight.');
   const miss=MEALS-mealsOf(c),pr=feedPrice(c);if(!miss)return renderDossier(`${esc(c.name)} is already full.`);if(GS.money<pr)return;
   GS.money-=pr;c.meals=MEALS;delete c.food;const tr=addDis(c,-DISTRUST.meal*miss);save();refresh(`${esc(c.name)} eats its fill: ${MEALS} meals.${tr?` It trusts you more: max control ${capOf(c)}.`:''}`)}
-const atHome=c=>!(BT&&!BT.over&&BT.f.some(f=>f.c.id===c.id)||EXP&&EXP.ids&&EXP.ids.includes(c.id));
+const atHome=c=>!c.capt&&!(BT&&!BT.over&&BT.f.some(f=>f.c.id===c.id)||EXP&&EXP.ids&&EXP.ids.includes(c.id));
 // Feed all: fill everyone at home, hungriest first, while the money lasts
 function feedPlan(){const L=GS.roster.filter(c=>atHome(c)&&mealsOf(c)<MEALS).sort((a,b)=>mealsOf(a)-mealsOf(b));let cost=0,full=0;const pick=[];
   for(const c of L){const pr=feedPrice(c);full+=pr;if(cost+pr<=GS.money){cost+=pr;pick.push(c)}}return{L:pick,cost,full}}
@@ -3353,7 +3355,14 @@ const fvOf=i=>{if(!BT)return document.createElement('div');const x=fOf(i);if(x&&
 const allF=()=>BT.team?[...BT.team[0],...BT.team[1]]:BT.f;
 const up2=x=>x.hp>0&&!x.down;
 function anim(i,c){const v=fvOf(i);v.classList.remove(c);void v.offsetWidth;v.classList.add(c)}
-function pop(i,txt,cls){const v=fvOf(i),d=document.createElement('span');d.className='dmg'+(cls?' '+cls:'');d.textContent=txt;v.append(d);setTimeout(()=>d.remove(),1000)}
+// floating battle text sits over the creature's actual body, and several at once stack instead of overlapping
+function pop(i,txt,cls){const v=fvOf(i);if(!v)return;const d=document.createElement('span');d.className='dmg'+(cls?' '+cls:'');d.textContent=txt;
+  try{const fr=v.getBoundingClientRect(),g=v.querySelector('.art svg .cr')||v.querySelector('.art svg'),r=g&&g.getBoundingClientRect();
+    if(r&&r.width&&fr.width){const n=v.querySelectorAll('.dmg').length,lim=cls&&cls.includes('limb');
+      d.style.left=((r.left+r.width/2-fr.left)/fr.width*100)+'%';d.style.right='auto';
+      d.style.top=Math.max(0,Math.min(80,(r.top-fr.top)/fr.height*100+(lim?r.height/fr.height*45:4)+n*14))+'%'}}catch(e){}
+  v.append(d);setTimeout(()=>d.remove(),lim2(cls))}
+const lim2=cls=>cls&&cls.includes('limb')?1500:1000;
 function hitfx(i,k){const v=fvOf(i),d=document.createElement('div');d.className='hitfx';d.innerHTML=gx(k,'big');v.append(d);setTimeout(()=>d.remove(),700)}
 function beam(i,m){const F0=$('f0').parentElement,d=document.createElement('div');d.className=`beam ${gxOf(m)}${i?' rev':''}`;d.innerHTML='<i></i>';F0.append(d);$('bt').classList.remove('quake');void d.offsetWidth;$('bt').classList.add('quake');setTimeout(()=>{d.remove();$('bt')?.classList.remove('quake')},620)}
 // Gore: blood spray on every hit, splats that stay on the ground for big ones
@@ -3483,6 +3492,7 @@ function startBattle(me,op,o){
   if(multi)alog(`ALL-OUT BRAWL! ${tA.filter(x=>!x.dead).length} vs ${tB.length} in the ${T.n.toLowerCase()}. Everyone acts in speed order; tap an enemy to target it.${syA.length?` Your team synergy: ${syA.map(k=>TSYN[k].n).join(', ')}.`:''}${syB.length?` Their pack: ${syB.map(k=>TSYN[k].n).join(', ')}.`:''}`);
   else alog(`${op.boss?'BOSS FIGHT! ':''}${f[0].name} vs ${f[1].name} in the ${T.n.toLowerCase()}. ${f[first2].name} ${enc==='ambush'?'ambushes you':'is quicker and moves first'}.`);
   {const bl=allF().map(x=>x.c&&x.c.boss&&BOSSLORE[x.c.a]).find(Boolean);if(bl)alog(`📁 ${bl[0]}: ${bl[1]}`)}
+  {const cb=allF().find(x=>x.c&&x.c.counter);if(cb){BT.counterFight=1;alog(`🎯 COUNTER-BEAST! ${cb.c.rival} built ${cb.name} to beat ${(GS.roster.find(y=>y.id===cb.c.counter)||{}).name||'you'}: ${cb.c.cbPlan.join(', and ')}.`)}const tn=allF().find(x=>x.c&&x.c.turnedId);if(tn)alog(`⛓ That's ${tn.name}: your creature, rebuilt with Helix parts. Beat it and it might remember you.`)}
   if(enc!=='normal')alog(`${ENC[enc].n} ${ENC[enc].d}.`);
   trail();renderPreviews();
   fightLock();
@@ -3910,7 +3920,60 @@ function prizeBase(c,mode,n){return c.boss?400+60*c.lvl:mode==='exp'?90+20*c.lvl
 const TOMB='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 66V28a20 20 0 0 1 40 0v38Z" fill="#8b8f96" stroke="#3a3d42" stroke-width="2"/><path d="M30 16v26M21 25h18" stroke="#3a3d42" stroke-width="3.5" stroke-linecap="round"/><path d="M3 67h54" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/><path d="M6 64c3-4 5-4 7 0M46 64c3-4 5-4 7 0" stroke="#5fae63" stroke-width="2" fill="none"/></svg>';
 function resCard(r,j){return `<div class="rcard"><div class="rart">${cSvg(r.c,'res'+j)}</div><div><b>${esc(r.name)}</b>${r.newScars?`<span class="scarnote">${ico('broken','New scars')} New scars carved into its hide</span>`:''}<ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}
 const tierPay=()=>(BT&&BT.tier?BT.tier.pay:1)*(1+hazPay());
-function recordDeath(f,w){const c=f.c;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
+// ================= counter-beasts & captures =================
+// A creature that keeps winning easily gets noticed. A Consortium scientist studies it and builds a counter-beast:
+// one species that defends against its strongest stat, spliced with one that exploits its weakest.
+const CONSORT=['Dr. Moreau','Prof. Grimsby','Dr. Kessler','Baroness Ruin','Dr. Hollow'];
+const CB_DEF={atk:[['tortoise','armadillo','crab','beetle','woollyrhino','dunkleosteus'],'thick armour to shrug off its attacks','def'],
+  def:[['cobra','scorpion','jellyfish','megalania','tarantula'],'venom that eats through its armour','atk'],
+  spd:[['owl','eagle','mantisshrimp','chameleon'],'sharp senses to track its speed','spd'],
+  hp:[['shark','piranha','smilodon','wolf'],'bleeding wounds to wear its big body down','atk']};
+const CB_EXP={def:[['trex','croc','lion','gorilla','orca'],'brutal jaws for its weak defence'],
+  spd:[['hare','horse','ostrich','cat'],'fast legs to outpace its slow feet'],
+  atk:[['elephant','hippo','mammoth'],'a huge body that outlasts its weak attacks'],
+  hp:[['mantisshrimp','smilodon','haast'],'a burst attack for its small health pool']};
+function cbAnalyse(c){const s=cStats(c),n={atk:s.atk,def:s.def*1.1,spd:s.spd*1.3,hp:s.hp/3.2},K=Object.keys(n).sort((a,b)=>n[b]-n[a]);return{strong:K[0],weak:K[K.length-1],s}}
+function counterFoe(c){const sci=(GS.counter&&GS.counter.sci)||pick(CONSORT),{strong,weak,s}=cbAnalyse(c),have=new Set(kinds(c));
+  const pk=L=>{const ok=L.filter(k=>BY[k]&&!have.has(k)&&(has(k)||!BY[k].ext||Math.random()<.6));return pick(ok.length?ok:L.filter(k=>BY[k]))};
+  const D=CB_DEF[strong],X=CB_EXP[weak===strong?(strong==='atk'?'def':'atk'):weak];let a=pk(D[0]),b=pk(X[0]);if(b===a)b=pk(X[0].filter(k=>k!==a))||'wolf';
+  const e={a,b,p:{body:'A',pattern:'A',colors:'M',neck:'A',head:'B',ears:'A',snout:'B',legs:weak==='spd'?'B':'A',tail:'B',wings:'A',extra:'A'}};
+  const f=mkC({...e,name:`${sci}'s ${c.name}-Breaker`,lvl:(c.lvl||1)+1,scars:4},0);f.wild=1;f.rival=sci;f.counter=c.id;f.aff=['alpha'];
+  f.mut=f.mut||{hp:0,atk:0,def:0,spd:0};const gain=D[2];f.mut[gain]=(f.mut[gain]||0)+Math.round(s[strong==='hp'?'atk':strong]*.22);f.mut.hp+=Math.round(s.hp*.1);
+  f.bm=[...new Set([...(f.bm||[]),...(strong==='def'?['venom']:strong==='spd'?['sense','aim']:strong==='atk'?['hide']:['spurs'])])];
+  f.cbPlan=[D[1],X[1]];return f}
+const cbTarget=()=>GS.counter&&GS.roster.find(c=>c.id===GS.counter.cid);
+// after every fight: track dominance, tick the counter-beast build, and count down rescue deadlines
+function counterTick(wi,lines){const me=BT&&BT.f[0];if(!me||!me.mine||BT.mode==='spar')return;const c=me.c;
+  if(BT.rescue||BT.vex){}else{
+    for(const x of GS.roster)if(x.capt&&!x.capt.turned&&x.capt.at!==BT.id&&x.id!==(BT.rescue||0)){x.capt.left--;if(x.capt.left<=0){turnCaptive(x,lines)}}}
+  if(wi===0&&GS.roster.includes(c)){if(me.hp/Math.max(1,me.max||me.maxHp||cStats(c).hp)>=.7)c.dom=(c.dom||0)+1}else if(GS.roster.includes(c))c.dom=Math.max(0,(c.dom||0)-2);
+  if(GS.counter&&!GS.counter.armed&&!BT.counterFight){GS.counter.ready--;if(GS.counter.ready<=0){GS.counter.armed=1;const t=cbTarget();if(t)lines.push(`🎯 ${GS.counter.sci}'s counter-beast is ready. It will come for ${t.name} on its next outing.`)}}
+  if(!GS.counter&&GS.roster.includes(c)&&(c.dom||0)>=4&&(c.lvl||1)>=3&&!c.capt){GS.counter={cid:c.id,sci:pick(CONSORT),ready:2};GS.everCounter=1;const {strong}=cbAnalyse(c);
+    lines.push(`🎯 ${GS.counter.sci} has been watching ${c.name} win too easily, and has started building something to beat it. Its ${({atk:'attack',def:'armour',spd:'speed',hp:'stamina'})[strong]} has been noted.`)}
+  if(!GS.cbCleared&&GS.counter&&!cbTarget())GS.counter=null}
+function counterBeaten(f,lines){const c=GS.roster.find(x=>x.id===f.c.counter);GS.counter=null;if(c)c.dom=0;const bonus=150+40*(f.c.lvl||1);GS.money+=bonus;
+  lines.push(`🏆 You broke ${f.c.rival}'s counter-beast! +$${bonus}. ${c?c.name+"'s legend grows. ":''}${f.c.rival} will be back.`)}
+// capture instead of death: rivals and counter-beasts drag their prize away, Helix poachers occasionally too
+function tryCapture(f,w){const c=f.c,wc=w.c||{};if(BT.mode==='spar'||BT.vex)return false;
+  const sci=wc.rival||(EXP&&wc.wild&&!wc.boss&&Math.random()<.08?'Helix poachers':null);if(!sci)return false;
+  if(wc.rival&&Math.random()>=(wc.counter?.6:.3))return false;
+  if(wc.counter){GS.counter=null;c.dom=0}
+  c.capt={sci,left:3,at:BT.id,guard:{a:wc.a,b:wc.b,p:wc.p,lvl:Math.max(wc.lvl||1,c.lvl||1)+1,name:wc.name&&wc.rival?wc.name:`${sci==='Helix poachers'?'Helix':sci+"'s"} guard beast`}};
+  GS.everCapt=1;f.dead=true;f.captured=true;f.killedBy=w.name;if(SEL===c.id)SEL=c.id;alog(`${c.name} is netted and dragged away by ${sci}!`);return true}
+function turnCaptive(x,lines){x.capt.turned=1;x.cyb=x.cyb||{};const t=resolveC(x),ks=LIMB_KEYS.filter(k=>bodyMove(k,t)&&!x.cyb[k]);if(ks.length)x.cyb[pick(ks)]=1;
+  GS.roster=GS.roster.filter(y=>y!==x);GS.turned=[...(GS.turned||[]),x];if(SEL===x.id)SEL=null;
+  lines.push(`⛓ You ran out of time. ${x.capt.sci} has rebuilt ${x.name} with Helix cybernetics. You may meet it again out there, and it won't recognise you.`)}
+// a turned creature can turn up as a foe; beating it brings it home
+function turnedFoe(){const x=(GS.turned||[])[0];if(!x)return null;const f=mkC({a:x.a,b:x.b,p:x.p,name:`${x.capt.sci==='Helix poachers'?'Helix':x.capt.sci+"'s"} ${x.name}`,lvl:(x.lvl||1)+1,scars:(x.scars||0)+1},0);
+  f.c3=x.c3;f.graft={...(x.graft||{})};f.cyb={...x.cyb};f.wild=1;f.rival=x.capt.sci;f.turnedId=x.id;f.aff=['cyborg'];return f}
+function recoverTurned(f,lines){const i=(GS.turned||[]).findIndex(x=>x.id===f.c.turnedId);if(i<0)return;const x=GS.turned.splice(i,1)[0];delete x.capt;x.injured=true;addDis(x,-10);GS.roster.unshift(x);
+  lines.push(`💞 ${x.name} stops mid-snarl and stares at you. It remembers. ${x.name} comes home, Helix hardware and all.`)}
+function rescueCard(){const L=GS.roster.filter(c=>c.capt&&!c.capt.turned);if(!L.length)return '';const ok=GS.roster.filter(c=>!c.capt&&!plantOnly(c)&&atHome(c));
+  return L.map(c=>`<div class="rescue"><div class="rsv">${cSvg(c,'rs'+c.id)}</div><div><b>⛓ ${esc(c.name)} is held by ${esc(c.capt.sci)}</b><p>Break in and fight their guard beast to bring it home. <b>${c.capt.left} fight${c.capt.left===1?'':'s'}</b> left before it's rebuilt as a weapon.</p>${ok.length?`<select data-rsel="${c.id}" aria-label="Rescuer">${ok.map(r=>`<option value="${r.id}">${esc(r.name)} (Lv ${r.lvl})</option>`).join('')}</select> <button class="go" data-rescue="${c.id}">Storm the lab</button>`:'<small>You need another creature at home to send in.</small>'}</div></div>`).join('')}
+function startRescue(cid){const c=GS.roster.find(x=>x.id===cid),sel=document.querySelector(`[data-rsel="${cid}"]`),me=sel&&GS.roster.find(x=>String(x.id)===sel.value);
+  if(!c||!c.capt||!me||me.capt||!atHome(me))return;if(!eatForOuting([me]))return;const g=c.capt.guard;const f=mkC({a:g.a,b:g.b,p:g.p,name:g.name,lvl:g.lvl,scars:4},0);f.wild=1;f.rival=c.capt.sci;
+  EXP=null;showTab('arena');startBattle(me,f,{mode:'sk',cpu2:true,tier:curTier(),enc:'normal'});if(BT){BT.rescue=cid;alog(`You break into ${c.capt.sci}'s holding pens. ${c.name} is in a cage at the back.`)}}
+function recordDeath(f,w){const c=f.c;if(tryCapture(f,w))return;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
   const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
     by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss?'lost':'gone'};
   GS.grave.unshift(g);GS.grave=GS.grave.slice(0,40);if(SEL===c.id)SEL=null;alog(`${c.name} has died.`);f.dead=true;
@@ -3970,9 +4033,12 @@ function endFight(wi){
   const res=pool.filter(f=>f.mine&&!f.dead&&!dead.includes(f)).map(f=>progress(f,BT.team?wi===0:f===w,BT.team?(wi===0?l:w):(f===w?l:w),spar,mode!=='exp'||expLast));
   for(const f of dead)recordDeath(f,w);
   const extra=BT.team?[...BT.extraL]:[];let prize=0;
+  try{if(wi===0){for(const f of (BT.team?BT.team[1]:[l]))if(f&&f.c){if(f.c.counter)counterBeaten(f,extra);if(f.c.turnedId)recoverTurned(f,extra)}
+    if(BT.rescue){const rc=GS.roster.find(x=>x.id===BT.rescue);if(rc&&rc.capt){delete rc.capt;rc.injured=true;addDis(rc,-15);extra.push(`🔓 ${rc.name} is free! It limps out of the cage and presses against you. It trusts you more now.`)}}}
+    counterTick(wi,extra)}catch(e){console.error(e)}
   if(wi===0&&l.wild&&!BT.team){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1)*tierPay()*(BT.team?.6:1));GS.money+=prize;dropPart(l,extra);const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
+  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).filter(f=>f.captured).map(f=>`<div class="rcard dead capt"><div class="rart">${cSvg(f.c,'cap'+f.c.id)}</div><div><b>⛓ ${esc(f.c.name)} was captured</b><ul><li>Dragged away by ${esc(f.c.capt.sci)}</li><li>Rescue it from the Hunt tab within 3 fights</li></ul></div></div>`).join('')}${(BT.team?BT.deadList:dead).filter(f=>!f.captured).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4){
       EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
@@ -3985,7 +4051,7 @@ function endFight(wi){
         html+=`<div class="recov" id="recov"><h3 class="camph">${ico('enrage','Nemesis')} Nemesis defeated. You recover ${esc(nemG.name)}'s body.</h3><p>Choose what to do with it:</p><div class="camp"><button data-rec="bury">${ico('heal','Bury')}<span>Bury with honours<small>+$${Math.round((nemG.cost||200)*.4)} insurance, and ${esc(meF.name)} becomes an Avenger (+8% attack)</small></span></button>${ls.map(k=>`<button data-rec="harv:${k}">${ico('graft','Harvest')}<span>Harvest its ${esc(limbName(k,lt).toLowerCase())}<small>Kept on ice: splice onto any creature for free</small></span></button>`).join('')}</div></div>`}
       html+=`<div id="campbox"${nemG?' hidden':''}>${campHTML()}</div>`;
     }else{
-      html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
+      html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':dead.some(f=>f.captured)?'Your creature was captured':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
       expOver(wi===0);EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
     }
   }else html+=`<button class="go" id="again">Return to the lab</button>`;
@@ -4078,7 +4144,7 @@ function trailChoose(v){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.t
     fx=good?{money:[60,120],ctrl:10}:{}}
   else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let r=Math.random(),pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}
     txt=pick_[1];fx={...pick_[2]};if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0)}
-  const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`a ${R.pn}`:'a potion'));
+  const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`${/^[aeiou]/i.test(R.pn)?'an':'a'} ${R.pn}`:'a potion'));
   const res=`<div class="tres ${good?'good':'bad'}"><p>${txt}</p>${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
   EXP.trailDone[EXP.node]=res;save();
   const el=$('trev');trBusy=1;if(el){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>🎲</span>${v==='skip'?'':'…'}</div>`}
@@ -4126,7 +4192,8 @@ function camp(kind){
 function nextEncounter(){
   if(EXP.party){const team=EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean);if(!team.length){closeBT();return}
     const enc=(EXP.encs||[])[EXP.node]||'normal';let ops=EXP.node===4?pack(team,EXP.tier,2,true).map((o,i,A)=>{if(i<A.length-1){o.minion=1;o.name='Minion '+o.name.replace(/^Wild /,'')}return o}):pack(team,EXP.tier,2+rnd(2)+(enc==='stampede'?1:0)+(EXP.haz&&EXP.haz.horde?1:0),false);
-    if(EXP.node===EXP.rivalAt)ops[0]=rivalOf(team);ops.forEach(o=>o.lvl+=EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2));
+    if(EXP.node===EXP.rivalAt)ops[0]=rivalOf(team);
+    {const tg=cbTarget();if(EXP.node===EXP.cbAt&&GS.counter&&GS.counter.armed&&tg&&team.includes(tg))ops[0]=counterFoe(tg);else if(EXP.node===EXP.turnAt){const tf=turnedFoe();if(tf)ops[0]=tf}}ops.forEach(o=>o.lvl+=EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2));
     if(EXP.node===EXP.nem&&GS.nemesis){const k=GS.nemesis.killer,n=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);n.wild=1;n.nemesis=GS.nemesis.gid;ops[ops.length-1]=n}
     startBattle(team,ops,{mode:'exp',cpu2:true,carryMap:EXP.carryMap,tier:EXP.tier,enc});
     const nm=ops.find(o=>o.nemesis);if(nm){const g=(GS.grave||[]).find(x=>x.gid===nm.nemesis);alog(`NEMESIS! ${nm.name} is in this pack. It killed ${g?g.name:'one of yours'}.`)}
@@ -4134,25 +4201,27 @@ function nextEncounter(){
   const me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   let op;
   if(EXP.node===EXP.nem&&GS.nemesis){const k=GS.nemesis.killer;op=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);op.wild=1;op.nemesis=GS.nemesis.gid}
+  else if(EXP.node===EXP.cbAt&&GS.counter&&GS.counter.armed&&cbTarget()===me)op=counterFoe(me);
+  else if(EXP.node===EXP.turnAt&&(GS.turned||[]).length)op=turnedFoe();
   else if(EXP.node===EXP.rivalAt)op=rivalOf([me]);
   else{const L=wildLvl([me],EXP.tier,EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2));op=genWild(L,TERR(),EXP.node===4);if(EXP.node===4){const mn=genWild(Math.max(1,L-2),TERR(),false);mn.minion=1;mn.name='Minion '+mn.name.replace(/^Wild /,'');op=[mn,op]}}
   startBattle(me,op,{mode:'exp',cpu2:true,carry:EXP.carry,tier:EXP.tier,enc:(EXP.encs||[])[EXP.node]||'normal'});
   if(op.nemesis&&!Array.isArray(op)){const g=(GS.grave||[]).find(x=>x.gid===op.nemesis);alog(`NEMESIS! ${op.name} tracked you down. This is the creature that killed ${g?g.name:'one of yours'}.`);$('evb').innerHTML=`${ico('enrage','Nemesis')} <span><b>Nemesis:</b> ${esc(op.name)} killed ${esc(g?g.name:'one of yours')}. Beat it to recover the body.</span>`}
   if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}
 }
-function eatForOuting(team){const m=$('amsg'),pl=team.filter(plantOnly);if(pl.length){if(m){m.textContent=pl.map(c=>PLANTMSG(c.name)).join(' ');m.hidden=false}return false}
+function eatForOuting(team){const m=$('amsg'),cp=team.filter(c=>c.capt);if(cp.length){if(m){m.textContent=cp.map(c=>`${c.name} is being held by ${c.capt.sci}. Rescue it from the Hunt tab first.`).join(' ');m.hidden=false}return false}const pl=team.filter(plantOnly);if(pl.length){if(m){m.textContent=pl.map(c=>PLANTMSG(c.name)).join(' ');m.hidden=false}return false}
   const st=team.filter(c=>mealsOf(c)<1);
   if(st.length){if(m){m.innerHTML=`${st.map(c=>esc(c.name)).join(', ')} ${st.length>1?'are':'is'} hungry and won't go out. <button class="feed mini" id="amfeed">🍖 Feed ${st.length>1?'them':'it'}</button>`;m.hidden=false}return false}
   if(m)m.hidden=true;for(const c of team){c.meals=mealsOf(c)-1;delete c.food}save();return true}
 function startExp(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;
   if(!eatForOuting(team))return;const TT=curTier();
-  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1};if(EXP.rivalAt===EXP.nem)EXP.rivalAt=-1;nextEncounter()}
+  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1,cbAt:GS.counter&&GS.counter.armed&&team.includes(cbTarget())?1:-1,turnAt:(GS.turned||[]).length&&Math.random()<.5?3:-1};if(EXP.rivalAt===EXP.nem||EXP.rivalAt===EXP.cbAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.nem)EXP.cbAt=0;nextEncounter()}
 const wildLvl=(team,TT,bump)=>Math.max(teamLvl(team),TT.base)+bump+setLv()+Math.floor((GS.noto||0)/2);
 function pack(team,TT,n,boss){const L=Math.max(1,wildLvl(team,TT,0)-1),out=[];for(let k=0;k<n;k++)out.push(genWild(L+(k===n-1&&n>2?1:0),TERR(),false));if(boss)out.push(genWild(L,TERR(),true));return out}
 function startSkirmish(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;if(!eatForOuting(team))return;EXP=null;const TT=curTier();
   const enc=rollEnc();
   if(PARTY())startBattle(team,pack(team,TT,2+rnd(2)+(enc==='stampede'?1:0),false),{mode:'sk',cpu2:true,tier:TT,enc});
-  else startBattle(team[0],genWild(wildLvl(team,TT,0),TERR(),false),{mode:'sk',cpu2:true,tier:TT,enc})}
+  else{const tg=cbTarget(),cb=GS.counter&&GS.counter.armed&&tg===team[0];startBattle(team[0],cb?counterFoe(tg):genWild(wildLvl(team,TT,0),TERR(),false),{mode:'sk',cpu2:true,tier:TT,enc})}}
 function startSpar(){const me=myPick(),op=GS.roster.find(c=>'c'+c.id===$('s2').value);if(!me||!op||me===op)return;{const pl=[me,op].filter(plantOnly);if(pl.length){const m=$('amsg');if(m){m.textContent=pl.map(c=>PLANTMSG(c.name)).join(' ');m.hidden=false}return}}EXP=null;startBattle(me,op,{mode:'spar',spar:true,cpu2:$('c2').value==='cpu'})}
 
 // ================= quiz & ranks =================
@@ -4251,7 +4320,7 @@ $('pvp').addEventListener('click',e=>{
 ['pv1','pv2s','pv2','pvt'].forEach(id=>$(id).addEventListener('change',renderPvp));
 function refresh(msg){
   if(checkGrant())msg=(msg?msg+' ':'')+'The funding board sent an emergency grant of $200.';
-  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();renderInv();try{progTick()}catch(e){console.error(e)}
+  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();renderInv();{const rq=$('rescues');if(rq){rq.innerHTML=rescueCard();fit(rq)}}try{progTick()}catch(e){console.error(e)}
 }
 function setParent(side,id){if(!has(id))return;S[side]=id;S.p={...rollOf().p};labMsg='';renderLab()}
 $('lab').addEventListener('click',e=>{
@@ -4305,7 +4374,7 @@ $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
-$('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
+$('fall').onclick=feedAll;document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;const fo=BT.f[1-BT.turn];if(fo)fo.myTg=BT.tgt;controls();return}
@@ -4457,6 +4526,8 @@ const STORY=[
   {id:'cyber',ch:1,e:'⚙️',t:'Helix Dynamics',w:()=>!!GS.metCyb||GS.roster.some(c=>Object.values(c.cyb||{}).some(Boolean)),x:`The robotic limb is stamped with a logo you've seen on defence-budget slides: a double helix wrapped round a gun barrel. <b>Helix Dynamics.</b><br><br>So that's who paid for V. Lab. The splicing was never about science. Helix wanted living weapons with cybernetic upgrades, and their project codename is engraved on the casing: <b>WARBEAST</b>.<br><br>Helix surplus has been leaking onto the black market since the Bloom. The parts work. They also still charge a monthly firmware licence, which is why your implants cost upkeep. Yes, really.`},
   {id:'death',ch:1,e:'🪦',t:'A grave in the yard',w:()=>(GS.grave||[]).length>=1,x:`You dig the first grave behind the lab. It's a small one.<br><br>Vex never buried hers. Helix's paperwork called them "units", and so did she. You decide you will never call them that.`},
   {id:'rival',ch:1,e:'🥼',t:'The Consortium',w:()=>!!GS.metRival,x:`The creature you just faced had a maker's mark on it, and it wasn't Vex's.<br><br>Moreau, Grimsby, Kessler, Baroness Ruin, Hollow: Helix didn't bet on one scientist. They hired a whole consortium and pitted them against each other, winner takes the contract. Now they field-test on whatever crosses their path.<br><br>That includes you.`},
+  {id:'counter',ch:1,e:'🎯',t:'They\'re studying you',w:()=>!!GS.everCounter,x:`A drone has been circling the lab all week. Today you find its twin in the bushes, cracked open, full of footage of your strongest creature fighting.<br><br>The Consortium doesn't waste time on rivals it can beat. When one of yours starts winning too easily, a scientist studies it, finds what it's bad at, and builds something to exploit it.<br><br>Win too easily, and they come. Win anyway, and they pay for it.`},
+  {id:'capt',ch:1,e:'⛓',t:'Taken',w:()=>!!GS.everCapt,x:`The cage door hangs open. Drag marks lead to a van's tyre tracks.<br><br>The Consortium doesn't always kill what it beats. A creature that can beat others is worth studying, and worth rebuilding as a weapon.<br><br>You have a few days before they start cutting. Get it back from the <b>Hunt</b> tab.`},
   {id:'gen2',ch:1,e:'🥚',t:'They were never sterile',w:()=>P_.has(c=>genOf(c)>=2),x:`Your second-generation hybrid hatches healthy, strong and stranger than either parent.<br><br>Which answers the question the Institute has been avoiding: the Bloom isn't fading out. Vex's creations were built to breed true. Every generation in the wild gets a little more stable, and a little more dangerous.`},
   {id:'boss1',ch:1,e:'🏷️',t:'Project Lazarus',w:()=>P_.bosses()>=1,x:`The Apex unit falls. It was a predator that's been extinct for thousands of years, and it was alive, and it was angry.<br><br>Its collar tag reads <i>V. LAB — PROJECT LAZARUS — APEX SERIES</i>. Vex wasn't just splicing. She was cloning extinct predators from fossil and permafrost DNA, one for every terrain, then letting them loose to see which survived.<br><br>Each one has a case file now. Check the Journal.`},
   {id:'dna15',ch:1,e:'🧬',t:'Harvesters',w:()=>P_.dna()>=15,x:`Mapping your DNA samples, you notice a pattern. The wild hybrids aren't spreading at random. They're spreading toward biodiversity: reefs, jungles, caves, anywhere with more species to breed with.<br><br>They're collecting genomes. The Bloom wasn't an accident. It was a harvest.`},
