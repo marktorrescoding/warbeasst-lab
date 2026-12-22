@@ -2305,17 +2305,17 @@ const WM={slash:z=>`<svg viewBox="0 0 40 40"><g stroke-linecap="round">${[8,18,2
 // where on the body the wound lands, depending on what was targeted (fighters on the right face left)
 function woundAt(x,tg){const fr=(x.side||0)===0;const R={body:[42,62,48,66],snout:fr?[66,80,30,48]:[20,34,30,48],legs:[38,66,72,86],tail:fr?[14,28,44,60]:[72,86,44,60],wings:[40,60,26,40],extra:fr?[56,72,18,34]:[28,44,18,34]}[tg]||[42,62,48,66];
   return[R[0]+Math.random()*(R[1]-R[0]),R[2]+Math.random()*(R[3]-R[2])]}
-function woundFx(i,kind,frac,cr,tg){const x=fOf(i),v=fvOf(i);if(!v)return;let w=v.querySelector('.wnds');if(!w){w=document.createElement('div');w.className='wnds';v.append(w)}
+function woundFx(i,kind,frac,cr,tg){const x=fOf(i),v=fvOf(i);if(!v)return;const a=v.querySelector('.art');let w=a.querySelector(':scope>.wnds');if(!w){w=document.createElement('div');w.className='wnds';a.append(w)}
   const z=Math.min(1.6,.8+frac*3+(cr?.4:0)),[l,t]=woundAt(x,tg||'body'),m=document.createElement('i');m.className='wm '+kind;
-  const vr=v.getBoundingClientRect(),crt=(v.querySelector('.art .cr image')||v.querySelector('.art .cr')||v.querySelector('.art svg')).getBoundingClientRect();
+  const vr=a.getBoundingClientRect(),crt=(v.querySelector('.art .cr image')||v.querySelector('.art .cr')||v.querySelector('.art svg')).getBoundingClientRect();
   const bx=vr.width?((crt.left-vr.left)/vr.width*100):0,bw=vr.width?crt.width/vr.width*100:100,by=vr.height?((crt.top-vr.top)/vr.height*100):0,bh=vr.height?crt.height/vr.height*100:100;
   m.style.left=(bx+bw*l/100).toFixed(1)+'%';m.style.top=(by+bh*t/100).toFixed(1)+'%';m.style.width=Math.round(Math.min(crt.width*.45||60,22+frac*110+(cr?14:0)))+'px';m.style.transform=`translate(-50%,-50%) rotate(${rnd(360)}deg)`;m.innerHTML=WM[kind](z);
   w.append(m);while(w.children.length>14)w.firstChild.remove();
   // a reaction that matches the hit
   x.react=kind;x.reactBig=cr||frac>=.14;v.classList.remove('r-slash','r-bite','r-bruise','r-puncture','r-scorch','r-zap');void v.offsetWidth;v.classList.add('r-'+kind);
-  if(kind==='bruise'&&(cr||frac>=.12)){const st=document.createElement('div');st.className='dizzy';st.innerHTML='<i>★</i><i>✦</i><i>★</i>';v.append(st);setTimeout(()=>st.remove(),1400)}
-  if(kind==='zap'){const st=document.createElement('div');st.className='sparks';v.append(st);setTimeout(()=>st.remove(),900)}
-  if(kind==='scorch'){const st=document.createElement('div');st.className='smolder';v.append(st);setTimeout(()=>st.remove(),1800)}
+  if(kind==='bruise'&&(cr||frac>=.12)){const st=document.createElement('div');st.className='dizzy';st.innerHTML='<i>★</i><i>✦</i><i>★</i>';a.append(st);setTimeout(()=>st.remove(),1400)}
+  if(kind==='zap'){const st=document.createElement('div');st.className='sparks';a.append(st);setTimeout(()=>st.remove(),900)}
+  if(kind==='scorch'){const st=document.createElement('div');st.className='smolder';a.append(st);setTimeout(()=>st.remove(),1800)}
   drawF(x);const id=BT&&BT.id;setTimeout(()=>{if(!BT||BT.id!==id)return;x.react=null;x.reactBig=false;v.classList.remove('r-'+kind);drawF(x)},1000)}
 // massive overkill: the loser is torn apart
 function decimate(i,over){const x=fOf(i),v=fvOf(i);if(!v)return;v.classList.add('decimated');gore(i,1,true);setTimeout(()=>gore(i,1,true),160);
@@ -2329,8 +2329,9 @@ function drawF(i){
   const fv=fvOf(i);fv.classList.toggle('hurt',pain===1);fv.classList.toggle('dying',pain===2&&f.hp>0);
   const pool=fv.querySelector('.pool');if(pool){const lost=1-Math.max(0,r);pool.style.width=Math.round(10+lost*70)+'%';pool.style.opacity=Math.min(.9,lost*1.4)}
   if(f.drawn===key)return;f.drawn=key;
-  const a=fv.querySelector('.art');
+  const a=fv.querySelector('.art'),keepW=a.querySelector(':scope>.wnds');
   a.innerHTML=svgOf(applyLost(f.t,br),'ar'+(f.uid||i),{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0||(f.c.bm||[]).length>0,fresh:f.wounds,prop:true,pain});
+  if(keepW)a.append(keepW);
   fit(a);
 }
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
