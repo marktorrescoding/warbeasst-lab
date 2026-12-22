@@ -812,6 +812,7 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 @media(max-width:900px){#bt #evb{height:52px}#bt:not(.multi) .fv .art svg{scale:1.03;translate:0 6%}.bt:not(.multi) .fv .art{inset:-46px -7px -6px}.fm{grid-template-columns:minmax(80px,50%) minmax(0,1fr);padding:4px}}
 .tags i.dis{background:#6b2140;color:#ffd9e6}.bar.ct{background:linear-gradient(90deg,#4a4f55 var(--cap,100%),#0000 0),repeating-linear-gradient(45deg,#e2304a 0 4px,#5a1420 4px 8px)}
 .fxw.pasv{background:#2f6b3a!important;color:#d8ffd9!important;font-style:normal}.sts .pasv{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}.dmg.toxin{color:#a6f06a}.dmg.charm{color:#ff9ad0;font-size:24px}
+#tg .bbt{margin-left:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:1px;font-style:normal;letter-spacing:0;border-radius:999px;padding:1px 3px;background:#0009;opacity:.55}#tg .bbt .ic{display:inline-flex}#tg .bbt svg{width:12px;height:12px;display:block}@media(max-width:700px){#tg button span{letter-spacing:0}}#tg .bbt b{font:800 12px/1 system-ui,sans-serif;color:#0b1014}#tg .bbt.won{opacity:1;background:#5fe08f;box-shadow:0 0 0 1.5px #0b1014}.wild .bs.won{outline:2px solid #5fe08f;color:#5fe08f}
 .wait.restless{color:#ffb36b;font-weight:700}.wait.rampage{color:#ff6b7a;font-weight:800}
 .serum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.serum button{min-height:34px;padding:0 10px;font-size:13px}.serum button.on{outline:2px solid var(--haz);background:#ffffff14}.serum small{opacity:.75}
 .odds{margin:6px 0 8px}.odds .obar{height:10px;border-radius:6px;background:#e2304a55;overflow:hidden;margin-bottom:5px}.odds .obar i{display:block;height:100%;background:#4fd18b}.odds span{font-size:13px}
@@ -2584,6 +2585,7 @@ const TERR=()=>TB[GS.terr];
 // ---- Expedition sets: unlocked by beating every boss of the set before ----
 const WSETS=[{n:'I',t:'Present day',d:'The world as it is',lv:0,pay:1},{n:'II',t:'Primordial',d:'Prehistoric giants rule every terrain',lv:4,pay:1.5},{n:'III',t:'Endless',d:'Loops forever; each clear makes it harder',lv:8,pay:2}];
 const bossW=n=>Object.keys((GS.bossW||{})[n]||{}).length;
+const bossBeat=(id,n)=>!!((GS.bossW||{})[n||curSet()]||{})[id];   // has this terrain's boss been beaten in that set?
 const setOpen=n=>n===1||bossW(n-1)>=TER.length;
 const curSet=()=>{let n=GS.wset||1;if(!setOpen(n))n=1;return n};
 const setLv=()=>{const n=curSet();return WSETS[n-1].lv+(n===3?2*(GS.endless||0):0)};
@@ -2664,6 +2666,9 @@ function renderPreviews(){
   renderSets();
   const sel=GS.tsel||'rand',rand=sel==='rand',me=myPick(),T=rand?TERR():TB[sel],team=myTeam(),TT=curTier(),L=teamLvl(team);
   $('tiers').innerHTML=TIERS.map((t,i)=>{const ok=!L||tierOK(t,L);return `<button data-tier="${i}" class="${t===TT?'on':''}" ${ok?'':'disabled'} data-tip="${esc(ok?t.t:L>t.max?`Too weak a challenge for level ${L}`:`Needs level ${t.min}`)}"><b>${t.n}</b><small>Lv ${t.min}${t.max>20?'+':'-'+t.max} · ×${t.pay} cash</small></button>`}).join('');
+  // skull badge on every terrain: green tick once its boss is beaten in the chosen set
+  $('tg').querySelectorAll('[data-t]').forEach(b=>{b.querySelector('.bbt')?.remove();const Z=TB[b.dataset.t];if(!Z)return;const won=bossBeat(Z.id),tx=`${BY[bossOf(Z)].n}: ${won?'boss beaten':'boss not beaten yet'} in Set ${WSETS[curSet()-1].n}`;
+    b.querySelector('span').insertAdjacentHTML('beforeend',`<i class="bbt${won?' won':''}" data-tip="${esc(tx)}">${ico('skull',tx)}${won?'<b>✓</b>':''}</i>`)});
   $('tpick').querySelectorAll('[data-sq]').forEach(b=>{const on=team.some(c=>c.id===+b.dataset.sq);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   if(me&&!PARTY()){const s=cStats(me),lost=Object.keys(me.lost);$('p1').innerHTML=`<div class="pbig">${cSvg(me,'pv1',1)}</div><b>${esc(me.name)}</b> <span class="tags" style="display:inline-flex">${sizeChip(resolveC(me))}${cyTag(me)}<i>Lv ${me.lvl}</i>${me.injured?'<i class="inj" data-tip="15% less health">Injured</i>':''}${lost.map(k=>`<i class="inj">No ${PSHORT[k]}</i>`).join('')}</span><div class="pst">${['hp','atk','def','spd'].map(k=>ico(k,SL[k],s[k])).join('')}</div>`}
   else $('p1').innerHTML=me?'':'<a class="go lk" href="#lab">Create a beast</a>';
@@ -2671,7 +2676,7 @@ function renderPreviews(){
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='linear-gradient(135deg,#3a2650,#1a0a0f)';$('terr').innerHTML=`<b>Random</b><p>Free. Lands you in any terrain.</p>${nem}${dm}`}
   else{$('terr').style.background=T.bg;
-    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${has(x)?'':'Beat one to collect its DNA'}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs" data-tip="Boss">${svgOf(BY[T.boss],'wdb')}Boss</div></div>${nem}${dm}`;fit($('terr'))}
+    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${has(x)?'':'Beat one to collect its DNA'}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs${bossBeat(T.id)?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bossBeat(T.id)?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}${bossBeat(T.id)?'✓ Beaten':'Boss'}</div></div>${nem}${dm}`;fit($('terr'))}
   $('threat').innerHTML=threat(team,TT,rand?TER:[T]);
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
