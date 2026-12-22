@@ -1284,7 +1284,9 @@ async function rasterize(svg,P,R,gwide){
     const d=cx.getImageData(0,0,gw,gh);cx.putImageData(quantize(d,P),0,0);return cv}
   finally{URL.revokeObjectURL(u)}
 }
-function pxImage(svg,url,R,lines){svg.innerHTML=`<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;svg.dataset.px='done'}
+// soft contact shadow under the feet for a grounded, 3D feel
+const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
+function pxImage(svg,url,R,lines){svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;svg.dataset.px='done'}
 // Crisp ink layer: outlines and eyes stay sharp vector-quality on top of the pixel body.
 // Every colour that isn't black ink is painted magenta so it hides lines underneath it, then magenta is cut away.
 const isInk=c=>{if(!c||c==='none')return false;const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim());if(!m)return false;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r*.3+g*.59+b*.11<34};
@@ -1326,8 +1328,8 @@ function svgOf(t,uid,x){const p=ART[t.id||t.art],prop=x&&x.prop;
   const at=p?'':` data-pk="1" data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true"${t.cyb?` class="cy cy${t.cyb}"`:''}${prop?` data-sz="${F(100*(.72+.28*(t.sz||.6)))/100}" preserveAspectRatio="xMidYMax meet"`:''}${at}>${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
 function fit(root){root.querySelectorAll('svg').forEach(v=>{if(v.dataset.px==='done')return;const g=v.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06,sz=+v.dataset.sz;
-  if(sz){const m=p*.5,W=(b.width+m*2)/sz,H=(b.height+m*2)/sz;v.setAttribute('viewBox',`${F(b.x+b.width/2-W/2)} ${F(b.y+b.height+m-H)} ${F(W)} ${F(H)}`)}
-  else v.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2)}`)}catch(e){}});queuePx(root)}
+  if(sz){const m=p*.5,sb=b.width*.06,W=(b.width+m*2)/sz,H=(b.height+m*2+sb)/sz;v.setAttribute('viewBox',`${F(b.x+b.width/2-W/2)} ${F(b.y+b.height+m+sb-H)} ${F(W)} ${F(H)}`)}
+  else v.setAttribute('viewBox',`${F(b.x-p)} ${F(b.y-p)} ${F(b.width+p*2)} ${F(b.height+p*2+b.width*.05)}`)}catch(e){}});queuePx(root)}
 // Hook used by tools/generate_art.py to build the base sprites in art/.
 window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
   const a=BY[id],box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:300px';box.innerHTML=svgOf(a,'gen'+id);document.body.append(box);
