@@ -70,3 +70,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Starters are now rabbit, hare, goat, sheep and deer. Every starter has a close relative, and no starter splice is Epic. The horse is found in the savanna (saves that already have it keep it).
 - 29 new species across the tree: hare, sheep, hippo, gorilla, porcupine, armadillo, platypus, orca, ostrich, chameleon, Galápagos tortoise, cobra, axolotl, piranha, anglerfish, seahorse, tarantula, Hercules beetle, honeybee, giant squid, mantis shrimp, earthworm, tardigrade, sea anemone, pitcher plant, rose, giant kelp (kingdom Chromista), glowing bonnet mushroom and slime mold (kingdom Protozoa). Each lives in one or more biomes.
 - Armoured shells (armadillo, tortoise) draw as plated domes; slimy skin ("slick") is inherited with the coat, so axolotl, kelp and slime-mold hybrids shimmer.
+
+### Weaker starter stock
+- Rabbit, hare, goat, sheep and deer are meek: their stats are scaled to 70–78%. A hybrid shares the penalty across its parents, so rabbit × lion is about 85%. Weaker creatures also cost less to splice, because the strength fee drops.

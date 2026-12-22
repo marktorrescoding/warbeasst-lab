@@ -1589,8 +1589,11 @@ function stats(t){
   atk+=t.neck*.12;
   return{hp,atk,def,spd};
 }
+// meek starter stock is weaker; the penalty is shared out over a hybrid's parents
+const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
+const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
-  const s=stats(resolveC(c)),rm=(RB[nOf(c)]||1)*(cybOn(c).length>3?1.05:1),L=c.lvl||1,m=c.mut||{};
+  const s=stats(resolveC(c)),rm=bwOf(c)*(RB[nOf(c)]||1)*(cybOn(c).length>3?1.05:1),L=c.lvl||1,m=c.mut||{};
   const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=hasBM(c,'hide')?1.15:1,sm=hasBM(c,'reflex')?1.15:1;
   const u={atk:0,def:0,spd:0,ev:0};for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
@@ -1878,7 +1881,7 @@ function renderStage(){
 }
 function costOf(st){
   const n=htax(BY[st.a],BY[st.b]).n;if(n===7)return null;
-  const s=stats(resolve(st)),rm=RB[n],P=pw({hp:s.hp*rm,atk:s.atk*rm,def:s.def*rm,spd:s.spd*rm});
+  const s=stats(resolve(st)),rm=RB[n]*bwOf(st),P=pw({hp:s.hp*rm,atk:s.atk*rm,def:s.def*rm,spd:s.spd*rm});
   const rf=Math.round(RC[n]*.6/10)*10,sf=Math.round(Math.max(0,P-80)*3/10)*10;
   return{n,rf,sf,total:rf+sf,P};
 }
