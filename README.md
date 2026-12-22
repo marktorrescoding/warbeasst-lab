@@ -207,3 +207,19 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Sell everything below** S, A, B or C, for all types or the chosen one (two clicks). Robotic parts are skipped and only sell one at a time.
 - **Beasts page:** a card per slot with a dropdown of the spares that fit, by tier, showing what each would change. Swapped-out parts keep their Mk I or Mk II.
 - On desktop both pages fit the window, and long lists scroll inside their own box.
+
+### Story: Dr. Vex
+- You were Dr. Vex's lab assistant until she published your splicing research as her own. A letter on your bench opens the story, and chapters unlock as you beat her creations:
+  - Prologue
+  - Chapter 1: Stolen notes
+  - Chapter 2: The Primordial
+  - Chapter 3: The Chimera
+- Beats pop up as short story cards and can be reread in the Journal. After the Primordial world is cleared you can face her Chimera (tyrannosaur, megalodon and quetzalcoatlus in one body) from the Journal for the ending.
+
+### Field journal (new tab)
+- **Grants:** 17 Institute goals with progress bars, such as winning fights, cataloguing mammal orders, collecting 8 classes, crossing kingdoms, breeding generation 2 and clearing worlds. Claim them for cash or lab upgrades. A red badge on Journal shows how many are ready to claim.
+- **Lab upgrades:** the gene sequencer, cryo freezer, breeding pen and surgery bay unlock gene fine-tuning, the Inventory tab and camp field surgery, the Breed tab, and implants and cybernetics. New players start with a simpler lab; existing saves keep everything.
+- **Species book:** every species grouped by class. Undiscovered ones are silhouettes, and hovering one says where to find it.
+
+### Plants
+- A creature made only of plants (or algae) has no face and can't move or fight on its own; splice in an animal to make a fighter. Pure plants are still useful for breeding and parts. Wild foes always include an animal.

@@ -53,7 +53,7 @@ section[data-hide]{display:none!important}
 </style>
 <header><div class="wrap">
   <h1>Warbeast <b>Lab</b></h1>
-  <nav aria-label="Pages"><a href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6M10 2v7L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V2M7 15h10"/></svg>Lab</a><a href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/></svg>Beasts</a><a href="#inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></svg>Inventory</a><a href="#breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>Breed</a><a href="#arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l12 12M20 4L8 16M5 14l5 5M19 14l-5 5M4 20l3-3M20 20l-3-3"/></svg>Hunt</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>Shop</a>
+  <nav aria-label="Pages"><a href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6M10 2v7L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V2M7 15h10"/></svg>Lab</a><a href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/></svg>Beasts</a><a href="#inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></svg>Inventory</a><a href="#breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>Breed</a><a href="#arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l12 12M20 4L8 16M5 14l5 5M19 14l-5 5M4 20l3-3M20 20l-3-3"/></svg>Hunt</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>Shop</a><a href="#journal" class="jnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Journal<i class="jdot" id="jdot" hidden></i></a>
     <details class="more" id="more"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>More</summary><div><a href="#pvp">PvP arena</a><a href="#quiz">Earn cash</a><a href="#cem">Graveyard</a><a href="#notes">Codex</a><a href="#art">Your art</a><a href="#saves">Saves</a></div></details></nav>
   <div class="wallet"><span class="coin" data-tip="Funds"><b class="fund"></b></span><span class="dna" data-tip="Animals unlocked. Beat wild ones to collect their DNA">DNA <b class="dnac"></b></span></div>
 </div></header>
@@ -579,6 +579,8 @@ button.die{min-height:0}
 .qs button{background:var(--haz);color:#3a2a00;font-weight:700}
 footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
+<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="book">🦓 Species book</button></div><div id="jbody"></div></div></section>
+<div class="stmodal" id="stm" hidden></div>
 <section id="quiz"><div class="wrap">
   <h2>Earn cash <button class="q" data-tip="Answer animal questions against the clock. Streaks multiply the payout. Three misses ends it." aria-label="Help">?</button></h2>
   <div class="gr" id="gr"></div>
@@ -811,6 +813,21 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 .cparts .cpl button{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 9px;border-radius:10px;background:#0b1a26;border:1px solid #2c5470;color:#fff;cursor:pointer;min-height:44px}.cparts .cpl button:hover:not(:disabled){border-color:var(--haz)}
 .cparts .cpl small{display:block;font-size:11px;opacity:.75}.cparts .pg{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:800;background:#ffffff22}
 .cparts .pg.gS{background:#ffcc1a;color:#1b1517}.cparts .pg.gA{background:#c39bff;color:#1b1517}.cparts .pg.gB{background:#8fd8e3;color:#1b1517}.cparts .cpmsg{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:#1f6b4a55;border:1px solid #3ccf8e66;font-weight:600}.cparts em.nw{flex:none;font-style:normal;font-size:10px;font-weight:800;background:#3ccf8e;color:#06222b;border-radius:6px;padding:1px 5px}
+.plnote{font-style:normal;font-weight:700;font-size:12px;background:#2f6b2a;color:#d9ffcc;border-radius:99px;padding:1px 8px}
+body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.lk-surg [data-dt="surg"]{display:none!important}
+.jnav{position:relative}.jdot{position:absolute;top:2px;right:2px;min-width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font:800 11px/17px Barlow,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.stmodal{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#000a;padding:16px;animation:trin .3s ease-out}.stmodal[hidden]{display:none}
+.stc{max-width:520px;width:100%;background:linear-gradient(165deg,#1d3a4e,#10202c);border:1px solid #4a7c9c;border-radius:18px;padding:22px 24px;box-shadow:0 20px 60px #000c;text-align:center}
+.stc .stch{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--haz)}.stc .ste,.jvex .ste,.jup .ste{font-size:48px;line-height:1.1;margin:6px 0}.stc h3{font-size:28px;margin:2px 0 10px}.stc p{text-align:left;line-height:1.5;font-size:16px;margin:0 0 16px}
+.jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.jtabs button{background:var(--panel);border:1px solid var(--line);font-weight:700;min-height:40px;padding:0 14px;border-radius:10px}.jtabs button.on{background:var(--haz);color:#1b1517;border-color:var(--haz)}
+.jmsg{background:#1f6b4a55;border:1px solid #3ccf8e66;border-radius:10px;padding:8px 12px;font-weight:700}.jint{color:var(--soft);margin:0 0 10px}
+.jch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}.jch h3{margin:0 0 6px;font-size:22px}.jch.lock{opacity:.6}.jch details{border-top:1px solid var(--line);padding:6px 0}.jch summary{cursor:pointer;font-weight:700;font-size:16px}.jch details p{line-height:1.5;margin:6px 0 4px}
+.jvex{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#4a1420,#1c0d14);border:1px solid #ff6b6b88;border-radius:14px;padding:14px 16px}.jvex h3{margin:0 0 4px;font-size:24px}.jvex p{margin:0 0 8px}.jvex .ste{flex:none;font-size:56px}.jvex select{min-height:40px;width:auto;max-width:100%;margin-right:6px}
+.jgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.jg{display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.jg>div:first-child{flex:1;min-width:0}.jg small{display:block;color:var(--soft);font-size:13px}
+.jg.rdy{border-color:var(--haz);box-shadow:0 0 0 1px var(--haz) inset}.jg.got{opacity:.55}.jbar{height:6px;border-radius:9px;background:#ffffff1a;margin:6px 0 2px;overflow:hidden}.jbar u{display:block;height:100%;background:var(--chem)}.jg.got .jbar u{background:#3ccf8e}
+.jrw{text-align:right;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:45%}.jrw button{min-height:34px;padding:0 14px}
+.jups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.jup{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.jup .ste{flex:none;width:52px;text-align:center;font-size:38px;margin:0}.jup button{min-height:36px;padding:0 16px}.jup small{display:block;color:var(--soft);margin:2px 0 8px}.jup.own{border-color:#3ccf8e88}.jup em{font-style:normal;font-weight:800;color:#3ccf8e}.jup .jor{margin:6px 0 0;font-size:12px}
+.jbk h4{margin:12px 0 6px}.jbk h4 small{color:var(--soft)}.jspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.jsp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;text-align:center;font-size:12px;font-weight:700}.jsp svg{width:100%;height:72px;display:block}.jsp.unk svg{filter:brightness(0) opacity(.45)}.jsp.unk span{color:var(--soft)}
 .trev{border:1px solid #3a6a8a;background:linear-gradient(160deg,#173247,#0f2231);border-radius:14px;padding:12px 14px;margin:6px 0 12px;animation:trin .35s ease-out}
 .trev .tvh{display:flex;gap:12px;align-items:center}.trev .tvem{font-size:40px;line-height:1;flex:none}.trev b{font-size:19px}.trev p{margin:3px 0;line-height:1.35}
 .trev .trb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.trev .trb button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:6px 12px;text-align:left}
@@ -874,7 +891,7 @@ i.gr{margin:0}.pc2{align-items:center}
  @media(max-height:830px){#roster .limg{grid-template-columns:repeat(3,minmax(0,1fr))}#roster .lim h4{font-size:16px}#roster .lim .ic2{width:18px;height:18px}#roster .lim .un{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#roster .lim .cb .dc,#roster .lim .cb .fxw.w{display:none}#roster .dtabs{margin:2px 0 6px}#roster .dos .sb{margin:0}#roster .ptpick{gap:4px}#roster .ptpick select{flex-basis:80px}#roster .ptpick .ice{padding:3px 8px;font-size:12px}#roster .cset i{padding:1px 4px;font-size:11px}#roster .lim{padding:4px 8px;gap:3px}#roster .lim .val,#roster .pkd{gap:3px}#roster .lim .dc{font-size:11px;padding:1px 5px}}
  body[data-tab=inv] #inv .wrap{height:calc(100dvh - 82px);display:flex;flex-direction:column}#ivg{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr)}}
 @media(max-width:1000px){.ivg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.ivl{overflow:visible}}
-@media(max-width:760px){header nav{grid-template-columns:repeat(7,1fr)!important}header nav>a,.more summary{font-size:10.5px!important;letter-spacing:-.02em}}
+@media(max-width:760px){header nav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}header nav>a svg{flex:none}header nav>a,.more summary{font-size:10.5px!important;letter-spacing:-.02em}}
 .fabox{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}.fabox[hidden]{display:none}.fab{min-height:40px;font-size:15px;font-weight:800}.fab:not(:disabled){background:#1fb8c9;color:#06181c}.fab small{font-weight:800}#famsg{color:var(--soft);font-weight:600}
 .cyl{font:700 11.5px Barlow,sans-serif;font-style:normal;color:#8ff1fa;border:1px solid #39e6f555;border-radius:999px;padding:0 6px;white-space:nowrap}.cyl.low{color:#ffb0a0;border-color:#ff6a5a}.cyup{margin:-4px 0 10px;font-size:13px;color:var(--soft)}.cyup b{color:#fff}.od[aria-pressed=true]{outline:3px solid #fff}
 @media(max-width:900px){#bt .fm>.fv{position:absolute;grid-area:auto;left:4px;top:0;bottom:0;width:46%;height:auto;min-height:0!important}}
@@ -1180,7 +1197,7 @@ function harmonize(t){if(!t.pal||t.pal.length<2)return t;const b=t.body,S=Math.s
   t.neck=Math.min(t.neck||0,S*2.3);return t}
 function draw(t,uid,x){t=harmonize(t);
   if(t.cy){const cy=t.cy;t={...t};for(const k in cy)CYB[k].look(t)}
-  x=x||{};const FV=faceOf(x.fseed!=null?x.fseed:seedOfT(t));
+  x=x||{};const FV=plantOnlyT(t)?{...faceOf(x.fseed!=null?x.fseed:seedOfT(t)),mouth:'none',blush:0}:faceOf(x.fseed!=null?x.fseed:seedOfT(t));
   const c=t.colors,M=c.main,Bl=c.belly,Ac=c.acc,H=c.head||M,D='#241b19',O='#16100f',SC='#f4d3c4',BD='#f6f1e4';
   const lv=x.lvl||1,gm=Math.min(1.25,1+.03*(lv-1));
   const bulk=Math.min(1,x.mus||0),roid=x.roid||0;
@@ -1450,7 +1467,7 @@ function draw(t,uid,x){t=harmonize(t);
   if(N==='sabre')o.push(fang(hx+r*.5,hy+r*.5,.85)+fang(hx+r*.72,hy+r*.48,.7));
   if(N==='long')o.push(fang(hx+r*(ln[1]-.62),hy+r*.56,.24)+fang(hx+r*(ln[1]-.36),hy+r*.53,.24));
   if(N==='wide')o.push(fang(hx+r*.75,hy+r*.42,.24));
-  const Y=t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
+  const noFace=plantOnlyT(t),Y=noFace?'none':t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
   const shine=(x0,y0,rr)=>`<circle cx="${F(x0-rr*.32)}" cy="${F(y0-rr*.38)}" r="${F(rr*.38)}" fill="#fff"/><circle cx="${F(x0+rr*.38)}" cy="${F(y0+rr*.36)}" r="${F(rr*.17)}" fill="#fff"/>`;
   const blush=!FV.blush?'':FV.bshape==='lines'?`<path d="M${F(hx+r*.08)} ${F(hy+r*.24)}l${F(r*.07)} ${F(r*.12)}M${F(hx+r*.2)} ${F(hy+r*.22)}l${F(r*.07)} ${F(r*.12)}M${F(hx+r*.32)} ${F(hy+r*.2)}l${F(r*.07)} ${F(r*.12)}" stroke="${FV.bc}" stroke-width="${F(Math.max(1.6,r*.05))}" stroke-linecap="round" opacity=".85"/>`:`<ellipse cx="${F(hx+r*.2)}" cy="${F(hy+r*.3)}" rx="${F(r*.2)}" ry="${F(r*.11)}" fill="${FV.bc}" opacity=".6"/>`;
   const ES=FV.es;
@@ -1483,9 +1500,9 @@ function draw(t,uid,x){t=harmonize(t);
   if(sc>=3)o.push(`<path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="#5a1f24" stroke-width="5.2" stroke-linecap="round"/><path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="${SC}" stroke-width="3" stroke-linecap="round"/><path d="M${F(hx-r*.02)} ${F(hy-r*.45)}l7 -4M${F(hx+r*.2)} ${F(hy-r*.12)}l7 -4" stroke="${SC}" stroke-width="1.6"/>`);
   if(sc>=6&&(Y==='dot'||Y==='big'||Y==='side'))o.push(`<path d="M${F(hx-r*.95)} ${F(hy-r*.55)}L${F(ex)} ${F(ey)}" stroke="#111" stroke-width="2.5"/><ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.28)}" ry="${F(r*.24)}" fill="#111"/>`);
   const pn=(x&&x.pain)||0;
-  if(Y!=='compound'&&!pn){const by=Y==='bulge'?hy-r*1.2:ey-r*(Y==='big'?.46:.4),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.24)} ${F(by-r*.03)}Q${F(bx)} ${F(by-r*.06)} ${F(bx+r*.22)} ${F(by+r*.06)}" stroke="#16100f" stroke-width="${F(Math.max(2.4,r*.09))}" fill="none" stroke-linecap="round"/>`);
+  if(Y!=='compound'&&Y!=='none'&&!pn){const by=Y==='bulge'?hy-r*1.2:ey-r*(Y==='big'?.46:.4),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.24)} ${F(by-r*.03)}Q${F(bx)} ${F(by-r*.06)} ${F(bx+r*.22)} ${F(by+r*.06)}" stroke="#16100f" stroke-width="${F(Math.max(2.4,r*.09))}" fill="none" stroke-linecap="round"/>`);
     if(Y!=='bulge'){const b2y=fy2-r*(Y==='big'?.4:.34);o.push(`<path d="M${F(fx2-r*.16)} ${F(b2y+r*.04)}Q${F(fx2)} ${F(b2y-r*.04)} ${F(fx2+r*.15)} ${F(b2y+r*.02)}" stroke="#16100f" stroke-width="${F(Math.max(2,r*.075))}" fill="none" stroke-linecap="round"/>`)}}
-  if(pn&&Y!=='compound'){const bx=Y==='bulge'?hx+r*.25:ex+(Y==='side'?r*.1:0),by=Y==='bulge'?hy-r*.77:Y==='side'?hy-r*.25:ey,lw=F(Math.max(2.6,r*.1));
+  if(pn&&Y!=='compound'&&Y!=='none'){const bx=Y==='bulge'?hx+r*.25:ex+(Y==='side'?r*.1:0),by=Y==='bulge'?hy-r*.77:Y==='side'?hy-r*.25:ey,lw=F(Math.max(2.6,r*.1));
     if(pn>=2&&Y!=='bulge')o.push(`<path d="M${F(fx2-r*.14)} ${F(fy2-r*.12)}L${F(fx2+r*.1)} ${F(fy2)}L${F(fx2-r*.14)} ${F(fy2+r*.12)}" stroke="${O}" stroke-width="${F(Math.max(2.2,r*.08))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
     if(pn>=2&&!(sc>=6&&Y!=='bulge'))o.push(`<g class="eye"><ellipse cx="${F(bx)}" cy="${F(by)}" rx="${F(r*.42)}" ry="${F(r*.4)}" fill="${H}"/><path d="M${F(bx-r*.2)} ${F(by-r*.17)}L${F(bx+r*.14)} ${F(by)}L${F(bx-r*.2)} ${F(by+r*.17)}" stroke="${O}" stroke-width="${lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${F(bx-r*.02)} ${F(by+r*.26)}q${F(-r*.1)} ${F(r*.18)} 0 ${F(r*.26)}q${F(r*.1)} ${F(-r*.08)} 0 ${F(-r*.26)}Z" fill="#8fdcff" stroke="${O}" stroke-width="1"/></g>`);
     o.push(`<path d="M${F(bx+r*.26)} ${F(by-r*.36)}L${F(bx-r*.26)} ${F(by-r*.62)}" stroke="${O}" stroke-width="${lw}" stroke-linecap="round"/>`);
@@ -1718,6 +1735,11 @@ function htax(a,b){
 }
 // the animals a creature is made of: two, or three for a rare bred combo
 const kinds=c=>[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);
+// A creature made only of plants has no face and can't move or fight on its own: it needs an animal spliced in
+const isPlantSp=k=>!!(BY[k]&&['Plantae','Chromista'].includes(BY[k].tax[0]));
+const plantOnly=c=>{const K=[...kinds(c),...Object.values(c.graft||{})];return K.length>0&&K.every(isPlantSp)};
+const plantOnlyT=t=>{const ids=t.tax?[t.id]:[...(t.pal||[]),...Object.values(t.from||{})].filter(k=>BY[k]);return ids.length>0&&ids.every(isPlantSp)};
+const PLANTMSG=n=>`${n} is all plant: it can't move or fight on its own. Splice it with an animal first.`;
 const mixN=c=>kinds(c).map(x=>BY[x].n).join(' × ');
 // the breakdown shown next to a species name; pure animals need none
 const brk=c=>kinds(c).length>1?` <span class="brk">(${esc(mixN(c))})</span>`:'';
@@ -2250,7 +2272,7 @@ function renderStage(){
   const a=BY[S.a],b=BY[S.b];
   $('stg').innerHTML=svgOf(resolve(S),'st',{prop:true,fseed:rollOf().fs??(rollOf().fs=rnd(1024))});fit($('stg'));
   const key=S.a+S.b+JSON.stringify(S.p);if(key!==S.qk){S.qk=key;quip(true)}
-  $('tier').innerHTML=sizeChip(resolve(S))+' '+tierTag(S.a===S.b?7:nOf(S),S);
+  $('tier').innerHTML=sizeChip(resolve(S))+' '+tierTag(S.a===S.b?7:nOf(S),S)+(plantOnly(S)?' <i class="plnote" data-tip="Plants have no face and can\'t move or fight on their own. Add an animal to make a fighter. A pure plant is still useful for breeding and parts.">🌱 Can’t fight alone</i>':'');
   S.name=genName({a:S.a,b:S.b,nv:0});$('nm').innerHTML=esc(S.name)+brk(S);
   if(!S.nick)S.nick=randName([S.a,S.b]);
   renderCost();
@@ -2440,7 +2462,7 @@ function renderPvp(){
   $('pvgo').disabled=!(c1&&PV2);const r=GS.pvpLog||[];$('pvrec').innerHTML=r.length?`<b>Recent bouts</b><br>${r.slice(0,5).map(x=>esc(x)).join('<br>')}`:'';
   fit($('pvp'));
 }
-function startPvp(){const c1=GS.roster.find(c=>String(c.id)===$('pv1').value);if(!c1||!PV2)return;
+function startPvp(){const c1=GS.roster.find(c=>String(c.id)===$('pv1').value);if(!c1||!PV2)return;if(plantOnly(c1)||plantOnly(PV2)){$('pvrec').textContent=PLANTMSG(plantOnly(c1)?c1.name:PV2.name);return}
   const t=$('pvt').value;GS.terrSave=GS.terr;GS.terr=t==='rand'?pick(TER).id:t;EXP=null;PVLAST='pvp';
   startBattle(c1,PV2,{mode:'pvp',spar:true,cpu2:$('pvctl').value==='cpu'});
   alog(`PvP BOUT! Player 1's ${c1.name} vs Player 2's ${PV2.name}. Nobody dies in the arena.`)}
@@ -2684,7 +2706,7 @@ function campTeam(){return EXP?EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).fil
 function campFitList(c){const out=[];(GS.ice||[]).forEach((x,i)=>{if(!partFits(c,x))return;if(roboP(x)&&!(c.cyb[x.k]&&!c.lost[x.k])&&!cyOK(c))return;
   let d='';try{const n=cloneC(c);applyPart(n,x);d=diffTx(statDiff(cStats(n),cStats(c)))}catch(e){}out.push({x,i,d,nw:EXP&&x.fr===EXP.t0})});
   return out.sort((a,b)=>b.nw-a.nw||GRADES.indexOf(partGrade(a.x))-GRADES.indexOf(partGrade(b.x))).slice(0,6)}
-const campHasParts=()=>campTeam().some(c=>campFitList(c).length);
+const campHasParts=()=>(!GS.labUp||hasUp('ice'))&&campTeam().some(c=>campFitList(c).length);
 function campParts(){const T=campTeam();
   return `<h4>🧬 Field surgery <small>$40 a graft · the new part is ready for the next fight</small></h4>${campPartsMsg?`<p class="cpmsg">${campPartsMsg}</p>`:''}
   ${T.map(c=>{const L=campFitList(c);return `<div class="cpm"><b>${esc(c.name)}</b>${L.length?`<div class="cpl">${L.map(q=>`<button data-cpart="${q.i}" data-cfor="${c.id}" ${GS.money<40?'disabled':''}>${q.nw?'<em class="nw">NEW</em>':''}<span class="pg g${partGrade(q.x)}">${partGrade(q.x)}</span><span><b>${esc(LKN[q.x.k]||'Ears')}</b> ${partLabel(q.x)}<small>${esc(q.d)}</small></span></button>`).join('')}</div>`:'<small> no spare parts fit</small>'}</div>`}).join('')}`}
@@ -2746,7 +2768,7 @@ const TMULT={1:.75,2:.95,3:1.12};
 const danger=T=>`<span class="dg" title="Danger ${T.tier} of 3">${'●'.repeat(T.tier)}${'○'.repeat(3-T.tier)}</span>`;
 function genWild(L,T,boss){
   if(boss){const B=bossOf(T),tl=EXP&&EXP.ids?teamLvl(EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean)):teamLvl(myTeam());const c=mkC({a:B,b:B,name:BY[B].n,lvl:Math.min(L+2,Math.max(1,tl)+2+(curSet()>1?1:0)),scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
-  const a=pick(T.nat);let b=pick(T.nat);let g=0;while(b===a&&g++<10)b=pick(T.nat);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a)).id;
+  const a=pick(T.nat);let b=pick(T.nat);let g=0;while((b===a||isPlantSp(a)&&isPlantSp(b))&&g++<20)b=pick(T.nat);if(b===a||isPlantSp(a)&&isPlantSp(b))b=pick(AN.filter(x=>!x.ext&&x.id!==a&&!isPlantSp(x.id))).id;
   const lvl=Math.max(1,L+(rnd(3)===0&&curTierN()>1?1:0)+(T.tier===3&&curTierN()>1?1:0)),e={a,b,p:randPicks(),nv:0};
   const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
 }
@@ -2760,7 +2782,7 @@ const tierOK=(T,L)=>L>=T.min&&L<=T.max;
 function curTier(){const L=teamLvl(myTeam());let t=TIERS[GS.tier||0];if(L&&!tierOK(t,L)){t=TIERS.find(x=>tierOK(x,L))||TIERS[2];GS.tier=TIERS.indexOf(t)}return t}
 function fillArena(){
   const s1=$('s1'),s2=$('s2'),c1=s1.value,c2=s2.value;
-  s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}${c.nick?` the ${esc(c.sp)}`:''} (Lv ${c.lvl}${c.injured?', injured':''})</option>`).join(''):'<option value="">No creatures yet</option>';
+  s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${plantOnly(c)?'🌱 ':''}${esc(c.name)}${c.nick?` the ${esc(c.sp)}`:''} (Lv ${c.lvl}${c.injured?', injured':''}${plantOnly(c)?', plant: can’t fight':''})</option>`).join(''):'<option value="">No creatures yet</option>';
   if(GS.roster.some(c=>'c'+c.id===c1))s1.value=c1;
   const used=[s1.value];for(const k of['s1b','s1c']){const el=$(k),v=el.value;el.innerHTML=s1.innerHTML;if(v&&!used.includes(v)&&[...el.options].some(o=>o.value===v))el.value=v;else{const o=[...el.options].find(o=>o.value&&!used.includes(o.value));if(o)el.value=o.value}used.push(el.value)}
   document.querySelectorAll('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.pm===(GS.pmode||'solo')));$('arena').classList.toggle('party',PARTY());$('sparbox').hidden=PARTY();
@@ -3605,7 +3627,7 @@ function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(B
   else GS.noto=Math.max(0,(GS.noto||0)-1)}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
-  BT.over=true;try{notoAfter(wi)}catch(e){}BT.busy=false;$('flee').hidden=true;
+  BT.over=true;try{notoAfter(wi)}catch(e){}if(BT.vex&&wi===0)GS.vexBeat=1;BT.busy=false;$('flee').hidden=true;
   const w=BT.f[wi],l=BT.f[1-wi],mode=BT.mode,spar=mode==='spar';
   alog(`${l.name} is knocked out. ${w.name} wins!`);
   upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':rookieSave(l)?'🛟 Saved':'KO',rookieSave(l)?'heal':undefined);if(rookieSave(l)){alog(`${l.name} is knocked out cold. Rookie protection: it's dragged to safety.`);setTimeout(()=>hitfx(1-wi,'stun'),200)}
@@ -3766,7 +3788,8 @@ function nextEncounter(){
   if(op.nemesis&&!Array.isArray(op)){const g=(GS.grave||[]).find(x=>x.gid===op.nemesis);alog(`NEMESIS! ${op.name} tracked you down. This is the creature that killed ${g?g.name:'one of yours'}.`);$('evb').innerHTML=`${ico('enrage','Nemesis')} <span><b>Nemesis:</b> ${esc(op.name)} killed ${esc(g?g.name:'one of yours')}. Beat it to recover the body.</span>`}
   if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}
 }
-function eatForOuting(team){const st=team.filter(c=>mealsOf(c)<1),m=$('amsg');
+function eatForOuting(team){const m=$('amsg'),pl=team.filter(plantOnly);if(pl.length){if(m){m.textContent=pl.map(c=>PLANTMSG(c.name)).join(' ');m.hidden=false}return false}
+  const st=team.filter(c=>mealsOf(c)<1);
   if(st.length){if(m){m.innerHTML=`${st.map(c=>esc(c.name)).join(', ')} ${st.length>1?'are':'is'} hungry and won't go out. <button class="feed mini" id="amfeed">🍖 Feed ${st.length>1?'them':'it'}</button>`;m.hidden=false}return false}
   if(m)m.hidden=true;for(const c of team){c.meals=mealsOf(c)-1;delete c.food}save();return true}
 function startExp(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;
@@ -3778,7 +3801,7 @@ function startSkirmish(){const team=myTeam();if(!team.length||(PARTY()&&team.len
   const enc=rollEnc();
   if(PARTY())startBattle(team,pack(team,TT,2+rnd(2)+(enc==='stampede'?1:0),false),{mode:'sk',cpu2:true,tier:TT,enc});
   else startBattle(team[0],genWild(wildLvl(team,TT,0),TERR(),false),{mode:'sk',cpu2:true,tier:TT,enc})}
-function startSpar(){const me=myPick(),op=GS.roster.find(c=>'c'+c.id===$('s2').value);if(!me||!op||me===op)return;EXP=null;startBattle(me,op,{mode:'spar',spar:true,cpu2:$('c2').value==='cpu'})}
+function startSpar(){const me=myPick(),op=GS.roster.find(c=>'c'+c.id===$('s2').value);if(!me||!op||me===op)return;{const pl=[me,op].filter(plantOnly);if(pl.length){const m=$('amsg');if(m){m.textContent=pl.map(c=>PLANTMSG(c.name)).join(' ');m.hidden=false}return}}EXP=null;startBattle(me,op,{mode:'spar',spar:true,cpu2:$('c2').value==='cpu'})}
 
 // ================= quiz & ranks =================
 const RD=[['Kingdom','Animalia','Many-celled living things that eat other organisms for energy. Plants, fungi and others have kingdoms of their own.'],
@@ -3859,8 +3882,8 @@ $('slots').addEventListener('click',e=>{
 function goLab(){if(history.replaceState)history.replaceState(null,'','#lab');location.reload()}
 
 // ================= tabs: one section at a time =================
-const TABS=['lab','roster','inv','breed','arena','pvp','shop','cem','quiz','notes','art','saves'];
-function showTab(id,noScroll){if(!TABS.includes(id))id='lab';if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
+const TABS=['lab','roster','inv','breed','arena','pvp','shop','journal','cem','quiz','notes','art','saves'];
+function showTab(id,noScroll){if(!TABS.includes(id))id='lab';if(GS.labUp&&(id==='breed'&&!hasUp('pen')||id==='inv'&&!hasUp('ice'))){JTAB='lab';id='journal'}if(id==='journal')setTimeout(renderJournal,0);if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
   TABS.forEach(t=>{const el=$(t);if(el){if(t===id)el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}});
   document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   $('more').open=false;$('more').classList.toggle('on',!!$('more').querySelector(`a[href="#${id}"]`));
@@ -3876,7 +3899,7 @@ $('pvp').addEventListener('click',e=>{
 ['pv1','pv2s','pv2','pvt'].forEach(id=>$(id).addEventListener('change',renderPvp));
 function refresh(msg){
   if(checkGrant())msg=(msg?msg+' ':'')+'The funding board sent an emergency grant of $200.';
-  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();renderInv();
+  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();renderInv();try{progTick()}catch(e){console.error(e)}
 }
 function setParent(side,id){if(!has(id))return;S[side]=id;S.p={...rollOf().p};labMsg='';renderLab()}
 $('lab').addEventListener('click',e=>{
@@ -3930,7 +3953,7 @@ $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
-$('fall').onclick=feedAll;document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
+$('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
@@ -4035,12 +4058,101 @@ async function loadArt(){
 // ================= boot =================
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
+// ================= story, grants, lab upgrades and the field journal =================
+// Dr. Vex stole your research. Each chapter unlocks as you beat her creations; Institute grants reward milestones;
+// lab upgrades unlock features gradually; the journal keeps the story, the goals and a species book.
+const LABUP={
+  seq:{n:'Gene sequencer',e:'🧬',price:150,d:'Fine-tune individual genes in the builder.'},
+  ice:{n:'Cryo freezer',e:'❄️',price:200,d:'Stores salvaged parts. Unlocks the Inventory tab and field surgery at camp.'},
+  pen:{n:'Breeding pen',e:'🥚',price:300,d:'Unlocks the Breed tab: pair two creatures for elite offspring.'},
+  surg:{n:'Surgery bay',e:'🩺',price:400,d:'Implants and cybernetics on the Beasts page.'}};
+const hasUp=k=>!!(GS.labUp||{})[k];
+const allMine=()=>[...GS.roster,...(GS.grave||[])];
+const P_={
+  wins:()=>allMine().reduce((a,c)=>a+(c.wins||0),0),
+  dna:()=>Object.keys(GS.dna||{}).filter(k=>BY[k]).length,
+  bosses:()=>[1,2,3].reduce((a,n)=>a+bossW(n),0)+(GS.endless||0)*TER.length,
+  orders:()=>new Set(Object.keys(GS.dna||{}).filter(k=>BY[k]&&BY[k].tax[2]==='Mammalia').map(k=>BY[k].tax[3])).size,
+  classes:()=>new Set(Object.keys(GS.dna||{}).filter(k=>BY[k]).map(k=>BY[k].tax[2])).size,
+  lvl:()=>Math.max(0,...allMine().map(c=>c.lvl||0)),
+  has:f=>GS.roster.some(c=>{try{return f(c)}catch(e){return false}})};
+const GRANTS=[
+  {id:'first',n:'First specimen',d:'Create your first creature.',p:()=>[GS.roster.length+(GS.grave||[]).length,1],r:{money:100}},
+  {id:'seq',n:'Show your working',d:'Splice two different species.',p:()=>[P_.has(c=>kinds(c).length>1)?1:0,1],r:{up:'seq'}},
+  {id:'wins3',n:'Field test',d:'Win 3 fights.',p:()=>[P_.wins(),3],r:{money:150}},
+  {id:'dna10',n:'Start a catalogue',d:'Collect DNA from 10 species.',p:()=>[P_.dna(),10],r:{money:200}},
+  {id:'boss1',n:'Proof of concept',d:'Beat an expedition boss.',p:()=>[P_.bosses(),1],r:{up:'ice',money:100}},
+  {id:'cross',n:'Kingdom crosser',d:'Own a creature that crosses kingdoms (animal with plant or fungus).',p:()=>[P_.has(c=>new Set(kinds(c).map(k=>BY[k].tax[0])).size>1)?1:0,1],r:{money:250}},
+  {id:'orders',n:'Mammal taxonomist',d:'Collect DNA from 5 different orders of mammal.',p:()=>[P_.orders(),5],r:{money:250}},
+  {id:'rare',n:'Something special',d:'Own a Rare or rarer hybrid.',p:()=>[P_.has(c=>kinds(c).length>1&&nOf(c)<=3)?1:0,1],r:{up:'pen'}},
+  {id:'lvl5',n:'Seasoned',d:'Raise a creature to level 5.',p:()=>[P_.lvl(),5],r:{money:250}},
+  {id:'boss4',n:'Hunting Vex\'s creations',d:'Beat 4 expedition bosses.',p:()=>[P_.bosses(),4],r:{up:'surg'}},
+  {id:'gen2',n:'Second generation',d:'Breed a generation 2 hybrid.',p:()=>[P_.has(c=>genOf(c)>=2)?1:0,1],r:{money:400}},
+  {id:'graft',n:'Field surgeon',d:'Graft a spare part onto a creature.',p:()=>[P_.has(c=>Object.keys(c.graft||{}).length>0)?1:0,1],r:{money:200}},
+  {id:'classes',n:'Tree of life',d:'Collect DNA from 8 different classes.',p:()=>[P_.classes(),8],r:{money:500}},
+  {id:'clear1',n:'Present day cleared',d:`Beat the boss of every terrain in the Present day.`,p:()=>[bossW(1),TER.length],r:{money:1000}},
+  {id:'dna40',n:'Natural historian',d:'Collect DNA from 40 species.',p:()=>[P_.dna(),40],r:{money:800}},
+  {id:'legend',n:'Legendary',d:'Own a Legendary hybrid.',p:()=>[P_.has(c=>kinds(c).length>1&&nOf(c)===0)?1:0,1],r:{money:1500}},
+  {id:'clear2',n:'Primordial cleared',d:'Beat the boss of every terrain in the Primordial world.',p:()=>[bossW(2),TER.length],r:{money:2500}}];
+const gDone=g=>{const[a,b]=g.p();return a>=b};
+const gReady=()=>GRANTS.filter(g=>!(GS.gr||{})[g.id]&&gDone(g));
+const STORY=[
+  {id:'intro',ch:0,e:'✉️',t:'A letter on your bench',w:()=>1,x:'You were Dr. Vex\'s lab assistant for six years. Last week she published your splicing research under her own name and walked off with the Institute\'s funding. All you kept was a battered gene splicer, $1000 and a fridge full of DNA samples.<br><br>The Institute has agreed to fund you again, one grant at a time, if you can prove the work is yours. Check the <b>Journal</b> for open grants.'},
+  {id:'first',ch:0,e:'📻',t:'Static on the radio',w:()=>GS.roster.length+(GS.grave||[]).length>0,x:'The lab radio crackles. "Cute," says a voice you know too well. "You always did start small. Mine bite." Then silence.<br><br>Dr. Vex is listening.'},
+  {id:'win1',ch:1,e:'🏆',t:'It works',w:()=>P_.wins()>=1,x:'Your creature limps home victorious, and something in your chest unclenches. The splicing works. It was always your work.<br><br>The wild out there is full of hybrids that shouldn\'t exist. Someone has been releasing them.'},
+  {id:'death',ch:1,e:'🪦',t:'A grave in the yard',w:()=>(GS.grave||[]).length>=1,x:'You dig the first grave behind the lab. It\'s a small one.<br><br>Vex never buried hers. She called them "units". You decide you will never call them that.'},
+  {id:'boss1',ch:1,e:'🏷️',t:'Property of V. Lab',w:()=>P_.bosses()>=1,x:'On the fallen boss\'s collar is a tag: <i>PROPERTY OF V. LAB — UNIT 07</i>.<br><br>So that\'s where the monsters are coming from. Vex is field-testing her creations in the wild, and the Institute is paying for it.'},
+  {id:'boss4',ch:1,e:'📁',t:'The Institute takes notice',w:()=>P_.bosses()>=4,x:'Four of Vex\'s units down. A courier arrives with an Institute envelope: a new grant, and a note in the director\'s handwriting.<br><br><i>"Keep going. Quietly. We are reviewing Dr. Vex\'s publications."</i>'},
+  {id:'clear1',ch:2,e:'🦴',t:'Into the Primordial',w:()=>bossW(1)>=TER.length,x:'Every terrain is clear, and Vex has gone dark. In her abandoned field station you find cryo-tanks, cracked open and empty, labelled <i>Smilodon</i>, <i>Megalodon</i>, <i>Tyrannosaurus</i>.<br><br>She isn\'t just splicing anymore. She\'s bringing back the dead. The <b>Primordial</b> world is now open.'},
+  {id:'pboss',ch:2,e:'🧊',t:'Thawed',w:()=>bossW(2)>=1,x:'The extinct giant falls, and its blood steams in the cold air. Under its skin you find a surgical scar and a serial number.<br><br>Vex is building toward something. Every unit you beat carries a piece of it.'},
+  {id:'clear2',ch:3,e:'🐉',t:'The Chimera',w:()=>bossW(2)>=TER.length,x:'The last Primordial boss falls, and the radio crackles one final time.<br><br>"Impressive. You\'ve been building a portfolio. So have I." A coordinate follows. Vex has stitched her best units into one creature: <b>the Chimera</b>.<br><br>Face her from the <b>Journal</b> when you\'re ready.'},
+  {id:'vexwin',ch:3,e:'🎓',t:'Your name on the paper',w:()=>!!GS.vexBeat,x:'The Chimera collapses, and Dr. Vex drops her clipboard. The Institute\'s inspectors are already walking up the hill behind you.<br><br>A month later the journal prints a correction: the splicing research is yours. Your name goes on the paper, and your creatures go on the cover.<br><br><i>The Endless world remains, if you want it. The wild never quite stops.</i>'}];
+const CHAPTERS=['Prologue','Chapter 1: Stolen notes','Chapter 2: The Primordial','Chapter 3: The Chimera'];
+// existing players keep every feature and skip the beats and grants they've already passed
+function progInit(){if(GS.labUp)return;const vet=GS.roster.length||(GS.grave||[]).length||Object.keys(GS.bossW||{}).length;
+  GS.labUp={};GS.seen={};GS.gr={};
+  if(vet){for(const k in LABUP)GS.labUp[k]=1;for(const s of STORY)if(s.id!=='intro'&&s.w())GS.seen[s.id]=1;for(const g of GRANTS)if(gDone(g))GS.gr[g.id]=2}
+  save()}
+function applyLocks(){for(const k in LABUP)document.body.classList.toggle('lk-'+k,!hasUp(k))}
+let stQ=null;
+function storyTick(){if(stQ||(BT&&!BT.over)||EXP)return;const s=STORY.find(x=>!(GS.seen||{})[x.id]&&x.w());if(!s)return;
+  stQ=s;GS.seen[s.id]=1;save();const m=$('stm');m.innerHTML=`<div class="stc" role="dialog" aria-modal="true" aria-labelledby="stt"><div class="stch">${esc(CHAPTERS[s.ch])}</div><div class="ste">${s.e}</div><h3 id="stt">${esc(s.t)}</h3><p>${s.x}</p><button class="go" id="stok">Continue</button></div>`;m.hidden=false;$('stok').focus()}
+function storyClose(){$('stm').hidden=true;stQ=null;setTimeout(()=>{storyTick();renderJournal()},250)}
+function progTick(){if(!GS.labUp)return;applyLocks();const n=gReady().length,d=$('jdot');if(d){d.hidden=!n;d.textContent=n}storyTick();if(document.body.dataset.tab==='journal')renderJournal()}
+function claimGrant(id){const g=GRANTS.find(x=>x.id===id);if(!g||(GS.gr||{})[id]||!gDone(g))return;GS.gr[id]=1;
+  if(g.r.money)GS.money+=g.r.money;if(g.r.up)GS.labUp[g.r.up]=1;save();updFunds();
+  JMSG=`Grant "${g.n}" awarded${g.r.money?`: $${g.r.money}`:''}${g.r.up?`${g.r.money?' and':':'} ${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''}.`;refresh();progTick()}
+function buyUp(k){const U=LABUP[k];if(!U||hasUp(k)||GS.money<U.price)return;GS.money-=U.price;GS.labUp[k]=1;save();JMSG=`Installed the ${U.n.toLowerCase()}.`;refresh();progTick()}
+let JMSG='',JTAB='story';
+function vexFoe(){const L=Math.max(12,P_.lvl()+3);const c=mkC({a:'trex',b:'megalodon',p:randPicks(),name:"Vex's Chimera",lvl:L,scars:8},0);c.c3='quetzalcoatlus';c.p={body:'A',pattern:'B',colors:'M',neck:'A',head:'A',ears:'C',snout:'A',legs:'A',tail:'B',wings:'C',extra:'B'};c.wild=1;c.boss=1;c.vex=1;c.aff=['alpha'];return c}
+function vexFight(){const me=GS.roster.find(c=>String(c.id)===($('vxsel')||{}).value);if(!me||plantOnly(me)||!atHome(me))return;
+  EXP=null;showTab('arena');startBattle(me,vexFoe(),{mode:'sk',cpu2:true,tier:TIERS[2],enc:'normal'});if(BT)BT.vex=1}
+function spRow(k){const s=BY[k],got=has(k),home=TER.filter(T=>T.nat.includes(k)).map(T=>T.n);
+  return `<div class="jsp${got?'':' unk'}" data-tip="${esc(got?`${s.n} — ${s.tax.slice(0,5).join(' › ')}${s.tax[5]?` · ${s.tax[5]} ${s.tax[6]||''}`:''}`:home.length?'Wild in: '+home.join(', '):s.ext?'Extinct: revived in the Primordial world, or by rare DNA finds':'Found by foraging and in the shop')}">${svgOf(s,'jb'+k)}<span>${got?esc(s.n):'???'}</span></div>`}
+function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
+  document.querySelectorAll('#jtabs button').forEach(b=>b.classList.toggle('on',b.dataset.jt===JTAB));
+  const n=gReady().length;$('jtg').textContent=n?` (${n})`:'';
+  let h=JMSG?`<p class="jmsg">${esc(JMSG)}</p>`:'';JMSG='';
+  if(JTAB==='story'){const seen=STORY.filter(s=>(GS.seen||{})[s.id]);
+    h+=CHAPTERS.map((c,i)=>{const L=seen.filter(s=>s.ch===i);if(!L.length)return i===0?'':`<div class="jch lock"><h3>${esc(c)}</h3><p>🔒 Keep beating Dr. Vex\'s creations to continue the story.</p></div>`;
+      return `<div class="jch"><h3>${esc(c)}</h3>${L.map(s=>`<details${s===seen[seen.length-1]?' open':''}><summary>${s.e} ${esc(s.t)}</summary><p>${s.x}</p></details>`).join('')}</div>`}).filter(Boolean).join('');
+    if((GS.seen||{}).clear2&&!GS.vexBeat){const ok=GS.roster.filter(c=>!plantOnly(c)&&atHome(c));
+      h+=`<div class="jvex"><div class="ste">🐉</div><div><h3>Confront Dr. Vex</h3><p>Her Chimera: tyrannosaur, megalodon and quetzalcoatlus in one body. Around level ${Math.max(12,P_.lvl()+3)}. A loss can be fatal.</p>${ok.length?`<select id="vxsel" aria-label="Champion">${ok.map(c=>`<option value="${c.id}">${esc(c.name)} (Lv ${c.lvl})</option>`).join('')}</select> <button class="go" id="vxgo">Face the Chimera</button>`:'<p>You need a creature at home that can fight.</p>'}</div></div>`}}
+  if(JTAB==='grants'){h+=`<p class="jint">The Institute funds proven results. Meet a goal, then claim it.</p><div class="jgr">${GRANTS.map(g=>{const[a,b]=g.p(),st=(GS.gr||{})[g.id],done=a>=b,rw=[g.r.money?`$${g.r.money}`:'',g.r.up?`${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''].filter(Boolean).join(' + ');
+    return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
+  if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
+    return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<U.price?'disabled':''}>Buy $${U.price}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
+  if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
+    const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
+    h+=`<p class="jint">Species book: <b>${got} of ${tot}</b> collected. Hover a silhouette for where to find it.</p>`+Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,L])=>`<div class="jbk"><h4>${esc(k)} <small>${L.filter(has).length}/${L.length}</small></h4><div class="jspg">${L.map(spRow).join('')}</div></div>`).join('')}
+  el.innerHTML=h}
+
 function start(d){
   if(d&&BY[d.a]&&BY[d.b]&&has(d.a)&&has(d.b)&&d.p)S={...S,...d};
   if(!(has(S.a)&&has(S.b))){const u=AN.filter(x=>has(x.id));S.a=u[0].id;S.b=u[1].id}
   {GS.lr=GS.lr||{};const k=pairK();if(!GS.lr[k])GS.lr[k]={p:{...(S.p&&Object.keys(S.p).length?S.p:randPicks())},rr:0};if(!S.p||!Object.keys(S.p).length||editsUsed()>GENE_EDITS)S.p={...GS.lr[k].p}}
   const ab=settleAbandoned();if(ab)labMsg=`<span class="mbad">${esc(ab)}</span>`;
-  buildPickers();renderLab();grIntro();refresh();showTab((location.hash||'#lab').slice(1),true);renderArt();loadArt();
+  progInit();buildPickers();renderLab();grIntro();refresh();showTab((location.hash||'#lab').slice(1),true);renderArt();loadArt();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
