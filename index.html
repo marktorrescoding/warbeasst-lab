@@ -1162,11 +1162,12 @@ const GX={
  sonic:'<circle cx="20" cy="20" r="4" fill="#c9b8ff"/><circle cx="20" cy="20" r="10" fill="none" stroke="#c9b8ff" stroke-width="2.5"/><circle cx="20" cy="20" r="17" fill="none" stroke="#c9b8ff" stroke-width="2" stroke-dasharray="4 4"/>',
  cloud:'<circle cx="13" cy="22" r="8" fill="#4a3d55"/><circle cx="22" cy="16" r="9" fill="#5c4d6a"/><circle cx="28" cy="24" r="8" fill="#3b3045"/><circle cx="19" cy="26" r="7" fill="#2a2232"/>',
  heal:'<path d="M16 6h8v10h10v8H24v10h-8V24H6v-8h10Z" fill="#5fd0a0" stroke="#fff" stroke-width="1.5"/>',
+ aim:'<circle cx="20" cy="20" r="12" fill="none" stroke="#7fe0a8" stroke-width="3.5"/><circle cx="20" cy="20" r="4" fill="#ffcc1a"/><path d="M20 2v9M20 29v9M2 20h9M29 20h9" stroke="#7fe0a8" stroke-width="3.5" stroke-linecap="round"/>',
  buff:'<path d="M6 22 20 8l14 14M6 34 20 20l14 14" fill="none" stroke="#e2304a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>',
  shield:'<path d="M20 3l14 6v9c0 9-6 16-14 19C12 34 6 27 6 18V9Z" fill="#1fb8cc" stroke="#e6fbff" stroke-width="2"/>',
  dodge:'<path d="M3 13h22a5 5 0 1 0-5-5M3 24h27a5 5 0 1 1-5 5M3 18.5h12" fill="none" stroke="#7fe0ec" stroke-width="3.2" stroke-linecap="round"/>'
 };
-const GXM={'Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Toxic haze':'cloud','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
+const GXM={'Steady stance':'aim','Lock on':'aim','Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Toxic haze':'cloud','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
 const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'};
 const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
@@ -1875,6 +1876,7 @@ const BMUT={
  glide:{n:'Gliding membranes',kind:'adapt',d:'Counts as a flier in every terrain'},
  coat:{n:'Thermal coat',kind:'adapt',d:'Ignores cold and heat: no blizzard or volcano penalties'},
  night:{n:'Night eyes',kind:'adapt',d:'Sees in the dark'},
+ aim:{n:'Hawk eyes',kind:'passive',d:'New move: Lock on (raises its accuracy for the rest of the fight)',mv:['Lock on',0,'accUp']},
  shed:{n:'Lizard tail',kind:'passive',d:'Instead of dying it drops a limb (tail first), heals to 35% health, and you may retreat at once, even in a rampage and without losing trust. Works again once that limb is back'},
  brittle:{n:'Brittle bones',kind:'bad',d:'Its limbs break 25% sooner'},
  twitchy:{n:'Twitchy nerves',kind:'bad',d:'Starts every fight with 15 less control'},
@@ -2113,9 +2115,11 @@ const CSET=[{at:1,n:'Cyborg',d:'Robotic parts are 10% tougher'},{at:2,n:'Targeti
 const cyRank=n=>['','Cyborg','Hunter-killer','War machine','Omega','Omega'][n];
 const SN={trap:['Snap trap',1.3,'crit'],jaws:['Death roll',1.35,'crit'],sabre:['Sabre stab',1.35,'bleed'],muzzle:['Pounce bite',1.15,''],long:['Snapping bite',1.05,''],hook:['Beak rip',1.1,'bleed'],trunk:['Trunk slam',1.2,'stun'],beak:['Peck flurry',.9,'crit'],wide:['Tongue lash',.8,'blind'],proboscis:['Nectar sip',.4,'heal'],none:['Hidden beak',.95,''],nibble:['Gnaw',.85,'bleed']};
 const WG={feather:['Dive strike',1.25,'crit'],bat:['Sonar swoop',.95,'dodge'],butterfly:['Dust cloud',.6,'blind'],flipper:['Fin slash',.95,'bleed']};
-const TL={stinger:['Venom sting',1.15,'bleed'],croc:['Tail whip',1.1,'stun'],fin:['Tidal rush',1,''],hair:['Tail flick',.7,'blind'],bushy:['Feint',0,'dodge'],long:['Tail lash',.8,''],tuft:['Tail swat',.75,''],fan:['Tail fan',0,'dodge'],thin:['Swish',.6,'blind'],puff:['Flash tail',0,'dodge']};
-const EXM={leaves:['Leaf slice',.95,'bleed'],pincers:['Pincer crush',1.3,'crit'],shell:['Shell up',0,'defUp'],cap:['Spore burst',.8,'blind'],petals:['Sunbathe',0,'heal'],mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp'],horns:['Headbutt',1.2,'stun'],antlers:['Antler charge',1.25,'bleed']};
+const TL={stinger:['Venom sting',1.15,'bleed'],croc:['Tail whip',1.1,'stun'],fin:['Tidal rush',1,''],hair:['Tail flick',.7,'blind'],bushy:['Feint',0,'dodge'],long:['Tail lash',.8,'accUp'],tuft:['Steady stance',0,'accUp'],fan:['Tail fan',0,'dodge'],thin:['Swish',.6,'blind'],puff:['Flash tail',0,'dodge']};
+const EXM={leaves:['Leaf slice',.95,'bleed'],pincers:['Pincer crush',1.3,'crit'],shell:['Shell up',0,'defUp'],cap:['Spore burst',.8,'blind'],petals:['Sunbathe',0,'heal'],mane:['Roar',0,'atkDown'],tusks:['Tusk gore',1.4,'bleed'],spikes:['Armour up',0,'defUp'],dorsal:['Blood frenzy',0,'atkUp','accUp'],horns:['Headbutt',1.2,'stun'],antlers:['Antler charge',1.25,'bleed']};
 const legMove=L=>L.roots?(L.myc?['Mycelium web',.7,'atkDown']:['Root lash',.85,'stun']):L.type==='quad'?(L.thick?['Stampede',1.3,'stun']:L.hoof?['Hoof kick',1.1,'stun']:L.hop?['Hind kick',1.05,'stun']:['Claw swipe',1.05,'bleed']):L.type==='biped'?(L.thick?['Stomp',1.2,'stun']:['Talon grab',1,'bleed']):{frog:['Leap kick',1,'dodge'],six:['Skitter',.7,'dodge'],tentacles:['Ink cloud',.5,'blind']}[L.type];
+// Keen-eyed species also aim better with the move of this limb.
+const AIM={max:.35,move:.04,hit:.02},KEEN={eagle:'snout',owl:'wings',chameleon:'snout',mantisshrimp:'snout'};
 const LIMB_KEYS=['snout','legs','wings','tail','extra'];
 const isCy=(k,t)=>!!(t.cy&&t.cy[k]);
 function limbName(k,t){
@@ -2171,7 +2175,7 @@ function strikeBack(foe,me,dmg){let o='';
     if(P.chance&&Math.random()<P.chance*x.en)o+=` ${P.n}:${inflict(me,P.fx)}`}
   return o}
 function bodyMove(k,t){const m=shapeMove(k,t);if(!m)return m;const sp=t.from?t.from[k]:t.id,z=fzT(t,k);if(z)return fuseMove(k,sp,z);
-  const r=t.from&&BOT[sp]&&BOT[sp][k]||m;return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
+  let r=t.from&&BOT[sp]&&BOT[sp][k]||m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
 function shapeMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
 function limbMove(k,t){const m=bodyMove(k,t);if(!isCy(k,t))return m;const C=CYB[k];if(!m)return[C.mv[0],C.mv[1]*CYBARE,C.mv[2]];
@@ -2183,12 +2187,12 @@ function movesOf(t,up){return limbsOf(t).map(k=>{const[n,p,fx,fx2,en,pas]=limbMo
   return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas,gx:!isCy(k,t)&&fzT(t,k)?FUSE[t.fz[k].f].gx:undefined}})}
 const hf=(m,x)=>m.fxs?m.fxs.includes(x):m.fx===x;   // does this move have that effect?
 const fxOf=m=>m.fxs||(m.fx?[m.fx]:[]);
-const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK'};
+const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',accUp:'ACC+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK'};
 const fxTags=(m,max)=>(m.pas?`<i class="fxw pasv" data-tip="${esc(PAS[m.pas].d)}">PASSIVE${PAS[m.pas].fx?' · '+FXW[PAS[m.pas].fx]:PAS[m.pas].heal?' · HEAL':''}</i>`:'')+fxOf(m).map(x=>`<i class="fxw${max?' w':''}" data-tip="${esc(FX[x]||x)}">${FXW[x]||x}</i>`).join('');
 const mvCard=(m,t)=>`<div class="mvc" data-tip="${esc(mdesc(m))}">${gx(gxOf(m))}<span><b>${esc(m.n)}</b><small>${limbName(m.limb,t)}</small> ${fxTags(m)}</span><em>${m.p?Math.round(m.p*100):''}</em></div>`;
 const cyTag=c=>{const n=cybOn(c).length;return n?`<i class="cyt r${n>3?4:n}" data-tip="${esc(CSET.filter(x=>x.at<=n).map(x=>x.n+': '+x.d).join('. '))}">${cyRank(n)}</i>`:''};
 const STRIKE={id:'strike',limb:null,n:'Body slam',p:.6,fx:'',cdn:0},BRACE={id:'brace',limb:null,n:'Brace',p:0,fx:'guard',cdn:0};
-const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'dodge up',blind:'blinds foe',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',poison:'poisons: 4% of health a turn for 3 turns, stacks up to 3 times',charm:'charms: for 2 turns the foe has a 60% chance not to attack',snare:'snares: half speed and no leg move',bleed:'causes bleeding',burn:'sets the foe on fire',shock:'drains the charge of every enemy move, may stun',pierce:'ignores half the defence',guard:'take 60% less damage from the next hit'};
+const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'dodge up',blind:'blinds foe',accUp:'accuracy up for the rest of the fight',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',poison:'poisons: 4% of health a turn for 3 turns, stacks up to 3 times',charm:'charms: for 2 turns the foe has a 60% chance not to attack',snare:'snares: half speed and no leg move',bleed:'causes bleeding',burn:'sets the foe on fire',shock:'drains the charge of every enemy move, may stun',pierce:'ignores half the defence',guard:'take 60% less damage from the next hit'};
 const mdesc=m=>[m.pas?'Always on. '+PAS[m.pas].d+(m.en>1?` (${Math.round(m.en*100-100)}% stronger)`:''):'',m.p?'Power '+Math.round(m.p*100):'',...fxOf(m).map(x=>FX[x])].filter(Boolean).join(' · ');
 const MX={hp:300,atk:110,def:80,spd:110,ev:30},SL={hp:'Health',atk:'Attack',def:'Defence',spd:'Speed',ev:'Dodge'};
 // ================= body sizes =================
@@ -2613,7 +2617,7 @@ const slim=c=>{const K=['a','b','c3','p','sp','nick','name','lvl','scars','trait
 const CSP=['lion','tiger','cat','wolf','fox','horse','zebra','elephant','giraffe','bat','eagle','owl','penguin','croc','frog','shark','octopus','butterfly','rabbit','goat','deer','scorpion','mantis','crab','jellyfish','snail','starfish','flytrap','cactus','sunflower','flyagaric','cordyceps','smilodon','megalodon','haast','mammoth','megalania','trex','cavebear','dodo','paraceratherium','dunkleosteus','quetzalcoatlus','woollyrhino','deinosuchus','arthropleura','andrewsarchus','meganeura','hare','sheep','hippo','gorilla','porcupine','armadillo','platypus','orca','ostrich','chameleon','tortoise','cobra','axolotl','piranha','anglerfish','seahorse','tarantula','beetle','honeybee','squid','mantisshrimp','earthworm','tardigrade','anemone','pitcher','rose','kelp','glowcap','slimemold'];
 AN.forEach(a=>{if(!CSP.includes(a.id))CSP.push(a.id)});
 const CTR=['bloodthirsty','hardened','fearless','vengeful','avenger','cunning','skittish','broken','unstable'],CTEMP=['','aggressive','stoic','skittish','loyal','feral'],CDYE=['','crimson','ash','gold','midnight','toxic','bone','ember'],CGEAR=['','collar','charm','harness','cloak','banner','muzzle'],
- CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=[...Object.keys(BMUT).filter(k=>k!=='shed'),'shed'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+ CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=[...Object.keys(BMUT).filter(k=>k!=='shed'&&k!=='aim'),'shed','aim'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
 function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v|0));for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
   w(1,3);w(CSP.indexOf(c.a),7);w(CSP.indexOf(c.b),7);w(c.c3?CSP.indexOf(c.c3)+1:0,7);
   for(const[k] of SLOTS)w(CPK.indexOf((c.p||{})[k]||'A'),2);
@@ -3136,7 +3140,7 @@ function closeBT(){
 const pm=v=>.6+v*.12;
 const PIPS={1:[[12,12]],2:[[7,7],[17,17]],3:[[6,6],[12,12],[18,18]],4:[[7,7],[17,7],[7,17],[17,17]],5:[[6,6],[18,6],[12,12],[6,18],[18,18]],6:[[7,6],[17,6],[7,12],[17,12],[7,18],[17,18]]};
 const pips=v=>`<svg class="pip" viewBox="0 0 24 24" aria-label="${v}"><rect x="1" y="1" width="22" height="22" rx="5" fill="#f6f1e4"/>${PIPS[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${v===6?'#e2304a':'#1a0a0f'}"/>`).join('')}</svg>`;
-const FXI={burn:'burn',shock:'ctrl',pierce:'target',bleed:'bleed',stun:'stun',blind:'blind',dodge:'dodge',atkUp:'atkUp',defUp:'defUp',atkDown:'atkDown',heal:'heal',crit:'crit',guard:'guard'};
+const FXI={burn:'burn',shock:'ctrl',pierce:'target',bleed:'bleed',stun:'stun',blind:'blind',dodge:'dodge',accUp:'target',atkUp:'atkUp',defUp:'defUp',atkDown:'atkDown',heal:'heal',crit:'crit',guard:'guard'};
 const fxIco=fx=>FXI[fx]?ico(FXI[fx],FX[fx]||fx):'';
 const diceSrc=f=>[{k:'core',m:STRIKE},...f.mv.filter(m=>(m.p||m.fx)&&!f.limbs[m.limb]?.broken).map(m=>({k:m.limb,m})),...f.graft.map(m=>({k:m.id,m}))];
 // Charge: every move has 1-6 charge. Unused moves gain 1 each turn, using a move drops it to 1,
@@ -3154,7 +3158,7 @@ function pickDie(f,foe){
   f.dice.forEach((d,i)=>{if(!usable(f,d))return;let s;const m=d.m;
     if(d.k==='core')s=d.v*((f.skit&&f.hp<f.max*.4)||f.hp<f.max*.3?1.1:.55);
     else if(m.fx==='heal')s=f.hp<f.max*.4?d.v*2:d.v*.3;
-    else if(m.p===0)s=d.v*(hf(m,'charm')&&(foe.chm||foe.chR)||hf(m,'poison')&&!hf(m,'charm')&&foe.psnS>=POISON.stacks?.2:.8);
+    else if(m.p===0)s=d.v*(hf(m,'charm')&&(foe.chm||foe.chR)||hf(m,'poison')&&!hf(m,'charm')&&foe.psnS>=POISON.stacks||(f.aim||0)>=AIM.max&&fxOf(m).every(x=>x==='accUp')?.2:m.fx==='accUp'?(missOf(f,foe,'body')>.3?1.3:.4):.8);
     else{s=d.v*m.p;if(f.bt)s*=1.4;if(f.veng&&f.hp<f.max*.5)s*=1.3}
     if(f.unst)s=Math.random()*6;
     if(s>best){best=s;bi=i}});
@@ -3434,6 +3438,7 @@ function upd(){
     if(x.ev)st.push(ico('dodge','Evasive'));
     if(x.snare)st.push(ico('snare','Snared',x.snare));
     if(x.am>1.01)st.push(ico('atkUp','Attack up','×'+x.am.toFixed(2)));
+    if(x.aim)st.push(ico('target','Accuracy up','+'+Math.round(x.aim*100)+'%'));
     if(x.am<.99)st.push(ico('atkDown','Attack down','×'+x.am.toFixed(2)));
     if(x.dm>1.01)st.push(ico('defUp','Defence up','×'+x.dm.toFixed(2)));
     if(x.enraged)st.push(ico('enrage',x.enraged===2?'Last stand':'Enraged'));
@@ -3498,10 +3503,9 @@ function beginTurn(){
     setTimeout(()=>{if(BT&&BT.id===id)act(i,me.want,{note:zerk?'berserk':'on its own',berserk:zerk})},900);return}}
   controls();
 }
-// Hit chance never starts below 40%, and every miss in a row adds 15% to the next attack (f.dry counts them).
+// Hit chance stays between 30% and 100%. Accuracy moves raise f.aim for the rest of the fight, up to AIM.max.
 // f.accL holds the accuracy shown on the card while an order is carried out, so paying its control cost can't lower it.
-const MISS={max:.6,dry:.15};
-const missOf=(me,foe,tg)=>Math.max(0,Math.min(MISS.max,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)))-MISS.dry*(me.dry||0));
+const missOf=(me,foe,tg)=>Math.min(.7,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-(me.aim||0)-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)));
 function preview(me,foe,m,v,tgt,bonus){
   let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
   const miss=missOf(me,foe,tg);
@@ -3514,7 +3518,7 @@ const chg=v=>`<span class="chg${v===6?' max':''}">${'<i class="f"></i>'.repeat(v
 function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'BROKEN':d.k==='legs'&&me.snare?'SNARED':'';
   const card=(mode,m)=>{const sync=j===w.di&&(!mode||w.mode===mode),fl=flowNext(me,BT.tgt),p=m.p?preview(me,foe,m,d.v,BT.tgt,(sync?1.15:1)*(1+.1*fl)):null,miss=p&&Math.round(p.miss*100);
-    const tip=`${mdesc(m)}. Charge ${d.v} of 6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects guaranteed':''}.${p?` ${Math.round(p.crit*100)}% crit.`:''}${p&&me.dry&&p.miss<MISS.max?` Easier to hit after ${me.dry} miss${me.dry>1?'es':''} in a row.`:''} ${sync?'It wants this: +15% power, +5 control':`Costs ${me.conf} control`}`;
+    const tip=`${mdesc(m)}. Charge ${d.v} of 6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects guaranteed':''}.${p?` ${Math.round(p.crit*100)}% crit.`:''} ${sync?'It wants this: +15% power, +5 control':`Costs ${me.conf} control`}`;
     const val=p?`${p.lo}-${p.hi}<small class="${p.miss>=.3?'hi':''}">${100-miss}% hit</small>`:mode==='brace'?`${Math.round(Math.min(.78,.3+.08*d.v)*100)}%<small>block</small>`:'';
     return `<button data-di="${j}"${mode?` data-mode="${mode}"`:''} data-tip="${esc(tip)}" class="die${ok?'':' dead'}${sync?' inst':''}${m.cy?' cy':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="pw2">${val}</span><span class="ft">${ok?'':`<i class="fxw no">${why}</i>`}${mode==='brace'?'':fxTags(m,d.v===6)}${ok&&p&&fl?`<i class="fxw">+${fl*10}% COMBO</i>`:''}</span>${chg(d.v)}</button>`};
   return d.k==='core'?card('slam',STRIKE)+card('brace',BRACE):card('',d.m);
@@ -3614,8 +3618,7 @@ function act(i,plan,o){
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
       const miss=missOf(me,foe,tg);
       if(me.bl>0)me.bl--;foe.ev=0;
-      const hit=Math.random()>=miss;me.dry=hit?0:(me.dry||0)+1;
-      if(!hit){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
+      if(Math.random()<miss){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
       else{
         let dmg=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm*(hf(m,'pierce')?.5:1))*(.9+Math.random()*.2)*bonus*(1+.1*fl);if(fl)line+=` (combo ×${fl})`;
         {const B=bandOf(me),T=bandOf(foe);dmg*=B.dmg*T.taken*(o.cmd&&B.cmd?B.cmd:1)}
@@ -3659,6 +3662,7 @@ function act(i,plan,o){
     if(landed)for(const k of['poison','charm','snare'])if(hf(m,k)){const L=inflict(foe,k);line+=L;if(L&&k!=='snare'&&!/resists/.test(L)){const F=foe;setTimeout(()=>pop(F,k==='charm'?'♥ Charmed':'Poisoned',k==='charm'?'charm':'toxin'),320)}}
     if(hf(m,'blind')){foe.bl=1;line+=` ${foe.name} can barely see.`}
     if(hf(m,'atkUp')){me.am=Math.min(1.8,me.am*(1+.05*v*bonus*en));line+=' Attack rises!'}
+    if(hf(m,'accUp')&&landed){const a0=me.aim||0;me.aim=Math.min(AIM.max,a0+(m.p?AIM.hit:AIM.move)*v*bonus*en);const up=Math.round((me.aim-a0)*100);if(up){line+=` Its aim sharpens: +${up}% accuracy.`;setTimeout(()=>pop(me,`+${up}% ACC`,'heal'),m.p?420:120)}else line+=' Its aim is already at its best.'}
     if(hf(m,'defUp')){me.dm=Math.min(2.2,me.dm*(1+.07*v*bonus*en));line+=' Defence rises!'}
     if(hf(m,'atkDown')){foe.am=Math.max(.5,foe.am*(1-.04*v*en));line+=` ${foe.name}'s attack drops!`;setTimeout(()=>hitfx(1-i,'roar'),150)}
   }
@@ -3732,7 +3736,7 @@ function partBase(k,sp,z){
   let d={},sc=0;
   if(k==='ears'){const g=SIG[sp];if(g&&g.k==='ears'){d={...g.st};sc=(d.ev||0)*2.5+(d.spd||0)*.6+(d.atk||0)}}
   else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);if(z)c.fz={[k]:z};d=limbContrib(c,k)||{};const m=bodyMove(k,z?resolveC(c):BY[sp]);
-    sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0):0)}
+    sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0)+(!m[1]&&m[2]==='accUp'?18:0):0)}
   return PSC[key]={d,sc};
 }
 let GCUT=null;
