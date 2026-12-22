@@ -57,7 +57,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Notoriety:** easy wins (70%+ health left) raise it, losses lower it. Each point makes wild animals tougher. From 3 stars they evolve counters to your team: Thick hide, Clotting blood, Iron will, Net thrower, EMP glands, Keen senses, Venom fangs. From 5 stars a **rival scientist's** creation may hunt you on an expedition: it pays triple, always drops loot, and beating it calms the wild.
 - **Hazard contracts:** Blood moon, Horde, No potions and Iron will, each opt-in for extra pay.
 - **Expedition sets:** Set I (present day). **Set II, Primordial** unlocks after beating all 8 bosses and brings 8 real prehistoric giants (Paraceratherium, Dunkleosteus, Quetzalcoatlus, woolly rhinoceros, Deinosuchus, Arthropleura, Andrewsarchus, Meganeura). **Set III, Endless** loops and gets harder with every clear.
-- **Robotic parts** are weaker and can no longer be bought. You salvage them from escaped lab cyborgs, rival scientists and bosses, and fit them for $150.
+- **Robotic parts** can't be bought. They are rare salvage from rival scientists (50%), escaped lab cyborgs (35%) and bosses (10%), and cost $250 to fit. See Cyberware limits.
 - **PvP arena:** two players fight their own custom creatures, either player 2 from another save slot on the same device, or a friend's creature code (share codes from the arena or a creature's profile). Nobody dies: winners get a PvP record.
 - Kill effects finish before the results slide up.
 
@@ -158,3 +158,17 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Bosses beaten
 - On the Hunt page every terrain shows a skull: dim until its boss is beaten, green with a tick after. The boss in the terrain panel also changes to "Beaten". It follows the chosen Set, because each Set has its own bosses. Set III clears its ticks each time you finish a loop.
+
+### Cyberware limits
+- **Level:** the 1st to 5th robotic part need level 4, 8, 12, 16 and 20.
+- **Wear:** each part lasts 20 fights, then burns out and is scrapped. The limb underneath stays. Sparring and PvP cause no wear.
+- **Maintenance:** $80 per part every time the creature comes back from an expedition, also after fleeing or retreating. An unpaid part wears 5 extra fights.
+- **Power:** roughly level with an ordinary limb upgrade. A part on an empty slot gives a weaker attack than one on a real limb.
+- **Overdrive** (3 parts) fully charges one move of your choice, once per fight.
+- Tune in `CY_LIFE`, `CY_UPKEEP`, `CY_SKIP`, `CY_LV`, `CYBOOST`, `CYBARE` and `CYB`.
+
+### Feed all
+- The Beasts page has a Feed all button. It buys snacks for everyone at home, hungriest first, until each is within 15 of full or the money runs out.
+
+### Weather
+- Thick fog and the savanna dust storm are painted from tileable noise with light and shadow, and drift behind and in front of the fighters. The storm lasts for the round it blinds. Tune in `WXK` (colours) and `WXL`/`WXF` (layers).
