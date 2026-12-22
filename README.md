@@ -107,3 +107,12 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Better shaping and shading
 - Bodies without a hand-made outline now use a rounded anatomical silhouette instead of a plain ellipse: a slight shoulder rise, fuller chest, tucked belly and haunch. Swimmers taper toward the tail and upright creatures are egg-shaped, each with a small per-species variation.
 - Every body and limb gets stronger volume shading: a broad form shadow, a darker rim, a bright highlight edge, a soft reflected light along the bottom and a darker underside. Legs darken where they meet the body.
+
+### Control states
+- Control is a live state in every fight:
+  - **Locked in (80+):** +10% accuracy, takes 8% less, and ordered moves cost 25% less and hit 20% harder with +8% crit.
+  - **Steady (50+):** normal.
+  - **Restless (25+):** −4% accuracy, takes 6% more, ordered moves cost 40% more, and 22% of turns it acts on its own.
+  - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and 38% of turns it goes berserk and hurts itself for 7%.
+- Getting hit (more for big hits and crits), having a limb crippled and bleeding all drain control. Let loose gives +12 (was +20) and in-sync moves +5.
+- A coloured badge next to the control number shows the state, and the control bar changes colour with it. In simulations, managing control (ordering when it's high, letting loose when it's low) beat both ordering every move and letting loose every time. Tune in `CBANDS`.
