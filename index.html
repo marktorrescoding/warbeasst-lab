@@ -749,6 +749,10 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
 .tph{font-weight:600;color:#cfe0e4;font-size:12px}
 .encb{color:#ffd75a}
+.gen{font-style:normal;font-weight:800;border-radius:6px;padding:1px 6px;color:#0d1117}.gen.g2{background:#39e6f5}.gen.g3{background:#c46bff;color:#fff}.gen.g4{background:linear-gradient(90deg,#ffd75a,#ff9a3a)}
+.genm.g2{color:#39e6f5}.genm.g3{color:#c46bff}.genm.g4{color:#ffd75a}
+.genfx .aura{opacity:1;animation:aura 2.6s ease-in-out infinite}@keyframes aura{50%{opacity:.55}}.genfx .runes{opacity:.6;mix-blend-mode:screen;animation:runes 3.2s ease-in-out infinite}@keyframes runes{50%{opacity:.3}}.genfx .spk{opacity:0;transform-box:fill-box;transform-origin:center;animation:spk 2.4s ease-in-out infinite}@keyframes spk{0%{opacity:0;transform:translateY(6px) scale(.4)}40%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.3)}}
+@media(prefers-reduced-motion:reduce){.genfx .aura,.genfx .runes{animation:none}.genfx .spk{animation:none;opacity:.8}}
 .gr{display:inline-block;min-width:22px;text-align:center;font-style:normal;font-weight:800;border-radius:5px;padding:1px 5px;color:#1b1517;font-size:12px}.gr.S{background:#ffd75a;box-shadow:0 0 8px #ffd75a88}.gr.A{background:#c39bff}.gr.B{background:#8fb0ff}.gr.C{background:#8fd8e3}.gr.D{background:#9a9a9a}
 i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font-style:normal;font-size:11px;color:var(--soft)}
 .fz{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fz h4{margin:0 0 6px;display:flex;gap:8px;align-items:center}.fz h4 small{color:var(--soft);font-weight:400}
@@ -1397,7 +1401,7 @@ function texFx(d,tex,wet){const w=d.width,h=d.height,a=d.data,op=i=>a[i*4+3]>0,i
   return d}
 async function rasterize(svg,P,R,gwide){
   const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
   try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
     const big=document.createElement('canvas');big.width=gw*4;big.height=gh*4;big.getContext('2d').drawImage(img,0,0);
@@ -1407,13 +1411,16 @@ async function rasterize(svg,P,R,gwide){
 }
 // soft contact shadow under the feet for a grounded, 3D feel
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
-function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(keepW)svg.append(keepW);svg.dataset.px='done'}
+function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
+    svg.querySelector('.cr').insertAdjacentHTML('beforebegin',`<g class="genfx" aria-hidden="true"><defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="${gc}"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="${F(R.w/28)}"/></filter></defs><g filter="url(#${id}f)" class="aura">${im}${im}${im}</g></g>`);
+    svg.insertAdjacentHTML('beforeend',`<g class="genfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}">${im}</mask><pattern id="${id}p" patternUnits="userSpaceOnUse" width="${F(sw*2.2)}" height="${F(sw*2.2)}" patternTransform="rotate(32)"><path d="M0 ${F(sw*.5)}L${F(sw*1.1)} 0L${F(sw*2.2)} ${F(sw*.5)}" stroke="${gc}" stroke-width="${F(sw*.28)}" fill="none" stroke-linecap="round"/></pattern></defs><rect class="runes" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}p)" mask="url(#${id}m)"/>${Array.from({length:4+2*(+svg.dataset.gen)},(_,i)=>{const cx=R.x+R.w*(.08+.84*q(i*7.3+R.w)),cy=R.y+R.h*(.15+.7*q(i*3.1+R.h)),r=Math.max(1.6,R.w/90);return `<circle class="spk" cx="${F(cx)}" cy="${F(cy)}" r="${F(r)}" fill="#fff" stroke="${gc}" stroke-width="${F(r*.8)}" style="animation-delay:${(i*.37%2.4).toFixed(2)}s"/>`}).join('')}</g>`)}
+  if(keepW)svg.append(keepW);svg.dataset.px='done'}
 // Crisp ink layer: outlines and eyes stay sharp vector-quality on top of the pixel body.
 // Every colour that isn't black ink is painted magenta so it hides lines underneath it, then magenta is cut away.
 const isInk=c=>{if(!c||c==='none')return false;const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim());if(!m)return false;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r*.3+g*.59+b*.11<34};
 async function inkLayer(svg,R,gw){
   const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   c.querySelectorAll('.cr, .cr *').forEach(el=>{if(el.closest('.eye')||/^(defs|linearGradient|radialGradient|stop|pattern|clipPath|mask|filter)$/i.test(el.tagName)||el.closest('defs'))return;
     const op=+(el.getAttribute('opacity')||1),fo=+(el.getAttribute('fill-opacity')||1);
     if(el.style){for(const a of['fill','stroke']){const v=el.style[a];if(v&&v!=='none'&&!isInk(v))el.style[a]='#ff00ff'}}
@@ -1447,7 +1454,7 @@ async function pxRun(){
 }
 const wetOf=t=>!!t.slick||t.legs.type==='frog'||(t.legs.type==='tentacles'&&!t.legs.roots)||(t.extra==='shell'&&t.tex==='skin')||(t.tex==='skin'&&t.legs.type==='none'&&t.tail!=='fin'&&t.wings!=='flipper');
 function svgOf(t,uid,x){const p=ART[t.id||t.art],prop=x&&x.prop;
-  const at=p?'':` data-pk="1" data-tex="${t.tex||''}"${wetOf(t)?' data-wet="1"':''} data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
+  const at=p?'':` data-pk="1" data-tex="${t.tex||''}"${wetOf(t)?' data-wet="1"':''}${t.gen>=2?` data-gen="${Math.min(4,t.gen)}"`:''} data-pal="${(t.pal||[]).join(',')}"${t.id&&BY[t.id]===t&&!x?` data-base="${t.id}"`:''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-hidden="true"${t.cyb?` class="cy cy${t.cyb}"`:''}${prop?` data-sz="${F(100*(.72+.28*(t.sz||.6)))/100}" preserveAspectRatio="xMidYMax meet"`:''}${at}>${p?drawArt(p,t,uid,x):draw(t,uid,x)}</svg>`}
 function fit(root){root.querySelectorAll('svg').forEach(v=>{if(v.dataset.px==='done')return;const g=v.querySelector('.cr');if(!g)return;try{const b=g.getBBox();if(!b.width)return;const p=Math.max(b.width,b.height)*.06,sz=+v.dataset.sz;
   if(sz){const m=p*.5,sb=b.width*.06,W=(b.width+m*2)/sz,H=(b.height+m*2+sb)/sz;v.setAttribute('viewBox',`${F(b.x+b.width/2-W/2)} ${F(b.y+b.height+m+sb-H)} ${F(W)} ${F(H)}`)}
@@ -1479,6 +1486,7 @@ function resolve(st){
 function resolveC(c){
   const t=resolve(c);
   for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d){t[k]=d[k];delete t.art}}
+  if(c.gen>=2){t.gen=c.gen;delete t.art}
   t.ad={};for(const k of c.bm||[])if(BMUT[k]&&BMUT[k].kind==='adapt')t.ad[k]=1;
   const cy=cybOn(c);if(cy.length){t.cyb=cy.length;t.cy=Object.fromEntries(cy.map(k=>[k,1]));t.pal=[...t.pal,'cyber'];delete t.art}
   {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;delete t.art}}
@@ -1651,7 +1659,7 @@ const sigChip=g=>`<i class="sig gr ${g.tier}" data-tip="${esc(`${g.tier}-tier si
 const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
-  const s=stats(resolveC(c)),rm=bwOf(c)*(RB[nOf(c)]||1)*(cybOn(c).length>3?1.05:1),L=c.lvl||1,m=c.mut||{};
+  const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1)*(cybOn(c).length>3?1.05:1),L=c.lvl||1,m=c.mut||{};
   const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=hasBM(c,'hide')?1.15:1,sm=hasBM(c,'reflex')?1.15:1;
   const u={atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
@@ -1862,8 +1870,30 @@ function checkGrant(){if(!GS.roster.length&&GS.money<100){GS.money+=200;GS.grant
 
 // ================= lab =================
 let S={a:'rabbit',b:'goat',p:{},name:'',nick:'',nv:0,syl:'ra'};
-const PETS=['Bramble','Fang','Moxie','Pip','Brutus','Clover','Gnasher','Nugget','Ragnar','Biscuit','Thistle','Mauler','Pickles','Ziggy','Boulder','Juniper','Havoc','Waffles','Tank','Mochi','Scraps','Duchess','Gristle','Pebble','Rex','Sprout','Grim','Noodle','Talon','Muffin','Bruiser','Sir Nibbles','Wednesday','Kraken','Dumpling','Riot','Peaches','Goliath','Fizz','Barnaby'];
-const randName=()=>{const used=new Set(GS.roster.map(c=>c.nick));const f=PETS.filter(n=>!used.has(n));return pick(f.length?f:PETS)};
+// Nicknames: mixed and matched from a few lists so they rarely repeat. Some riff on the creature's own species.
+const PETS=['Bramble','Fang','Moxie','Pip','Brutus','Clover','Gnasher','Nugget','Ragnar','Biscuit','Thistle','Mauler','Pickles','Ziggy','Boulder','Juniper','Havoc','Waffles','Tank','Mochi','Scraps','Duchess','Gristle','Pebble','Rex','Sprout','Grim','Noodle','Talon','Muffin','Bruiser','Sir Nibbles','Wednesday','Kraken','Dumpling','Riot','Peaches','Goliath','Fizz','Barnaby',
+ 'Gary','Steve','Kevin','Linda','Doug','Brenda','Gerald','Karen','Todd','Darlene','Phil','Deborah','Chad','Gladys','Barry','Doris','Clive','Marjorie','Nigel','Beverly','Dale','Agnes','Greg','Wendell','Trevor','Lorraine','Mervin','Patricia','Keith','Bernadette',
+ 'Meatball','Toast','Chonk','Burrito','Crouton','Pudding','Gravy','Nacho','Tater Tot','Pretzel','Sausage','Lasagna','Beans','Marshmallow','Spaghetti','Pancake','Gnocchi','Tofu','Brisket','Cheddar',
+ 'Chaos','Mayhem','Doom','Calamity','Disaster','Tax Audit','Monday','Oops','Mistake','Liability','Lawsuit','Paperwork','Side Effect','Plan B','Exhibit A','Hazard','Recall','Incident Report','Gravity','Error 404',
+ 'Snorkel','Wobble','Grumbles','Smudge','Dingus','Bonk','Squish','Flapjack','Gumbo','Kerfuffle','Bumble','Rumpus','Scooter','Pockets','Tinkle','Snoot','Zorp','Blorp','Gloop','Chomp'];
+const N_TITLE=['Sir','Lady','Captain','Doctor','Professor','Big','Lil','Baron','Grandma','Officer','Uncle','Agent','Lord','Duke','Madame','Count','Coach','Reverend','Judge','Admiral','Auntie','Chef','DJ','Senor','The Honourable'];
+const N_ADJ=['Damp','Crunchy','Sweaty','Haunted','Spicy','Soggy','Angry','Tiny','Feral','Smelly','Unhinged','Greasy','Moist','Suspicious','Grumpy','Crispy','Sticky','Cursed','Wobbly','Lumpy','Chunky','Nervous','Fancy','Illegal','Radioactive','Discount','Off-brand','Emotional','Untaxed','Forbidden'];
+const N_SUF=['the Unwashed','the Moist','the Regrettable','of Accounting','Junior','III','Esquire','the Destroyer','the Mildly Concerning','from HR','the Unstoppable','the Snack','of the Swamp','the Lab Accident','Who Bites','the Problem','of Doom','the Undefeated','the Uninsured','No-Neck','the Smelly','Supreme','the Avoidable','Deluxe','the Inevitable'];
+const N_PUN=[p=>p+'zilla',p=>p+'inator',p=>'Mc'+p+'face',p=>p+' Supreme',p=>'Lord '+p+'ington',p=>p+'-a-tron',p=>'Sir '+p+'-a-lot',p=>p+'y McBite',p=>'Big '+p+' Energy',p=>p+' the Unholy',p=>'Professor '+p,p=>p+'nado'];
+function randName(ids){
+  const used=new Set(GS.roster.map(c=>c.nick)),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const sp=(ids||[]).filter(x=>BY[x]),stemOf=x=>{const w=BY[x].n.split(' ').pop();return cap(w.length>7?((w.match(/^[^aeiouy]*[aeiouy]+[^aeiouy]{1,2}/i)||[w.slice(0,5)])[0]):w)};
+  for(let i=0;i<30;i++){
+    const r=Math.random(),base=pick(PETS);let n;
+    if(sp.length&&r<.18)n=pick(N_PUN)(stemOf(pick(sp)));
+    else if(r<.42)n=base;
+    else if(r<.6)n=`${pick(N_TITLE)} ${base}`;
+    else if(r<.78)n=`${pick(N_ADJ)} ${base}`;
+    else n=`${base} ${pick(N_SUF)}`;
+    if(n.length<=24&&!used.has(n))return n;
+  }
+  return pick(PETS);
+}
 let labMsg='';
 function buildPickers(){
   const ord=[...AN.filter(a=>has(a.id)),...AN.filter(a=>!has(a.id))];
@@ -1934,7 +1964,7 @@ function renderStage(){
   const key=S.a+S.b+JSON.stringify(S.p);if(key!==S.qk){S.qk=key;quip(true)}
   $('tier').innerHTML=tierTag(htax(a,b).n);
   S.name=genName({a:S.a,b:S.b,nv:0});$('nm').innerHTML=esc(S.name)+brk(S);
-  if(!S.nick)S.nick=randName();
+  if(!S.nick)S.nick=randName([S.a,S.b]);
   renderCost();
 }
 function costOf(st){
@@ -1995,7 +2025,7 @@ function renderTax(){
   $('ver').innerHTML=verdict(n,a,out);
 }
 function renderLab(){markPickers();renderStage();renderTraits();renderTax()}
-function createRabbit(){if(GS.money<1)return;GS.money-=1;const nick=randName(),c=mkC({a:'rabbit',b:'rabbit',p:randPicks(),sp:'Rabbit',nick},GS.nid++);c.cost=1;c.temp=$('tmp')?.value||'skittish';c.bm=[];c.bio=bioOf(c);
+function createRabbit(){if(GS.money<1)return;GS.money-=1;const nick=randName(['rabbit']),c=mkC({a:'rabbit',b:'rabbit',p:randPicks(),sp:'Rabbit',nick},GS.nid++);c.cost=1;c.temp=$('tmp')?.value||'skittish';c.bm=[];c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;save();labMsg=`${esc(c.name)} the rabbit hops into your roster. <a href="#roster">Go to your beasts</a>`;refresh()}
 function create(){
   const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
@@ -2004,7 +2034,7 @@ function create(){
   const nick=($('nk')?.value||'').trim()||S.nick||randName();
   const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick},GS.nid++);c.cost=cost;c.temp=$('tmp')?.value||'aggressive';S.temp=c.temp;
   const mu=rollMutation(n);c.bm=mu?[mu]:[];c.bio=bioOf(c);
-  S.nick=randName();
+  S.nick=randName([S.a,S.b]);
   GS.roster.unshift(c);SEL=c.id;save();
   labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}`;
   refresh();
@@ -2014,7 +2044,7 @@ function create(){
 let SEL=null,sellArm=null;
 function renderRoster(){
   if(!GS.roster.some(c=>c.id===SEL))SEL=GS.roster[0]?GS.roster[0].id:null;
-  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${genTag(c)}${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
   renderGrave();renderSold();
@@ -2045,6 +2075,7 @@ function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v
   const ag=(c.aug||[]).filter(k=>CAUG.includes(k)).slice(0,2);w(ag[0]!=null?CAUG.indexOf(ag[0])+1:0,4);w(ag[1]!=null?CAUG.indexOf(ag[1])+1:0,4);
   const m=c.mut||{};for(const k of['hp','atk','def','spd'])w(Math.round(m[k]||0),7);w(c.muts||0,2);
   const nm=String(c.nick||'').split('').filter(ch=>NCH.includes(ch)).join('').slice(0,20);w(nm.length,5);for(const ch of nm)w(NCH.indexOf(ch),6);
+  w(c.gen||0,3);w((c.graft||{}).ears?CSP.indexOf(c.graft.ears)+1:0,7);w([...LIMB_KEYS,'ears'].reduce((m,k,i)=>m|((c.ext||{})[k]?1<<i:0),0),6);
   while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
   by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
   return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2057,7 +2088,8 @@ function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.
   o.lvl=r(5)+1;o.scars=r(4);o.temp=CTEMP[r(3)]||'';o.dye=CDYE[r(3)]||'';o.gear=CGEAR[r(3)]||'';const tm=r(9);o.traits=CTR.filter((k,i)=>tm&(1<<i));const bm=r(5);o.bm=bm?[CBM[bm-1]].filter(Boolean):[];
   o.up={};o.cyb={};o.graft={};for(const k of LIMB_KEYS){const u=r(2);if(u)o.up[k]=u===2?2:1;if(r(1))o.cyb[k]=1;const g=r(7);if(g&&sp(g-1))o.graft[k]=sp(g-1)}
   o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
-  const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();return o}
+  const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();
+  const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}return o}
 const codeOf=c=>'WB2-'+packC(c);
 function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
   const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
@@ -2110,7 +2142,15 @@ function renderGrave(){
 // Any two of your creatures, pure or hybrid, can breed for a fee. Success is a chance:
 // close relatives and veterans take more easily, and fertility serum raises the odds.
 // The fee is spent either way.
-const BREED={three:.1,cap:.95};
+const BREED={three:.1,three2:.4,cap:.95};
+// Generations: a plain hybrid is gen 1. Breeding two hybrids makes an elite next generation:
+// it keeps the best-graded part either parent carries in every limb (spliced signatures included),
+// gets hybrid vigour (+6% stats per generation past the first, up to +18%) and an aura.
+const genOf=c=>c.gen||(kinds(c).length>1?1:0);
+const GENC={2:'#39e6f5',3:'#c46bff',4:'#ffd75a'},GENN={2:'Elite',3:'Paragon',4:'Apex'};
+const genKey=g=>Math.min(4,g);
+const genTag=c=>{const g=genOf(c);return g>=2?`<i class="gen g${genKey(g)}" data-tip="${esc(`Generation ${g} (${GENN[genKey(g)]}): bred from two hybrids. Hybrid vigour +${Math.round(vig(c)*100-100)}% to every stat, and it inherited the best parts of both parents`)}">🧬 ${GENN[genKey(g)]} F${g}</i>`:''};
+const vig=c=>{const g=genOf(c);return 1+Math.min(.18,.06*Math.max(0,g-1))};
 const SERUM=[['None',0,0],['Mild serum',.12,.3],['Strong serum',.24,.7],['Max serum',.36,1.2]];
 const VET='<i class="vet" data-tip="Veteran: finished an expedition. Veterans breed more easily">★ Vet</i>';
 let brdMsg='',brdA=null,brdB=null,brdS=0;
@@ -2133,18 +2173,36 @@ function mixYoung(x,y){
   }
   return e;
 }
+function eliteYoung(x,y){
+  const e=mixYoung(x,y);e.graft={};
+  // a better shot at a three-animal body
+  if(!e.c3){const rest=[...new Set([...kinds(x),...kinds(y)])].filter(k=>k!==e.a&&k!==e.b);if(rest.length&&Math.random()<BREED.three2){e.c3=pick(rest)}}
+  const own={[e.a]:'A',[e.b]:'B'};if(e.c3)own[e.c3]='C';
+  for(const k of [...LIMB_KEYS,'ears']){
+    const cand=[x,y].map(z=>({sp:srcSp(z,k),z})).filter(o=>BY[o.sp]&&(k==='ears'||donorOK(k,o.sp))&&!(o.z.lost||{})[k]);
+    if(!cand.length)continue;
+    const rank=o=>{const g=GRADES.indexOf(partGrade({k,sp:o.sp}));return (o.z.ext||{})[k]&&SIG[o.sp]&&SIG[o.sp].k===k?g+1:g};
+    cand.sort((m,n)=>rank(m)-rank(n)||Math.random()-.5);const sp=cand[0].sp;
+    if(own[sp])e.p[k]=own[sp];else e.graft[k]=sp;
+  }
+  // looks come from all of them
+  if(e.c3)for(const k of ['body','pattern','head'])if(Math.random()<.34)e.p[k]='C';
+  e.gen=Math.max(genOf(x),genOf(y))+1;
+  return e;
+}
 function breed(){
   const x=GS.roster.find(c=>c.id===brdA),y=GS.roster.find(c=>c.id===brdB);
   if(!x||!y||x===y||EXP||BT&&!BT.over)return;
   const Q=breedQuote(x,y,brdS);if(GS.money<Q.total)return;
   GS.money-=Q.total;x.kids=(x.kids||0)+1;y.kids=(y.kids||0)+1;
   if(Math.random()>=Q.ok){brdMsg=`<span class="inj">It didn't take.</span> ${esc(x.name)} and ${esc(y.name)} showed no interest, and the $${Q.total} is gone.`;save();refresh();return}
-  const e=mixYoung(x,y),c=mkC({...e,nick:randName(),sp:e.a===e.b?BY[e.a].n:genName(e)},GS.nid++);
+  const elite=genOf(x)>=1&&genOf(y)>=1,e=elite?eliteYoung(x,y):mixYoung(x,y),c=mkC({...e,nick:randName([e.a,e.b]),sp:e.a===e.b?BY[e.a].n:genName(e)},GS.nid++);
+  if(elite){c.gen=e.gen;c.graft={...e.graft}}
   if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
   c.par=[x.name,y.name];c.cost=Q.total;c.temp=x.temp||c.temp;
-  const mu=e.a===e.b?null:rollMutation(nOf(c));c.bm=mu?[mu]:[];c.bio=bioOf(c);
+  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
+  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
   save();refresh();
 }
 function renderBreed(){
@@ -2162,7 +2220,7 @@ function renderBreed(){
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div><div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
     <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span></div>
-    <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
+    <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
 }
@@ -2226,7 +2284,7 @@ function renderDossier(msg){
     ${augOn(c).length?`<p>${augOn(c).map(augChip).join(' ')}</p>`:''}
     ${c.traits.length?`<div class="trs">${c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join('')}</div>`:''}
     <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p></div>`;
-  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${tierTag(nOf(c))}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
+  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${genTag(c)}${tierTag(nOf(c))}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
     <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
@@ -3243,7 +3301,7 @@ function setParent(side,id){if(!has(id))return;S[side]=id;S.p=randPicks();labMsg
 $('lab').addEventListener('click',e=>{
   const pb=e.target.closest('.strip button[data-id]');if(pb){setParent(pb.dataset.s.toLowerCase(),pb.dataset.id);return}
   const tb=e.target.closest('.gene');if(tb){S.p[tb.dataset.k]=tb.dataset.v;labMsg='';renderStage();renderTraits()}
-  if(e.target.closest('#shuf')){S.nick=randName();$('nk').value=S.nick;return}
+  if(e.target.closest('#shuf')){S.nick=randName([S.a,S.b]);$('nk').value=S.nick;return}
   if(e.target.closest('#mk'))create();
   if(e.target.closest('#rabbit1')){createRabbit();return}
 });

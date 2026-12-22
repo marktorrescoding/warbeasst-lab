@@ -84,3 +84,11 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Every part gets a grade (S top 12%, A next 23%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures set a floor, and upgrades or robotics raise a grade by one.
 - The parts freezer is now a panel on each creature's Limbs tab and in the Graveyard. It's grouped by limb type, sorted best first, and labelled by grade, with splice and sell (S $80 down to D $6) buttons. Limb cards suggest the best matching part. Ears can be spliced too.
 - The breeding panel shows both chosen parents side by side.
+
+### Elite generations
+- Breeding two hybrids makes an elite next generation (F2 Elite, F3 Paragon, F4+ Apex). In each limb it keeps the best-graded part either parent carries, spliced signatures included. It has a 40% chance of a three-animal body, gets hybrid vigour (+6% to every stat per generation past the first, up to +18%) and has better mutation odds.
+- Elites glow: a pulsing aura in their generation's colour (cyan, violet, gold), glowing rune markings and rising sparkles, plus a 🧬 badge.
+- Share codes now carry generation, spliced ears and extracted signatures. Older codes still load.
+
+### Nicknames
+- Default nicknames mix about 150 base names with titles, odd adjectives and suffixes (Damp Kevin, Agnes the Moist, Count Crouton, Beans of Accounting), plus jokes on the creature's own species (McCrocface, Crocinator, Sir Goat-a-lot).
