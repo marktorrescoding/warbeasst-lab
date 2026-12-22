@@ -126,7 +126,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
   - **Steady (50+):** normal.
   - **Restless (25+):** −4% accuracy, takes 6% more, ordered moves cost 40% more, and 22% of turns it acts on its own.
   - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and 38% of turns it goes berserk and hurts itself for 7%.
-- **Hit chance:** the percentage on a card is exactly what gets rolled, even if the move's control cost drops the creature into a worse control state. It never starts below 40%, and each miss in a row adds 15% to the next attack, so five misses in a row is impossible. This applies to enemies too. Tune it in `MISS`.
+- **Hit chance:** the percentage on a card is exactly what gets rolled, even if the move's control cost drops the creature into a worse control state. It never goes below 30%.
+- **Accuracy moves (ACC+):** raise a creature's accuracy for the rest of the fight, by 4% per charge for a pure buff and 2% per charge for an attack that hits, up to +35% in total. Pure buffs: Steady stance (tufted tails), Blood frenzy (dorsal fins, along with attack) and Lock on (the Hawk eyes birth mutation). Attacks: Tail lash (long tails) and the eagle's beak, owl's wings, chameleon's tongue and mantis shrimp's jaws. Tune it in `AIM` and `KEEN`.
 - Getting hit (more for big hits and crits), having a limb crippled and bleeding all drain control. Let loose gives +12 (was +20) and in-sync moves +5.
 - A coloured badge next to the control number shows the state, and the control bar changes colour with it. In simulations, managing control (ordering when it's high, letting loose when it's low) beat both ordering every move and letting loose every time. Tune in `CBANDS`.
 
