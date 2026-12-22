@@ -79,11 +79,22 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Attacks no longer shake the field or fire a beam across it, and terrain events no longer play full-screen overlays. Hit effects stay on the creatures.
 
 ### Signature parts and part grades
-- `SIG` gives about 40 species a signature part (S or A tier), such as crocodile death-roll jaws, eagle raptor talons, rabbit radar ears or tortoise fortress shell. Any creature whose part comes from that species (picked in the lab, bred, or spliced on) gets the stat bonus and a ★ badge. The lab's part picker shows which parent carries a signature.
-- **Extract signature** (S $150, A $90, two clicks) moves a signature into the inventory so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
-- Every part gets a grade (S top 12%, A next 23%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures set a floor, and upgrades or robotics raise a grade by one.
+- `SIG` gives about 40 species a signature part (A grade), such as crocodile death-roll jaws, eagle raptor talons, rabbit radar ears or tortoise fortress shell. Any creature whose part comes from that species (picked in the lab, bred, or spliced on) gets the stat bonus and a ★ badge. The lab's part picker shows which parent carries a signature.
+- **Extract signature** ($90, or $150 for the ten strongest, two clicks) moves a signature into the inventory so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
+- Every part gets a grade (A top 35%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures are at least A. Upgrades and robotics raise a grade by one, but never past A: only fusion parts are S.
+- Parts from the boss species (both sets) are 12% stronger, in the stats they add and in move power. Tune it in `BOSSUP`.
 - Spare parts live on the Inventory page, and each limb card on the Beasts page has a dropdown of the spares that fit. See Inventory.
 - The breeding panel shows both chosen parents side by side.
+
+### Fusion parts
+- When a creature is created in the lab (6%) or bred (10%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. They never form from splicing spare limbs, drops or combining.
+- There are 25 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
+- A fusion part stays with its limb: it can be swapped into the inventory, combined to Mk I and II, harvested and shared by code. Two hybrids always pass it on; a pure parent makes it an even chance. The chances are in `FUSE_CH`. Add recipes only at the end, because share codes store their order.
+
+### Lizard tail
+- A trait a creature can be born with. Young of a chameleon, Megalania, axolotl, starfish, octopus, crab or tarantula have a 20% chance, young of a parent with the trait 35%, and any birth mutation can be it.
+- At 0 health in a real fight the creature drops a limb instead of dying (tail, then special part, wings, legs), clears its ailments and heals to 35%. You then choose to retreat, which works in a rampage and costs no trust, or to fight on.
+- It works once per fight and not again until that limb has regrown (3 wins) or been replaced. Upgrades and robotics on the dropped limb are lost. Tune it in `SHED`.
 
 ### Elite generations
 - Breeding two hybrids makes an elite next generation (F2 Elite, F3 Paragon, F4+ Apex). In each limb it keeps the best-graded part either parent carries, spliced signatures included. It has a 40% chance of a three-animal body, gets hybrid vigour (+6% to every stat per generation past the first, up to +18%) and has better mutation odds.
