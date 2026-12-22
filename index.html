@@ -395,6 +395,13 @@ section[data-hide]{display:none!important}
 #f1 .art svg{transform:scaleX(-1)}
 #f0 .fv{--d:40px}#f1 .fv{--d:-40px}
 .lunge{animation:lunge .35s}
+.pmov{transform-box:view-box}.pmov.k-bite{animation:pbite .5s ease-out}.pmov.k-ram{animation:pram .5s ease-out}.pmov.k-legs{animation:plegs .5s ease-out}.pmov.k-tail{animation:ptail .55s ease-out}.pmov.k-wings{animation:pwing .55s ease-in-out}
+@keyframes pbite{0%{transform:none}28%{transform:rotate(-13deg)}52%{transform:translate(var(--d),0) rotate(9deg)}70%{transform:translate(calc(var(--d)*.6),0) rotate(-4deg)}100%{transform:none}}
+@keyframes pram{0%{transform:none}30%{transform:translate(calc(var(--d)*-.3),0) rotate(16deg)}58%{transform:translate(calc(var(--d)*1.2),0) rotate(6deg)}100%{transform:none}}
+@keyframes plegs{0%{transform:none}30%{transform:rotate(16deg)}58%{transform:rotate(-32deg)}78%{transform:rotate(-10deg)}100%{transform:none}}
+@keyframes ptail{0%{transform:none}30%{transform:rotate(-26deg)}62%{transform:rotate(32deg)}82%{transform:rotate(-8deg)}100%{transform:none}}
+@keyframes pwing{0%{transform:none}25%{transform:scaleY(.45)}50%{transform:scaleY(1.18)}75%{transform:scaleY(.6)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.pmov{animation:none!important}}
 @keyframes lunge{50%{transform:translateX(var(--d))}}
 .hit{animation:hit .4s}
 @keyframes hit{20%,60%{transform:translateX(-7px);filter:brightness(1.7) saturate(.4)}40%,80%{transform:translateX(7px)}}
@@ -1668,7 +1675,9 @@ function draw(t,uid,x){t=harmonize(t);
   o.push(gunL.join(''));
   // eyes always sit in front of everything else (horns, caps, crests, implants)
   const isEye=v=>typeof v==='string'&&v.includes('class="eye"');
-  return `<g class="cr">${o.filter(v=>!isEye(v)).join('')}${o.filter(isEye).join('')}</g>`;
+  // part anchors, so attacks can move the head, legs, tail or wings of the finished pixel art
+  let anc='';try{const A={h:[hx,hy,r],b:[cx,cy,rx,ry],G,up:up?1:0,lt:L.type};try{if(typeof tx==='number')A.t=[tx,ty]}catch(e){}try{if(typeof wx==='number')A.w=[wx,wy]}catch(e){}anc=` data-anc='${JSON.stringify(A).replace(/'/g,'')}'`}catch(e){}
+  return `<g class="cr"${anc}>${o.filter(v=>!isEye(v)).join('')}${o.filter(isEye).join('')}</g>`;
 }
 // Pictures that replace drawings: 'lion' for a pure animal, 'eagle+lion' (ids sorted) for a cross -> {src,w,h,flip}. Add entries here to ship art inside the file.
 const ART={};
@@ -1741,7 +1750,7 @@ async function rasterize(svg,P,R,gwide){
 // soft contact shadow under the feet for a grounded, 3D feel
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
 let silN=0;
-function pxImage(svg,url,R,lines,sil){const keepW=svg.querySelector(':scope>.wndg'),sm='sil'+(++silN);svg.innerHTML=`${shadowOf(R)}<g class="cr">${sil?`<defs><mask id="${sm}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${sil}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask></defs>`:''}<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"${sil?` mask="url(#${sm})"`:''}/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
+function pxImage(svg,url,R,lines,sil){const keepW=svg.querySelector(':scope>.wndg'),sm='sil'+(++silN),a0=svg.querySelector('.cr[data-anc]');if(a0)svg.dataset.anc=a0.dataset.anc;svg.innerHTML=`${shadowOf(R)}<g class="cr">${sil?`<defs><mask id="${sm}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${sil}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask></defs>`:''}<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"${sil?` mask="url(#${sm})"`:''}/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
     svg.querySelector('.cr').insertAdjacentHTML('beforebegin',`<g class="genfx" aria-hidden="true"><defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="${gc}"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="${F(R.w/28)}"/></filter></defs><g filter="url(#${id}f)" class="aura">${im}${im}${im}</g></g>`);
     svg.insertAdjacentHTML('beforeend',`<g class="genfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}">${im}</mask><pattern id="${id}p" patternUnits="userSpaceOnUse" width="${F(sw*2.2)}" height="${F(sw*2.2)}" patternTransform="rotate(32)"><path d="M0 ${F(sw*.5)}L${F(sw*1.1)} 0L${F(sw*2.2)} ${F(sw*.5)}" stroke="${gc}" stroke-width="${F(sw*.28)}" fill="none" stroke-linecap="round"/></pattern></defs><rect class="runes" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}p)" mask="url(#${id}m)"/>${Array.from({length:4+2*(+svg.dataset.gen)},(_,i)=>{const cx=R.x+R.w*(.08+.84*q(i*7.3+R.w)),cy=R.y+R.h*(.15+.7*q(i*3.1+R.h)),r=Math.max(1.6,R.w/90);return `<circle class="spk" cx="${F(cx)}" cy="${F(cy)}" r="${F(r)}" fill="#fff" stroke="${gc}" stroke-width="${F(r*.8)}" style="animation-delay:${(i*.37%2.4).toFixed(2)}s"/>`}).join('')}</g>`)}
   if(keepW){svg.append(keepW);syncWoundMask(svg)}svg.dataset.px='done'}
@@ -3354,6 +3363,24 @@ const cardOf=x=>x.el||$('f'+BT.f.indexOf(x));
 const fvOf=i=>{if(!BT)return document.createElement('div');const x=fOf(i);if(x&&x.el)return x.el.querySelector('.fv')||document.createElement('div');const c=$('f'+(typeof i==='object'?BT.f.indexOf(i):i));return (c&&c.querySelector('.fv'))||document.createElement('div')};
 const allF=()=>BT.team?[...BT.team[0],...BT.team[1]]:BT.f;
 const up2=x=>x.hp>0&&!x.down;
+// Attacks move the body part they come from: the head bites or rams, legs swipe, the tail whips, wings beat.
+// The part is cut out of the same pixel art and swung around its joint, with the gap behind it masked.
+let pmN=0;
+function partAnim(i,k){const kind={snout:'bite',legs:'legs',tail:'tail',wings:'wings',extra:'ram'}[k];if(!kind)return;
+  try{const v=fvOf(i),svg=v&&v.querySelector('.art svg'),g=svg&&svg.querySelector('.cr');if(!g||!svg.dataset.anc||g.querySelector('.pmov'))return;
+    const A=JSON.parse(svg.dataset.anc),img=g.querySelector(':scope>image');if(!img)return;const X=+img.getAttribute('x'),Y=+img.getAttribute('y'),W=+img.getAttribute('width'),H=+img.getAttribute('height');
+    const[hx,hy,r]=A.h,[cx,cy,rx,ry]=A.b,G=A.G;let reg,px,py,d=r*.45;
+    if(kind==='bite'||kind==='ram'){reg=`<ellipse cx="${F(hx+r*.25)}" cy="${F(hy-r*.1)}" rx="${F(r*1.55)}" ry="${F(r*1.45)}"/>`;px=hx-r*.75;py=hy+r*.35}
+    else if(kind==='legs'){if(A.lt==='none'||A.lt==='tentacles'&&!A.up)return;const x0=A.lt==='biped'?cx-rx*.45:cx+rx*.12,y0=cy+ry*.97;reg=`<rect x="${F(x0)}" y="${F(y0)}" width="${F(cx+rx*1.05-x0)}" height="${F(G+6-y0)}"/>`;px=(x0+cx+rx)/2;py=y0}
+    else if(kind==='tail'){if(!A.t)return;const x1=cx-rx*.86,y0=cy-ry*.15;reg=`<rect x="${F(X)}" y="${F(y0)}" width="${F(Math.max(1,x1-X))}" height="${F(Math.max(1,G+6-y0))}"/>`;px=x1;py=cy}
+    else{if(!A.w)return;const wx1=Math.min(cx+rx*.45,hx-r*1.65);reg=`<rect x="${F(cx-rx*1.5)}" y="${F(Y)}" width="${F(Math.max(1,wx1-(cx-rx*1.5)))}" height="${F(Math.max(1,cy-ry*.3-Y))}"/>`;px=A.w[0];py=Math.max(A.w[1],cy-ry*.5)}
+    const id='pm'+(++pmN),keep=g.innerHTML,kids=[...g.children].filter(n=>n.tagName.toLowerCase()==='image').map(n=>n.outerHTML).join('');
+    const base=[...g.childNodes].filter(n=>!(n.tagName&&n.tagName.toLowerCase()==='defs'));
+    const defs=`<defs><mask id="${id}m" maskUnits="userSpaceOnUse" x="${F(X-W)}" y="${F(Y-H)}" width="${F(W*3)}" height="${F(H*3)}"><rect x="${F(X-W)}" y="${F(Y-H)}" width="${F(W*3)}" height="${F(H*3)}" fill="#fff"/><g fill="#000">${reg}</g></mask><clipPath id="${id}c">${reg}</clipPath></defs>`;
+    const wrap=document.createElementNS('http://www.w3.org/2000/svg','g');wrap.setAttribute('mask',`url(#${id}m)`);base.forEach(n=>wrap.appendChild(n));
+    g.insertAdjacentHTML('afterbegin',defs);g.appendChild(wrap);
+    g.insertAdjacentHTML('beforeend',`<g clip-path="url(#${id}c)"><g class="pmov k-${kind}" style="transform-origin:${F(px)}px ${F(py)}px;--d:${F(d)}px">${kids}</g></g>`);
+    setTimeout(()=>{if(g.isConnected&&g.querySelector('.pmov'))g.innerHTML=keep},560)}catch(e){}}
 function anim(i,c){const v=fvOf(i);v.classList.remove(c);void v.offsetWidth;v.classList.add(c)}
 // floating battle text sits over the creature's actual body, and several at once stack instead of overlapping
 function pop(i,txt,cls){const v=fvOf(i);if(!v)return;const d=document.createElement('span');d.className='dmg'+(cls?' '+cls:'');d.textContent=txt;
@@ -3708,7 +3735,7 @@ function act(i,plan,o){
     line=`${me.name}${o.note?` (${o.note})`:''} uses ${m.n}${v>=6?' at full force':v===5?' hard':v<=2?' half-heartedly':''}`;
     if(m.id==='brace'){me.guard=Math.min(.78,(.3+.08*v)*bonus);line+=`, bracing to block ${Math.round(me.guard*100)}% of the next hit and banking charge.`;hitfx(i,'shield')}
     else if(m.p>0){
-      anim(i,'lunge');
+      anim(i,'lunge');partAnim(i,d.k);
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
       const miss=missOf(me,foe,tg);
       if(Math.random()<miss){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}

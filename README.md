@@ -283,3 +283,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Fixes
 - Floating battle text (damage, statuses, limb hits) appears over the creature's body and stacks instead of overlapping. Three animations that shared one name were renamed, so the battle text and a background bubble effect animate as intended again.
+
+### Attacks move the body
+- Attacks animate the body part they come from: bites lunge and snap the head, horn and tusk moves duck and ram, leg moves kick, tail moves whip, wing moves beat. The part is cut from the creature's own pixel art and swung around its joint, alongside the usual lunge.
