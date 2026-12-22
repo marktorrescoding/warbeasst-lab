@@ -51,3 +51,12 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Wounds match the attack: bite rings, claw slashes, bruises (with dizzy stars), punctures, scorch marks and electric burns, placed on the part that was hit. Each creature reacts in its own way when hit.
 - Overkill hits **decimate** the loser: gibs, a blood explosion and a red flash.
 - Mutagen is capped at 3 doses per creature, and each dose is riskier than the last. The Venus flytrap is a starter specimen.
+
+## Keeping it hard, new sets, PvP
+
+- **Notoriety:** easy wins (70%+ health left) raise it, losses lower it. Each point makes wild animals tougher. From 3 stars they evolve counters to your team: Thick hide, Clotting blood, Iron will, Net thrower, EMP glands, Keen senses, Venom fangs. From 5 stars a **rival scientist's** creation may hunt you on an expedition: it pays triple, always drops loot, and beating it calms the wild.
+- **Hazard contracts:** Blood moon, Horde, No potions and Iron will, each opt-in for extra pay.
+- **Expedition sets:** Set I (present day). **Set II, Primordial** unlocks after beating all 8 bosses and brings 8 real prehistoric giants (Paraceratherium, Dunkleosteus, Quetzalcoatlus, woolly rhinoceros, Deinosuchus, Arthropleura, Andrewsarchus, Meganeura). **Set III, Endless** loops and gets harder with every clear.
+- **Robotic parts** are weaker and can no longer be bought. You salvage them from escaped lab cyborgs, rival scientists and bosses, and fit them for $150.
+- **PvP arena:** two players fight their own custom creatures, either player 2 from another save slot on the same device, or a friend's creature code (share codes from the arena or a creature's profile). Nobody dies: winners get a PvP record.
+- Kill effects finish before the results slide up.
