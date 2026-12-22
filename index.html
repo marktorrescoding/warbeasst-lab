@@ -75,9 +75,14 @@ section[data-hide]{display:none!important}
 .stage{border-radius:22px;background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));padding:14px;position:relative;border:3px solid light-dark(#7fc3cc,#1d5560)}
 #stg{width:100%;height:clamp(260px,40vw,420px);display:block}
 .stgw{position:relative}
-.quip{position:absolute;right:6%;top:4%;max-width:min(320px,52%);padding:10px 14px;border-radius:18px;background:#ffffffb8;color:#1a1418;font:600 clamp(14px,1.4vw,17px)/1.3 Barlow,sans-serif;backdrop-filter:blur(4px);box-shadow:0 6px 18px #0004;pointer-events:none;opacity:0;transform:translateY(8px) scale(.9);transform-origin:20% 100%;transition:opacity .35s,transform .35s;z-index:2}
-.quip::after{content:"";position:absolute;left:18%;bottom:-11px;border:12px solid transparent;border-top-color:#ffffffb8;border-bottom:0}
-.quip.on{opacity:1;transform:none}
+.quip{position:absolute;left:0;top:0;padding:5px 10px;border-radius:12px;background:#ffffff73;color:#1a1418;font:600 12.5px/1.3 Barlow,sans-serif;backdrop-filter:blur(3px);box-shadow:0 2px 8px #0002;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .4s,transform .4s;z-index:2}
+.quip::after{content:"";position:absolute;border:7px solid transparent}
+.quip[data-tail=down]::after{left:var(--tx,16px);bottom:-7px;border-top-color:#ffffff73;border-bottom:0}
+.quip[data-tail=left]::after{left:-7px;top:9px;border-right-color:#ffffff73;border-left:0}
+.quip[data-tail=right]::after{right:-7px;top:9px;border-left-color:#ffffff73;border-right:0}
+.quip[data-tail=none]::after{display:none}
+.quip.on{opacity:.92;transform:none}
+@media(max-width:700px){#stg{padding-top:52px!important}.quip{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.quip{transition:none}}
 #stg svg{width:100%;height:100%;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -403,7 +408,8 @@ section[data-hide]{display:none!important}
 .spray{position:absolute;left:50%;top:42%;width:2.2cqmin;height:2.2cqmin;border-radius:50%;background:#c3112f;pointer-events:none;opacity:0;transform:scale(var(--s));animation:spray .8s cubic-bezier(.2,.7,.4,1) forwards;z-index:3}
 @keyframes spray{0%{opacity:1;transform:translate(0,0) scale(var(--s))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 18cqmin)) scale(calc(var(--s)*.6))}}
 .ko .art{animation:ko .8s forwards!important}
-@keyframes ko{40%{transform:translateY(-6px) rotate(-8deg)}to{transform:translateY(18%) rotate(80deg) scale(.95);opacity:.6;filter:grayscale(.8) brightness(.7)}}
+@keyframes ko{40%{transform:translateY(-4%) rotate(-8deg)}to{transform:translateY(6%) rotate(84deg) scale(.66);opacity:.6;filter:grayscale(.8) brightness(.7)}}
+.ko .art{transform-origin:50% 62%!important}
 .guarding .art{filter:drop-shadow(0 0 10px #1fb8cc)}
 .drops,.stars,.smoke,.vines{position:absolute;pointer-events:none;display:none}
 .bleeding .drops{display:block;inset:20% 25% 0}
@@ -743,6 +749,7 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
 .tph{font-weight:600;color:#cfe0e4;font-size:12px}
 .encb{color:#ffd75a}
+.tags i.rook{background:#1f6b5a;color:#d6fff2}
 .shcode{width:100%;min-height:60px;font:11px ui-monospace,monospace;border-radius:8px;padding:6px;background:#0006;color:inherit;border:1px solid #ffffff22}
 #pvp{background:linear-gradient(#1a1024,#0d0912)}
 .pvpg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.pvpg{grid-template-columns:1fr .8fr 1fr}}
@@ -1743,47 +1750,60 @@ function buildPickers(){
 }
 function markPickers(){for(const side of ['A','B'])$('p'+side).querySelectorAll('button[data-id]').forEach(b=>{const on=b.dataset.id===S[side.toLowerCase()];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 // ---- The creature on the lab table talks: jokes picked from its actual build ----
-function quipsFor(st){const t=resolve(st),a=BY[st.a],b=BY[st.b],n=htax(a,b).n,S=stats(t),big=t.body.w*t.body.h,an=a.n.toLowerCase(),bn=b.n.toLowerCase(),K=[a.tax[0],b.tax[0]],L=[],G=[];
-  const add=(x,cond)=>{if(cond)L.push(x)};
-  add(`Can these little ${t.wings==='butterfly'?'butterfly ':''}wings actually lift me?`,['feather','bat','butterfly'].includes(t.wings)&&big>=1800);
-  add('I weigh as much as a car and I have butterfly wings. Grace is my middle name.',t.wings==='butterfly'&&big>=2400);
-  add('Pegasus? Never heard of her.',['feather','bat'].includes(t.wings)&&t.legs.hoof);
-  add('Why do I have fins? We are in a lab. There is no water here.',(t.wings==='flipper'||t.tail==='fin')&&['quad','biped'].includes(t.legs.type));
-  add("Where are my legs? Asking for a friend.",t.legs.type==='none'&&!['fin'].includes(t.tail)&&t.wings!=='flipper');
-  add("I have roots. Please don't make me walk to the arena.",!!t.legs.roots&&!t.legs.myc);
-  add("My feet are made of mushroom. Don't ask how I stand.",!!t.legs.myc);
-  add('Is this a nose or an arm? Both? Cool.',t.snout==='trunk');
-  add('I can only drink through a straw. Forever.',t.snout==='proboscis');
-  add("I'd smile, but it scares the interns.",['jaws','sabre'].includes(t.snout));
-  add('These antlers keep getting stuck in the doorway.',t.extra==='antlers');
-  add('Headbutts are my love language.',t.extra==='horns');
-  add('I brought my house. You never know.',t.extra==='shell');
-  add('Snip snip. Who wants a haircut?',t.extra==='pincers');
-  add("Don't worry, I only sting people I like. I like everyone.",t.tail==='stinger');
-  add('Please do NOT lick my cap.',t.extra==='cap');
-  add('He loves me, he loves me not… HE LOVES ME.',t.extra==='petals');
-  add('Boing.',t.legs.type==='frog');
-  add("Great view up here. Bit lonely though.",t.neck>=30);
-  add('I could punch a mammoth. Point me at one.',S.atk>=80);
-  add("I'm not slow. I'm dramatic.",S.spd<30);
-  add('Big boned. Very big boned.',S.hp>=150);
-  add("Six legs and I still trip over myself.",t.legs.type==='six'&&big>=1500);
-  add('Photosynthesis is my cardio.',K.includes('Plantae'));
-  add("I'm a fungus. Basically a fun guy.",K.includes('Fungi'));
-  add('Half animal, half salad, all fury.',n===0&&K.includes('Plantae'));
-  add("I'm made of two kingdoms. Do I pay taxes twice?",n===0);
-  add('Even I have no idea what I am.',n>=0&&n<=2);
-  add('My parents were basically cousins. Just saying.',n===6);
-  add('Back from extinction and THIS is what you do with me?',!!(a.ext||b.ext));
-  add(`Part of me wants to eat the other part of me.`,(PER[st.a]||[])[0]==='pred'&&(PER[st.b]||[])[0]==='prey'||(PER[st.b]||[])[0]==='pred'&&(PER[st.a]||[])[0]==='prey');
-  add(`The ${an} half wants a nap. The ${bn} half wants a fight.`,true);
-  G.push('Is this legal?','Why does the lab smell like burnt fur?','Do I get a name, or just a number?','Mad science looks good on me.','Please tell me there are snacks.','I can feel my DNA arguing.');
-  return L.length?(Math.random()<.85?L:G):G}
+function quipsFor(st){const t=resolve(st),a=BY[st.a],b=BY[st.b],n=htax(a,b).n,S=stats(t),big=t.body.w*t.body.h,an=a.n.toLowerCase().split(' ').pop(),bn=b.n.toLowerCase().split(' ').pop(),K=[a.tax[0],b.tax[0]],ids=[st.a,st.b],L=[],R=[];
+  const add=(x,c,rude)=>{if(c)(rude?R:L).push(x)};
+  // build-specific
+  add('These wings are just for show. Like your gym membership.',['feather','bat','butterfly'].includes(t.wings)&&big>=1800);
+  add("Butterfly wings on this body? Physics just filed a complaint.",t.wings==='butterfly'&&big>=2400);
+  add('Pegasus called. She wants royalties.',['feather','bat'].includes(t.wings)&&t.legs.hoof);
+  add('Fins. In a lab. Cool cool cool.',(t.wings==='flipper'||t.tail==='fin')&&['quad','biped'].includes(t.legs.type));
+  add('No legs. Big plans though.',t.legs.type==='none'&&t.tail!=='fin'&&t.wings!=='flipper');
+  add("I'm rooted. Emotionally and literally.",!!t.legs.roots&&!t.legs.myc);
+  add("I'm why you don't eat forest mushrooms.",K.includes('Fungi'));
+  add('Yes, I can pick my nose with my nose.',t.snout==='trunk',1);
+  add('Smoothies only. Forever. Kill me.',t.snout==='proboscis',1);
+  add("I'd smile, but last time the intern fainted.",['jaws','sabre'].includes(t.snout));
+  add('Horny? No. I just have horns.',t.extra==='horns',1);
+  add('These antlers have opinions about doorways.',t.extra==='antlers');
+  add("Nobody's home. Leave a message.",t.extra==='shell');
+  add('I give the worst massages.',t.extra==='pincers');
+  add('My butt is a weapon. Literally.',t.tail==='stinger',1);
+  add("Lick my cap and you'll hear colours.",t.extra==='cap',1);
+  add('I smell like a wedding and fight like a divorce.',t.extra==='petals');
+  add('Boing. Sorry. Reflex.',t.legs.type==='frog');
+  add('The air up here is thin and so is my patience.',t.neck>=30);
+  add('I punch first. Questions? Never.',S.atk>=80);
+  add("Not slow. Energy-saving mode.",S.spd<30);
+  add('Thicc. With two Cs.',S.hp>=150,1);
+  add('Six legs. Still trip over all of them.',t.legs.type==='six'&&big>=1500);
+  add('Vegans can eat half of me.',n===0&&K.includes('Plantae'),1);
+  add('Two kingdoms. Zero tax returns.',n===0);
+  add("Even I don't know what I am, and I'm me.",n>=0&&n<=2);
+  add("Mom and Dad were… related. We don't talk about it.",n===6,1);
+  add('Extinction was a nap. Who woke me up?',!!(a.ext||b.ext));
+  add("I'm my own worst snack.",(PER[st.a]||[])[0]==='pred'&&(PER[st.b]||[])[0]==='prey'||(PER[st.b]||[])[0]==='pred'&&(PER[st.a]||[])[0]==='prey');
+  add(`My ${an} half wants a nap. My ${bn} half wants violence.`,true);
+  add('Is it weird that I want to lick myself? The cat part says no.',ids.includes('cat')||ids.includes('lion')||ids.includes('tiger'),1);
+  add('I can lick my own eyeballs. Want to see?',ids.includes('frog'),1);
+  add('Pretty sure my mum was a rabbit and my dad was a mistake.',ids.includes('rabbit'),1);
+  add('I will eat your homework. And the desk.',ids.includes('goat'));
+  add('The octopus half has three hearts. All of them hate you.',ids.includes('octopus'));
+  // general cheek
+  R.push('I just farted and three species claimed it.','Who put the butt on THIS end?','Stop staring at my tail. Eyes up here.','Somebody is getting sued for this.','Hope my insurance covers… whatever this is.','The intern cried when he saw me. Twice.','Damn. I look GOOD.','Mum said I was special. I think she meant illegal.','Smells like science and bad decisions in here.','My genes are doing stuff that is illegal in most countries.');
+  L.push('Is this legal?','Do I get a name or just a barcode?','Mad science looks good on me.','Please tell me there are snacks.','I can hear my DNA arguing.');
+  return Math.random()<.35?R:L}
+function placeQuip(){const el=$('quip'),box=el.parentElement.getBoundingClientRect(),c=$('stg').querySelector('.cr image')||$('stg').querySelector('.cr');if(!c)return;const r=c.getBoundingClientRect();
+  el.style.maxWidth=Math.min(230,box.width*.42)+'px';const bw=el.offsetWidth,bh=el.offsetHeight,top=r.top-box.top,left=r.left-box.left,right=box.right-r.right,headX=r.right-box.left-r.width*.18;let x,y,tail;
+  if(top>=bh+14){y=top-bh-12;x=Math.min(box.width-bw-6,Math.max(6,headX-bw*.75));tail='down';el.style.setProperty('--tx',Math.max(10,Math.min(bw-22,headX-x-6))+'px')}
+  else if(right>=bw+18){x=box.width-right+12;y=Math.max(6,top+r.height*.05);tail='left'}
+  else if(left>=bw+18){x=left-bw-12;y=Math.max(6,top+r.height*.05);tail='right'}
+  else{x=box.width-bw-6;y=4;tail='none'}
+  el.style.left=x+'px';el.style.top=y+'px';el.dataset.tail=tail}
 let QT=null,QH=null;
 function quip(now){const el=$('quip');if(!el)return;clearTimeout(QH);
   const go=()=>{if(document.body.dataset.tab!=='lab'||document.hidden){QT=setTimeout(go,4000);return}
     const ls=quipsFor(S);let q=pick(ls);if(q===el.dataset.last&&ls.length>1)q=pick(ls.filter(x=>x!==q));el.dataset.last=q;
-    el.textContent=q;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');QH=setTimeout(()=>el.classList.remove('on'),4200);
+    el.textContent=q;el.classList.remove('on');placeQuip();void el.offsetWidth;el.classList.add('on');QH=setTimeout(()=>el.classList.remove('on'),4200);
     QT=setTimeout(go,7000+Math.random()*5000)};
   clearTimeout(QT);el.classList.remove('on');QT=setTimeout(go,now?900:7000)}
 function renderStage(){
@@ -1868,7 +1888,7 @@ function create(){
 let SEL=null,sellArm=null;
 function renderRoster(){
   if(!GS.roster.some(c=>c.id===SEL))SEL=GS.roster[0]?GS.roster[0].id:null;
-  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
+  $('rg').innerHTML=GS.roster.map(c=>{const lost=Object.keys(c.lost).length;return `<button class="rc${c.id===SEL?' on':''}" data-c="${c.id}">${cSvg(c,'r'+c.id)}<b>${esc(c.name)}</b><small>Lv ${c.lvl} · Power ${pw(cStats(c))}</small><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}${c.vet?VET:''}${lost?`<i class="inj">${lost} limb${lost>1?'s':''} lost</i>`:''}${c.injured?'<i class="inj">Injured</i>':''}</span></button>`}).join('');
   fit($('rg'));
   $('remp').style.display=GS.roster.length?'none':'';
   renderGrave();renderSold();
@@ -2006,7 +2026,7 @@ function renderBreed(){
 }
 $('brd').addEventListener('change',e=>{if(e.target.id==='bra')brdA=+e.target.value;else if(e.target.id==='brb')brdB=+e.target.value;else return;brdMsg='';const id=e.target.id;renderBreed();$(id).focus()});
 $('brd').addEventListener('click',e=>{if(e.target.closest('#brgo'))breed()});
-const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1)+cybOn(c).reduce((n,k)=>n+CYB[k].price*.4,0));
+const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1)+cybOn(c).length*Math.round(CY_FEE*.5));
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
 let DT='limbs';
@@ -2054,7 +2074,7 @@ function renderDossier(msg){
     ${augOn(c).length?`<p>${augOn(c).map(augChip).join(' ')}</p>`:''}
     ${c.traits.length?`<div class="trs">${c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join('')}</div>`:''}
     <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p></div>`;
-  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${cyTag(c)}<i>Lv ${c.lvl}</i>${tierTag(nOf(c))}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
+  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${tierTag(nOf(c))}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
     <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
@@ -2145,7 +2165,7 @@ const hazPay=()=>EXP&&EXP.haz?Object.keys(EXP.haz).filter(k=>EXP.haz[k]).reduce(
 const TPRICE={1:40,2:70,3:100};
 function pickDest(){
   const sel=GS.tsel||'rand';
-  if(sel==='rand'){GS.terr=pick(TER).id;return true}
+  if(sel==='rand'){const n=curTierN();GS.terr=pick(TER.filter(T=>T.tier<=n)).id;return true}
   const T=TB[sel],cost=TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
   GS.money-=cost;GS.terr=sel;save();updFunds();return true;
 }
@@ -2153,9 +2173,9 @@ function alert0(msg){const n=$('destmsg');if(n){n.textContent=msg;n.hidden=false
 const TMULT={1:.75,2:.95,3:1.12};
 const danger=T=>`<span class="dg" title="Danger ${T.tier} of 3">${'●'.repeat(T.tier)}${'○'.repeat(3-T.tier)}</span>`;
 function genWild(L,T,boss){
-  if(boss){const B=bossOf(T);const c=mkC({a:B,b:B,name:BY[B].n,lvl:L+2,scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
+  if(boss){const B=bossOf(T),tl=EXP&&EXP.ids?teamLvl(EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean)):teamLvl(myTeam());const c=mkC({a:B,b:B,name:BY[B].n,lvl:Math.min(L+2,Math.max(1,tl)+2+(curSet()>1?1:0)),scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
   const a=pick(T.nat);let b=pick(T.nat);let g=0;while(b===a&&g++<10)b=pick(T.nat);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a)).id;
-  const lvl=Math.max(1,L+(rnd(3)===0?1:0)+(T.tier===3?1:0)),e={a,b,p:randPicks(),nv:0};
+  const lvl=Math.max(1,L+(rnd(3)===0&&curTierN()>1?1:0)+(T.tier===3&&curTierN()>1?1:0)),e={a,b,p:randPicks(),nv:0};
   const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
 }
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
@@ -2163,7 +2183,7 @@ const curTierN=()=>{const t=(EXP&&EXP.tier)||(BT&&BT.tier)||TIERS[GS.tier||0];re
 const TIERS=[{n:'I',t:'Backwoods',min:1,max:4,base:1,pay:1,d:'Levels 1-4. Rookie territory'},{n:'II',t:'Badlands',min:4,max:8,base:4,pay:1.6,d:'Levels 4-8. Pays 1.6×'},{n:'III',t:'Forbidden zone',min:8,max:99,base:8,pay:2.4,d:'Level 8+. Pays 2.4×'}];
 const PARTY=()=>GS.pmode==='party';
 function myTeam(){if(!PARTY()){const m=myPick();return m?[m]:[]}const ids=['s1','s1b','s1c'].map(k=>$(k).value),out=[];for(const v of ids){const c=GS.roster.find(x=>'c'+x.id===v);if(c&&!out.includes(c))out.push(c)}return out}
-const teamLvl=t=>Math.max(0,...t.map(c=>c.lvl));
+const teamLvl=t=>t.length?Math.round(t.reduce((a,c)=>a+c.lvl,0)/t.length):0;
 const tierOK=(T,L)=>L>=T.min&&L<=T.max;
 function curTier(){const L=teamLvl(myTeam());let t=TIERS[GS.tier||0];if(L&&!tierOK(t,L)){t=TIERS.find(x=>tierOK(x,L))||TIERS[2];GS.tier=TIERS.indexOf(t)}return t}
 function fillArena(){
@@ -2177,7 +2197,7 @@ function fillArena(){
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
   if(s2.value===s1.value){const o=[...s2.options].find(o=>o.value!==s1.value);if(o)s2.value=o.value}
   const sel=GS.tsel||'rand';
-  $('tg').innerHTML=`<button data-t="rand" class="rnd${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you are dropped somewhere random, revealed when you set out">Random<span>free</span></button>`+TER.map(T=>`<button data-t="${T.id}" class="${T.id===sel?'on':''}" style="background:${T.bg}" aria-pressed="${T.id===sel}" data-tip="${esc(`Choose the ${T.n.toLowerCase()} for $${TPRICE[T.tier]}. Danger ${T.tier} of 3`)}">${T.n}<span>${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</span></button>`).join('');
+  $('tg').innerHTML=`<button data-t="rand" class="rnd${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you are dropped somewhere random that matches your tier's danger (Tier I only goes to 1-dot terrains), revealed when you set out">Random<span>free</span></button>`+TER.map(T=>`<button data-t="${T.id}" class="${T.id===sel?'on':''}" style="background:${T.bg}" aria-pressed="${T.id===sel}" data-tip="${esc(`Choose the ${T.n.toLowerCase()} for $${TPRICE[T.tier]}. Danger ${T.tier} of 3`)}">${T.n}<span>${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</span></button>`).join('');
   renderPreviews();
 }
 // how your beast measures up against the natives and the boss
@@ -2320,7 +2340,7 @@ function mkF(c,o){
   let am=1,dm=1,ev=0,cun=false,nostun=false,fear=false,veng=false,unst=false;
   for(const k of tr){const x=TR[k];am*=x.atk||1;dm*=x.def||1;ev+=x.ev||0;cun=cun||!!x.cun;nostun=nostun||!!x.nostun;fear=fear||!!x.fear;veng=veng||!!x.veng;unst=unst||!!x.unst}
   const w=c.wild&&!c.boss?TMULT[TERR().tier]:1;
-  const pk=o.pack?.8:1,B=o.boss?{hp:2.3,atk:1.25,def:1.2}:{hp:w*pk,atk:w*(o.pack?.85:1),def:w};
+  const pk=o.pack?.8:1,bt=Math.min(3,curTierN()),B=o.boss?{hp:1.3+.2*bt,atk:1.15+.03*bt,def:1.1+.03*bt}:{hp:w*pk,atk:w*(o.pack?.85:1),def:w};
   B.spd=1;for(const k of c.aff||[]){const A=AFX[k];B.hp*=A.hp||1;B.atk*=A.atk||1;B.def*=A.def||1;B.spd*=A.spd||1}
   if(c.notoM){B.hp*=c.notoM;B.atk*=c.notoM}if(c.moon)B.atk*=1.25;if(c.wild&&EXP&&EXP.haz&&EXP.haz.horde&&!o.pack)B.hp*=1.3;for(const k of c.adapt||[])B.def*=ADAPT[k].def||1;
   const max=Math.round(s.hp*(c.injured?.85:1)*B.hp);
@@ -2358,9 +2378,10 @@ const spdOf=f=>f.st.spd*(f.snare>0?.5:1)*(BT&&BT.tide&&!swimmer(f.t)?.8:1);
 const atkOf=f=>f.st.atk*f.am*(BT&&BT.tide&&swimmer(f.t)?1.2:1);
 const tgtName=(foe,tg)=>tg==='body'?'body':foe.limbs[tg].n.toLowerCase();
 function alog(s){const li=document.createElement('li');li.textContent=s;$('log').prepend(li);while($('log').children.length>24)$('log').lastChild.remove()}
-const fOf=i=>typeof i==='object'?i:BT.f[i];
+const fOf=i=>typeof i==='object'?i:(BT?BT.f[i]:null);
 const cardOf=x=>x.el||$('f'+BT.f.indexOf(x));
-const fvOf=i=>{const x=fOf(i);if(x&&x.el)return x.el.querySelector('.fv');return $('f'+(typeof i==='object'?BT.f.indexOf(i):i)).querySelector('.fv')};
+// a fighter from a fight that has already ended gets a detached stand-in, so late effect timers can't throw
+const fvOf=i=>{if(!BT)return document.createElement('div');const x=fOf(i);if(x&&x.el)return x.el.querySelector('.fv')||document.createElement('div');const c=$('f'+(typeof i==='object'?BT.f.indexOf(i):i));return (c&&c.querySelector('.fv'))||document.createElement('div')};
 const allF=()=>BT.team?[...BT.team[0],...BT.team[1]]:BT.f;
 const up2=x=>x.hp>0&&!x.down;
 function anim(i,c){const v=fvOf(i);v.classList.remove(c);void v.offsetWidth;v.classList.add(c)}
@@ -2413,14 +2434,14 @@ function drawF(i){
   const fv=fvOf(i);fv.classList.toggle('hurt',pain===1);fv.classList.toggle('dying',pain===2&&f.hp>0);
   const pool=fv.querySelector('.pool');if(pool){const lost=1-Math.max(0,r);pool.style.width=Math.round(10+lost*70)+'%';pool.style.opacity=Math.min(.9,lost*1.4)}
   if(f.drawn===key)return;f.drawn=key;
-  const a=fv.querySelector('.art'),keepW=a.querySelector('svg>.wndg');
+  const a=fv.querySelector('.art');if(!a)return;const keepW=a.querySelector('svg>.wndg');
   a.innerHTML=svgOf(applyLost(f.t,br),'ar'+(f.uid||i),{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0||(f.c.bm||[]).length>0,fresh:f.wounds,prop:true,pain});
   if(keepW){const nv=a.querySelector('svg');if(nv)nv.append(keepW)}
   fit(a);
 }
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
 const VINES='<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C30 20 50 60 80 35s50 20 70-5 40 10 50 0" fill="none" stroke="#3f8f45" stroke-width="7" stroke-linecap="round"/><path d="M10 58C40 35 70 55 100 40s60 15 90-10" fill="none" stroke="#5fae63" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="38" rx="8" ry="4" fill="#6fbf73"/><ellipse cx="140" cy="30" rx="8" ry="4" fill="#6fbf73"/></svg>';
-function cardHTML(x){return `<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''} ${cyTag(x.c)}${(x.aff||[]).map(affChip).join('')}${(x.adapt||[]).map(adChip).join('')}${x.c.rival?'<i class="aff a-rival" data-tip="A rival scientist\'s creation hunting you. Pays triple.">RIVAL</i>':''} <small class="spn">${esc(mixN(x.c))}</small></span><small>Lv ${x.lvl}</small></div>
+function cardHTML(x){return `<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''} ${cyTag(x.c)}${(x.aff||[]).map(affChip).join('')}${(x.adapt||[]).map(adChip).join('')}${x.c.rival?'<i class="aff a-rival" data-tip="A rival scientist\'s creation hunting you. Pays triple.">RIVAL</i>':''} <small class="spn">${esc(mixN(x.c))}</small></span><small>${x.mine&&isRookie(x.c)?'🛟 ':''}Lv ${x.lvl}</small></div>
     <div class="hpl">${ico('hp','Health')}<div class="bar hp"><u></u></div><b class="hpt"></b></div>
     ${x.cpu?'':`<div class="hpl">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><b class="ctt"></b></div>`}
     <div class="stl"></div>
@@ -2618,7 +2639,7 @@ function fieldCheck(){
   for(const sd of[0,1])for(const x of BT.team[sd])if(x.hp<=0&&!x.down){
     x.down=true;any=true;const killer=up2(BT.f[1-sd])?BT.f[1-sd]:BT.team[1-sd].find(up2)||BT.f[1-sd];
     anim(x,'ko');pop(x,'KO');alog(`${x.name} goes down!`);
-    if(x.mine&&!BT.fled&&BT.mode!=='spar'){x.killedBy=killer.name;recordDeath(x,killer);BT.deadList.push(x)}
+    if(x.mine&&!BT.fled&&BT.mode!=='spar'){if(isRookie(x.c)){(BT.spared=BT.spared||[]).push(x);alog(`${x.name} is knocked out cold, but rookies are dragged to safety.`)}else{x.killedBy=killer.name;recordDeath(x,killer);BT.deadList.push(x)}}
     if(x.wild&&sd===1){const pr=Math.round(prizeOf(x.c,BT.mode)*(BT.pressBonus||1)*tierPay()*.6);GS.money+=pr;const ex=[];dropPart(x,ex);const got=dropDNA(x.c,ex);if(EXP){EXP.loot+=pr;EXP.dna.push(...got)}BT.packPrize=(BT.packPrize||0)+pr;BT.extraL.push(...ex);alog(`+$${pr}. ${ex.join(' ')}`)}
     BT.lastDown=BT.lastDown||{};BT.lastDown[sd]=x}
   for(const sd of[0,1])if(!BT.team[sd].some(up2)){const wi=1-sd;BT.f[wi]=BT.team[wi].find(up2)||BT.f[wi];BT.f[sd]=(BT.lastDown&&BT.lastDown[sd])||BT.f[sd];save();endFight(wi);return 'end'}
@@ -2738,7 +2759,9 @@ function settleLimbs(c,broken,lines){for(const k of broken){if(c.lost[k])continu
   if(own){c.lost[k]=3;if(c.up)c.up[k]=false}if(cy)delete c.cyb[k];
   lines.push(`Lost its ${own?[LKN[k].toLowerCase(),...also].join(' and '):also[0]}: ${lossT(d)}${own?'. Regrows after 3 wins, or fit a new part':''}`)}}
 const lossT=d=>Object.entries(d||{}).map(([s,v])=>`${v>0?'−':'+'}${Math.abs(v)}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')||'no stat change';
+const ROOKIE=3,fightsOf=c=>c.fights!=null?c.fights:(c.wins||0)+(c.losses||0),isRookie=c=>!c.wild&&!c.guest&&fightsOf(c)<ROOKIE;
 function progress(f,won,opp,spar,final){
+  if(!spar)f.c.fights=fightsOf(f.c)+1;
   const c=f.c,lines=[],scars0=c.scars;
   let xp=won?60+10*opp.lvl+(opp.boss?80:0):25;if(spar)xp=Math.round(xp/2);
   c.xp+=xp;lines.push(`+${xp} XP`);
@@ -2823,14 +2846,15 @@ function endFight(wi){
   upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':'KO');
   const meF=BT.f[0];
   const expLast=mode==='exp'&&(wi!==0||EXP.node===4);
-  const dead=BT.team?[]:!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w):[];
+  const dead=BT.team?[]:!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w&&!isRookie(f.c)):[];
+  const spared=BT.team?(BT.spared||[]):!spar&&!BT.fled?BT.f.filter(f=>f.mine&&f!==w&&isRookie(f.c)):[];
   const pool=BT.team?BT.team[0]:BT.f;
   const res=pool.filter(f=>f.mine&&!f.dead&&!dead.includes(f)).map(f=>progress(f,BT.team?wi===0:f===w,BT.team?(wi===0?l:w):(f===w?l:w),spar,mode!=='exp'||expLast));
   for(const f of dead)recordDeath(f,w);
   const extra=BT.team?[...BT.extraL]:[];let prize=0;
   if(wi===0&&l.wild&&!BT.team){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1)*tierPay()*(BT.team?.6:1));GS.money+=prize;dropPart(l,extra);const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
+  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>`<p class="res">🛟 ${esc(f.c.name)} was a rookie (first ${ROOKIE} fights), so it was dragged home alive. Next time it won't be so lucky.</p>`).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4){
       EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
@@ -2862,14 +2886,13 @@ function recover(how){
   save();updFunds();$('recov').innerHTML=`<p class="prize">${esc(note)}</p>`;$('campbox').hidden=false;alog(note);fit($('ctl'));refresh();
 }
 function camp(kind){
-  if(!EXP)return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
+  if(!EXP)return;if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
   if(EXP.party){for(const id in EXP.carryMap){const cc=EXP.carryMap[id],m=GS.roster.find(x=>x.id===+id);if(!m)continue;const mm=Math.round(cStats(m).hp*(m.injured?.85:1));
       if(kind==='rest'){cc.hp=Math.min(mm,cc.hp+Math.round(mm*.3));cc.ctrl=Math.min(100,cc.ctrl+20)}}
     if(kind==='patch'){const cc=Object.values(EXP.carryMap).find(x=>x.broken.length);if(cc)cc.broken.shift()}
     if(kind==='retreat'){const lines=[];for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)settleLimbs(m,EXP.carryMap[id].broken,lines)}save();$('ctl').innerHTML=`<div class="result"><p class="prize">Your party heads home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}}
   if(kind==='rest'){c.hp=Math.min(mx,c.hp+Math.round(mx*.3));c.ctrl=Math.min(100,c.ctrl+20);note=EXP.party?'Your party rests by the fire.':'You rest by the fire.'}
-  if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;
   if(kind==='patch'){c.broken.shift();note='You splint the injured limb.'}
   if(kind==='forage'){const r=Math.random();
     if(r<.4){const p=pick(POT.filter(x=>x.bat));GS.inv[p.id]=(GS.inv[p.id]||0)+1;note=`You find a ${p.n.toLowerCase()}.`}
@@ -2882,7 +2905,7 @@ function camp(kind){
 function nextEncounter(){
   if(EXP.party){const team=EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean);if(!team.length){closeBT();return}
     const enc=(EXP.encs||[])[EXP.node]||'normal';let ops=EXP.node===4?pack(team,EXP.tier,2,true):pack(team,EXP.tier,2+rnd(2)+(enc==='stampede'?1:0)+(EXP.haz&&EXP.haz.horde?1:0),false);
-    if(EXP.node===EXP.rivalAt)ops[0]=rivalOf(team);ops.forEach(o=>o.lvl+=Math.floor(EXP.node/2));
+    if(EXP.node===EXP.rivalAt)ops[0]=rivalOf(team);ops.forEach(o=>o.lvl+=EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2));
     if(EXP.node===EXP.nem&&GS.nemesis){const k=GS.nemesis.killer,n=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);n.wild=1;n.nemesis=GS.nemesis.gid;ops[ops.length-1]=n}
     startBattle(team,ops,{mode:'exp',cpu2:true,carryMap:EXP.carryMap,tier:EXP.tier,enc});
     const nm=ops.find(o=>o.nemesis);if(nm){const g=(GS.grave||[]).find(x=>x.gid===nm.nemesis);alog(`NEMESIS! ${nm.name} is in this pack. It killed ${g?g.name:'one of yours'}.`)}
@@ -2891,7 +2914,7 @@ function nextEncounter(){
   let op;
   if(EXP.node===EXP.nem&&GS.nemesis){const k=GS.nemesis.killer;op=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);op.wild=1;op.nemesis=GS.nemesis.gid}
   else if(EXP.node===EXP.rivalAt)op=rivalOf([me]);
-  else op=genWild(wildLvl([me],EXP.tier,Math.floor(EXP.node/2)),TERR(),EXP.node===4);
+  else op=genWild(wildLvl([me],EXP.tier,EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2)),TERR(),EXP.node===4);
   startBattle(me,op,{mode:'exp',cpu2:true,carry:EXP.carry,tier:EXP.tier,enc:(EXP.encs||[])[EXP.node]||'normal'});
   if(op.nemesis){const g=(GS.grave||[]).find(x=>x.gid===op.nemesis);alog(`NEMESIS! ${op.name} tracked you down. This is the creature that killed ${g?g.name:'one of yours'}.`);$('evb').innerHTML=`${ico('enrage','Nemesis')} <span><b>Nemesis:</b> ${esc(op.name)} killed ${esc(g?g.name:'one of yours')}. Beat it to recover the body.</span>`}
   if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}
@@ -2937,7 +2960,8 @@ function genQ(){
   const h={a:a.id,b:b.id,p:randPicks(),graft:{},lost:{}};
   return{t:'parents',tag:'Lab accident',q:`Someone spliced this <em>${esc(genName({a:a.id,b:b.id,nv:0}))}</em>. Which two animals went in?`,hyb:resolveC(h),opts:opts.map(o=>({l:`${o[0].n} × ${o[1].n}`})),ans:opts.indexOf(pr),why:`It was a ${a.n} × ${b.n}. Look for the ${a.n.toLowerCase()} and ${b.n.toLowerCase()} body parts.`};
 }
-function grStart(){Object.assign(G,{on:true,lives:3,streak:0,pot:0,n:0,lock:false});grNext()}
+function rushMult(){const now=Date.now();GS.rushes=(GS.rushes||[]).filter(t=>now-t<30*60*1000);return Math.max(.25,1-.2*GS.rushes.length)}
+function grStart(){G.mult=rushMult();Object.assign(G,{on:true,lives:3,streak:0,pot:0,n:0,lock:false});grNext()}
 function grNext(){G.q=genQ();G.n++;G.lock=false;G.dur=Math.max(6,12-Math.floor(G.streak/2));G.t0=performance.now();grDraw();clearInterval(G.timer);G.timer=setInterval(grTick,100)}
 function grTick(){const left=G.dur-(performance.now()-G.t0)/1000,u=$('gr').querySelector('.clock u');if(u)u.style.width=Math.max(0,left/G.dur*100)+'%';if(left<=0&&!G.lock)grAnswer(-1)}
 function grHead(){return `<div class="grh"><span class="lives" data-tip="Strikes left">${'🧪'.repeat(G.lives)}${'<span style="opacity:.25">🧪</span>'.repeat(3-G.lives)}</span><span>Streak <b>${G.streak}</b></span><span class="mult" data-tip="Payout multiplier from your streak">×${multOf(G.streak)}</span><span>Q${G.n}</span><span class="pot" data-tip="Grant money earned this rush">$${G.pot}</span></div>`}
@@ -2949,14 +2973,14 @@ function grAnswer(j){
   const left=Math.max(0,G.dur-(performance.now()-G.t0)/1000);
   $('gr').querySelectorAll('[data-g]').forEach(b=>{const k=+b.dataset.g;if(k===q.ans)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
   let msg;
-  if(ok){G.streak++;const pay=Math.round((10+Math.round(left))*multOf(G.streak-1));G.pot+=pay;GS.money+=pay;save();updFunds();renderCost();renderShop();
+  if(ok){G.streak++;const pay=Math.max(1,Math.round((10+Math.round(left))*multOf(G.streak-1)*(G.mult||1)));G.pot+=pay;GS.money+=pay;save();updFunds();renderCost();renderShop();
     msg=`<b class="g">+$${pay}${left>6?' · speedy!':''}</b> ${esc(q.why)}`;const f=document.createElement('span');f.className='gflash';f.textContent='+$'+pay;$('gr').append(f)}
   else{G.lives--;G.streak=0;msg=`<b class="r">${j<0?"Time's up!":'Wrong!'}</b> ${esc(q.why)}`}
   G.best=Math.max(G.best,G.streak);$('gr').querySelector('.grh').outerHTML=grHead();$('gfb').innerHTML=msg;
   if(G.lives<=0){G.on=false;GS.qbest=Math.max(GS.qbest||0,G.pot);save();setTimeout(grOver,1600);return}
   setTimeout(()=>{if(G.on)grNext()},ok?1300:2600);
 }
-function grOver(){$('gr').innerHTML=`<div class="gstart"><p class="gq">The board walks out. Grant awarded: <em>$${G.pot}</em></p><p>Answered ${G.n} questions, best streak ${G.best}. Record grant: $${GS.qbest||0}.</p><button id="grgo">Pitch again</button></div>`;G.best=0}
+function grOver(){GS.rushes=[...(GS.rushes||[]),Date.now()];save();$('gr').innerHTML=`<div class="gstart"><p class="gq">The board walks out. Grant awarded: <em>$${G.pot}</em></p><p><small>The board is getting tired of you: the next rush pays ${Math.round(rushMult()*100)}%. It recovers over 30 minutes.</small></p><p>Answered ${G.n} questions, best streak ${G.best}. Record grant: $${GS.qbest||0}.</p><button id="grgo">Pitch again</button></div>`;G.best=0}
 function grIntro(){$('gr').innerHTML=`<div class="gstart"><p class="gq">Ready to pitch the funding board?</p><p>$10 to $22 per answer. Streaks pay ×1.5, ×2, ×3.${GS.qbest?` Record grant: $${GS.qbest}.`:''}</p><button id="grgo">Start the Grant Rush</button></div>`}
 $('key').innerHTML=[['bleed','Bleeding: loses 5% health each turn'],['stun','Stunned: loses its next turn'],['blind','Blinded: next attack is much more likely to miss'],['dodge','Evasive: harder to hit next attack'],['guard','Braced: next hit does 60% less'],['snare','Snared: half speed, legs locked'],['atkUp','Attack raised'],['atkDown','Attack lowered'],['defUp','Defence raised'],['broken','Crippled limb: its moves are gone'],['crit','High crit chance'],['heal','Heal'],['enrage','Boss enraged'],['tide','High tide bonus'],['burn','Volcano heat'],['cold','Blizzard cold'],['ctrl','Control: your hold over the creature'],['paw','Instinct: what the creature wants to do'],['target','Target, and enemy intent'],['hp','Health'],['atk','Attack'],['def','Defence'],['spd','Speed'],['power','Move power'],['graft','Grafted limb']].map(([k,t])=>`<span>${ico(k,t)} ${t}</span>`).join('');
 
