@@ -235,7 +235,7 @@ section[data-hide]{display:none!important}
 .ice{background:#13283a;border:1px solid #2b4a66;color:#d4ecff;border-radius:12px;padding:10px;margin-top:14px}
 .mchip,.tags .mchip,.rc .mchip{display:inline-block;padding:2px 8px;border-radius:99px;background:#3a1f5c;color:#e8d4ff;font:700 12px Barlow,sans-serif;font-style:normal;margin:2px 4px 2px 0}
 .mchip.bad,.tags .mchip.bad{background:#4a2a12;color:#ffd2a8}
-.mut{margin:4px 0 0;font-size:14px}
+.mut{margin:4px 0 0;font-size:14px}.fzh,.fzn{color:#ffd75a}.pwr .mut{white-space:nowrap}.tags i.sig{color:#1b1517}.odds .mut{margin-left:10px}.fzc p{margin:0;font-size:14px;line-height:1.35}.fzc p b{color:#ffd75a}.slip{text-align:center;padding:6px 10px}.slip h3{margin:0 0 4px}.slip p{margin:0 auto 10px;max-width:60ch}.slb{display:flex;gap:10px;justify-content:center}.slb button{min-height:44px;padding:0 24px}
 .syn{display:inline-block;font-style:normal;font:700 12px Barlow,sans-serif;background:#ffcc1a22;color:#ffd75a;border:1px solid #ffcc1a66;border-radius:99px;padding:1px 8px;margin:2px 4px 2px 0}
 .synl{margin:6px 0;font-size:13px}.synl small{color:var(--soft)}
 .aff{display:inline-block;font-style:normal;font:800 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:#5a1420;color:#ffb3bc;border-radius:5px;padding:1px 6px;margin:0 3px 0 0;vertical-align:middle}
@@ -582,7 +582,7 @@ button.die{min-height:0}
 .qs button{background:var(--haz);color:#3a2a00;font-weight:700}
 footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
-<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="book">🦓 Species book</button></div><div id="jbody"></div></div></section>
+<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="fuse">⚛ Fusions</button><button data-jt="book">🦓 Species book</button></div><div id="jbody"></div></div></section>
 <div class="stmodal" id="stm" hidden></div>
 <section id="quiz"><div class="wrap">
   <h2>Earn cash <button class="q" data-tip="Answer animal questions against the clock. Streaks multiply the payout. Three misses ends it." aria-label="Help">?</button></h2>
@@ -1168,7 +1168,7 @@ const GX={
 };
 const GXM={'Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Toxic haze':'cloud','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
 const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'};
-const gxOf=m=>m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
+const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
 const statLine=s=>`${ico('hp','Health',s.hp)} ${ico('atk','Attack',s.atk)} ${ico('def','Defence',s.def)} ${ico('spd','Speed',s.spd)}`;
 const TIP={charm:'Has a 60% chance not to attack on each of its turns (bosses 30%)',bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its next attack is 30% more likely to miss',dodge:'Harder to hit on the next attack against it',guard:'The next hit against it is reduced',snare:'Speed halved and its legs move is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its move is lost',ctrl:'Your hold over the creature. Locked in (80+) sharpens ordered moves; Steady (50+) is normal; Restless (25+) sometimes acts on its own; Rampage (under 25) hits harder but drops its guard and may go berserk. Ordering moves it does not want, taking hits and bleeding cost control; letting it loose and moves in sync win it back',paw:'Instinct: the move your creature wants to make. Ordering it gives +15% and +5 control',target:'What you are aiming at',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own move',skull:'Boss fight',fight:'Wild encounter'};
@@ -1296,6 +1296,8 @@ function draw(t,uid,x){t=harmonize(t);
   const join2=(P,fill,list,e)=>{const f=form(P,fill,e);uInk.push(f.ink);list.push(f.fill)};
   const stripeCol=t.pattern==='stripes'?Ac:null;
   o.push(`<ellipse cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/><defs><linearGradient id="ao${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a1e" stop-opacity=".42"/><stop offset="1" stop-color="#140a1e" stop-opacity="0"/></linearGradient></defs>`);
+  // a fused special part is drawn as both of its halves; other fusions get their own touches below
+  const fzD=k=>{const z=fzT(t,k);return z&&inFuse(FUSE[z.f].a,k,t.from?t.from[k]:t.id)&&!['stump','gone','mech','plasma','jet','tesla'].includes(k==='legs'?L.type:t[k])?z:null},GD='#ffd75a',x2=fzD('extra')&&BY[fzD('extra').o].extra,xIs=v=>t.extra===v||x2===v;
   const W=t.wings,wx=cx+rx*.15,wy=cy-ry*.45;
   if(W==='feather'||W==='bat')for(const far of [1,0]){
     const w=[],keep=o.length,col=far?sh(M,-.34):sh(M,-.1);
@@ -1337,6 +1339,11 @@ function draw(t,uid,x){t=harmonize(t);
   if(T==='stinger'){put(tube(TP([[8,2],[-12,-4],[-26,-24],[-22,-48],[-4,-62]]),[11,10,9,8,7].map(v=>v*s)),M,{in:rings([[-6,-10,-14,8],[-18,-20,-32,-12],[-18,-36,-34,-40]],3)});put(TP([[-6,-60],[4,-74],[14,-58],[2,-56]]),Ac,{w:3.4})}
   if(T==='fin')put(TP([[14,-5],[-8,-8],[-20,-24],[-36,-46],[-34,-22],[-25,0],[-30,20],[-36,34],[-18,20],[-6,8],[14,6]]),M);
   if(T==='croc'){const e=Math.max(rx*.95,40);put(tube([[tx+rx*.3,ty],[tx-e*.25,ty+ry*.1],[tx-e*.62,ty+ry*.3],[tx-e,ty-ry*.05]],[ry*1.35,ry*1.05,ry*.6,ry*.14]),M,{in:rings([[-8,-30,-12,30],[-24,-30,-28,30],[-38,-30,-42,30]],4)+`<path d="M${F(tx+rx*.2)} ${F(ty+ry*.62)}Q${F(tx-e*.5)} ${F(ty+ry*.75)} ${F(tx-e)} ${F(ty+ry*.1)}" stroke="${Bl}" stroke-width="${F(ry*.42)}" fill="none" opacity=".8"/>`})}
+  {const z=fzD('tail'),f=z&&z.f,scute=(P,q)=>P.forEach(([a,b])=>put([[a-5*q,b+3*q],[a-3*q,b-9*q],[a+5*q,b+2*q]],GD,{w:3}));
+    if(f==='armsting'){const e=Math.max(rx*.95,40),X=tx-e,Y=ty-ry*.05,Q=L2=>L2.map(([a,b])=>[X+a*s,Y+b*s]);put(tube(Q([[12,4],[-6,-4],[-16,-24],[-8,-46],[8,-54]]),[12,11,10,9,8].map(v=>v*s)),M);put(Q([[2,-60],[12,-64],[30,-48],[12,-48]]),GD,{w:3.6});scute([.25,.5,.75].map(v=>[tx-e*v,ty-ry*(.5-.3*v)]),s)}
+    if(f==='whipsting'){put(TP([[-40,-60],[-30,-82],[-16,-70],[-26,-58]]),GD,{w:3.6});scute(TP([[-30,-12],[-46,-34]]),s*.8)}
+    if(f==='tidal'){put(tube(TP([[14,0],[-8,0],[-26,-2]]),[20,16,8].map(v=>v*s)),sh(M,-.12));scute(TP([[4,-10],[-9,-8],[-21,-6]]),s)}
+    if(f==='mirage')for(const[a,b] of[[-34,-20],[-46,2],[-36,24]]){put(tube(TP([[2,0],[a*.6,b*.5],[a*1.3,b*1.3]]),[5,4,3].map(v=>v*s)),sh(M,.12),{w:3});const[X,Y]=TP([[a*1.35,b*1.35]])[0];o.push(`<circle cx="${F(X)}" cy="${F(Y)}" r="${F(8*s)}" fill="${GD}" stroke="${O}" stroke-width="3"/><circle cx="${F(X)}" cy="${F(Y)}" r="${F(3.4*s)}" fill="${GL}"/>`)}}
   if(T==='fan')for(let i=0;i<5;i++){const a=(-26+i*13)*Math.PI/180,l=[42,48,50,47,40][i]*s;put(tube([[tx+8*s,ty],[tx-Math.cos(a)*l*.6,ty+Math.sin(a)*l*.6],[tx-Math.cos(a)*l,ty+Math.sin(a)*l]],[7*s,12*s,8*s]),sh(M,i%2?-.2:-.06),{w:3.4})}
   if(T==='thin'){put(tube(TP([[5,0],[-7,10],[-11,28],[-8,46]]),[7,5,4,3].map(v=>v*s)),M,{w:4.4});put(TP([[-9,42],[-4,50],[-6,60],[-11,62],[-14,52]]),Ac,{w:3.4})}
   if(T==='puff')put(Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,z=(i%2?9:12)*s;return[tx-4*s+Math.cos(a)*z,ty+Math.sin(a)*z]}),'#f7f2ea',{w:4});
@@ -1388,14 +1395,14 @@ function draw(t,uid,x){t=harmonize(t);
   if(L.type==='tentacles')for(const i of [1,3,5,7,0,2,4,6]){const x0=cx-rx*.85+i*(rx*1.7/7),y0=cy+ry*.4,x1=x0+(i-3.5)*10*k,sd=i<4?-1:1,h=G-y0,far=i%2;
     const P=[[x0,y0],[x0+(x1-x0)*.3,y0+h*.4],[x1-sd*5*k,y0+h*.75],[x1+sd*7*k,G-4],[x1+sd*17*k,G-9-i%3*3]],f=form(tube(P,[13,12,10,7,3].map(v=>v*k)),far?sh(M,-.2):M,{w:4.6,in:far?'':[.35,.55,.75].map(v=>`<circle cx="${F(x0+(x1-x0)*v-sd*2*k)}" cy="${F(y0+h*v)}" r="${F(2.4*k)}" fill="${Bl}"/>`).join('')});
     if(far)o.push(f.ink+f.fill);else{uInk.push(f.ink);uLeg.push(f.fill)}}
-  if(t.extra==='dorsal')put([[cx+rx*.12,cy-ry*.7],[cx-rx*.04,cy-ry-16*k],[cx-rx*.27,cy-ry-38*k],[cx-rx*.27,cy-ry-16*k],[cx-rx*.4,cy-ry*.6]],M);
-  if(t.extra==='spikes')for(let i=0;i<11;i++){const x0=cx-rx*.9+i*rx*.17,yy=cy-ry*Math.sqrt(Math.max(0,1-((x0-cx)/(rx*1.05))**2))*.95+3;o.push(`<path d="M${F(x0-5)} ${F(yy+4)}L${F(x0-2)} ${F(yy-(i%2?10:7)*k)}L${F(x0+5)} ${F(yy+4)}Z" fill="${sh(Ac,.12)}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`)}
-  if(t.extra==='leaves')for(const sd of [-1,1]){const X=cx+sd*rx*.35,Y=cy+ry*.85,L2=Math.max(rx,ry)*1.25;o.push(`<path d="M${F(X)} ${F(Y)}C${F(X+sd*L2*.35)} ${F(Y-L2*.55)} ${F(X+sd*L2*1.05)} ${F(Y-L2*.35)} ${F(X+sd*L2*1.15)} ${F(Y+L2*.05)}C${F(X+sd*L2*.8)} ${F(Y+L2*.12)} ${F(X+sd*L2*.35)} ${F(Y+L2*.12)} ${F(X)} ${F(Y)}Z" fill="${sh(M,.08)}" stroke="${O}" stroke-width="3"/><path d="M${F(X)} ${F(Y)}Q${F(X+sd*L2*.6)} ${F(Y-L2*.18)} ${F(X+sd*L2*1.1)} ${F(Y)}" stroke="${sh(M,-.3)}" stroke-width="2" fill="none"/>`)}
-  if(t.extra==='shell'&&t.tex!=='skin'){const W=rx*1.04,H=ry*1.3,X=cx-rx*.04,Y=cy+ry*.18,pts=Array.from({length:25},(_,i)=>{const a=Math.PI+i/24*Math.PI;return[X+Math.cos(a)*W,Y+Math.sin(a)*H]});
+  if(xIs('dorsal'))put([[cx+rx*.12,cy-ry*.7],[cx-rx*.04,cy-ry-16*k],[cx-rx*.27,cy-ry-38*k],[cx-rx*.27,cy-ry-16*k],[cx-rx*.4,cy-ry*.6]],M);
+  if(xIs('spikes'))for(let i=0;i<11;i++){const x0=cx-rx*.9+i*rx*.17,yy=cy-ry*Math.sqrt(Math.max(0,1-((x0-cx)/(rx*1.05))**2))*.95+3;o.push(`<path d="M${F(x0-5)} ${F(yy+4)}L${F(x0-2)} ${F(yy-(i%2?10:7)*k)}L${F(x0+5)} ${F(yy+4)}Z" fill="${sh(Ac,.12)}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`)}
+  if(xIs('leaves'))for(const sd of [-1,1]){const X=cx+sd*rx*.35,Y=cy+ry*.85,L2=Math.max(rx,ry)*1.25;o.push(`<path d="M${F(X)} ${F(Y)}C${F(X+sd*L2*.35)} ${F(Y-L2*.55)} ${F(X+sd*L2*1.05)} ${F(Y-L2*.35)} ${F(X+sd*L2*1.15)} ${F(Y+L2*.05)}C${F(X+sd*L2*.8)} ${F(Y+L2*.12)} ${F(X+sd*L2*.35)} ${F(Y+L2*.12)} ${F(X)} ${F(Y)}Z" fill="${sh(M,.08)}" stroke="${O}" stroke-width="3"/><path d="M${F(X)} ${F(Y)}Q${F(X+sd*L2*.6)} ${F(Y-L2*.18)} ${F(X+sd*L2*1.1)} ${F(Y)}" stroke="${sh(M,-.3)}" stroke-width="2" fill="none"/>`)}
+  if(xIs('shell')&&t.tex!=='skin'){const W=rx*1.04,H=ry*1.3,X=cx-rx*.04,Y=cy+ry*.18,pts=Array.from({length:25},(_,i)=>{const a=Math.PI+i/24*Math.PI;return[X+Math.cos(a)*W,Y+Math.sin(a)*H]});
     let d='';if(t.pattern==='stripes')for(let i=1;i<7;i++){const x=X-W+i*W*2/7,h=H*Math.sqrt(Math.max(0,1-((x-X)/W)**2));d+=`M${F(x)} ${F(Y)}L${F(x+W*.04)} ${F(Y-h*.96)}`}
     else{for(const[a,b2] of [[-.5,-.62],[0,-.72],[.5,-.62]])d+=`M${F(X+a*W-W*.18)} ${F(Y+b2*H*.75)}l${F(W*.18)} ${F(-H*.18)}l${F(W*.18)} ${F(H*.18)}l0 ${F(H*.26)}l${F(-W*.18)} ${F(H*.14)}l${F(-W*.18)} ${F(-H*.14)}Z`;d+=`M${F(X-W*.92)} ${F(Y-H*.12)}L${F(X+W*.92)} ${F(Y-H*.12)}`}
     put(pts,Ac,{in:`<path d="${d}" stroke="${O}" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M${F(X-W*.95)} ${F(Y)}L${F(X+W*.95)} ${F(Y)}" stroke="${sh(Ac,-.35)}" stroke-width="4"/>`})}
-  else if(t.extra==='shell'){const R=Math.max(ry*1.35,rx*.62),X=cx-rx*.12,Y=cy-ry*.55-R*.45;put(Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2;return[X+Math.cos(a)*R,Y+Math.sin(a)*R*.92]}),Ac,{in:`<path d="M${F(X)} ${F(Y)}m${F(R*.12)} 0a${F(R*.12)} ${F(R*.12)} 0 1 0 ${F(-R*.24)} 0a${F(R*.3)} ${F(R*.3)} 0 1 0 ${F(R*.6)} 0a${F(R*.52)} ${F(R*.52)} 0 1 0 ${F(-R*1.04)} 0a${F(R*.74)} ${F(R*.7)} 0 1 0 ${F(R*1.48)} 0" stroke="${O}" stroke-width="2.6" fill="none"/>`})}
+  else if(xIs('shell')){const R=Math.max(ry*1.35,rx*.62),X=cx-rx*.12,Y=cy-ry*.55-R*.45;put(Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2;return[X+Math.cos(a)*R,Y+Math.sin(a)*R*.92]}),Ac,{in:`<path d="M${F(X)} ${F(Y)}m${F(R*.12)} 0a${F(R*.12)} ${F(R*.12)} 0 1 0 ${F(-R*.24)} 0a${F(R*.3)} ${F(R*.3)} 0 1 0 ${F(R*.6)} 0a${F(R*.52)} ${F(R*.52)} 0 1 0 ${F(-R*1.04)} 0a${F(R*.74)} ${F(R*.7)} 0 1 0 ${F(R*1.48)} 0" stroke="${O}" stroke-width="2.6" fill="none"/>`})}
   let S,BP=null;
   if(BOUT[b.o]){BP=at(BOUT[b.o],cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
   else if(bs!=='segmented'){
@@ -1467,8 +1474,8 @@ function draw(t,uid,x){t=harmonize(t);
   o.push(uInk.join('')+uLeg.join('')+uTop.join(''));
   if(t.cyb>1){const X=cx-rx*.2,Y=cy-ry*(up?.1:.35),z=k*7;wire(late,`M${F(X-z*2.4)} ${F(Y+z*.8)}h${F(z)}l${F(z*.8)} ${F(-z*.8)}h${F(z*2.4)}l${F(z*.7)} ${F(z*.8)}h${F(z)}`,2.6);lamp(late,X-z*2.6,Y+z*.8,2.4);lamp(late,X+z*3.7,Y+z*.8,2.4)}
   o.push(late.join(''));
-  if(t.extra==='petals')put(Array.from({length:32},(_,i)=>{const a=i/32*Math.PI*2,d=r*(i%2?1.35:1.85);return[hx+Math.cos(a)*d,hy+Math.sin(a)*d]}),Ac,{w:4});
-  if(t.extra==='mane')for(const[z,n,col] of [[1.12,11,sh(Ac,-.22)],[.95,9,sh(Ac,.08)]])put(Array.from({length:n*2},(_,i)=>{const a=i/n*Math.PI,d=r*(i%2?1.5:1.66+q(i+3)*.14)*z;return[hx-r*.18+Math.cos(a)*d,hy+r*.05+Math.sin(a)*d]}),col,{w:4,z:r*.12});
+  if(xIs('petals'))put(Array.from({length:32},(_,i)=>{const a=i/32*Math.PI*2,d=r*(i%2?1.35:1.85);return[hx+Math.cos(a)*d,hy+Math.sin(a)*d]}),Ac,{w:4});
+  if(xIs('mane'))for(const[z,n,col] of [[1.12,11,sh(Ac,-.22)],[.95,9,sh(Ac,.08)]])put(Array.from({length:n*2},(_,i)=>{const a=i/n*Math.PI,d=r*(i%2?1.5:1.66+q(i+3)*.14)*z;return[hx-r*.18+Math.cos(a)*d,hy+r*.05+Math.sin(a)*d]}),col,{w:4,z:r*.12});
   const E=t.ears;
   if(E==='round')for(const[ex,ey] of [[hx-r*.55,hy-r*.8],[hx+r*.1,hy-r*.95]])o.push(`<circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.33)}" fill="${H}" stroke="${O}" stroke-width="2"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.17)}" fill="${Bl}"/>`);
   if(E==='pointed'||E==='bat'){const hh=E==='bat'?1.9:1.35;for(const ex of [hx-r*.6,hx+r*.05])o.push(`<path d="M${F(ex-r*.32)} ${F(hy-r*.45)}L${F(ex+r*.02)} ${F(hy-r*hh)}L${F(ex+r*.36)} ${F(hy-r*.55)}Z" fill="${H}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${F(ex-r*.14)} ${F(hy-r*.6)}L${F(ex+r*.02)} ${F(hy-r*(hh-.3))}L${F(ex+r*.2)} ${F(hy-r*.62)}Z" fill="${Bl}"/>`)}
@@ -1532,6 +1539,9 @@ function draw(t,uid,x){t=harmonize(t);
   if(N==='muzzle'&&FV.fang&&FV.mouth!=='buck'&&FV.mouth!=='grin')o.push(fang(hx+r*.45,hy+r*.5,.24)+fang(hx+r*.68,hy+r*.48,.24));
   if(N==='sabre')o.push(fang(hx+r*.5,hy+r*.5,.85)+fang(hx+r*.72,hy+r*.48,.7));
   if(N==='long')o.push(fang(hx+r*(ln[1]-.62),hy+r*.56,.24)+fang(hx+r*(ln[1]-.36),hy+r*.53,.24));
+  {const z=fzD('snout'),f=z&&z.f,q={sabrejaw:.8,maneater:.6,ripper:.45,hyena:.5,siegetrunk:.55}[f],x0={sabrejaw:.75,maneater:.7,ripper:.7,hyena:.4,siegetrunk:.1}[f];
+    if(q)for(const[i,l] of[[0,1],[.32,.8]]){const X=hx+r*(x0+i),Y=hy+r*.4;o.push(`<path d="M${F(X-r*.1)} ${F(Y)}L${F(X+r*.03)} ${F(Y+r*q*l)}L${F(X+r*.13)} ${F(Y)}Z" fill="${GD}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`)}
+    if(f==='vampire')o.push(`<circle cx="${F(hx+r*1.15)}" cy="${F(hy+r*1.4)}" r="${F(r*.22)}" fill="#b3122e" stroke="${O}" stroke-width="2"/>`)}
   if(N==='wide')o.push(fang(hx+r*.75,hy+r*.42,.24));
   const noFace=plantOnlyT(t),Y=noFace?'none':t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
   const shine=(x0,y0,rr)=>`<circle cx="${F(x0-rr*.32)}" cy="${F(y0-rr*.38)}" r="${F(rr*.38)}" fill="#fff"/><circle cx="${F(x0+rr*.38)}" cy="${F(y0+rr*.36)}" r="${F(rr*.17)}" fill="#fff"/>`;
@@ -1585,6 +1595,11 @@ function draw(t,uid,x){t=harmonize(t);
     metal(o,[[X-r*.5,V-r*.28],[X-r*.2,V-r*.46],[X+r*.42,V-r*.36],[X+r*.5,V+r*.1],[X+r*.2,V+r*.36],[X-r*.42,V+r*.3]],MF,{w:3.6});
     o.push(`<g class="eye"><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.27)}" fill="#16100f"/><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.2)}" fill="#ff3b4d"/><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.09)}" fill="#ffe3e6"/></g>`)}
   // visible lab upgrades: silver for Mk I, glowing cyan for Mk II
+  // fused legs get golden spurs, fused wings golden blades along the shoulder
+  if(fzD('legs')){const y=G-Math.max(7,(G-cy-ry*.3)*.22),q=Math.max(8,k*11);for(const X of L.type==='biped'?[cx-rx*.1]:[cx-rx*.58,cx+rx*.55])o.push(`<path d="M${F(X-q*.35)} ${F(y-q*.5)}L${F(X-q*1.5)} ${F(y-q*.85)}L${F(X-q*.35)} ${F(y+q*.35)}ZM${F(X-q*.4)} ${F(y-q*.45)}H${F(X+q*.5)}V${F(y+q*.3)}H${F(X-q*.4)}Z" fill="${GD}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
+  if(fzD('wings'))for(const[i,l] of[[0,1],[1,.8],[2,.6]]){const X=wx-i*11*k,Y=wy-(6-i*4)*k;o.push(`<path d="M${F(X+5*k)} ${F(Y)}L${F(X-16*l*k)} ${F(Y-46*l*k)}L${F(X-6*k)} ${F(Y+3*k)}Z" fill="${i%2?GL:GD}" stroke="${O}" stroke-width="2.8" stroke-linejoin="round"/>`)}
+  if(fzD('extra')){const X=t.extra==='shell'?cx:hx-r*.3,Y=t.extra==='shell'?cy-ry*1.1:hy-r*1.05,q=Math.max(6,r*.28);if(x2==='spikes'&&t.extra==='shell')for(let i=-2;i<3;i++){const a=X+i*rx*.34,b=cy-ry*(1.12-.16*i*i);o.push(`<path d="M${F(a-6*k)} ${F(b+5*k)}L${F(a+i*3*k)} ${F(b-17*k)}L${F(a+6*k)} ${F(b+5*k)}Z" fill="${GD}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`)}
+    else o.push(`<path d="M${F(X)} ${F(Y-q)}L${F(X+q*.7)} ${F(Y)}L${F(X)} ${F(Y+q)}L${F(X-q*.7)} ${F(Y)}Z" fill="${GD}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
   if(t.upg){const U=t.upg,met=v=>v===2?'#39e6f5':'#dfe6ee',glow=v=>v===2?' filter="drop-shadow(0 0 3px #39e6f5)"':'';
     if(U.snout&&!['gone','plasma'].includes(t.snout)){const v=U.snout;o.push(`<g${glow(v)}>${[0,1,2].map(i=>`<path d="M${F(hx+r*(.55+i*.28))} ${F(hy+r*.32)}l${F(r*.12)} ${F(r*.34)}l${F(r*.12)} ${F(-r*.34)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`).join('')}</g>`)}
     if(U.legs&&L.type!=='stump'&&L.type!=='mech'){const v=U.legs,y=G-Math.max(10,(G-cy-ry*.3)*.45),w=Math.max(7,Math.min(rx,ry)*.36);o.push(`<g${glow(v)}>${(L.type==='tentacles'||L.type==='none'?[cx-rx*.5,cx,cx+rx*.5]:[cx-rx*.45,cx+rx*.5]).map(x0=>`<rect x="${F(x0-w*.75)}" y="${F(y)}" width="${F(w*1.5)}" height="${F(Math.max(5,w*.55))}" rx="2" fill="${met(v)}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(x0)}" cy="${F(y+Math.max(5,w*.55)/2)}" r="1.6" fill="${O}"/>`).join('')}</g>`)}
@@ -1602,15 +1617,15 @@ function draw(t,uid,x){t=harmonize(t);
     if(A.includes('venom'))o.push(`<g class="eye"><ellipse cx="${F(hx+r*.35)}" cy="${F(hy+r*.55)}" rx="${F(r*.28)}" ry="${F(r*.2)}" fill="#7ee03a" stroke="${O}" stroke-width="2"/><circle cx="${F(hx+r*.28)}" cy="${F(hy+r*.5)}" r="${F(r*.07)}" fill="#e8ffd0"/></g>`);
     if(A.includes('glow'))o.push(`<g class="eye" filter="drop-shadow(0 0 4px #7df9ff)">${[[-.5,.1],[-.2,.45],[.15,.05],[.45,.4],[-.65,.55]].map(([a,b])=>`<circle cx="${F(cx+rx*a)}" cy="${F(cy+ry*(b-.4))}" r="${F(Math.max(2.4,ry*.09))}" fill="#7df9ff"/>`).join('')}</g>`);
     if(A.includes('eye'))o.push(`<g class="eye"><ellipse cx="${F(hx+r*.05)}" cy="${F(hy-r*.62)}" rx="${F(r*.22)}" ry="${F(r*.16)}" fill="#fff" stroke="${O}" stroke-width="2.4"/><circle cx="${F(hx+r*.08)}" cy="${F(hy-r*.62)}" r="${F(r*.1)}" fill="#c3112f"/><circle cx="${F(hx+r*.11)}" cy="${F(hy-r*.66)}" r="${F(r*.035)}" fill="#fff"/></g>`)}
-  if(t.extra==='cap'){const W=r*1.75,Y0=hy-r*.45;o.push(`<path d="M${F(hx-W)} ${F(Y0)}C${F(hx-W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0)}Q${F(hx)} ${F(Y0+r*.35)} ${F(hx-W)} ${F(Y0)}Z" fill="${Ac}" stroke="${O}" stroke-width="3.2"/>`+[[-.9,-.55,.2],[-.3,-1.05,.24],[.45,-.8,.19],[1.05,-.35,.15],[-.25,-.35,.13]].map(([a,b,z])=>`<ellipse cx="${F(hx+W*a*.8)}" cy="${F(Y0+r*b)}" rx="${F(r*z)}" ry="${F(r*z*.8)}" fill="#fbf6ea" stroke="${O}" stroke-width="1.2"/>`).join(''))}
-  if(t.extra==='pincers')for(const far of [1,0]){const X=cx+rx*(far?.6:.74),Y=cy+ry*(far?.62:.92),z=Math.max(r*.8,ry*.68,11),col=far?sh(Ac,-.2):Ac;
+  if(xIs('cap')){const W=r*1.75,Y0=hy-r*.45;o.push(`<path d="M${F(hx-W)} ${F(Y0)}C${F(hx-W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0)}Q${F(hx)} ${F(Y0+r*.35)} ${F(hx-W)} ${F(Y0)}Z" fill="${Ac}" stroke="${O}" stroke-width="3.2"/>`+[[-.9,-.55,.2],[-.3,-1.05,.24],[.45,-.8,.19],[1.05,-.35,.15],[-.25,-.35,.13]].map(([a,b,z])=>`<ellipse cx="${F(hx+W*a*.8)}" cy="${F(Y0+r*b)}" rx="${F(r*z)}" ry="${F(r*z*.8)}" fill="#fbf6ea" stroke="${O}" stroke-width="1.2"/>`).join(''))}
+  if(xIs('pincers'))for(const far of [1,0]){const X=cx+rx*(far?.6:.74),Y=cy+ry*(far?.62:.92),z=Math.max(r*.8,ry*.68,11),col=far?sh(Ac,-.2):Ac;
     o.push(`<path d="M${F(X)} ${F(Y)}Q${F(X+z*.8)} ${F(Y+z*.3)} ${F(X+z*1.2)} ${F(Y-z*.1)}" stroke="${O}" stroke-width="${F(z*.42+3)}" fill="none" stroke-linecap="round"/><path d="M${F(X)} ${F(Y)}Q${F(X+z*.8)} ${F(Y+z*.3)} ${F(X+z*1.2)} ${F(Y-z*.1)}" stroke="${col}" stroke-width="${F(z*.42)}" fill="none" stroke-linecap="round"/><path d="M${F(X+z*1.05)} ${F(Y-z*.05)}C${F(X+z*1.4)} ${F(Y-z*.95)} ${F(X+z*2.2)} ${F(Y-z*.7)} ${F(X+z*2.1)} ${F(Y-z*.15)}L${F(X+z*1.6)} ${F(Y-z*.3)}Z" fill="${col}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${F(X+z*1.1)} ${F(Y+z*.05)}C${F(X+z*1.5)} ${F(Y+z*.5)} ${F(X+z*2)} ${F(Y+z*.35)} ${F(X+z*2.05)} ${F(Y)}L${F(X+z*1.55)} ${F(Y-z*.05)}Z" fill="${col}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
-  if(t.extra==='tusks'){const big=t.head.sh==='mammoth'||t.head.mk==='mammoth',len=big?1.5:1.05,mx=hx+r*(N==='trunk'?.42:.55),my=hy+r*(N==='trunk'?.42:.5);
+  if(xIs('tusks')){const big=t.head.sh==='mammoth'||t.head.mk==='mammoth',len=big?1.5:1.05,mx=hx+r*(N==='trunk'?.42:.55),my=hy+r*(N==='trunk'?.42:.5);
     const R2=Math.max(r,26),tusk=(ox,oy,col,L0)=>{const bx=mx+ox,by=my+oy,L=R2*L0,cu=big?.75:.45,hw=R2*.14;
       return `<path d="M${F(bx)} ${F(by-hw)}C${F(bx+L*.42)} ${F(by+L*.42)} ${F(bx+L*.88)} ${F(by+L*.58)} ${F(bx+L*1.05)} ${F(by+L*(.6-cu))}C${F(bx+L*.66)} ${F(by+L*.5+hw*.6)} ${F(bx+L*.22)} ${F(by+L*.42+hw)} ${F(bx-hw*.3)} ${F(by+hw)}Z" fill="${col}" stroke="${O}" stroke-width="${F(Math.max(2,r*.07))}" stroke-linejoin="round"/><path d="M${F(bx+L*.2)} ${F(by+L*.22)}C${F(bx+L*.5)} ${F(by+L*.48)} ${F(bx+L*.8)} ${F(by+L*.48)} ${F(bx+L*.95)} ${F(by+L*(.6-cu)+L*.08)}" stroke="#fff" stroke-opacity=".55" stroke-width="${F(Math.max(1.2,r*.04))}" fill="none" stroke-linecap="round"/>`};
     o.push(tusk(-r*.14,-r*.08,'#d9cdb2',len*.92)+tusk(0,0,'#f7f0df',len)+`<ellipse cx="${F(mx)}" cy="${F(my)}" rx="${F(r*.13)}" ry="${F(r*.11)}" fill="${sh(H,-.25)}" stroke="${O}" stroke-width="1.6"/>`)}
-  if(t.extra==='horns')for(const dx of [0,r*.25])o.push(`<path d="M${F(hx-r*.15+dx)} ${F(hy-r*.75)}C${F(hx-r*.6+dx)} ${F(hy-r*1.9)} ${F(hx-r*1.5+dx)} ${F(hy-r*1.5)} ${F(hx-r*1.15+dx)} ${F(hy-r*.55)}" stroke="${dx?'#9a8a70':'#7d6d55'}" stroke-width="${F(r*.26)}" fill="none" stroke-linecap="round"/>`);
-  if(t.extra==='antlers')for(const dx of [0,r*.3])o.push(`<path d="M${F(hx-r*.2+dx)} ${F(hy-r*.8)}L${F(hx-r*.6+dx)} ${F(hy-r*2.3)}M${F(hx-r*.38+dx)} ${F(hy-r*1.45)}L${F(hx-r*.05+dx)} ${F(hy-r*2)}M${F(hx-r*.52+dx)} ${F(hy-r*1.95)}L${F(hx-r*1.05+dx)} ${F(hy-r*2.35)}M${F(hx-r*.45+dx)} ${F(hy-r*1.2)}L${F(hx-r*.95+dx)} ${F(hy-r*1.45)}" stroke="${dx?'#d9c49a':'#bfa77a'}" stroke-width="${F(Math.max(3,r*.14))}" fill="none" stroke-linecap="round"/>`);
+  if(xIs('horns'))for(const dx of [0,r*.25])o.push(`<path d="M${F(hx-r*.15+dx)} ${F(hy-r*.75)}C${F(hx-r*.6+dx)} ${F(hy-r*1.9)} ${F(hx-r*1.5+dx)} ${F(hy-r*1.5)} ${F(hx-r*1.15+dx)} ${F(hy-r*.55)}" stroke="${dx?'#9a8a70':'#7d6d55'}" stroke-width="${F(r*.26)}" fill="none" stroke-linecap="round"/>`);
+  if(xIs('antlers'))for(const dx of [0,r*.3])o.push(`<path d="M${F(hx-r*.2+dx)} ${F(hy-r*.8)}L${F(hx-r*.6+dx)} ${F(hy-r*2.3)}M${F(hx-r*.38+dx)} ${F(hy-r*1.45)}L${F(hx-r*.05+dx)} ${F(hy-r*2)}M${F(hx-r*.52+dx)} ${F(hy-r*1.95)}L${F(hx-r*1.05+dx)} ${F(hy-r*2.35)}M${F(hx-r*.45+dx)} ${F(hy-r*1.2)}L${F(hx-r*.95+dx)} ${F(hy-r*1.45)}" stroke="${dx?'#d9c49a':'#bfa77a'}" stroke-width="${F(Math.max(3,r*.14))}" fill="none" stroke-linecap="round"/>`);
   if(W==='flipper')put([[2,-4],[7,10],[0,30],[-18,48],[-40,58],[-32,42],[-20,24],[-12,6]].map(([a,b2])=>[cx+rx*.15+a*k,cy-ry*.05+b2*k]),sh(M,.1),{w:4.4});
   const gunL=[];
   if(t.gun){const X=up?cx-rx*.55:cx+rx*.1,Y0=(up?cy-ry*.72:cy-ry*.95)-9*k,over=Y0-(hy-r*(t.head.eyes==='bulge'?1.5:1.02)),lift=!up&&over>0&&over<48*k?Math.min(over,24*k):0,Y=Y0-lift,z=k*10,e=Math.max(hx+r*(up?1.5:.9)-X,z*7);
@@ -1646,7 +1661,7 @@ const SZ={hare:.44,sheep:.6,hippo:.9,gorilla:.78,porcupine:.42,armadillo:.4,plat
 AN.forEach(a=>{a.sz=SZ[a.id]||.6;a.pal=[a.id]});
 const PXW=160;
 // colours every sprite keeps so scars, wounds, bandages, teeth and eyes stay visible
-const DETAIL=['#f4d3c4','#b3122e','#f6f1e4','#39e6f5','#241b19','#ffffff','#111111','#ffb000'].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+const DETAIL=['#f4d3c4','#b3122e','#f6f1e4','#39e6f5','#241b19','#ffffff','#111111','#ffb000','#ffd75a'].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
 let ARTLIB=null,PIX=true;
 try{PIX=localStorage.getItem('wb.pixel')!=='0'}catch(e){}
 const artReady=fetch('art/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ARTLIB=j&&j.species?j:null;return ARTLIB}).catch(()=>null);
@@ -1777,6 +1792,7 @@ function resolveC(c){
   const t=resolve(c);
   for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d){t[k]=d[k];t.from={...t.from,[k]:d.id};delete t.art}}
   if(c.gen>=2){t.gen=c.gen;delete t.art}
+  if(c.fz)for(const k in c.fz){const z=fzOf(c,k);if(z&&!(c.lost||{})[k]){t.fz={...t.fz,[k]:z};t.pal=[...(t.pal||[]),z.o];delete t.art}}
   t.ad={};for(const k of c.bm||[])if(BMUT[k]&&BMUT[k].kind==='adapt')t.ad[k]=1;
   const cy=cybOn(c);if(cy.length){t.cyb=cy.length;t.cy=Object.fromEntries(cy.map(k=>[k,1]));t.pal=[...t.pal,'cyber'];delete t.art}
   {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;delete t.art}}
@@ -1829,7 +1845,7 @@ const brk=c=>kinds(c).length>1?` <span class="brk">(${esc(mixN(c))})</span>`:'';
 // signature parts, crossing kingdoms, extinct blood, wild contrasts, odd ways to move, a full arsenal, three-way bodies and elite generations.
 function coolOf(c){const K=kinds(c);if(K.length<2)return{score:0,why:[]};const why=[];let sc=0;const add=(v,w)=>{sc+=v;why.push(w)};
   let t;try{t=resolveC(c)}catch(e){t=resolve(c)}
-  for(const g of sigsOf(c))add(g.tier==='S'?3:1.5,`★ ${g.n}`);
+  for(const g of sigsOf(c))add(g.fz?3.5:g.top?3:1.5,`${g.fz?'⚛':'★'} ${g.n}`);
   const tx=K.map(k=>BY[k].tax);
   if(new Set(tx.map(x=>x[0])).size>1)add(3,'crosses kingdoms');else if(new Set(tx.map(x=>x[1])).size>1)add(1.5,'mixes phyla');else if(new Set(tx.map(x=>x[2])).size>1)add(.5,'mixes classes');
   const ext=K.filter(k=>BY[k].ext).length;if(ext)add(Math.min(3,2*ext),'extinct blood');
@@ -1859,6 +1875,7 @@ const BMUT={
  glide:{n:'Gliding membranes',kind:'adapt',d:'Counts as a flier in every terrain'},
  coat:{n:'Thermal coat',kind:'adapt',d:'Ignores cold and heat: no blizzard or volcano penalties'},
  night:{n:'Night eyes',kind:'adapt',d:'Sees in the dark'},
+ shed:{n:'Lizard tail',kind:'passive',d:'Instead of dying it drops a limb (tail first), heals to 35% health, and you may retreat at once, even in a rampage and without losing trust. Works again once that limb is back'},
  brittle:{n:'Brittle bones',kind:'bad',d:'Its limbs break 25% sooner'},
  twitchy:{n:'Twitchy nerves',kind:'bad',d:'Starts every fight with 15 less control'},
  sickly:{n:'Sickly',kind:'bad',d:'−10% health'},
@@ -1924,22 +1941,22 @@ function stats(t){
 }
 // ================= signature parts =================
 // A species' standout feature. Whoever carries that part (bred, spliced or grafted) gets the bonus.
-// k is the limb (or 'ears'); tier S is elite, A is excellent.
+// k is the limb (or 'ears'). All of them are A grade: only fusion parts are S. top marks the strongest ten, which sell and extract for more.
 const SIG={
  rabbit:{k:'ears',n:'Radar ears',tier:'A',st:{ev:6,spd:4},d:'Hears every attack coming'},
  hare:{k:'legs',n:'Sprinter legs',tier:'A',st:{spd:14},d:'Top speed off the mark'},
  bat:{k:'ears',n:'Echolocation',tier:'A',st:{ev:5,atk:3},d:'Sees with sound'},
  anglerfish:{k:'ears',n:'Lure light',tier:'A',st:{ev:6},d:'A glowing decoy dangles in front of the real jaws'},
- croc:{k:'snout',n:'Death-roll jaws',tier:'S',st:{atk:16},d:'The strongest bite of any living animal'},
- eagle:{k:'legs',n:'Raptor talons',tier:'S',st:{atk:12,spd:4},d:'Grips with the force of a car door'},
- shark:{k:'snout',n:'Serrated jaws',tier:'S',st:{atk:14},d:'Rows of self-replacing teeth'},
- smilodon:{k:'snout',n:'Sabre fangs',tier:'S',st:{atk:18},d:'Twenty-centimetre canines'},
- trex:{k:'snout',n:'Bone-crusher jaws',tier:'S',st:{atk:20},d:'Bites through bone like bread'},
- megalodon:{k:'snout',n:'Megatooth jaws',tier:'S',st:{atk:20},d:'Teeth the size of your hand'},
- mammoth:{k:'extra',n:'Mammoth tusks',tier:'S',st:{atk:12,def:8},d:'Four-metre spiral tusks'},
- beetle:{k:'extra',n:'Titan horn',tier:'S',st:{atk:10,def:10},d:'Lifts 850 times its own weight'},
- mantisshrimp:{k:'extra',n:'Bullet clubs',tier:'S',st:{atk:16,spd:4},d:'Punches as fast as a bullet'},
- tortoise:{k:'extra',n:'Fortress shell',tier:'S',st:{def:22},d:'A house you cannot break into'},
+ croc:{k:'snout',n:'Death-roll jaws',tier:'A',top:1,st:{atk:16},d:'The strongest bite of any living animal'},
+ eagle:{k:'legs',n:'Raptor talons',tier:'A',top:1,st:{atk:12,spd:4},d:'Grips with the force of a car door'},
+ shark:{k:'snout',n:'Serrated jaws',tier:'A',top:1,st:{atk:14},d:'Rows of self-replacing teeth'},
+ smilodon:{k:'snout',n:'Sabre fangs',tier:'A',top:1,st:{atk:18},d:'Twenty-centimetre canines'},
+ trex:{k:'snout',n:'Bone-crusher jaws',tier:'A',top:1,st:{atk:20},d:'Bites through bone like bread'},
+ megalodon:{k:'snout',n:'Megatooth jaws',tier:'A',top:1,st:{atk:20},d:'Teeth the size of your hand'},
+ mammoth:{k:'extra',n:'Mammoth tusks',tier:'A',top:1,st:{atk:12,def:8},d:'Four-metre spiral tusks'},
+ beetle:{k:'extra',n:'Titan horn',tier:'A',top:1,st:{atk:10,def:10},d:'Lifts 850 times its own weight'},
+ mantisshrimp:{k:'extra',n:'Bullet clubs',tier:'A',top:1,st:{atk:16,spd:4},d:'Punches as fast as a bullet'},
+ tortoise:{k:'extra',n:'Fortress shell',tier:'A',top:1,st:{def:22},d:'A house you cannot break into'},
  lion:{k:'extra',n:'Royal mane',tier:'A',st:{def:10,atk:3},d:'Protects the neck and scares rivals'},
  tiger:{k:'legs',n:'Pouncer legs',tier:'A',st:{atk:6,spd:8},d:'Leaps ten metres in one bound'},
  elephant:{k:'snout',n:'Grasping trunk',tier:'A',st:{atk:8,def:6},d:'Forty thousand muscles'},
@@ -1965,24 +1982,98 @@ const SIG={
  giraffe:{k:'legs',n:'Stilt kick',tier:'A',st:{atk:8,spd:4},d:'One kick can decapitate a lion'},
  honeybee:{k:'tail',n:'Barbed sting',tier:'A',st:{atk:8},d:'Pumps venom even after it lets go'},
 };
-const SIG_PRICE={S:150,A:90};
+// ================= fusion parts =================
+// Two parts can merge into one better part when a creature is made in the lab or bred, and only then. These are the only S-grade parts.
+// a and b list what can merge (a slot value, a leg class, or #species); a gives the shape. fuseMove and fuseSt make the result beat both:
+// the best of each stat plus st, every effect of both moves plus mv's, and at least 12% more power. Append only: share codes store the order.
+const FUSE={
+ armsting:{k:'tail',n:'Armoured stinger',a:['croc'],b:['stinger'],mv:['Impaling sting',1.3,'poison'],st:{atk:6,def:12},gx:'pierce',d:'A plated reptile tail that ends in a venom barb'},
+ whipsting:{k:'tail',n:'Whip stinger',a:['long'],b:['stinger'],mv:['Venom lash',1.3,'poison'],st:{atk:6,spd:6,ev:3},gx:'whip',d:'A long, quick tail with a loaded tip'},
+ tidal:{k:'tail',n:'Tidal sledge',a:['fin'],b:['croc'],mv:['Tidal slam',1.35,'snare'],st:{atk:6,def:6,spd:4},gx:'wave',d:'A fluke backed by crocodile muscle'},
+ mirage:{k:'tail',n:'Mirage plume',a:['fan','puff','bushy'],b:['long','thin','hair','tuft'],mv:['Mirage flourish',.95,'blind'],st:{ev:6,spd:6},gx:'cloud',d:'A flashing decoy on a whip-fast tail'},
+ sabrejaw:{k:'snout',n:'Guillotine jaws',a:['jaws'],b:['sabre'],mv:['Guillotine bite',1.55,'bleed'],st:{atk:10},gx:'bite',d:'Crushing jaws set with sabre teeth'},
+ maneater:{k:'snout',n:'Maneater trap',a:['trap'],b:['jaws','sabre'],mv:['Venom snap',1.5,'poison'],st:{atk:8,def:6},gx:'bite',d:'A snap trap with real teeth and digestive venom'},
+ ripper:{k:'snout',n:'Ripper beak',a:['hook'],b:['jaws','sabre','muzzle'],mv:['Raptor rend',1.45,'bleed'],st:{atk:8,spd:4},gx:'claw',d:'A hooked beak lined with teeth'},
+ hyena:{k:'snout',n:'Bone-breaker muzzle',a:['muzzle'],b:['long'],mv:['Bone-breaker bite',1.35,'crit'],st:{atk:9,def:3},gx:'bite',d:'Long reach with a big cat\'s bite'},
+ siegetrunk:{k:'snout',n:'Siege trunk',a:['trunk'],b:['muzzle','wide','long'],mv:['Siege slam',1.4,'stun'],st:{atk:8,def:6},gx:'impact',d:'A trunk that grabs and jaws that finish'},
+ vampire:{k:'snout',n:'Vampire needle',a:['proboscis'],b:['nibble','wide','muzzle'],mv:['Blood drain',1.15,'bleed'],st:{atk:14,spd:4},gx:'pierce',d:'Drinks its way back to health'},
+ juggernaut:{k:'legs',n:'Juggernaut hooves',a:['heavy'],b:['hoof'],mv:['Avalanche charge',1.5,'crit'],st:{def:6,atk:4},gx:'impact',d:'The weight of a giant at a gallop'},
+ springclaw:{k:'legs',n:'Spring-heel claws',a:['claw'],b:['hop','frog'],mv:['Spring-heel pounce',1.3,'dodge'],st:{atk:6,spd:6},gx:'claw',d:'Claws on a loaded spring'},
+ kraken:{k:'legs',n:'Kraken crawlers',a:['tentacles'],b:['six'],mv:['Kraken grapple',1.05,'snare'],st:{def:6,spd:6,ev:3},gx:'whip',d:'Jointed legs that grip like tentacles'},
+ terror:{k:'legs',n:'Terror talons',a:['stomp'],b:['talon'],mv:['Terror stomp',1.4,'bleed'],st:{atk:8,spd:4},gx:'claw',d:'Tyrant legs tipped with raptor claws'},
+ strider:{k:'legs',n:'Strider roots',a:['claw','hoof','heavy','hop'],b:['roots','myc'],mv:['Rootquake',1.25,'snare'],st:{def:6,hp:10},gx:'impact',d:'Running legs that can take root'},
+ storm:{k:'wings',n:'Storm wings',a:['feather'],b:['bat'],mv:['Thunder dive',1.45,'stun'],st:{spd:8,atk:4},gx:'blast',d:'Feathers over a bat\'s sail'},
+ prism:{k:'wings',n:'Prism wings',a:['feather','bat'],b:['butterfly'],mv:['Prism dive',1.35,'dodge'],st:{spd:6,ev:4},gx:'blast',d:'Light bends off every scale'},
+ skyfin:{k:'wings',n:'Cyclone fins',a:['feather','bat','butterfly'],b:['flipper'],mv:['Cyclone breach',1.35,'bleed'],st:{spd:6,def:6},gx:'wave',d:'Flies and swims without slowing down'},
+ siegeshell:{k:'extra',n:'Siege shell',a:['shell'],b:['spikes'],mv:['Spiked bulwark',.9,'bleed'],st:{def:10,atk:6},gx:'pierce',d:'A fortress with spikes on it'},
+ warcrown:{k:'extra',n:'War crown',a:['antlers'],b:['horns'],mv:['Crown charge',1.45,'stun'],st:{atk:8,def:6},gx:'impact',d:'Antlers grown around a solid pair of horns'},
+ warlord:{k:'extra',n:'Warlord mane',a:['mane'],b:['tusks','horns','antlers'],mv:['Warlord gore',1.55,'atkDown'],st:{atk:6,def:6},gx:'pierce',d:'A royal mane around killing tusks'},
+ siegehorn:{k:'extra',n:'Siegebreaker tusks',a:['tusks'],b:['horns','antlers'],mv:['Siegebreaker',1.6,'stun'],st:{atk:8,def:6},gx:'impact',d:'Tusks below, horns above'},
+ maiden:{k:'extra',n:'Iron maiden claws',a:['pincers'],b:['spikes','shell'],mv:['Iron maiden',1.5,'bleed'],st:{atk:8,def:6},gx:'claw',d:'Pincers lined with armour spikes'},
+ bloodfin:{k:'extra',n:'Blood fin',a:['dorsal'],b:['spikes','horns'],mv:['Razor frenzy',1.25,'atkUp'],st:{atk:10,spd:6},gx:'claw',d:'A dorsal fin edged like a saw'},
+ blight:{k:'extra',n:'Blight bloom',a:['petals','leaves'],b:['cap'],mv:['Blight bloom',1.1,'poison'],st:{hp:14,def:8},gx:'cloud',d:'A flower that breathes spores'}};
+const FUSE_CH={lab:.06,breed:.1};
+const legClass=L=>L.roots?(L.myc?'myc':'roots'):L.type==='quad'?(L.thick?'heavy':L.hoof?'hoof':L.hop?'hop':'claw'):L.type==='biped'?(L.thick?'stomp':'talon'):L.type;
+const slotVal=(k,t)=>k==='legs'?legClass(t.legs):t[k];
+// can this species supply ingredient list L of slot k?
+const inFuse=(L,k,sp)=>!!BY[sp]&&L.includes(slotVal(k,BY[sp]));
+// the working fusion on a creature's limb, as {f: recipe, o: the second species}, or null
+const fzOk=(k,sp,z)=>!!(z&&FUSE[z.f]&&FUSE[z.f].k===k&&inFuse(FUSE[z.f].a,k,sp)&&inFuse(FUSE[z.f].b,k,z.o));
+const fzOf=(c,k)=>{const z=c.fz&&c.fz[k];return fzOk(k,srcSp(c,k),z)?z:null};
+const fzT=(t,k)=>t.fz&&t.fz[k]||null;
+// a trait of the second ingredient that the shape alone does not show, e.g. swimming with Cyclone fins
+const fzHas=(t,k,vals)=>{const z=fzT(t,k);return !!z&&vals.includes(slotVal(k,BY[z.o]))};
+const plainMove=(k,sp)=>bodyMove(k,{...BY[sp],from:{[k]:sp}});
+const FZM={};
+function fuseMove(k,sp,z){const key=[k,sp,z.f,z.o].join('|');if(FZM[key])return FZM[key];const F=FUSE[z.f],L=[plainMove(k,sp),plainMove(k,z.o)].filter(Boolean);
+  const fx=[...new Set([F.mv[2],...L.flatMap(m=>[m[2],m[3]])].filter(Boolean))];
+  return FZM[key]=[F.mv[0],Math.max(F.mv[1],...L.map(m=>+(m[1]*1.12).toFixed(3))),fx[0],fx.slice(1),Math.max(1.25,...L.map(m=>(m[4]||1)*1.1)),L.map(m=>m[5]).find(Boolean)]}
+// what the fusion adds on top of the shape's own stats
+const FZS={};
+function fuseSt(k,sp,z){const key=[k,sp,z.f,z.o].join('|');if(FZS[key])return FZS[key];
+  const A=partBase(k,sp).d,B=partBase(k,z.o).d,g=SIG[sp]&&SIG[sp].k===k?SIG[sp].st:{},F=FUSE[z.f].st,W=bossSp(sp)?bossSt(k,sp):{},o={};
+  for(const q of['hp','atk','def','spd','ev']){const v=Math.max(A[q]||0,B[q]||0)-(A[q]||0)+(g[q]||0)+(W[q]||0)+(F[q]||0);if(v)o[q]=Math.round(v)}
+  return FZS[key]=o}
+// X and Y: slot -> the species each parent can give in that slot
+function fusionsFor(X,Y){const out=[];for(const f in FUSE){const F=FUSE[f],k=F.k;let hit=null;
+    for(const x of X(k))for(const y of Y(k))for(const[sp,o] of[[x,y],[y,x]])if(!hit&&x!==y&&inFuse(F.a,k,sp)&&inFuse(F.b,k,o))hit={k,f,sp,o};
+    if(hit)out.push(hit)}return out}
+const labFusions=()=>fusionsFor(()=>[S.a],()=>[S.b]);
+const genesFor=z=>k=>[...new Set([...kinds(z),...(z.graft&&z.graft[k]&&!(z.lost||{})[k]?[z.graft[k]]:[])])];
+// puts a species' part in a slot through the gene pick if the creature has that animal, as a graft if not
+function setPart(c,k,sp){const p=c.a===sp?'A':c.b===sp?'B':c.c3===sp?'C':'';if(p){c.p[k]=p;c.graft=without(c.graft||{},k)}else c.graft={...c.graft,[k]:sp}}
+function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length||Math.random()>=ch)return null;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
+const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
+// ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
+const BOSSUP=.12;let BSP=null;
+const bossSp=sp=>(BSP=BSP||new Set(TER.flatMap(T=>[T.boss,T.boss2]))).has(sp);
+const BSS={};let bssOff=false;   // off while measuring what the part gives without the boost
+function bossSt(k,sp){const key=k+sp;if(BSS[key])return BSS[key];const o={};bssOff=true;let d;try{d=limbContrib(mkC({a:sp,b:sp,p:{},sp:'x'},0),k)||{}}finally{bssOff=false}
+  for(const q in d)if(d[q]>0)o[q]=q==='ev'?Math.round(d[q]*BOSSUP):d[q]*BOSSUP;return BSS[key]=o}
+// ---- Lizard tail: drops a limb instead of dying ----
+const SHED_SP=['chameleon','megalania','axolotl','starfish','octopus','crab','tarantula'],SHED_K=['tail','extra','wings','legs'],SHED={born:.2,kin:.35,heal:.35};
+function rollShed(c,kin){if(hasBM(c,'shed')||plantOnly(c))return false;const t=resolveC(c);if(!SHED_K.some(k=>bodyMove(k,t)))return false;
+  if(Math.random()>=(kin?SHED.kin:kinds(c).some(k=>SHED_SP.includes(k))?SHED.born:0))return false;c.bm=[...(c.bm||[]),'shed'];return true}
+const sigFee=g=>g.top?150:90;
 // which species a slot comes from
 const srcSp=(c,k)=>{if(c.graft&&c.graft[k])return c.graft[k];const v=(c.p||{})[k]||'A';return v==='C'&&c.c3?c.c3:v==='B'?c.b:c.a};
-const sigsOf=c=>[...LIMB_KEYS,'ears'].map(k=>{const sp=srcSp(c,k),g=SIG[sp];return g&&g.k===k&&!(c.lost||{})[k]&&!(c.ext||{})[k]?{...g,sp,k}:null}).filter(Boolean);
-const sigChip=g=>`<i class="sig gr ${g.tier}" data-tip="${esc(`${g.tier}-tier signature from the ${BY[g.sp].n.toLowerCase()}: ${g.d}. ${Object.entries(g.st).map(([s,v])=>`+${v}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')}`)}">★ ${esc(g.n)}</i>`;
+const sigsOf=c=>[...LIMB_KEYS,'ears'].map(k=>{const sp=srcSp(c,k),g=SIG[sp],z=k!=='ears'&&fzOf(c,k);if(z)return (c.lost||{})[k]?null:fzSig(k,sp,z);return g&&g.k===k&&!(c.lost||{})[k]&&!(c.ext||{})[k]?{...g,sp,k}:null}).filter(Boolean);
+const fzSig=(k,sp,z)=>({k,sp,n:FUSE[z.f].n,tier:'S',st:fuseSt(k,sp,z),d:FUSE[z.f].d,fz:z});
+const sigChip=g=>g.fz?`<i class="sig gr S" data-tip="${esc(`S-grade fusion of ${BY[g.sp].n} and ${BY[g.fz.o].n}: ${g.d}. It has the best stats and every effect of both parts, and more`)}">⚛ ${esc(g.n)}</i>`:`<i class="sig gr ${g.tier}" data-tip="${esc(`${g.tier}-tier signature from the ${BY[g.sp].n.toLowerCase()}: ${g.d}. ${Object.entries(g.st).map(([s,v])=>`+${v}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')}`)}">★ ${esc(g.n)}</i>`;
 // meek starter stock is weaker; the penalty is shared out over a hybrid's parents
 const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
   const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=hasBM(c,'hide')?1.15:1,sm=hasBM(c,'reflex')?1.15:1;
-  const u={atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
+  const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
+  for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
   const t0=resolveC(c);for(const k of cybOn(c))for(const S of[CYB[k].st,bodyMove(k,t0)?{}:CYB[k].bare])for(const x in S)u[x]+=S[x];
   const T=TEMP[c.temp]||{},sy=synOf(c,t0),Y=k=>sy.includes(k),rd=c.roid||0;
   const ga=(1+.07*rd)*(T.atk||1)*(Y('apex')?1.05:1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gd=(T.def||1)*(Y('amphib')?1.1:1)*(Y('chimera')?1.05:1)*(Y('reinforced')?1.08:1),gs=(1-.03*rd)*(T.spd||1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gh=(1+.05*rd)*(Y('bruiser')?1.1:1)*(Y('chimera')?1.05:1);
-  return{hp:Math.round((s.hp*rm*(1+.07*(L-1))+(m.hp||0))*hm*gh),atk:Math.round((s.atk*rm+2.5*(L-1)+(m.atk||0)+u.atk)*ga),def:Math.round((s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)+u.def)*dm2*gd),spd:Math.round((s.spd*rm+1.5*(L-1)+(m.spd||0)+u.spd)*sm*gs),ev:dodgeOf(t0)+u.ev+(T.ev||0)+(Y('aerial')?5:0)};
+  return{hp:Math.round((s.hp*rm*(1+.07*(L-1))+(m.hp||0)+u.hp)*hm*gh),atk:Math.round((s.atk*rm+2.5*(L-1)+(m.atk||0)+u.atk)*ga),def:Math.round((s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)+u.def)*dm2*gd),spd:Math.round((s.spd*rm+1.5*(L-1)+(m.spd||0)+u.spd)*sm*gs),ev:dodgeOf(t0)+u.ev+(T.ev||0)+(Y('aerial')?5:0)};
 }
 // What scars do: every scar toughens the hide; milestones change how the creature fights.
 const SCARFX=[
@@ -2028,6 +2119,7 @@ const legMove=L=>L.roots?(L.myc?['Mycelium web',.7,'atkDown']:['Root lash',.85,'
 const LIMB_KEYS=['snout','legs','wings','tail','extra'];
 const isCy=(k,t)=>!!(t.cy&&t.cy[k]);
 function limbName(k,t){
+  if(fzT(t,k)&&bodyMove(k,t))return FUSE[t.fz[k].f].n;
   if(isCy(k,t)&&!bodyMove(k,t))return {extra:'Railgun',wings:'Jet wings',tail:'Tesla tail',legs:'Piston legs'}[k]||CYB[k].n;
   if(k==='snout')return{trap:'Trap',trunk:'Trunk',beak:'Beak',hook:'Beak',proboscis:'Proboscis',wide:'Mouth',none:'Beak'}[t.snout]||'Jaws';
   if(k==='legs')return t.legs.roots?(t.legs.myc?'Mycelium':'Roots'):t.legs.type==='tentacles'?'Tentacles':'Legs';
@@ -2078,16 +2170,17 @@ function strikeBack(foe,me,dmg){let o='';
     if(P.weak){me.am=Math.max(.5,me.am*(1-P.weak*x.en));o+=` ${me.name}'s attack weakens.`}
     if(P.chance&&Math.random()<P.chance*x.en)o+=` ${P.n}:${inflict(me,P.fx)}`}
   return o}
-function bodyMove(k,t){const m=shapeMove(k,t),b=m&&t.from&&BOT[t.from[k]];return b&&b[k]||m}
+function bodyMove(k,t){const m=shapeMove(k,t);if(!m)return m;const sp=t.from?t.from[k]:t.id,z=fzT(t,k);if(z)return fuseMove(k,sp,z);
+  const r=t.from&&BOT[sp]&&BOT[sp][k]||m;return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
 function shapeMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
 function limbMove(k,t){const m=bodyMove(k,t);if(!isCy(k,t))return m;const C=CYB[k];if(!m)return[C.mv[0],C.mv[1]*CYBARE,C.mv[2]];
-  return[`${C.pre} ${m[0].toLowerCase()}`,Math.max(m[1]*CYBOOST,C.mv[1]*.55),m[2]||C.mv[2],m[2]?[m[3],C.mv[2]].filter(Boolean):'',CYBOOST,m[5]]}
+  return[`${C.pre} ${m[0].toLowerCase()}`,Math.max(m[1]*CYBOOST,C.mv[1]*.55),m[2]||C.mv[2],m[2]?[m[3],C.mv[2]].flat().filter(Boolean):'',CYBOOST,m[5]]}
 function limbsOf(t){return LIMB_KEYS.filter(k=>!!limbMove(k,t))}
 const cdOf=(p,fx)=>p===0||fx==='heal'||p>=1.25?2:p>=1.05?1:0;
 function movesOf(t,up){return limbsOf(t).map(k=>{const[n,p,fx,fx2,en,pas]=limbMove(k,t),u=up&&up[k],fxs=[fx,fx2,u&&k==='tail'&&p?'bleed':''].flat().filter((x,i,a)=>x&&a.indexOf(x)===i);
   const ub=u===2?1.45:u?UPBOOST:1;
-  return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas}})}
+  return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas,gx:!isCy(k,t)&&fzT(t,k)?FUSE[t.fz[k].f].gx:undefined}})}
 const hf=(m,x)=>m.fxs?m.fxs.includes(x):m.fx===x;   // does this move have that effect?
 const fxOf=m=>m.fxs||(m.fx?[m.fx]:[]);
 const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK'};
@@ -2210,8 +2303,8 @@ const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
 const flask=c=>`<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M15 4h10v12l10 22a6 6 0 0 1-5 9H10a6 6 0 0 1-5-9l10-22Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 30h23l3.3 7.5a5 5 0 0 1-4.5 7.5H9.7a5 5 0 0 1-4.5-7.5Z" fill="${c}"/><rect x="13" y="1" width="14" height="5" rx="2" fill="#6b4a2a"/></svg>`;
 
 // ================= terrains =================
-const flier=t=>['feather','bat','butterfly'].includes(t.wings)||isCy('wings',t)||!!(t.ad&&t.ad.glide);
-const swimmer=t=>t.legs.type==='none'||t.legs.type==='tentacles'||t.tail==='fin'||t.wings==='flipper'||!!(t.ad&&t.ad.gills);
+const flier=t=>['feather','bat','butterfly'].includes(t.wings)||fzHas(t,'wings',['feather','bat','butterfly'])||isCy('wings',t)||!!(t.ad&&t.ad.glide);
+const swimmer=t=>t.legs.type==='none'||t.legs.type==='tentacles'||t.tail==='fin'||t.wings==='flipper'||fzHas(t,'wings',['flipper'])||fzHas(t,'tail',['fin'])||!!(t.ad&&t.ad.gills);
 const coldB=t=>(t.tex==='scales'||t.tex==='skin'||t.tex==='chitin')&&!(t.ad&&t.ad.coat);
 const darkS=t=>t.head.eyes==='big'||t.ears==='bat'||t.ears==='tufts'||!!(t.ad&&t.ad.night);
 const TER=[
@@ -2242,11 +2335,11 @@ const HOME={
 const HOMEB={savanna:{spd:1.1},reef:{spd:1.1},cliffs:{def:1.1},tundra:{def:1.1},swamp:{ev:.05},volcano:{def:1.1},caves:{acc:.1},jungle:{ev:.06}};
 const HOMEI={savanna:'🌾',reef:'🌊',cliffs:'⛰️',tundra:'❄️',swamp:'🐸',volcano:'🌋',caves:'🦇',jungle:'🌴'};
 const hasLimb=(t,k)=>{const v=k==='legs'?t.legs.type:t[k];return !!v&&!['none','stump','gone'].includes(v)};
-function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const sp=t.from?t.from[k]:t.id,h=H[sp];return h&&h[0]===k&&hasLimb(t,k)?{k,sp,n:h[1]}:null}).filter(Boolean)}
+function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const z=fzT(t,k),sp=[t.from?t.from[k]:t.id,z&&z.o].find(q=>q&&H[q]&&H[q][0]===k);return sp&&hasLimb(t,k)?{k,sp,n:H[sp][1]}:null}).filter(Boolean)}
 // in a fight: is a home part still working?
 const atEase=(f,T)=>homeOf(f.t,T).some(h=>!(f.limbs[h.k]&&f.limbs[h.k].broken));
-const homeBiomes=x=>x.bare?[]:TER.filter(T=>{const h=HOME[T.id][x.sp];return h&&h[0]===x.k});
-const homeChip=(x,mini)=>homeBiomes(x).map(T=>`<i class="hmt" data-tip="${esc(`${HOME[T.id][x.sp][1]}: no penalties or event damage in the ${T.n.toLowerCase()} while this part works`)}">${HOMEI[T.id]}${mini?'':` ${esc(T.n)}`}</i>`).join('');
+const homeSp=(x,T)=>[x.sp,x.fz&&x.fz.o].find(q=>q&&HOME[T.id][q]&&HOME[T.id][q][0]===x.k),homeBiomes=x=>x.bare?[]:TER.filter(T=>homeSp(x,T));
+const homeChip=(x,mini)=>homeBiomes(x).map(T=>`<i class="hmt" data-tip="${esc(`${HOME[T.id][homeSp(x,T)][1]}: no penalties or event damage in the ${T.n.toLowerCase()} while this part works`)}">${HOMEI[T.id]}${mini?'':` ${esc(T.n)}`}</i>`).join('');
 const FOUND={};TER.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});FOUND[T.boss]=['Boss of the '+T.n.toLowerCase()];FOUND[T.boss2]=['Primordial boss: '+T.n.toLowerCase()]});
 AN.forEach(a=>{if(!FOUND[a.id])FOUND[a.id]=['Starter specimen']});
 function envOf(t,T){
@@ -2395,7 +2488,7 @@ function renderCost(){
   const{n}=htax(BY[S.a],BY[S.b]);
   if(n===7){$('cost').innerHTML='<p class="msg"><b>Same animal twice.</b> Pick a different parent.</p>';updFunds();return}
   const C=costOf(S),cost=C.total,short=GS.money<cost,c=labC(S.p),st=cStats(c),t=resolveC(c),rn=nOf(c);
-  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span></div>${statBars(st)}</div>
+  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),FUSE_CH.lab)}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
   <p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
@@ -2478,7 +2571,7 @@ function dishEnd(){const d=$('dish');clearTimeout(dishT);if(d.hidden||d.classLis
 function dishTap(){const d=$('dish');if(!d.classList.contains('done'))return dishEnd();d.hidden=true;d.innerHTML='';if(dishBack&&dishBack.isConnected)dishBack.focus()}
 $('dish').addEventListener('click',dishTap);
 document.addEventListener('keydown',e=>{if($('dish').hidden)return;if(e.key==='Escape'){dishEnd();dishTap()}else if(e.key==='Tab'){e.preventDefault();$('dsx').focus()}});
-const bornNote=c=>`${esc(c.sp)} · ${sizeOf(resolveC(c)).n} · Power ${pw(cStats(c))}${(c.bm||[]).map(k=>` · ${BMUT[k].kind==='bad'?'Defect':'Mutation'}: ${esc(BMUT[k].n)}`).join('')}`;
+const bornNote=c=>`${esc(c.sp)} · ${sizeOf(resolveC(c)).n} · Power ${pw(cStats(c))}${(c.bm||[]).map(k=>` · ${BMUT[k].kind==='bad'?'Defect':'Mutation'}: ${esc(BMUT[k].n)}`).join('')}${LIMB_KEYS.map(k=>fzOf(c,k)).filter(Boolean).map(z=>` · <b class="fzn">⚛ ${esc(FUSE[z.f].n)}</b>`).join('')}`;
 
 function createRabbit(){if(GS.money<1)return;GS.money-=1;const nick=randName(['rabbit']),c=mkC({a:'rabbit',b:'rabbit',p:randPicks(),sp:'Rabbit',nick},GS.nid++);c.cost=1;c.temp=$('tmp')?.value||'skittish';c.bm=[];c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;save();labMsg=`${esc(c.name)} the rabbit hops into your roster. <a href="#roster">Go to your beasts</a>`;refresh();dishScene({a:'rabbit',b:'rabbit',ok:true,c,title:`${esc(c.name)} is alive!`,note:bornNote(c)})}
@@ -2488,11 +2581,11 @@ function create(){
   GS.money-=cost;
   const nick=($('nk')?.value||'').trim()||S.nick||randName();
   const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick,fs:rollOf().fs},GS.nid++);c.cost=cost;c.temp=$('tmp')?.value||'aggressive';S.temp=c.temp;
-  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];c.bio=bioOf(c);
+  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),FUSE_CH.lab);rollShed(c);c.bio=bioOf(c);
   S.nick=randName([S.a,S.b]);if(GS.lr)delete GS.lr[pairK()];S.p={...rollOf().p};
   GS.roster.unshift(c);SEL=c.id;save();
-  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}`;
-  refresh();dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is alive!`,note:bornNote(c)});
+  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}`;
+  refresh();dishScene({a:c.a,b:c.b,ok:true,c,title:fz?`⚛ Fusion! ${esc(c.name)} is alive!`:`${esc(c.name)} is alive!`,note:bornNote(c)});
 }
 
 // ================= roster & limb clinic =================
@@ -2513,24 +2606,26 @@ function renderSold(){const el=$('soldbox');if(!el)return;const L=GS.sold||[];
 function buyBackC(i){const x=(GS.sold||[])[i];if(!x)return;const pr=buyBack(x);if(GS.money<pr)return;GS.money-=pr;GS.sold.splice(i,1);GS.roster.unshift(x.c);SEL=x.c.id;save();refresh(`${esc(x.c.name)} is back in your lab.`)}
 // ================= PvP =================
 let PV2=null,PVSRC='slot';
-const normC=c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=(c.traits||[]).filter(k=>TR[k]);c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};c.up=c.up||{};c.aug=(c.aug||[]).filter(k=>AUG[k]);c.bm=(c.bm||[]).filter(k=>BMUT[k]);c.scars=Math.min(12,+c.scars||0);c.lvl=Math.max(1,Math.min(20,+c.lvl||1));c.xp=+c.xp||0;c.wins=+c.wins||0;c.losses=+c.losses||0;c.muts=Math.min(3,+c.muts||0);return c};
-const slim=c=>{const K=['a','b','c3','p','sp','nick','name','lvl','scars','traits','bm','up','cyb','graft','aug','gear','temp','dye','mut','muts','bio','pvp'];const o={};for(const k of K)if(c[k]!=null)o[k]=c[k];return o};
+const normC=c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=(c.traits||[]).filter(k=>TR[k]);c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};c.up=c.up||{};c.aug=(c.aug||[]).filter(k=>AUG[k]);c.bm=(c.bm||[]).filter(k=>BMUT[k]);if(c.fz)c.fz=Object.fromEntries(LIMB_KEYS.filter(k=>fzOf(c,k)).map(k=>[k,{f:c.fz[k].f,o:c.fz[k].o}]));c.scars=Math.min(12,+c.scars||0);c.lvl=Math.max(1,Math.min(20,+c.lvl||1));c.xp=+c.xp||0;c.wins=+c.wins||0;c.losses=+c.losses||0;c.muts=Math.min(3,+c.muts||0);return c};
+const slim=c=>{const K=['a','b','c3','p','sp','nick','name','lvl','scars','traits','bm','up','cyb','graft','fz','aug','gear','temp','dye','mut','muts','bio','pvp'];const o={};for(const k of K)if(c[k]!=null)o[k]=c[k];return o};
 // Compact creature codes (WB2-…): the creature is bit-packed into ~30 bytes with a checksum, so codes are short,
 // survive being wrapped or spaced out by chat apps, and catch typos. Lists below are append-only so old codes keep working.
 const CSP=['lion','tiger','cat','wolf','fox','horse','zebra','elephant','giraffe','bat','eagle','owl','penguin','croc','frog','shark','octopus','butterfly','rabbit','goat','deer','scorpion','mantis','crab','jellyfish','snail','starfish','flytrap','cactus','sunflower','flyagaric','cordyceps','smilodon','megalodon','haast','mammoth','megalania','trex','cavebear','dodo','paraceratherium','dunkleosteus','quetzalcoatlus','woollyrhino','deinosuchus','arthropleura','andrewsarchus','meganeura','hare','sheep','hippo','gorilla','porcupine','armadillo','platypus','orca','ostrich','chameleon','tortoise','cobra','axolotl','piranha','anglerfish','seahorse','tarantula','beetle','honeybee','squid','mantisshrimp','earthworm','tardigrade','anemone','pitcher','rose','kelp','glowcap','slimemold'];
 AN.forEach(a=>{if(!CSP.includes(a.id))CSP.push(a.id)});
 const CTR=['bloodthirsty','hardened','fearless','vengeful','avenger','cunning','skittish','broken','unstable'],CTEMP=['','aggressive','stoic','skittish','loyal','feral'],CDYE=['','crimson','ash','gold','midnight','toxic','bone','ember'],CGEAR=['','collar','charm','harness','cloak','banner','muzzle'],
- CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=Object.keys(BMUT),CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+ CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=[...Object.keys(BMUT).filter(k=>k!=='shed'),'shed'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
 function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v|0));for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
   w(1,3);w(CSP.indexOf(c.a),7);w(CSP.indexOf(c.b),7);w(c.c3?CSP.indexOf(c.c3)+1:0,7);
   for(const[k] of SLOTS)w(CPK.indexOf((c.p||{})[k]||'A'),2);
   w((c.lvl||1)-1,5);w(c.scars||0,4);w(CTEMP.indexOf(c.temp||''),3);w(Math.max(0,CDYE.indexOf(c.dye||'')),3);w(Math.max(0,CGEAR.indexOf(c.gear||'')),3);
   w(CTR.reduce((m,k,i)=>m|((c.traits||[]).includes(k)?1<<i:0),0),9);w((c.bm||[]).length?CBM.indexOf(c.bm[0])+1:0,5);
-  for(const k of LIMB_KEYS){w((c.up||{})[k]===2?2:(c.up||{})[k]?1:0,2);w((c.cyb||{})[k]?1:0,1);w((c.graft||{})[k]?CSP.indexOf(c.graft[k])+1:0,7)}
+  for(const k of LIMB_KEYS){w((c.up||{})[k]===2?2:(c.up||{})[k]?1:0,2);w((c.cyb||{})[k]?1:0,1);const gs=(c.graft||{})[k]||(fzOf(c,k)&&(c.p||{})[k]==='C'?c.c3:'');w(gs?CSP.indexOf(gs)+1:0,7)}
   const ag=(c.aug||[]).filter(k=>CAUG.includes(k)).slice(0,2);w(ag[0]!=null?CAUG.indexOf(ag[0])+1:0,4);w(ag[1]!=null?CAUG.indexOf(ag[1])+1:0,4);
   const m=c.mut||{};for(const k of['hp','atk','def','spd'])w(Math.round(m[k]||0),7);w(c.muts||0,2);
   const nm=String(c.nick||'').split('').filter(ch=>NCH.includes(ch)).join('').slice(0,20);w(nm.length,5);for(const ch of nm)w(NCH.indexOf(ch),6);
   w(c.gen||0,3);w((c.graft||{}).ears?CSP.indexOf(c.graft.ears)+1:0,7);w([...LIMB_KEYS,'ears'].reduce((m,k,i)=>m|((c.ext||{})[k]?1<<i:0),0),6);w(c.roid||0,2);w(c.fs!=null?c.fs+1:0,11);
+  // fusion parts and Lizard tail, only when there are any, so other codes stay short
+  const fzl=LIMB_KEYS.map(k=>fzOf(c,k)),sh2=(c.bm||[]).indexOf('shed')>0;if(sh2||fzl.some(Boolean)){for(const z of fzl){w(z?Object.keys(FUSE).indexOf(z.f)+1:0,6);w(z?CSP.indexOf(z.o)+1:0,7)}w(sh2?1:0,1)}
   while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
   by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
   return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2544,7 +2639,8 @@ function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.
   o.up={};o.cyb={};o.graft={};for(const k of LIMB_KEYS){const u=r(2);if(u)o.up[k]=u===2?2:1;if(r(1))o.cyb[k]=1;const g=r(7);if(g&&sp(g-1))o.graft[k]=sp(g-1)}
   o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
   const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();
-  const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}const rd=r(2);if(rd)o.roid=rd;const fz=r(11);if(fz)o.fs=fz-1;return o}
+  const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}const rd=r(2);if(rd)o.roid=rd;const fz=r(11);if(fz)o.fs=fz-1;
+  for(const k of LIMB_KEYS){const f=Object.keys(FUSE)[r(6)-1],z=sp(r(7)-1);if(f&&z)o.fz={...o.fz,[k]:{f,o:z}}}if(r(1))o.bm.push('shed');return o}
 const codeOf=c=>'WB2-'+packC(c);
 function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
   const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
@@ -2585,7 +2681,7 @@ function pvpEnd(wi){
 function renderGrave(){
   const gr=GS.grave||[];
   $('grave').innerHTML=gr.length?gr.map((x,i)=>{const st=GST[x.status]||GST.gone,nem=GS.nemesis&&GS.nemesis.gid===x.gid;
-    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,p:x.p||{},graft:x.graft||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{fseed:fsOf(x),lvl:x.lvl,mus:musOf(x),roid:x.roid||0,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
+    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,p:x.p||{},graft:x.graft||{},fz:x.fz||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{fseed:fsOf(x),lvl:x.lvl,mus:musOf(x),roid:x.roid||0,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
     <dl><dt>Record</dt><dd>Lv ${x.lvl} · ${x.wins||0}W ${x.losses||0}L${x.scars?` · ${x.scars} scars`:''}</dd>
     <dt>Killed by</dt><dd class="kb">${esc(x.by)}</dd><dt>Cause</dt><dd>${esc(x.move?x.move.charAt(0).toUpperCase()+x.move.slice(1):'Unknown')}</dd><dt>Where</dt><dd>${esc(x.terr)}${x.when?` · ${esc(x.when)}`:''}</dd>
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>
@@ -2628,15 +2724,15 @@ function mixYoung(x,y){
   return e;
 }
 function eliteYoung(x,y){
-  const e=mixYoung(x,y);e.graft={};
+  const e=mixYoung(x,y);e.graft={};e.fz={};
   // a better shot at a three-animal body
   if(!e.c3){const rest=[...new Set([...kinds(x),...kinds(y)])].filter(k=>k!==e.a&&k!==e.b);if(rest.length&&Math.random()<BREED.three2){e.c3=pick(rest)}}
   const own={[e.a]:'A',[e.b]:'B'};if(e.c3)own[e.c3]='C';
   for(const k of [...LIMB_KEYS,'ears']){
     const cand=[x,y].map(z=>({sp:srcSp(z,k),z})).filter(o=>BY[o.sp]&&(k==='ears'||donorOK(k,o.sp))&&!(o.z.lost||{})[k]);
     if(!cand.length)continue;
-    const rank=o=>{const g=GRADES.indexOf(partGrade({k,sp:o.sp}));return (o.z.ext||{})[k]&&SIG[o.sp]&&SIG[o.sp].k===k?g+1:g};
-    cand.sort((m,n)=>rank(m)-rank(n)||Math.random()-.5);const sp=cand[0].sp;
+    const rank=o=>{if(k!=='ears'&&fzOf(o.z,k))return -1;const g=partRank({k,sp:o.sp});return (o.z.ext||{})[k]&&SIG[o.sp]&&SIG[o.sp].k===k?g+1:g};
+    cand.sort((m,n)=>rank(m)-rank(n)||Math.random()-.5);const sp=cand[0].sp,z=k!=='ears'&&fzOf(cand[0].z,k);if(z)e.fz[k]=z;
     if(own[sp])e.p[k]=own[sp];else e.graft[k]=sp;
   }
   // looks come from all of them
@@ -2651,13 +2747,16 @@ function breed(){
   GS.money-=Q.total;x.kids=(x.kids||0)+1;y.kids=(y.kids||0)+1;
   if(Math.random()>=Q.ok){brdMsg=`<span class="inj">It didn't take.</span> ${esc(x.name)} and ${esc(y.name)} showed no interest, and the $${Q.total} is gone.`;save();refresh();dishScene({a:x.a,b:y.a,ok:false,title:'It didn\'t take',note:`The culture died. ${esc(x.name)} and ${esc(y.name)} are fine, but the $${Q.total} is gone.`});return}
   const elite=genOf(x)>=1&&genOf(y)>=1,e=elite?eliteYoung(x,y):mixYoung(x,y),c=mkC({...e,nick:randName([e.a,e.b]),sp:e.a===e.b?BY[e.a].n:genName(e)},GS.nid++);
-  if(elite){c.gen=e.gen;c.graft={...e.graft}}
+  if(elite){c.gen=e.gen;c.graft={...e.graft};if(Object.keys(e.fz).length)c.fz=e.fz}
   if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
+  // a plain cross has an even chance to keep each fusion part a parent carries
+  if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
+  const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed);
   c.par=[x.name,y.name];c.cost=Q.total;c.temp=x.temp||c.temp;
-  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];c.bio=bioOf(c);
+  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
-  save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
+  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;
+  save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:fz?`⚛ Fusion! ${esc(c.name)} is born!`:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
 }
 function renderBreed(){
   const R=GS.roster;
@@ -2673,7 +2772,7 @@ function renderBreed(){
     const card=(c,u)=>`<figure class="brc">${cSvg(c,u)}<figcaption><b>${esc(c.name)}</b><small>${esc(kinds(c).length>1?mixN(c):BY[c.a].n)} · Lv ${c.lvl}${c.vet?' · ★ Vet':''}</small>${sigsOf(c).map(sigChip).join('')}</figcaption></figure>`;
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div><div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
-    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span></div>
+    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed)}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
@@ -2684,6 +2783,7 @@ const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)]||60)*.4+20*(
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
 let DT='limbs';
+const fzKey=z=>z?z.f+':'+z.o:'';
 const without=(o,k)=>{o={...o};delete o[k];return o};
 const withCyb=(c,k)=>({...c,lost:without(c.lost,k),cyb:{...c.cyb,[k]:1}});
 const PSHORT={snout:'jaws',legs:'legs',wings:'wings',tail:'tail',extra:'special limb'};
@@ -2694,23 +2794,23 @@ function limbCard(c,k,t,s){
   const cinv=(GS.cyInv||{})[k]||0;
   if(!cy&&cinv>0)btn.push(`<button class="cb" data-cyb="${k}" ${GS.money<CY_FEE||!cyOK(c)?'disabled':''} data-tip="${esc(`${cyOK(c)?'':`Needs level ${cyNeed(c)} for robotic part ${cybOn(c).length+1}. `}${lost?'Rebuilds the lost limb as a machine. ':''}Keeps the limb's move and effects at +5% power, and adds: ${FX[C.mv[2]]}. Lasts ${CY_LIFE} fights and costs $${CY_UPKEEP} maintenance per expedition. You have ${cinv} salvaged`)}">${ico('cyb','Robotic limb')} Fit ${C.n} ×${cinv} ${chips(statDiff(cStats(withCyb(c,k)),s))} <i class="fxw w">${FXW[C.mv[2]]}</i> ${cyOK(c)?'$'+CY_FEE:`<i class="fxw no">Needs Lv ${cyNeed(c)}</i>`}</button>`);
   const sgk=sigsOf(c).find(g=>g.k===k);
-  if(sgk)btn.push(`<button class="ext" data-ext="${k}" ${GS.money<SIG_PRICE[sgk.tier]?'disabled':''} data-tip="${esc(`Moves the ${sgk.n.toLowerCase()} into your inventory so you can splice it on to another creature. This one keeps the limb but loses the signature bonus for good`)}">${extArm===k?'Click again to extract':`🧪 Extract ★ $${SIG_PRICE[sgk.tier]}`}</button>`);
+  if(sgk&&!sgk.fz)btn.push(`<button class="ext" data-ext="${k}" ${GS.money<sigFee(sgk)?'disabled':''} data-tip="${esc(`Moves the ${sgk.n.toLowerCase()} into your inventory so you can splice it on to another creature. This one keeps the limb but loses the signature bonus for good`)}">${extArm===k?'Click again to extract':`🧪 Extract ★ $${sigFee(sgk)}`}</button>`);
   const pk=partPick(c,k,s);
   if(lost)return `<div class="lim lost"><h4>${ico('broken','Lost')} No ${PSHORT[k]} <small>back in ${lost} win${lost>1?'s':''}</small></h4><div class="val">${chips(statDiff(cStats({...c,lost:without(c.lost,k)}),s),1)}</div><div class="do">${btn.join('')}</div>${pk}</div>`;
   if(!m)return `<div class="lim none"><h4><small>No ${PSHORT[k]}</small></h4><div class="val"></div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
-  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
+  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k),fz:fzOf(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
 }
 function earsCard(c,t,s){
-  const g=sigsOf(c).find(x=>x.k==='ears'),btn=g?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<SIG_PRICE[g.tier]?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${SIG_PRICE[g.tier]}`}</button></div>`:'';
+  const g=sigsOf(c).find(x=>x.k==='ears'),btn=g?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<sigFee(g)?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${sigFee(g)}`}</button></div>`:'';
   return `<div class="lim${g?'':' none'}"><h4>👂 Ears ${g?sigChip(g):''}<small>${esc(BY[srcSp(c,'ears')].n.toLowerCase())} ears</small></h4><div class="val">${g?chips(g.st):''}</div>${btn}${partPick(c,'ears',s)}</div>`;
 }
 // The dropdown of spare parts that fit this slot, best tier first, each with what it would change
 let SPK={};
-const cloneC=c=>({...c,lost:{...c.lost},graft:{...c.graft},heir:{...c.heir},up:{...c.up},cyb:{...c.cyb},cyw:{...c.cyw},ext:{...c.ext}});
+const cloneC=c=>({...c,lost:{...c.lost},graft:{...c.graft},heir:{...c.heir},up:{...c.up},cyb:{...c.cyb},cyw:{...c.cyw},ext:{...c.ext},fz:{...c.fz}});
 const diffTx=d=>Object.entries(d).map(([q,v])=>`${v>0?'+':'−'}${Math.abs(v)}${q==='ev'?'%':''} ${SHORT[q]}`).join(', ')||'no stat change';
 function partFits(c,x){const k=x.k,on=!c.lost[k];
   if(x.bare)return k!=='ears'&&!(c.cyb[k]&&on);if(!fitsPart(k,x.sp))return false;
-  return !(srcSp(c,k)===x.sp&&on&&!(c.ext||{})[k]&&!x.cyb&&(k==='ears'||upLv(x.up)<=upLv((c.up||{})[k])))}
+  return !(srcSp(c,k)===x.sp&&on&&!(c.ext||{})[k]&&!x.cyb&&fzKey(k!=='ears'&&fzOf(c,k))===fzKey(x.fz)&&(k==='ears'||upLv(x.up)<=upLv((c.up||{})[k])))}
 function partPick(c,k,s){
   const L=partStacks().filter(q=>q.k===k&&q.i!=null&&partFits(c,q.x)),nm=(FZN[k]||'').toLowerCase();
   if(!L.length)return `<div class="ptpick"><select disabled aria-label="Spare ${nm}"><option>No spare ${nm}</option></select></div>`;
@@ -2799,7 +2899,7 @@ function splice(i,cid){const atCamp=cid!=null;
   if(x.bare&&had)return;
   GS.money-=40;GS.ice.splice(i,1);
   // a robotic part already on this limb moves over to the new one
-  if(!x.bare&&!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:upLv((c.up||{})[k]),cyb:had&&x.cyb?1:0,cw:had&&x.cyb?cw0:0});
+  if(!x.bare&&!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:upLv((c.up||{})[k]),cyb:had&&x.cyb?1:0,cw:had&&x.cyb?cw0:0,...(fzOf(c,k)?{fz:fzOf(c,k)}:{})});
   applyPart(c,x);save();
   // at camp a freshly grafted limb starts whole
   if(atCamp){const cc=EXP.party?EXP.carryMap[c.id]:EXP.carry;if(cc&&cc.broken)cc.broken=cc.broken.filter(b=>b!==k)}
@@ -2812,7 +2912,7 @@ function campPartsDone(m){campPartsMsg=m;campDraw();updFunds();alog(m.replace(/<
 function campTeam(){return EXP?EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(c=>c&&!(c.dead||c.status==='dead')&&(EXP.party?EXP.carryMap[c.id]:EXP.carry)):[]}
 function campFitList(c){const out=[];(GS.ice||[]).forEach((x,i)=>{if(!partFits(c,x))return;if(roboP(x)&&!(c.cyb[x.k]&&!c.lost[x.k])&&!cyOK(c))return;
   let d='';try{const n=cloneC(c);applyPart(n,x);d=diffTx(statDiff(cStats(n),cStats(c)))}catch(e){}out.push({x,i,d,nw:EXP&&x.fr===EXP.t0})});
-  return out.sort((a,b)=>b.nw-a.nw||GRADES.indexOf(partGrade(a.x))-GRADES.indexOf(partGrade(b.x))).slice(0,6)}
+  return out.sort((a,b)=>b.nw-a.nw||partRank(a.x)-partRank(b.x)).slice(0,6)}
 const campHasParts=()=>(!GS.labUp||hasUp('ice'))&&campTeam().some(c=>campFitList(c).length);
 function campParts(){const T=campTeam();
   return `<h4>🧬 Field surgery <small>$40 a graft · the new part is ready for the next fight</small></h4>${campPartsMsg?`<p class="cpmsg">${campPartsMsg}</p>`:''}
@@ -2822,7 +2922,7 @@ const upLv=v=>v===2?2:v?1:0,roboP=x=>!!(x.bare||x.cyb);
 function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
   if(k==='ears'){c.graft.ears=x.sp;if(c.ext)delete c.ext.ears;return}
   if(x.bare){cySet(c,k,x.cw);delete c.lost[k];return}
-  if(c.ext)delete c.ext[k];c.graft[k]=x.sp;c.heir=c.heir||{};if(x.from)c.heir[k]=x.from;else delete c.heir[k];
+  if(c.ext)delete c.ext[k];c.graft[k]=x.sp;if(x.fz)c.fz={...c.fz,[k]:x.fz};else if(c.fz)delete c.fz[k];c.heir=c.heir||{};if(x.from)c.heir[k]=x.from;else delete c.heir[k];
   c.up=c.up||{};c.up[k]=upLv(x.up);if(x.cyb)cySet(c,k,x.cw);else if(!had)cyDrop(c,k);delete c.lost[k]}
 
 // ================= shop =================
@@ -3269,7 +3369,7 @@ function fightUnlock(){if(GS.fight){delete GS.fight;save()}}
 function settleAbandoned(){const F=GS.fight;if(!F)return '';delete GS.fight;const lines=[];
   for(const id in F.hp){const c=GS.roster.find(x=>x.id===+id);if(!c)continue;
     if(F.hp[id]<.5){GS.roster=GS.roster.filter(x=>x!==c);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
-      GS.grave.unshift({gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},cyb:{...(c.cyb||{})},cyw:{...(c.cyw||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,by:'its own scientist',bySp:'',move:'being abandoned mid-fight',terr:F.terr,when:new Date().toLocaleDateString(),status:'lost'});
+      GS.grave.unshift({gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},cyb:{...(c.cyb||{})},cyw:{...(c.cyw||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,by:'its own scientist',bySp:'',move:'being abandoned mid-fight',terr:F.terr,when:new Date().toLocaleDateString(),status:'lost'});
       lines.push(`${c.name} was left for dead`)}
     else{c.injured=true;c.losses=(c.losses||0)+1;lines.push(`${c.name} limped home injured`)}}
   save();return lines.length?`You abandoned a fight by leaving the page: ${lines.join(', ')}.`:''}
@@ -3442,14 +3542,16 @@ function nextTurn(){
   beginTurn();
 }
 function fieldCheck(){
-  if(!BT||!BT.team||BT.over)return '';let any=false;
+  if(!BT||!BT.team||BT.over)return '';let any=false,slip=null;
   for(const sd of[0,1])for(const x of BT.team[sd])if(x.hp<=0&&!x.down){
+    if(shedLimb(x)){slip=x;continue}
     x.down=true;any=true;const killer=up2(BT.f[1-sd])?BT.f[1-sd]:BT.team[1-sd].find(up2)||BT.f[1-sd];
     anim(x,'ko');pop(x,rookieSave(x)?'🛟 Saved':'KO',rookieSave(x)?'heal':undefined);alog(`${x.name} goes down!`);
     if(x.mine&&!BT.fled&&BT.mode!=='spar'){if(isRookie(x.c)){(BT.spared=BT.spared||[]).push(x);alog(`${x.name} is knocked out cold, but rookies are dragged to safety.`)}else{x.killedBy=killer.name;recordDeath(x,killer);BT.deadList.push(x)}}
     if(x.wild&&sd===1){const pr=Math.round(prizeOf(x.c,BT.mode)*(BT.pressBonus||1)*tierPay()*.6);GS.money+=pr;const ex=[];dropPart(x,ex);const got=dropDNA(x.c,ex);if(EXP){EXP.loot+=pr;EXP.dna.push(...got)}BT.packPrize=(BT.packPrize||0)+pr;BT.extraL.push(...ex);alog(`+$${pr}. ${ex.join(' ')}`)}
     BT.lastDown=BT.lastDown||{};BT.lastDown[sd]=x}
   for(const sd of[0,1])if(!BT.team[sd].some(up2)){const wi=1-sd;BT.f[wi]=BT.team[wi].find(up2)||BT.f[wi];BT.f[sd]=(BT.lastDown&&BT.lastDown[sd])||BT.f[sd];save();endFight(wi);return 'end'}
+  if(slip){save();shedAsk(slip,nextTurn);return 'end'}
   if(any){save();upd()}return any?'ko':'';
 }
 function orderStrip(){const q=(BT.q||[]).filter(up2).slice(0,6);return q.length?`<span class="ord" data-tip="Who acts next, fastest first">Next: ${q.map(x=>`<i class="${x.side?'en':'me'}">${esc(x.name.replace(/^Wild /,''))}</i>`).join('')}</span>`:''}
@@ -3532,7 +3634,7 @@ function act(i,plan,o){
         if(dmg>=foe.max*.22&&foe.hp>0){for(const k in foe.ch)foe.ch[k]=Math.min(6,foe.ch[k]+1);line+=` Adrenaline charges ${foe.name}'s moves.`}
         if(foe.veng&&dmg>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
         const g=gxOf(m),tgW=tg,frW=dmg/foe.max,over=foe.hp<=0?(dmg-hp0)/foe.max:0,foeRef=foe;
-        if(foe.hp<=0&&(over>=.25||(cr&&over>=.1))&&!rookieSave(foe)){line+=` ${foe.name} is decimated!`;foe.decimated=true}
+        if(foe.hp<=0&&(over>=.25||(cr&&over>=.1))&&!rookieSave(foe)&&!shedK(foe)){line+=` ${foe.name} is decimated!`;foe.decimated=true}
         setTimeout(()=>{anim(foeRef,'hit');hitfx(foeRef,g);pop(foeRef,cr?shown+'!':String(shown));woundFx(foeRef,wk,frW,cr,tgW);if(foeRef.decimated)decimate(foeRef,over)},180);
         if(hf(m,'stun')&&foe.hp>0){if(foe.nostun||foe.sImm)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35*en){foe.stun=true;line+=` ${foe.name} is stunned!`}}
         if(hf(m,'burn')&&foe.hp>0){foe.burn=3;line+=` ${foe.name} is on fire!`}
@@ -3579,7 +3681,7 @@ const ROOKIE=0,fightsOf=c=>c.fights!=null?c.fights:(c.wins||0)+(c.losses||0),isR
 function progress(f,won,opp,spar,final){
   if(!spar)f.c.fights=fightsOf(f.c)+1;
   const c=f.c,lines=[],scars0=c.scars;
-  if(!spar&&!c.guest){const h=f.hg.k,why=[];let n=0;if(BT.fled){n+=DISTRUST.flee;why.push('you fled')}
+  if(!spar&&!c.guest){const h=f.hg.k,why=[];let n=0;if(BT.fled&&!BT.slip){n+=DISTRUST.flee;why.push('you fled')}
     if(won)n-=DISTRUST.win;
     const d=addDis(c,n);if(d)lines.push(d>0?`Distrust +${d} (${why.join(' and ')}): max control ${capOf(c)}`:`Trust regained: max control ${capOf(c)}`)}
   if(!spar&&!c.guest)for(const k of cybOn(c))c.cyw={...c.cyw,[k]:((c.cyw||{})[k]||0)+1};
@@ -3612,15 +3714,16 @@ function sspOf(c){const g=Object.entries(c.graft||{}).filter(([k,sp])=>BY[sp]&&!
   const tx=htax(BY[c.a],BY[c.b]).out;return{lat:`${tx[5]} ${tx[6]} ${ep}`,ep,common}}
 // ================= part grades =================
 // Every part is scored by what it adds (stats plus its move) and graded against every other
-// part of the same kind: S top 12%, A next 23%, B 30%, C 22%, D the rest. Signatures set a floor.
+// part of the same kind: A top 35%, B 30%, C 22%, D the rest. Signatures are at least A. Only fusion parts are S.
+// partRank keeps the finer order (0 is the top 12%), which prices, sorting and elite breeding use.
 const GRADES=['S','A','B','C','D'],GCOL={S:'#ffd75a',A:'#c39bff',B:'#8fb0ff',C:'#8fd8e3',D:'#9a9a9a'};
-const GSELL={S:80,A:45,B:25,C:12,D:6};
+const GSELL={S:80,A:45,B:25,C:12,D:6},FZ_SELL=200;   // S here is the best of the A grade
 let PSC=null;
-function partBase(k,sp){
-  PSC=PSC||{};const key=k+':'+sp;if(PSC[key])return PSC[key];
+function partBase(k,sp,z){
+  PSC=PSC||{};const key=k+':'+sp+':'+fzKey(z);if(PSC[key])return PSC[key];
   let d={},sc=0;
   if(k==='ears'){const g=SIG[sp];if(g&&g.k==='ears'){d={...g.st};sc=(d.ev||0)*2.5+(d.spd||0)*.6+(d.atk||0)}}
-  else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);d=limbContrib(c,k)||{};const m=bodyMove(k,BY[sp]);
+  else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);if(z)c.fz={[k]:z};d=limbContrib(c,k)||{};const m=bodyMove(k,z?resolveC(c):BY[sp]);
     sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0):0)}
   return PSC[key]={d,sc};
 }
@@ -3631,29 +3734,31 @@ function gradeCuts(k){
   const at=f=>v[Math.min(v.length-1,Math.floor(v.length*f))]??0;
   return GCUT[k]=[at(.12),at(.35),at(.65),at(.87)];
 }
-function partGrade(x){
-  if(x.bare)return 'B';
-  if(x.k==='ears'){const sg=SIG[x.sp];return sg&&sg.k==='ears'?GRADES[Math.max(0,GRADES.indexOf(sg.tier))]:'D'}
+const partGrade=x=>x.fz?'S':GRADES[Math.max(1,partRank(x))];
+function partRank(x){
+  if(x.bare)return 2;if(x.fz)return -1;
+  if(x.k==='ears'){const sg=SIG[x.sp];return sg&&sg.k==='ears'?(sg.top?0:1):4}
   const sc=partBase(x.k,x.sp).sc,cut=gradeCuts(x.k);let g=sc>=cut[0]?0:sc>=cut[1]?1:sc>=cut[2]?2:sc>=cut[3]?3:4;
-  const sg=SIG[x.sp];if(sg&&sg.k===x.k)g=Math.min(g,sg.tier==='S'?0:1);
+  const sg=SIG[x.sp];if(sg&&sg.k===x.k)g=Math.min(g,sg.top?0:1);
   if(x.up||x.cyb)g=Math.max(0,g-Math.max(1,upLv(x.up)));
-  return GRADES[g];
+  return g;
 }
-const gradeTag=x=>{const g=partGrade(x);return `<i class="gr ${g}" data-tip="Grade ${g}: ${{S:'elite, top of its kind',A:'excellent',B:'solid',C:'average',D:'weak'}[g]}">${g}</i>`};
-const partSig=x=>{const g=SIG[x.sp];return !x.bare&&g&&g.k===x.k?g:null};
+const gradeTag=x=>{const g=partGrade(x);return `<i class="gr ${g}" data-tip="Grade ${g}: ${{S:'a fusion of two parts, better than either',A:'excellent, the best of the ordinary parts',B:'solid',C:'average',D:'weak'}[g]}">${g}</i>`};
+const partSig=x=>{if(x.fz&&!x.bare)return fzSig(x.k,x.sp,x.fz);const g=SIG[x.sp];return !x.bare&&g&&g.k===x.k?g:null};
 const FZK=['snout','legs','wings','tail','extra','ears'],FZN={snout:'Jaws',legs:'Legs',wings:'Wings & fins',tail:'Tails',extra:'Special',ears:'Ears'};
 // Inventory: matching parts (same slot, species, upgrade level and robotics) pile up into stacks, best first
 let IVF=matchMedia('(max-width:760px)').matches?'snout':'all',ivArm=null,ivMsg='';
-const partKey=x=>[x.k,x.bare?'':x.sp,upLv(x.up),x.cyb&&!x.bare?1:0,x.bare?1:0].join('|');
+const partKey=x=>[x.k,x.bare?'':x.sp,upLv(x.up),x.cyb&&!x.bare?1:0,x.bare?1:0,x.bare?'':fzKey(x.fz)].join('|');
+const partNm=x=>x.fz?`⚛ ${FUSE[x.fz.f].n}`:BY[x.sp].n;
 function partStacks(){const M={};
   (GS.ice||[]).forEach((x,i)=>{const key=partKey(x);(M[key]=M[key]||{key,k:x.k,x,i,n:0,all:[]}).all.push({x,i})});
-  for(const q of Object.values(M)){q.all.sort((a,b)=>(a.x.cw||0)-(b.x.cw||0));q.n=q.all.length;q.x=q.all[0].x;q.i=q.all[0].i;q.g=partGrade(q.x);q.sc=q.x.bare?0:partBase(q.k,q.x.sp).sc}
+  for(const q of Object.values(M)){q.all.sort((a,b)=>(a.x.cw||0)-(b.x.cw||0));q.n=q.all.length;q.x=q.all[0].x;q.i=q.all[0].i;q.g=partGrade(q.x);q.sc=q.x.bare?0:partBase(q.k,q.x.sp,q.x.fz).sc}
   // salvaged robotic parts that were never fitted
   for(const k in GS.cyInv||{})if(CYB[k]&&GS.cyInv[k]>0){const x={k,bare:1,cyb:1};M['new|'+k]={key:'new|'+k,k,x,i:null,n:GS.cyInv[k],all:[],g:partGrade(x),sc:1,fresh:1}}
   return Object.values(M).sort((a,b)=>FZK.indexOf(a.k)-FZK.indexOf(b.k)||GRADES.indexOf(a.g)-GRADES.indexOf(b.g)||upLv(b.x.up)-upLv(a.x.up)||b.sc-a.sc)}
 const lifeOf=x=>Math.max(0,CY_LIFE-(x.cw||0));
-const stackName=q=>{const x=q.x;return x.bare?`${CYB[x.k].n}${x.cw?`, ${lifeOf(x)} fights left`:''}`:`${esc(BY[x.sp].n)}${partSig(x)?' ★ '+esc(partSig(x).n):''}${x.up?` Mk ${upLv(x.up)===2?'II':'I'}`:''}${x.cyb?` + ${CYB[x.k].n.toLowerCase()}${x.cw?`, ${lifeOf(x)} fights left`:''}`:''}`};
-const partPrice=x=>(x.bare?0:GSELL[partGrade({...x,cyb:0})])+(roboP(x)?Math.round(CY_FEE*.5*lifeOf(x)/CY_LIFE):0);
+const stackName=q=>{const x=q.x;return x.bare?`${CYB[x.k].n}${x.cw?`, ${lifeOf(x)} fights left`:''}`:`${esc(partNm(x))}${partSig(x)&&!x.fz?' ★ '+esc(partSig(x).n):''}${x.up?` Mk ${upLv(x.up)===2?'II':'I'}`:''}${x.cyb?` + ${CYB[x.k].n.toLowerCase()}${x.cw?`, ${lifeOf(x)} fights left`:''}`:''}`};
+const partPrice=x=>(x.bare?0:x.fz?FZ_SELL*(1+upLv(x.up)):GSELL[GRADES[partRank({...x,cyb:0})]])+(roboP(x)?Math.round(CY_FEE*.5*lifeOf(x)/CY_LIFE):0);
 // What two of these make: the next upgrade level, or for worn robotic parts, one with both lifetimes added
 function combineOf(q){if(q.n<2||q.k==='ears'||q.fresh)return null;const[a,b]=q.all.map(y=>y.x);
   if(q.x.bare){const w=q.all[q.n-1].x;return w.cw?{...a,cw:Math.max(0,CY_LIFE-lifeOf(a)-lifeOf(w)),with:w}:null}
@@ -3674,9 +3779,9 @@ function renderInv(){const S=partStacks(),cnt=k=>S.filter(q=>q.k===k).reduce((a,
   $('ivt').innerHTML=[['all','All',S.reduce((a,q)=>a+q.n,0)],...FZK.map(k=>[k,FZN[k],cnt(k)])].map(([k,n,c])=>`<button data-ivf="${k}" aria-pressed="${IVF===k}">${n} <small>${c}</small></button>`).join('');
   $('ivb').innerHTML=`<button class="feed ivcall" data-ivall="1" ${pairs?'':'disabled'} data-tip="Combines every matching pair ${IVF==='all'?'you own':'of this type'}, Mk I pairs into Mk II too">Combine all <small>${pairs||'none'}</small></button><span class="ivs"><b>Sell everything below</b>${GRADES.slice(0,4).map(g=>{const L=belowSet(g),pr=L.reduce((a,x)=>a+partPrice(x),0),on=ivArm==='b'+g;return `<button data-ivbelow="${g}" class="${on?'arm':''}" ${L.length?'':'disabled'} data-tip="${esc(`Sells ${L.length} part${L.length===1?'':'s'} graded under ${g}${IVF==='all'?'':', this type only'}. Robotic parts are kept`)}"><i class="gr ${g}">${g}</i> ${on?`Sell ${L.length}? Click again`:`$${pr}`}</button>`}).join('')}</span>`;
   $('ivm').textContent=ivMsg;ivMsg='';
-  const row=q=>{const x=q.x,sg=partSig(x),cb=combineOf(q),pr=partPrice(q.fresh?x:q.all[q.n-1].x),who=[...new Set(q.all.map(y=>y.x.from).filter(Boolean))],mv=!x.bare&&x.k!=='ears'?bodyMove(x.k,BY[x.sp]):null,on=ivArm==='1'+q.key;
-    return `<div class="ivrow"><div class="ph"><div class="pn">${gradeTag(x)}<b>${x.bare?CYB[x.k].n:esc(BY[x.sp].n)}</b>${x.up?`<i class="mklv">Mk ${upLv(x.up)===2?'II':'I'}</i>`:''}${roboP(x)?`<i class="cyl" data-tip="Robotic: fights left before it burns out">${lifeOf(x)}/${CY_LIFE}</i>`:''}${q.n>1?`<i class="pxn">×${q.n}</i>`:''}</div><button class="ghost${on?' arm':''}" data-ivs="${esc(q.key)}">${on?'Sure?':`Sell $${pr}`}</button></div>
-      <div class="pc2">${homeChip(x)}${sg?sigChip({...sg,sp:x.sp}):''}${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])}${mv[1]?' '+Math.round(mv[1]*100):''}</i>`:''}${x.bare?'':chips(partBase(x.k,x.sp).d)}${who.length?`<small>from ${esc(who.join(', '))}</small>`:''}</div>
+  const row=q=>{const x=q.x,sg=partSig(x),cb=combineOf(q),pr=partPrice(q.fresh?x:q.all[q.n-1].x),who=[...new Set(q.all.map(y=>y.x.from).filter(Boolean))],mv=!x.bare&&x.k!=='ears'?bodyMove(x.k,x.fz?{...BY[x.sp],from:{[x.k]:x.sp},fz:{[x.k]:x.fz}}:BY[x.sp]):null,on=ivArm==='1'+q.key;
+    return `<div class="ivrow"><div class="ph"><div class="pn">${gradeTag(x)}<b>${x.bare?CYB[x.k].n:esc(partNm(x))}</b>${x.up?`<i class="mklv">Mk ${upLv(x.up)===2?'II':'I'}</i>`:''}${roboP(x)?`<i class="cyl" data-tip="Robotic: fights left before it burns out">${lifeOf(x)}/${CY_LIFE}</i>`:''}${q.n>1?`<i class="pxn">×${q.n}</i>`:''}</div><button class="ghost${on?' arm':''}" data-ivs="${esc(q.key)}">${on?'Sure?':`Sell $${pr}`}</button></div>
+      <div class="pc2">${homeChip(x)}${sg?sigChip({...sg,sp:x.sp}):''}${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])}${mv[1]?' '+Math.round(mv[1]*100):''}</i>`:''}${x.bare?'':chips(partBase(x.k,x.sp,x.fz).d)}${who.length?`<small>from ${esc(who.join(', '))}</small>`:''}</div>
       ${cb?`<div class="ivcomb"><button class="feed" data-ivc="${esc(q.key)}">${combName(q)}</button></div>`:''}</div>`};
   const ks=IVF==='all'?FZK:[IVF],g=$('ivg');g.className='ivg'+(IVF==='all'?'':' one');
   g.innerHTML=S.length?ks.map(k=>{const L=V.filter(q=>q.k===k);return `<div class="ivc"><h3>${FZN[k]} <small>${cnt(k)}</small></h3><div class="ivl" tabindex="0" aria-label="${FZN[k]}">${L.map(row).join('')||'<p class="ive">None yet</p>'}</div></div>`}).join(''):'<p class="ive">No parts yet. Salvage them from wild fights, harvest fallen creatures, or extract a signature on the Beasts page.</p>'}
@@ -3685,12 +3790,12 @@ let extArm=null;
 function extract(k){
   const c=GS.roster.find(x=>x.id===SEL);if(!c)return;const g=sigsOf(c).find(x=>x.k===k);if(!g)return;
   if(BT&&!BT.over&&BT.f.some(f=>f.c.id===c.id)||EXP&&EXP.cid===c.id)return renderDossier('It is out on an expedition or in a fight.');
-  const pr=SIG_PRICE[g.tier];if(GS.money<pr)return;
+  const pr=sigFee(g);if(GS.money<pr)return;
   if(extArm!==k){extArm=k;clearTimeout(window.__ex);window.__ex=setTimeout(()=>{extArm=null;renderDossier()},4000);return renderDossier()}
   GS.money-=pr;c.ext=c.ext||{};c.ext[k]=1;GS.ice=GS.ice||[];GS.ice.push({k,sp:g.sp,from:c.nick||'',sig:1});extArm=null;save();
   refresh(`Extracted the ${esc(g.n.toLowerCase())} into your inventory. ${esc(c.name)} keeps the ${k==='ears'?'ears':'limb'} but loses its signature bonus.`);
 }
-const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${esc(BY[x.sp].n)} ${esc((LKN[x.k]||'Ears').toLowerCase())}${partSig(x)?' ★ '+esc(partSig(x).n):''}${x.up?` (Mk ${upLv(x.up)===2?'II':'I'})`:''}${x.cyb?' + '+CYB[x.k].n.toLowerCase():''}${x.cw?` (${CY_LIFE-x.cw} fights left)`:''}`;
+const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${x.fz?esc(partNm(x)):`${esc(BY[x.sp].n)} ${esc((LKN[x.k]||'Ears').toLowerCase())}${partSig(x)?' ★ '+esc(partSig(x).n):''}`}${x.up?` (Mk ${upLv(x.up)===2?'II':'I'})`:''}${x.cyb?' + '+CYB[x.k].n.toLowerCase():''}${x.cw?` (${CY_LIFE-x.cw} fights left)`:''}`;
 function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k]);let k=null;
   if(own.length&&((c.aff||[]).includes('cyborg')||c.rival)){if(Math.random()<(c.rival?.5:.35))k=pick(own)}else if(c.boss&&Math.random()<.1)k=pick(LIMB_KEYS);else if(c.wild&&Math.random()<.005)k=pick(LIMB_KEYS);
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
@@ -3710,13 +3815,29 @@ const TOMB='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 66V28a20 20
 function resCard(r,j){return `<div class="rcard"><div class="rart">${cSvg(r.c,'res'+j)}</div><div><b>${esc(r.name)}</b>${r.newScars?`<span class="scarnote">${ico('broken','New scars')} New scars carved into its hide</span>`:''}<ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}
 const tierPay=()=>(BT&&BT.tier?BT.tier.pay:1)*(1+hazPay());
 function recordDeath(f,w){const c=f.c;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
-  const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
+  const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
     by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss?'lost':'gone'};
   GS.grave.unshift(g);GS.grave=GS.grave.slice(0,40);if(SEL===c.id)SEL=null;alog(`${c.name} has died.`);f.dead=true;
   if(w.wild&&!w.boss)GS.nemesis={gid:g.gid,killer:{a:w.c.a,b:w.c.b,p:w.c.p,sp:w.c.sp,name:w.c.name,lvl:w.c.lvl,scars:w.c.scars}}}
+// Lizard tail: the limb this fighter can drop to survive, or null. Real fights only, once per fight, and not again until that limb is back.
+function shedK(f){const c=f&&f.c;if(!f||!f.mine||!c||c.guest||f.shed||!BT||BT.fled||BT.mode==='spar'||BT.mode==='pvp'||!hasBM(c,'shed')||c.shed&&(c.lost||{})[c.shed])return null;
+  return SHED_K.find(k=>f.limbs[k]&&!f.limbs[k].broken&&bodyMove(k,f.t))||null}
+function shedLimb(f){const k=shedK(f);if(!k)return false;const c=f.c,L=f.limbs[k];
+  c.lost[k]=3;c.shed=k;f.shed=k;if(c.up)c.up[k]=false;if(c.cyb&&c.cyb[k])cyDrop(c,k);L.broken=true;L.hp=0;L.gone=1;relimb(f);
+  f.hp=Math.max(1,Math.round(f.max*SHED.heal));f.bleed=f.burn=f.psn=f.psnS=f.chm=f.snare=f.bl=0;f.stun=false;f.decimated=false;
+  alog(`${f.name} drops its ${L.n.toLowerCase()} and slips away from death with ${f.hp} HP!`);pop(f,`${L.n.toUpperCase()} DROPPED`,'limb');setTimeout(()=>{if(BT){pop(f,'+'+f.hp,'heal');hitfx(f,'heal')}},350);save();fightLock();return true}
+// the player's choice after a limb was dropped: control does not matter here
+let slipGo=null;
+function shedAsk(f,go){BT.busy=true;slipGo=go;upd();const L=f.limbs[f.shed];
+  $('ctl').innerHTML=`<div class="slip"><h3>🦎 ${esc(f.name)} dropped its ${esc(L.n.toLowerCase())}!</h3><p>It is alive with ${f.hp} HP. The limb regrows after 3 wins. Retreat now costs no trust and works even in a rampage${EXP?', but it ends the expedition':''}.</p><div class="slb"><button class="go" data-slip="run">Retreat</button><button class="ghost" data-slip="stay">Fight on</button></div></div>`;
+  const b=$('ctl').querySelector('[data-slip]');if(b)b.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-slip]');if(!b||!slipGo||!BT||BT.over)return;const go=slipGo;slipGo=null;BT.busy=false;
+  if(b.dataset.slip==='run'){BT.slip=true;BT.fled=true;alog(`${BT.team?'The team slips':BT.f[0].name+' slips'} away.`);return endFight(1)}
+  $('ctl').innerHTML='<p class="wait">Back into the fight…</p>';go()});
 function koOrEnd(wi){
   if(BT.team){if(fieldCheck()==='end')return;return pass(wi)}
   const li=1-wi,L=BT.f[li],W=BT.f[wi];
+  if(shedLimb(L)){if(W.hp<=0)return koOrEnd(li);return shedAsk(L,()=>pass(BT.turn))}
   const next=BT.team&&BT.team[li].find(x=>x!==L&&x.hp>0&&!x.dead);
   if(!next)return endFight(wi);
   BT.busy=true;anim(li,'ko');pop(li,'KO');alog(`${L.name} goes down!`);
@@ -3781,7 +3902,7 @@ function recover(how){
   if(!EXP||EXP.rec==null)return;const g=(GS.grave||[]).find(x=>x.gid===EXP.rec),me=GS.roster.find(x=>x.id===EXP.cid);EXP.rec=null;if(!g)return;let note;
   if(how==='bury'){const ins=Math.round((g.cost||200)*.4);GS.money+=ins;EXP.loot+=ins;g.status='buried';if(me&&!me.traits.includes('avenger'))me.traits.push('avenger');note=`You bury ${g.name} with honours. Insurance pays $${ins}. ${me?me.name:'Your creature'} is now an Avenger.`}
   else{const k=how.split(':')[1],t=resolveC(g);const sp=(g.graft&&g.graft[k])||kinds(g).find(x=>donorOK(k,x))||g.a;
-    GS.ice=GS.ice||[];GS.ice.push({k,sp,from:g.name,up:upLv((g.up||{})[k]),cyb:g.cyb&&g.cyb[k]?1:0,cw:(g.cyw||{})[k]||0,bare:bodyMove(k,t)?0:1,fr:EXP&&EXP.t0});g.status='harv';g.harvK=k;note=`You harvest ${g.name}'s ${limbName(k,t).toLowerCase()} and pack it on ice.`}
+    GS.ice=GS.ice||[];GS.ice.push({k,sp,from:g.name,up:upLv((g.up||{})[k]),cyb:g.cyb&&g.cyb[k]?1:0,cw:(g.cyw||{})[k]||0,bare:bodyMove(k,t)?0:1,...(fzOf(g,k)?{fz:fzOf(g,k)}:{}),fr:EXP&&EXP.t0});g.status='harv';g.harvK=k;note=`You harvest ${g.name}'s ${limbName(k,t).toLowerCase()} and pack it on ice.`}
   save();updFunds();$('recov').innerHTML=`<p class="prize">${esc(note)}</p>`;$('campbox').hidden=false;alog(note);fit($('ctl'));refresh();
 }
 // ================= trail events =================
@@ -4279,6 +4400,8 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
     return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<U.price?'disabled':''}>Buy $${U.price}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
+  if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE),src=(L,k)=>{const A=AN.filter(a=>inFuse(L,k,a.id)),K=A.filter(a=>has(a.id));return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
+    h+=`<p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length} of ${ks.length}</b> made. When the two parents have one part from each side, the young has a ${Math.round(FUSE_CH.lab*100)}% chance to grow it in the lab and ${Math.round(FUSE_CH.breed*100)}% when breeding.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${ks.filter(f=>FUSE[f].k===k).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:''}</div></div>`}).join('')}</div></div>`).join('')}
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
     const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
     h+=`<p class="jint">Species book: <b>${got} of ${tot}</b> collected. Hover a silhouette for where to find it.</p>`+Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,L])=>`<div class="jbk"><h4>${esc(k)} <small>${L.filter(has).length}/${L.length}</small></h4><div class="jspg">${L.map(spRow).join('')}</div></div>`).join('')}
