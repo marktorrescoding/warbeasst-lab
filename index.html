@@ -324,7 +324,7 @@ section[data-hide]{display:none!important}
       <button class="go big" id="pvgo">Fight!</button><p class="pvmsg" id="pvmsg"></p><div class="pvrec" id="pvrec"></div></div>
     <div class="pvps"><h3>Player 2</h3><div class="pm" id="pvsrc"><button data-src="slot">Save slot</button><button data-src="code">Friend's code</button></div>
       <div id="pv2slot"><select id="pv2s" aria-label="Player 2 save slot"></select><select id="pv2" aria-label="Player 2 creature"></select></div>
-      <div id="pv2code" hidden><textarea id="pvin" placeholder="Paste a creature code (starts with WB1:)" aria-label="Friend's creature code"></textarea><button class="ghost" id="pvload">Load creature</button></div>
+      <div id="pv2code" hidden><textarea id="pvin" placeholder="Paste a creature code (starts with WB2-)" aria-label="Friend's creature code"></textarea><button class="ghost" id="pvload">Load creature</button></div>
       <div class="pvprev" id="pvp2"></div></div>
   </div>
 </div></section>
@@ -1834,8 +1834,41 @@ function buyBackC(i){const x=(GS.sold||[])[i];if(!x)return;const pr=buyBack(x);i
 let PV2=null,PVSRC='slot';
 const normC=c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=(c.traits||[]).filter(k=>TR[k]);c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};c.up=c.up||{};c.aug=(c.aug||[]).filter(k=>AUG[k]);c.bm=(c.bm||[]).filter(k=>BMUT[k]);c.scars=Math.min(12,+c.scars||0);c.lvl=Math.max(1,Math.min(20,+c.lvl||1));c.xp=+c.xp||0;c.wins=+c.wins||0;c.losses=+c.losses||0;c.muts=Math.min(3,+c.muts||0);return c};
 const slim=c=>{const K=['a','b','c3','p','sp','nick','name','lvl','scars','traits','bm','up','cyb','graft','aug','gear','temp','dye','mut','muts','bio','pvp'];const o={};for(const k of K)if(c[k]!=null)o[k]=c[k];return o};
-const codeOf=c=>'WB1:'+btoa(unescape(encodeURIComponent(JSON.stringify(slim(c)))));
-function fromCode(txt){const m=/WB1:([A-Za-z0-9+/=]+)/.exec(txt||'');if(!m)throw new Error('That is not a Warbeast creature code.');let o;try{o=JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){throw new Error('That code is damaged or incomplete. Copy the whole thing.')}if(!o||typeof o!=='object')throw new Error('That code is damaged or incomplete.');
+// Compact creature codes (WB2-…): the creature is bit-packed into ~30 bytes with a checksum, so codes are short,
+// survive being wrapped or spaced out by chat apps, and catch typos. Lists below are append-only so old codes keep working.
+const CSP=['lion','tiger','cat','wolf','fox','horse','zebra','elephant','giraffe','bat','eagle','owl','penguin','croc','frog','shark','octopus','butterfly','rabbit','goat','deer','scorpion','mantis','crab','jellyfish','snail','starfish','flytrap','cactus','sunflower','flyagaric','cordyceps','smilodon','megalodon','haast','mammoth','megalania','trex','cavebear','dodo','paraceratherium','dunkleosteus','quetzalcoatlus','woollyrhino','deinosuchus','arthropleura','andrewsarchus','meganeura'];
+AN.forEach(a=>{if(!CSP.includes(a.id))CSP.push(a.id)});
+const CTR=['bloodthirsty','hardened','fearless','vengeful','avenger','cunning','skittish','broken','unstable'],CTEMP=['','aggressive','stoic','skittish','loyal','feral'],CDYE=['','crimson','ash','gold','midnight','toxic','bone','ember'],CGEAR=['','collar','charm','harness','cloak','banner','muzzle'],
+ CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=Object.keys(BMUT),CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v|0));for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
+  w(1,3);w(CSP.indexOf(c.a),7);w(CSP.indexOf(c.b),7);w(c.c3?CSP.indexOf(c.c3)+1:0,7);
+  for(const[k] of SLOTS)w(CPK.indexOf((c.p||{})[k]||'A'),2);
+  w((c.lvl||1)-1,5);w(c.scars||0,4);w(CTEMP.indexOf(c.temp||''),3);w(Math.max(0,CDYE.indexOf(c.dye||'')),3);w(Math.max(0,CGEAR.indexOf(c.gear||'')),3);
+  w(CTR.reduce((m,k,i)=>m|((c.traits||[]).includes(k)?1<<i:0),0),9);w((c.bm||[]).length?CBM.indexOf(c.bm[0])+1:0,5);
+  for(const k of LIMB_KEYS){w((c.up||{})[k]===2?2:(c.up||{})[k]?1:0,2);w((c.cyb||{})[k]?1:0,1);w((c.graft||{})[k]?CSP.indexOf(c.graft[k])+1:0,7)}
+  const ag=(c.aug||[]).filter(k=>CAUG.includes(k)).slice(0,2);w(ag[0]!=null?CAUG.indexOf(ag[0])+1:0,4);w(ag[1]!=null?CAUG.indexOf(ag[1])+1:0,4);
+  const m=c.mut||{};for(const k of['hp','atk','def','spd'])w(Math.round(m[k]||0),7);w(c.muts||0,2);
+  const nm=String(c.nick||'').split('').filter(ch=>NCH.includes(ch)).join('').slice(0,20);w(nm.length,5);for(const ch of nm)w(NCH.indexOf(ch),6);
+  while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
+  by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
+  return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';let raw;try{raw=atob(b64)}catch(e){throw new Error('That code has a typo in it.')}
+  const by=[...raw].map(ch=>ch.charCodeAt(0)),ck=by.pop();if(by.reduce((a,v,i)=>(a*31+v+i)&255,7)!==ck)throw new Error('That code has a typo or is incomplete. Copy the whole thing.');
+  const bits=[];for(const v of by)for(let i=7;i>=0;i--)bits.push((v>>i)&1);let q=0;const r=n=>{let v=0;for(let i=0;i<n;i++)v=v*2+(bits[q++]||0);return v};
+  if(r(3)!==1)throw new Error('That code is from a different version.');
+  const sp=i=>CSP[i],o={a:sp(r(7)),b:sp(r(7))};const c3=r(7);if(c3)o.c3=sp(c3-1);
+  o.p={};for(const[k] of SLOTS)o.p[k]=CPK[r(2)]||'A';
+  o.lvl=r(5)+1;o.scars=r(4);o.temp=CTEMP[r(3)]||'';o.dye=CDYE[r(3)]||'';o.gear=CGEAR[r(3)]||'';const tm=r(9);o.traits=CTR.filter((k,i)=>tm&(1<<i));const bm=r(5);o.bm=bm?[CBM[bm-1]].filter(Boolean):[];
+  o.up={};o.cyb={};o.graft={};for(const k of LIMB_KEYS){const u=r(2);if(u)o.up[k]=u===2?2:1;if(r(1))o.cyb[k]=1;const g=r(7);if(g&&sp(g-1))o.graft[k]=sp(g-1)}
+  o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
+  const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();return o}
+const codeOf=c=>'WB2-'+packC(c);
+function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
+  const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
+  if(m2){o=unpackC(m2[1]);if(!BY[o.a]||!BY[o.b]||o.a===o.b)throw new Error('This creature uses species this version does not know.');
+    const e={a:o.a,b:o.b,p:o.p,nv:0};o.sp=genName(e);o.name=o.nick||o.sp;
+    const c=normC({...o,id:-(1+rnd(1e6)),injured:false,xp:0});c.guest=1;c.bio=bioOf(c);return c}
+  const m=/WB1:([A-Za-z0-9+/=]+)/.exec(clean);if(!m)throw new Error('That is not a Warbeast creature code. It should start with WB2-');try{o=JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){throw new Error('That code is damaged or incomplete. Copy the whole thing.')}if(!o||typeof o!=='object')throw new Error('That code is damaged or incomplete.');
   if(!BY[o.a]||!BY[o.b]||o.a===o.b)throw new Error('This creature uses species this version does not know.');if(o.c3&&!BY[o.c3])delete o.c3;
   const c=normC({...o,id:-(1+rnd(1e6)),injured:false});c.name=String(c.name||c.sp||'Challenger').slice(0,40);c.guest=1;for(const k in c.cyb)if(!LIMB_KEYS.includes(k))delete c.cyb[k];for(const k in c.up)if(!UPG[k])delete c.up[k];if(c.gear&&!GEAR[c.gear])c.gear='';if(c.temp&&!TEMP[c.temp])c.temp='';return c}
 const otherSlots=()=>[1,2,3].filter(n=>n!==SLOT).map(n=>{let g=null;try{g=JSON.parse(localStorage.getItem(slotKey(n))||'null')}catch(e){}return{n,g:g&&Array.isArray(g.roster)?g:null}});
