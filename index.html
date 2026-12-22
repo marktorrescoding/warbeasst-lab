@@ -582,7 +582,7 @@ button.die{min-height:0}
 .qs button{background:var(--haz);color:#3a2a00;font-weight:700}
 footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
-<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="fuse">⚛ Fusions</button><button data-jt="book">🦓 Species book</button></div><div id="jbody"></div></div></section>
+<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="files">🗂️ Case files</button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="fuse">⚛ Fusions</button><button data-jt="book">🦓 Species book</button></div><div id="jbody"></div></div></section>
 <div class="stmodal" id="stm" hidden></div>
 <section id="quiz"><div class="wrap">
   <h2>Earn cash <button class="q" data-tip="Answer animal questions against the clock. Streaks multiply the payout. Three misses ends it." aria-label="Help">?</button></h2>
@@ -823,6 +823,8 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .stc{max-width:520px;width:100%;background:linear-gradient(165deg,#1d3a4e,#10202c);border:1px solid #4a7c9c;border-radius:18px;padding:22px 24px;box-shadow:0 20px 60px #000c;text-align:center}
 .stc .stch{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--haz)}.stc .ste,.jvex .ste,.jup .ste{font-size:48px;line-height:1.1;margin:6px 0}.stc h3{font-size:28px;margin:2px 0 10px}.stc p{text-align:left;line-height:1.5;font-size:16px;margin:0 0 16px}
 .jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.jtabs button{background:var(--panel);border:1px solid var(--line);font-weight:700;min-height:40px;padding:0 14px;border-radius:10px}.jtabs button.on{background:var(--haz);color:#1b1517;border-color:var(--haz)}
+.jobj{background:linear-gradient(135deg,#1f4a5e,#17303f);border:1px solid var(--chem);border-radius:12px;padding:10px 14px;margin-bottom:10px}.jobj small{display:block;color:var(--chem);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:11px}.jobj b{font-size:18px}
+.jfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}.jfile{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.jfile .jsp{flex:none;width:96px;border:0;background:none}.jfile small{display:block;color:var(--soft)}.jfile p{margin:4px 0 0;font-size:14px;line-height:1.35}.jfile.unk{opacity:.7}
 .jmsg{background:#1f6b4a55;border:1px solid #3ccf8e66;border-radius:10px;padding:8px 12px;font-weight:700}.jint{color:var(--soft);margin:0 0 10px}
 .jch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}.jch h3{margin:0 0 6px;font-size:22px}.jch.lock{opacity:.6}.jch details{border-top:1px solid var(--line);padding:6px 0}.jch summary{cursor:pointer;font-weight:700;font-size:16px}.jch details p{line-height:1.5;margin:6px 0 4px}
 .jvex{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#4a1420,#1c0d14);border:1px solid #ff6b6b88;border-radius:14px;padding:14px 16px}.jvex h3{margin:0 0 4px;font-size:24px}.jvex p{margin:0 0 8px}.jvex .ste{flex:none;font-size:56px}.jvex select{min-height:40px;width:auto;max-width:100%;margin-right:6px}
@@ -831,6 +833,13 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .jrw{text-align:right;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:45%}.jrw button{min-height:34px;padding:0 14px}
 .jups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.jup{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.jup .ste{flex:none;width:52px;text-align:center;font-size:38px;margin:0}.jup button{min-height:36px;padding:0 16px}.jup small{display:block;color:var(--soft);margin:2px 0 8px}.jup.own{border-color:#3ccf8e88}.jup em{font-style:normal;font-weight:800;color:#3ccf8e}.jup .jor{margin:6px 0 0;font-size:12px}
 .jbk h4{margin:12px 0 6px}.jbk h4 small{color:var(--soft)}.jspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.jsp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;text-align:center;font-size:12px;font-weight:700}.jsp svg{width:100%;height:72px;display:block}.jsp.unk svg{filter:brightness(0) opacity(.45)}.jsp.unk span{color:var(--soft)}
+.pvpl{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:8px;border-top:1px solid var(--line);color:var(--soft)}.pvpl small{font-size:12px}.pvpb{min-height:28px;padding:0 10px;font-size:12px;font-weight:700;border-radius:8px;background:transparent;border:1px solid var(--line);color:var(--soft);cursor:pointer}.pvpb:hover{border-color:var(--chem);color:var(--ink)}
+.inbc{font-style:normal;font-weight:800;font-size:12px;background:#5a2a3a;color:#ffc9d6;border-radius:99px;padding:1px 8px}.inbc.pure{background:#2a4a6a;color:#cfe8ff}
+.inbw{background:#5a2a1a66;border:1px solid #ff9f4388;border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.4}
+.fam .famh{margin:0 0 8px}.ftree{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.fcol{display:flex;flex-direction:column;gap:6px;min-width:128px}.fnodes{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}.fcol h5{margin:0 0 2px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.fn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 6px;text-align:center;position:relative}.fn .fsv svg{width:100%;height:58px;display:block}.fn b{display:block;font-size:13px;line-height:1.2}.fn small{display:block;font-size:11px;color:var(--soft);line-height:1.2}.fn span{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:2px}.fn span i{font-size:10px}
+.fn.gone{opacity:.6;filter:grayscale(.6)}.fn.none{opacity:.35;min-height:40px;display:grid;place-items:center}.fcol:not(:first-child) .fnodes .fn:before{content:'';position:absolute;left:-11px;top:50%;width:10px;border-top:2px solid var(--line)}.alv{font-style:normal;background:#1f6b4a;color:#c9ffe4;border-radius:99px;padding:0 6px}
+.fkh{margin:12px 0 4px}.fkids{display:flex;flex-wrap:wrap;gap:6px}.fk{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
 .trev{border:1px solid #3a6a8a;background:linear-gradient(160deg,#173247,#0f2231);border-radius:14px;padding:12px 14px;margin:6px 0 12px;animation:trin .35s ease-out}
 .trev .tvh{display:flex;gap:12px;align-items:center}.trev .tvem{font-size:40px;line-height:1;flex:none}.trev b{font-size:19px}.trev p{margin:3px 0;line-height:1.35}
 .trev .trb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.trev .trb button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:6px 12px;text-align:left}
@@ -1625,8 +1634,27 @@ function draw(t,uid,x){t=harmonize(t);
     const R2=Math.max(r,26),tusk=(ox,oy,col,L0)=>{const bx=mx+ox,by=my+oy,L=R2*L0,cu=big?.75:.45,hw=R2*.14;
       return `<path d="M${F(bx)} ${F(by-hw)}C${F(bx+L*.42)} ${F(by+L*.42)} ${F(bx+L*.88)} ${F(by+L*.58)} ${F(bx+L*1.05)} ${F(by+L*(.6-cu))}C${F(bx+L*.66)} ${F(by+L*.5+hw*.6)} ${F(bx+L*.22)} ${F(by+L*.42+hw)} ${F(bx-hw*.3)} ${F(by+hw)}Z" fill="${col}" stroke="${O}" stroke-width="${F(Math.max(2,r*.07))}" stroke-linejoin="round"/><path d="M${F(bx+L*.2)} ${F(by+L*.22)}C${F(bx+L*.5)} ${F(by+L*.48)} ${F(bx+L*.8)} ${F(by+L*.48)} ${F(bx+L*.95)} ${F(by+L*(.6-cu)+L*.08)}" stroke="#fff" stroke-opacity=".55" stroke-width="${F(Math.max(1.2,r*.04))}" fill="none" stroke-linecap="round"/>`};
     o.push(tusk(-r*.14,-r*.08,'#d9cdb2',len*.92)+tusk(0,0,'#f7f0df',len)+`<ellipse cx="${F(mx)}" cy="${F(my)}" rx="${F(r*.13)}" ry="${F(r*.11)}" fill="${sh(H,-.25)}" stroke="${O}" stroke-width="1.6"/>`)}
-  if(xIs('horns'))for(const dx of [0,r*.25])o.push(`<path d="M${F(hx-r*.15+dx)} ${F(hy-r*.75)}C${F(hx-r*.6+dx)} ${F(hy-r*1.9)} ${F(hx-r*1.5+dx)} ${F(hy-r*1.5)} ${F(hx-r*1.15+dx)} ${F(hy-r*.55)}" stroke="${dx?'#9a8a70':'#7d6d55'}" stroke-width="${F(r*.26)}" fill="none" stroke-linecap="round"/>`);
-  if(xIs('antlers'))for(const dx of [0,r*.3])o.push(`<path d="M${F(hx-r*.2+dx)} ${F(hy-r*.8)}L${F(hx-r*.6+dx)} ${F(hy-r*2.3)}M${F(hx-r*.38+dx)} ${F(hy-r*1.45)}L${F(hx-r*.05+dx)} ${F(hy-r*2)}M${F(hx-r*.52+dx)} ${F(hy-r*1.95)}L${F(hx-r*1.05+dx)} ${F(hy-r*2.35)}M${F(hx-r*.45+dx)} ${F(hy-r*1.2)}L${F(hx-r*.95+dx)} ${F(hy-r*1.45)}" stroke="${dx?'#d9c49a':'#bfa77a'}" stroke-width="${F(Math.max(3,r*.14))}" fill="none" stroke-linecap="round"/>`);
+  // horns: a shaped, shaded, outlined horn for each kind of horned animal, rooted on top of the head (or the snout for a rhino)
+  if(xIs('horns')){const src=(t.extra==='horns'?(t.from&&t.from.extra)||t.id:fzD('extra').o),HS={goat:'scimitar',sheep:'ram',woollyrhino:'rhino',beetle:'beetle'}[src]||'scimitar';
+    const R3=Math.max(r,24),bz=(P,u)=>{const v=1-u;return[v*v*v*P[0][0]+3*v*v*u*P[1][0]+3*v*u*u*P[2][0]+u*u*u*P[3][0],v*v*v*P[0][1]+3*v*v*u*P[1][1]+3*v*u*u*P[2][1]+u*u*u*P[3][1]]};
+    const horn=(P,w0,col,rings,tipW)=>{const n=14,C=[...Array(n+1)].map((_,i)=>bz(P,i/n)),Lt=[],Rt=[];C.forEach((p,i)=>{const a=C[Math.max(0,i-1)],b2=C[Math.min(n,i+1)],dx=b2[0]-a[0],dy=b2[1]-a[1],m=Math.hypot(dx,dy)||1,w=(w0*(1-i/n)+(tipW||1.2)*(i/n))/2;Lt.push([p[0]-dy/m*w,p[1]+dx/m*w]);Rt.push([p[0]+dy/m*w,p[1]-dx/m*w])});
+      const rg=rings?C.slice(1,n-2).filter((_,i)=>i%2===0).map((p,i)=>{const k2=1+i*2,a=Lt[k2],b2=Rt[k2];return `<path d="M${F(a[0])} ${F(a[1])}L${F(b2[0])} ${F(b2[1])}" stroke="${sh(col,-.32)}" stroke-width="1.6"/>`}).join(''):'';
+      put([...Lt,...Rt.reverse()],col,{w:4.4,in:rg})};
+    const KR='#d8c7a2',KD='#a8936c';
+    if(HS==='scimitar')for(const far of [1,0]){const ox=far?-R3*.22:0,c0=far?KD:KR;horn([[hx-R3*.12+ox,hy-r*.72],[hx-R3*.02+ox,hy-r*.72-R3*.85],[hx-R3*.55+ox,hy-r*.72-R3*1.25],[hx-R3*1.15+ox,hy-r*.72-R3*.95]],R3*.3,c0,1)}
+    else if(HS==='ram')for(const far of [1,0]){const cxr=hx-R3*(far?.55:.42),cyr=hy-r*.18,c0=far?KD:KR,P=[];for(let i=0;i<=16;i++){const a=-1.9+i*(4.2/16),rr=R3*(.62-.36*i/16);P.push([cxr+Math.cos(a)*rr,cyr+Math.sin(a)*rr])}
+      const Lt=[],Rt=[];P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b2=P[Math.min(16,i+1)],dx=b2[0]-a[0],dy=b2[1]-a[1],m=Math.hypot(dx,dy)||1,w=R3*(.34-.2*i/16)/2;Lt.push([p[0]-dy/m*w,p[1]+dx/m*w]);Rt.push([p[0]+dy/m*w,p[1]-dx/m*w])});
+      put([...Lt,...Rt.reverse()],c0,{w:4.4,in:P.slice(1,15).filter((_,i)=>i%2===0).map((p,i)=>{const k2=1+i*2;return `<path d="M${F(Lt[k2][0])} ${F(Lt[k2][1])}L${F(Rt[k2][0])} ${F(Rt[k2][1])}" stroke="${sh(c0,-.3)}" stroke-width="1.6"/>`}).join('')})}
+    else if(HS==='rhino'){const nx=hx+r*.82,ny=hy-r*.12;horn([[hx+r*.12,hy-r*.72],[hx+r*.12,hy-r*.95],[hx+r*.02,hy-r*1.2],[hx-r*.08,hy-r*1.35]],R3*.34,KD,0,2);
+      horn([[nx,ny],[nx+R3*.18,ny-R3*.55],[nx+R3*.05,ny-R3*1.15],[nx-R3*.25,ny-R3*1.55]],R3*.55,KR,1,2)}
+    else{const bc=sh(M,-.35),bx=hx+r*.1,by=hy-r*.7;horn([[bx,by],[bx+R3*.35,by-R3*.9],[bx+R3*1.25,by-R3*1.1],[bx+R3*1.7,by-R3*.55]],R3*.36,bc,0,3);
+      for(const u of [.45,.62])o.push(`<path d="M${F(bx+R3*1.7*u)} ${F(by-R3*(.95-u*.2))}l${F(R3*.06)} ${F(R3*.2)}" stroke="${O}" stroke-width="${F(R3*.1+2)}" stroke-linecap="round"/><path d="M${F(bx+R3*1.7*u)} ${F(by-R3*(.95-u*.2))}l${F(R3*.06)} ${F(R3*.2)}" stroke="${bc}" stroke-width="${F(R3*.1)}" stroke-linecap="round"/>`)}}
+  // antlers: an outlined beam with tines, far antler darker and set back
+  if(xIs('antlers')){const R3=Math.max(r,24),W2=Math.max(3.4,R3*.13);
+    for(const far of [1,0]){const ox=far?-R3*.28:0,col=far?'#a88f63':'#cdb487',b0=[hx-R3*.12+ox,hy-r*.75];
+      const seg=[[b0,[b0[0]-R3*.25,b0[1]-R3*.8],[b0[0]-R3*.55,b0[1]-R3*1.5]],[[b0[0]-R3*.16,b0[1]-R3*.55],[b0[0]+R3*.25,b0[1]-R3*1.0]],[[b0[0]-R3*.34,b0[1]-R3*1.05],[b0[0]+R3*.02,b0[1]-R3*1.55]],[[b0[0]-R3*.45,b0[1]-R3*1.3],[b0[0]-R3*1.0,b0[1]-R3*1.65]],[[b0[0]-R3*.2,b0[1]-R3*.7],[b0[0]-R3*.75,b0[1]-R3*.95]]];
+      const d=seg.map(P=>'M'+P.map(p=>F(p[0])+' '+F(p[1])).join('L')).join('');
+      o.push(`<path d="${d}" stroke="${O}" stroke-width="${F(W2+4)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${F(W2)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#fff3d6" stroke-opacity=".5" stroke-width="${F(W2*.3)}" fill="none" stroke-linecap="round" transform="translate(-1 -1)"/>`)}}
   if(W==='flipper')put([[2,-4],[7,10],[0,30],[-18,48],[-40,58],[-32,42],[-20,24],[-12,6]].map(([a,b2])=>[cx+rx*.15+a*k,cy-ry*.05+b2*k]),sh(M,.1),{w:4.4});
   const gunL=[];
   if(t.gun){const X=up?cx-rx*.55:cx+rx*.1,Y0=(up?cy-ry*.72:cy-ry*.95)-9*k,over=Y0-(hy-r*(t.head.eyes==='bulge'?1.5:1.02)),lift=!up&&over>0&&over<48*k?Math.min(over,24*k):0,Y=Y0-lift,z=k*10,e=Math.max(hx+r*(up?1.5:.9)-X,z*7);
@@ -1636,7 +1664,9 @@ function draw(t,uid,x){t=harmonize(t);
     metal(gunL,[[X-z*2.1,Y-z*.7],[X-z*1.5,Y-z*1.15],[X+z*1.5,Y-z*1.05],[X+z*1.9,Y-z*.5],[X+z*1.9,Y+z*.6],[X+z*1.4,Y+z],[X-z*1.7,Y+z*.95],[X-z*2.1,Y+z*.5]],MT,{in:`<path d="M${F(X-z*1)} ${F(Y-z*1.2)}v${F(z*2.4)}M${F(X+z)} ${F(Y-z*1.2)}v${F(z*2.4)}" stroke="${MJ}" stroke-width="2.4"/>`});
     lamp(gunL,X,Y,z*.42);lamp(gunL,X-z*1.55,Y,z*.2,'#ff3b4d')}
   o.push(gunL.join(''));
-  return `<g class="cr">${o.join('')}</g>`;
+  // eyes always sit in front of everything else (horns, caps, crests, implants)
+  const isEye=v=>typeof v==='string'&&v.includes('class="eye"');
+  return `<g class="cr">${o.filter(v=>!isEye(v)).join('')}${o.filter(isEye).join('')}</g>`;
 }
 // Pictures that replace drawings: 'lion' for a pure animal, 'eagle+lion' (ids sorted) for a cross -> {src,w,h,flip}. Add entries here to ship art inside the file.
 const ART={};
@@ -1779,19 +1809,23 @@ window.WB_ART={ids:()=>AN.map(a=>a.id),async make(id){
 // ================= genetics & taxonomy =================
 const cOf=x=>({...x.colors,head:x.colors.head||x.colors.main});
 function resolve(st){
-  const a=BY[st.a],b=BY[st.b],d=BY[st.c3],t={},src=p=>p==='C'&&d?d:p==='B'?b:a;
+  const a=BY[st.a],b=BY[st.b],d=BY[st.c3],t={},src0=p=>p==='C'&&d?d:p==='B'?b:a;
+  // a plant or fungus never reshapes an animal: body, legs, neck and head always come from an animal parent
+  const ani=[a,b,d].find(x=>x&&!isPlantSp(x.id)),src=(p,k)=>{const x=src0(p);return ani&&k&&SHAPE_SLOTS.includes(k)&&isPlantSp(x.id)?ani:x};
   for(const[k] of SLOTS){const p=(st.p||{})[k]||'A';
     if(k==='colors'){const ca=cOf(a),cb=cOf(b);t.colors=p==='M'?{main:mix(ca.main,cb.main),belly:mix(ca.belly,cb.belly),acc:mix(ca.acc,cb.acc),head:mix(ca.head,cb.head)}:cOf(src(p))}
-    else{t[k]=src(p)[k];(t.from=t.from||{})[k]=src(p).id}}
+    else{t[k]=src(p,k)[k];(t.from=t.from||{})[k]=src(p,k).id}}
   t.tex=src((st.p||{}).pattern).tex;t.slick=src((st.p||{}).pattern).slick;
   t.art=a===b?a.id:[a.id,b.id].sort().join('+');
   t.pal=a===b?[a.id]:[a.id,b.id];t.sz=a===b?a.sz:(a.sz+b.sz)/2;
   if(d){t.art=[a.id,b.id,d.id].sort().join('+');t.pal.push(d.id);t.sz=(a.sz+b.sz+d.sz)/3}
+  // size comes from the animal parents only
+  if(ani){const an=[a,b,d].filter(x=>x&&!isPlantSp(x.id));t.sz=an.reduce((m,x)=>m+x.sz,0)/an.length}
   return t;
 }
 function resolveC(c){
   const t=resolve(c);
-  for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d){t[k]=d[k];t.from={...t.from,[k]:d.id};delete t.art}}
+  for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d&&!(SHAPE_SLOTS.includes(k)&&isPlantSp(d.id)&&!plantOnly({a:c.a,b:c.b,c3:c.c3}))){t[k]=d[k];t.from={...t.from,[k]:d.id};delete t.art}}
   if(c.gen>=2){t.gen=c.gen;delete t.art}
   if(c.fz)for(const k in c.fz){const z=fzOf(c,k);if(z&&!(c.lost||{})[k]){t.fz={...t.fz,[k]:z};t.pal=[...(t.pal||[]),z.o];delete t.art}}
   t.ad={};for(const k of c.bm||[])if(BMUT[k]&&BMUT[k].kind==='adapt')t.ad[k]=1;
@@ -1831,6 +1865,7 @@ function htax(a,b){
 // the animals a creature is made of: two, or three for a rare bred combo
 const kinds=c=>[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);
 // A creature made only of plants has no face and can't move or fight on its own: it needs an animal spliced in
+const SHAPE_SLOTS=['body','legs','neck','head'];
 const isPlantSp=k=>!!(BY[k]&&['Plantae','Chromista','Fungi'].includes(BY[k].tax[0]));
 const plantOnly=c=>{const K=[...kinds(c),...Object.values(c.graft||{})];return K.length>0&&K.every(isPlantSp)};
 const plantOnlyT=t=>{const ids=t.tax?[t.id]:[...(t.pal||[]),...Object.values(t.from||{})].filter(k=>BY[k]);return ids.length>0&&ids.every(isPlantSp)};
@@ -1881,7 +1916,13 @@ const BMUT={
  brittle:{n:'Brittle bones',kind:'bad',d:'Its limbs break 25% sooner'},
  twitchy:{n:'Twitchy nerves',kind:'bad',d:'Starts every fight with 15 less control'},
  sickly:{n:'Sickly',kind:'bad',d:'−10% health'},
- clumsy:{n:'Clumsy',kind:'bad',d:'Its attacks miss 5% more often'}};
+ clumsy:{n:'Clumsy',kind:'bad',d:'Its attacks miss 5% more often'},
+ sluggish:{n:'Sluggish',kind:'bad',d:'−10% speed'},
+ feeble:{n:'Feeble bite',kind:'bad',d:'−8% attack'},
+ thinskin:{n:'Thin skin',kind:'bad',d:'−10% defence'},
+ mighty:{n:'Mighty',kind:'passive',d:'+10% attack'},
+ calm:{n:'Steady temper',kind:'passive',d:'Starts every fight with 15 more control'},
+ ironbone:{n:'Iron bones',kind:'passive',d:'Its limbs are 25% harder to break'}};
 // ===== Funny bios: each parent has a kind and a quirk; pairs of kinds pick a joke =====
 const PER={hare:['prey','can hit 70 km/h and still looks surprised','boxes other hares for fun every spring'],sheep:['prey','is mostly wool and opinions','follows the flock straight into battle'],hippo:['giant','kills more people than lions do and looks smug about it','sweats its own red sunscreen'],gorilla:['giant','shares 98% of your DNA and none of your patience','beats its chest as a formal complaint'],porcupine:['prey','has 30,000 quills and zero chill','floats, thanks to hollow quills'],armadillo:['prey','jumps straight up when startled, which helps nobody','is basically a taco with legs'],platypus:['weird','lays eggs, has venom, glows under UV and refuses to explain','was assumed to be a prank by the first scientists who saw one'],orca:['pred','is technically a dolphin, which is worse','teaches its kids to hunt sharks for fun'],ostrich:['giant','can disembowel a lion with one kick','has eyes bigger than its brain'],chameleon:['pred','changes colour with its mood, and its mood is murder','has a tongue longer than its body'],tortoise:['ancient','can live 170 years out of pure spite','has outlived every scientist who studied it'],cobra:['pred','has no legs and no problem with that','spits venom at your eyes from two metres'],axolotl:['weird','can regrow its own brain and still forgets things','smiles constantly and nobody knows why'],piranha:['pred','travels in gangs and eats in seconds','barks when annoyed. Yes, barks'],anglerfish:['weird','hunts with a glowing forehead flashlight','fuses permanently to its partner on the first date'],seahorse:['sea','is a fish where the dads give birth','swims so badly it can be beaten by a current'],tarantula:['pred','flicks itchy butt-hairs as a weapon','can go two years without eating and stay cranky'],beetle:['giant','can lift 850 times its own weight','uses its horn to bench-press rivals'],honeybee:['sky','dies after one sting and considers it worth it','dances to tell friends where the snacks are'],squid:['sea','has eyes the size of dinner plates','wrestles sperm whales in total darkness'],mantisshrimp:['pred','punches as fast as a bullet and boils the water doing it','sees colours you will never know exist'],earthworm:['prey','has five hearts and still gets eaten','is a mouth on one end and a problem on the other'],tardigrade:['weird','survived being shot into open space','can be dried out, frozen and boiled, then shrug'],anemone:['sea','looks like a flower and stings like a wasp','lets clownfish live in it rent-free'],pitcher:['weird','is a cup of soup that eats whoever falls in','has been caught digesting a rat'],rose:['weird','is a gift with knives','smells lovely while it stabs you'],kelp:['weird','grows 60 cm a day and is not even a plant','holds itself up with tiny gas balloons'],glowcap:['weird','glows green at night and will not say why','lights the forest floor one creepy patch at a time'],slimemold:['weird','has no brain and still solves mazes','redesigned a rail network better than engineers'],paraceratherium:['ancient','is the biggest land mammal that ever lived','eats the tops off trees like popcorn'],dunkleosteus:['ancient','has bone plates instead of teeth','bites harder than almost anything ever'],quetzalcoatlus:['ancient','is as tall as a giraffe and can fly','stalks prey on foot like a terrible stork'],woollyrhino:['ancient','grows a horn as long as your arm','sweeps snow aside with its face'],deinosuchus:['ancient','ate dinosaurs','is a crocodile the size of a bus'],arthropleura:['ancient','is a millipede longer than a car','has never once lost a race to a snail'],andrewsarchus:['ancient','has a skull nearly a metre long','is either a wolf, a pig or a hippo, depending who you ask'],meganeura:['ancient','is a dragonfly with the wingspan of a hawk','breathed air with far more oxygen in it'],scorpion:['pred','glows under ultraviolet light and is smug about it','carries its babies on its back to every fight'],mantis:['pred','eats its dates','prays before every meal, which is you'],crab:['prey','only walks sideways out of spite','pinches first and apologises never'],jellyfish:['weird','has no brain and still beats you at chess','is 95% water and 5% sting'],snail:['prey','carries its whole house everywhere','leaves a slime trail across your notes'],starfish:['weird','can regrow its arms and keeps showing off','eats by pushing its stomach out of its mouth'],flytrap:['pred','counts to two before it snaps','is technically a vegetarian\'s nightmare'],cactus:['prey','gives the worst hugs in the lab','has not needed a drink since March'],sunflower:['weird','turns to stare at the lab lamps','is relentlessly, suspiciously cheerful'],flyagaric:['weird','is extremely poisonous and very proud of its spots','looks like it belongs in a fairy tale, but the bad kind'],cordyceps:['weird','would like to borrow your brain for a while','turns ants into zombies as a hobby'],lion:['pred','demands to be called "Your Majesty"','naps 20 hours a day'],tiger:['pred','thinks stripes count as camouflage indoors','hates being called a big cat'],cat:['pred','knocks your test tubes off the bench on purpose','ignores every command on principle'],
  wolf:['pred','howls at the lab lights','insists on a pack meeting before every fight'],fox:['pred','steals the lab snacks','has a scheme for everything'],horse:['prey','spooks at plastic bags','is convinced it is faster than you'],
@@ -2067,7 +2108,7 @@ const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
-  const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=hasBM(c,'hide')?1.15:1,sm=hasBM(c,'reflex')?1.15:1;
+  const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
@@ -2075,7 +2116,7 @@ function cStats(c){
   const t0=resolveC(c);for(const k of cybOn(c))for(const S of[CYB[k].st,bodyMove(k,t0)?{}:CYB[k].bare])for(const x in S)u[x]+=S[x];
   const T=TEMP[c.temp]||{},sy=synOf(c,t0),Y=k=>sy.includes(k),rd=c.roid||0;
   const ga=(1+.07*rd)*(T.atk||1)*(Y('apex')?1.05:1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gd=(T.def||1)*(Y('amphib')?1.1:1)*(Y('chimera')?1.05:1)*(Y('reinforced')?1.08:1),gs=(1-.03*rd)*(T.spd||1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gh=(1+.05*rd)*(Y('bruiser')?1.1:1)*(Y('chimera')?1.05:1);
-  return{hp:Math.round((s.hp*rm*(1+.07*(L-1))+(m.hp||0)+u.hp)*hm*gh),atk:Math.round((s.atk*rm+2.5*(L-1)+(m.atk||0)+u.atk)*ga),def:Math.round((s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)+u.def)*dm2*gd),spd:Math.round((s.spd*rm+1.5*(L-1)+(m.spd||0)+u.spd)*sm*gs),ev:dodgeOf(t0)+u.ev+(T.ev||0)+(Y('aerial')?5:0)};
+  return{hp:Math.round((s.hp*rm*(1+.07*(L-1))+(m.hp||0)+u.hp)*hm*gh),atk:Math.round((s.atk*rm+2.5*(L-1)+(m.atk||0)+u.atk)*ga*am2),def:Math.round((s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)+u.def)*dm2*gd),spd:Math.round((s.spd*rm+1.5*(L-1)+(m.spd||0)+u.spd)*sm*gs),ev:dodgeOf(t0)+u.ev+(T.ev||0)+(Y('aerial')?5:0)};
 }
 // What scars do: every scar toughens the hide; milestones change how the creature fights.
 const SCARFX=[
@@ -2270,7 +2311,7 @@ const affChip=k=>`<i class="aff a-${k}" data-tip="${esc(AFX[k].n+': '+AFX[k].d)}
 function rollAff(c,tier){const ch=[.25,.45,.7][(tier||1)-1],out=[];const pool=Object.keys(AFX).filter(k=>k!=='albino'||Math.random()<.35);
   if(c.boss||Math.random()<ch)out.push(pick(pool));if(tier>1&&Math.random()<ch*.35){const k=pick(pool.filter(x=>!out.includes(x)));if(k)out.push(k)}
   c.aff=out;if(out.includes('ancient'))c.scars=Math.max(c.scars||0,6);
-  if(out.includes('cyborg')){const t=resolveC(c),ks=LIMB_KEYS.filter(k=>bodyMove(k,t));if(ks.length){c.cyb={...c.cyb,[pick(ks)]:1}}}
+  if(out.includes('cyborg')){GS.metCyb=1;const t=resolveC(c),ks=LIMB_KEYS.filter(k=>bodyMove(k,t));if(ks.length){c.cyb={...c.cyb,[pick(ks)]:1}}}
   if(out.includes('albino'))c.dye='bone';return c}
 // ---- Encounter types ----
 const ENC={normal:{n:'Wild encounter',d:'',ic:'fight'},ambush:{n:'Ambush!',d:'The enemy strikes first and its first attack hits 30% harder',ic:'enrage'},
@@ -2516,11 +2557,12 @@ function renderTraits(){
   if($('gedits'))$('gedits').innerHTML=`<b class="${left?'':'none'}">✎ ${left}/${GENE_EDITS} edits</b> · 🎲 ${GENE_REROLLS-R0.rr}/${GENE_REROLLS} reshuffles`;
   if($('cross')){$('cross').disabled=R0.rr>=GENE_REROLLS;$('cross').textContent=`Shuffle genes (${GENE_REROLLS-R0.rr})`}
   const R=R0.p,used=editsUsed();
-  $('tr').innerHTML=SLOTS.map(([k,l])=>{const v=S.p[k]||'A',opts=k==='colors'?['A','M','B']:['A','B'];
+  const spOf=x=>x==='B'?b:a,plantLock=(k,x)=>SHAPE_SLOTS.includes(k)&&isPlantSp(spOf(x).id)&&!isPlantSp(spOf(x==='A'?'B':'A').id);
+  $('tr').innerHTML=SLOTS.map(([k,l])=>{const v0=S.p[k]||'A',v=plantLock(k,v0)?(v0==='A'?'B':'A'):v0,opts=k==='colors'?['A','M','B']:['A','B'];
     const chg=k!=='colors'&&v!==(R[k]||'A'),lock=k!=='colors'&&!chg&&used>=GENE_EDITS;
     const sg=x=>{const g=x==='M'?null:SIG[x==='B'?b.id:a.id];return g&&g.k===k?g:null};
-    const pill=x=>{const on=x===v,g=sg(x),d=on?{}:statDiff(cStats(labC({...S.p,[k]:x})),now),dis=!on&&lock;
-      return `<button class="gp ${x}${on?' on':''}" data-gk="${k}" data-gv="${x}" aria-pressed="${on}" ${dis?'disabled':''} data-tip="${esc(on?'Selected':dis?'No gene edits left':k==='colors'?'Colours are free to change':chg&&x===(R[k]||'A')?'Change back and get the edit back':'Uses 1 gene edit')}"><span class="gl">${on?'✓':x==='M'?'½':x}</span><b>${x==='M'?'Blend':esc(x==='B'?b.n:a.n)}</b>${k==='body'&&x!=='M'?`<i class="szl z${sizeOf(x==='B'?b:a).k}">${sizeOf(x==='B'?b:a).n}</i>`:''}${g?`<i class="sig gr ${g.tier}" data-tip="${esc(g.n+': '+g.d)}">★ ${esc(g.n)}</i>`:''}${!on&&Object.keys(d).length?`<span class="gd">${chips(d)}</span>`:''}</button>`};
+    const pill=x=>{const on=x===v,pl=plantLock(k,x),g=sg(x),d=on||pl?{}:statDiff(cStats(labC({...S.p,[k]:x})),now),dis=!on&&(lock||pl);
+      return `<button class="gp ${x}${on?' on':''}" data-gk="${k}" data-gv="${x}" aria-pressed="${on}" ${dis?'disabled':''} data-tip="${esc(on?'Selected':pl?'A plant or fungus can\'t reshape an animal. Its colours, skin and add-ons can still be used':dis?'No gene edits left':k==='colors'?'Colours are free to change':chg&&x===(R[k]||'A')?'Change back and get the edit back':'Uses 1 gene edit')}"><span class="gl">${on?'✓':x==='M'?'½':x}</span><b>${x==='M'?'Blend':esc(x==='B'?b.n:a.n)}</b>${k==='body'&&x!=='M'?`<i class="szl z${sizeOf(x==='B'?b:a).k}">${sizeOf(x==='B'?b:a).n}</i>`:''}${g?`<i class="sig gr ${g.tier}" data-tip="${esc(g.n+': '+g.d)}">★ ${esc(g.n)}</i>`:''}${!on&&Object.keys(d).length?`<span class="gd">${chips(d)}</span>`:''}</button>`};
     return `<div class="gene ${v}${chg?' gedit':''}${lock?' lock':''}"><small>${l}</small><div class="gpills n${opts.length}" role="group" aria-label="${esc(l)}">${opts.map(pill).join('')}</div></div>`}).join('');
 }
 function verdict(n,a,out){
@@ -2708,17 +2750,49 @@ const genOf=c=>c.gen||(kinds(c).length>1?1:0);
 const GENC={2:'#39e6f5',3:'#c46bff',4:'#ffd75a'},GENN={2:'Elite',3:'Paragon',4:'Apex'};
 const genKey=g=>Math.min(4,g);
 const genTag=c=>{const g=genOf(c);return g>=2?`<i class="gen g${genKey(g)}" data-tip="${esc(`Generation ${g} (${GENN[genKey(g)]}): bred from two hybrids. Hybrid vigour +${Math.round(vig(c)*100-100)}% to every stat, and it inherited the best parts of both parents`)}">🧬 ${GENN[genKey(g)]} F${g}</i>`:''};
-const vig=c=>{const g=genOf(c);return 1+Math.min(.18,.06*Math.max(0,g-1))};
+const vig=c=>{const g=genOf(c);return (1+Math.min(.18,.06*Math.max(0,g-1)))*(1-(c.inb||0)*.6)};
 const SERUM=[['None',0,0],['Mild serum',.12,.3],['Strong serum',.24,.7],['Max serum',.36,1.2]];
 const VET='<i class="vet" data-tip="Veteran: finished an expedition. Veterans breed more easily">★ Vet</i>';
 let brdMsg='',brdA=null,brdB=null,brdS=0;
 const closeN=(x,y)=>Math.max(...kinds(x).flatMap(k=>kinds(y).map(j=>k===j?7:htax(BY[k],BY[j]).n)));
 const allN=(x,y)=>{const K=[...new Set([...kinds(x),...kinds(y)])];let n=7;for(const k of K)for(const j of K)if(k!==j)n=Math.min(n,htax(BY[k],BY[j]).n);return n};
+// ================= pedigree & inbreeding =================
+// Each bred creature keeps snapshots of its parents, grandparents and great-grandparents (as they were at the birth).
+const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,
+  par:d>0&&z.ped?z.ped.map(q=>pedTrim(q,d-1)):undefined,pn:!z.ped&&z.par?z.par:undefined});
+const pedTrim=(q,d)=>q?{...q,par:d>0&&q.par?q.par.map(r=>pedTrim(r,d-1)):undefined}:q;
+// every path back to an ancestor: [id, generations back, that ancestor's own inbreeding]
+function ancPaths(z){const out=[[z.id,0,z.inb||0]];const walk=(L,n)=>{for(const q of L||[])if(q){out.push([q.id,n,q.inb||0]);walk(q.par,n+1)}};walk(z.ped,1);return out}
+// Wright's coefficient for the young of x and y: sum over shared ancestors of (1/2)^(n1+n2+1)(1+F_A)
+function inbF(x,y){const A=ancPaths(x),B=ancPaths(y);let F=0;for(const[i,n1,f] of A)for(const[j,n2] of B)if(i===j&&i!=null)F+=Math.pow(.5,n1+n2+1)*(1+f);return Math.min(.5,F)}
+function relName(x,y){if((y.ped||[]).some(q=>q&&q.id===x.id)||(x.ped||[]).some(q=>q&&q.id===y.id))return 'parent and young';
+  const px=(x.ped||[]).map(q=>q&&q.id),py=(y.ped||[]).map(q=>q&&q.id),sh=px.filter(i=>i!=null&&py.includes(i)).length;
+  if(sh>=2)return 'full siblings';if(sh===1)return 'half siblings';
+  const gx=(x.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&q.id),gy=(y.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&q.id);
+  if(gx.some(i=>i!=null&&py.includes(i))||gy.some(i=>i!=null&&px.includes(i)))return 'grandparent and grandchild';
+  if(gx.some(i=>i!=null&&gy.includes(i)))return 'cousins';return 'distant relatives'}
+// Inbreeding is a gamble: it saps hybrid vigour and often brings a defect, but sometimes concentrates a strength
+const INB_BAD=['sickly','brittle','clumsy','twitchy','sluggish','feeble','thinskin'],INB_GOOD=['heart','hide','reflex','sense','mighty','calm','ironbone'];
+function inbreedOutcome(c,F){if(F<=0)return '';c.inb=Math.round(F*1000)/1000;c.bm=c.bm||[];const notes=[];
+  if(Math.random()<Math.min(.85,F*2.6)){const k=pick(INB_BAD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);notes.push(`<span class="inj">Inbred: ${esc(BMUT[k].n)}</span>`)}}
+  if(Math.random()<Math.min(.4,F*1.3)){const k=pick(INB_GOOD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);c.pure=1;notes.push(`<b class="prize">Pure line: ${esc(BMUT[k].n)}</b>`)}}
+  return notes.join(' ')}
+const inbChip=c=>c.inb?`<i class="inbc${c.pure?' pure':''}" data-tip="Inbreeding ${Math.round(c.inb*100)}%: −${Math.round(c.inb*60)}% hybrid vigour${c.pure?'. Pure line: the close breeding concentrated a strength':''}">${c.pure?'💎 Pure line':'🧬 Inbred'} ${Math.round(c.inb*100)}%</i>`:'';
+function famPanel(c){const dead=id=>(GS.grave||[]).some(g=>g.id===id),alive=id=>GS.roster.some(g=>g.id===id);
+  const node=(q,lv)=>{if(!q)return `<div class="fn none"><small>Unknown</small></div>`;
+    const sv=(()=>{try{return cSvg({...q,lvl:1,name:q.n},'fm'+(q.id||0)+'_'+lv).replace(' data-pk="1"','')}catch(e){return ''}})();
+    return `<div class="fn${dead(q.id)?' gone':''}"><div class="fsv">${sv}</div><b>${esc(q.n||'?')}${dead(q.id)?' 🪦':''}</b><small>${esc(q.sp||'')}</small><span>${q.gen>=2?`<i class="genm g${genKey(q.gen)}">G${q.gen}</i>`:''}${q.inb?`<i class="inbc">${Math.round(q.inb*100)}%</i>`:''}${alive(q.id)&&q.id!==c.id?'<i class="alv">in your lab</i>':''}</span></div>`};
+  const me={...pedSnap(c,3)};const cols=[[me]];for(let d=0;d<3;d++){const prev=cols[d];const nx=[];for(const q of prev){const P=q&&q.par;nx.push(P?P[0]:null,P?P[1]:null)}if(nx.every(v=>!v))break;cols.push(nx)}
+  const kids=[...GS.roster,...(GS.grave||[])].filter(k=>(k.ped||[]).some(q=>q&&q.id===c.id));
+  const names=!c.ped&&c.par?`<p class="jint">Parents: <b>${c.par.map(esc).join('</b> and <b>')}</b> (born before family trees were kept).</p>`:'';
+  return `<div class="fam">${c.inb?`<p class="famh">${inbChip(c)} ${c.pure?'The close breeding concentrated a strength.':'The close breeding weakened its hybrid vigour.'}</p>`:''}${names}
+    ${cols.length>1?`<div class="ftree">${cols.map((col,i)=>`<div class="fcol"><h5>${['This creature','Parents','Grandparents','Great-grandparents'][i]}</h5><div class="fnodes">${col.map(q=>node(q,i)).join('')}</div></div>`).join('')}</div>`:(!names?'<p class="jint">Made in the Lab from scratch: the founder of its line. Breed it to start a family tree.</p>':'')}
+    ${kids.length?`<h5 class="fkh">Offspring</h5><div class="fkids">${kids.map(k=>`<span class="fk">${esc(k.name)}${(GS.grave||[]).includes(k)?' 🪦':''}</span>`).join('')}</div>`:''}</div>`}
 function breedQuote(x,y,lvl){
   const n=allN(x,y),base=(n===7?60:RC[n]*.45)*(1+.5*((x.kids||0)+(y.kids||0))),fee=Math.round(base/10)*10,sv=Math.round(fee*SERUM[lvl][2]/10)*10;
   const parts={base:.15+.07*closeN(x,y),vet:.08*((x.vet?1:0)+(y.vet?1:0)),serum:SERUM[lvl][1]};
-  const ok=Math.min(BREED.cap,parts.base+parts.vet+parts.serum);
-  return{fee,sv,total:fee+sv,ok,parts};
+  const F=inbF(x,y),ok=Math.min(BREED.cap,parts.base+parts.vet+parts.serum)*(1-F);
+  return{fee,sv,total:fee+sv,ok,parts,F};
 }
 function mixYoung(x,y){
   const a=pick(kinds(x)),others=kinds(y).filter(k=>k!==a),b=others.length?pick(others):kinds(x).find(k=>k!==a)||a;
@@ -2760,10 +2834,10 @@ function breed(){
   // a plain cross has an even chance to keep each fusion part a parent carries
   if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
   const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed);
-  c.par=[x.name,y.name];c.cost=Q.total;c.temp=x.temp||c.temp;
-  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));c.bio=bioOf(c);
+  c.par=[x.name,y.name];c.ped=[pedSnap(x,2),pedSnap(y,2)];c.cost=Q.total;c.temp=x.temp||c.temp;
+  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=inbreedOutcome(c,Q.F);c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;
+  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;
   save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:fz?`⚛ Fusion! ${esc(c.name)} is born!`:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
 }
 function renderBreed(){
@@ -2778,7 +2852,8 @@ function renderBreed(){
     const Q=breedQuote(x,y,brdS),ok=Math.round(Q.ok*100),three=new Set([...kinds(x),...kinds(y)]).size>2,busy=EXP||BT&&!BT.over,short=GS.money<Q.total;
     const tip=`Base ${Math.round(Q.parts.base*100)}% (closer relatives take more easily)${Q.parts.vet?` + ${Math.round(Q.parts.vet*100)}% veterans`:''}${Q.parts.serum?` + ${Math.round(Q.parts.serum*100)}% serum`:''}. Capped at ${BREED.cap*100}%. Each young a parent has makes its next breeding cost more.`;
     const card=(c,u)=>`<figure class="brc">${cSvg(c,u)}<figcaption><b>${esc(c.name)}</b><small>${esc(kinds(c).length>1?mixN(c):BY[c.a].n)} · Lv ${c.lvl}${c.vet?' · ★ Vet':''}</small>${sigsOf(c).map(sigChip).join('')}</figcaption></figure>`;
-    body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div><div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
+    const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
+    body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div>${inbW}<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
     <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed)}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
@@ -2850,21 +2925,21 @@ function renderDossier(msg){
   const info=()=>`<div class="inf"><div class="rnrow"><label class="nl2">Name<input id="rn" value="${esc(c.nick)}" maxlength="24"></label><button class="feed" id="rnb">Save</button></div>
     <p><b>${esc(c.sp)}</b>${brk(c)} · <em>${esc(X[5])} ${esc(X[6])}</em>${ss?` · <em>${esc(ss.lat)}</em> (${esc(ss.common)})`:''}</p>
     ${c.par?`<p>Bred from ${esc(c.par[0])} and ${esc(c.par[1])}</p>`:''}<p class="bio">“${esc(c.bio||(c.bio=bioOf(c)))}”</p>
-    <p><button class="feed" data-share="${c.id}">Share PvP code</button> <small>PvP ${(c.pvp||{}).w||0}W ${(c.pvp||{}).l||0}L</small></p><textarea class="shcode" id="shcode" readonly hidden></textarea>
     <p><b>${c.wins}</b> wins · <b>${c.losses}</b> losses${c.temp?` · ${esc(TEMP[c.temp].n)}`:''}${c.gear?` · wears a ${esc(GEAR[c.gear].n.toLowerCase())}`:''}</p>
     ${(c.bm||[]).length?`<p>${c.bm.map(k=>`${mutChip(k)} <small>${esc(BMUT[k].d)}</small>`).join('<br>')}</p>`:''}
     ${augOn(c).length?`<p>${augOn(c).map(augChip).join(' ')}</p>`:''}
     ${c.traits.length?`<div class="trs">${c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join('')}</div>`:''}
-    <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p></div>`;
-  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${sizeChip(resolveC(c))}${disTag(c)}${genTag(c)}${tierTag(nOf(c),c)}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
+    <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p>
+    <p class="pvpl"><button class="pvpb" data-share="${c.id}" data-tip="Copy a code a friend can paste into PvP to fight this creature">PvP code</button><small>PvP record ${(c.pvp||{}).w||0}W ${(c.pvp||{}).l||0}L</small></p><textarea class="shcode" id="shcode" readonly hidden></textarea></div>`;
+  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${sizeChip(resolveC(c))}${disTag(c)}${inbChip(c)}${genTag(c)}${tierTag(nOf(c),c)}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
     <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3||p.id==='roid'&&(c.roid||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:p.id==='roid'?` (${c.roid||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
   <div class="di"><p class="dmsg" role="status">${msg||''}</p>
     <div class="cset" aria-label="Cyber set">${CSET.map(x=>`<i class="${cn>=x.at?'on':''}" data-tip="${esc(x.n+': '+x.d)}">${x.at} · ${x.n}</i>`).join('')}</div><div class="dtop">${cn?`<p class="cyup">${ico('cyb','Cyberware')} Maintenance <b>$${cyCost([c])}</b> per expedition · next part needs <b>Lv ${cyNeed(c)}</b></p>`:''}
     ${synLine(c,t)}</div>
-    <div class="dtabs"><button data-dt="limbs" class="${DT==='limbs'?'on':''}">Limbs</button><button data-dt="surg" class="${DT==='surg'?'on':''}">Surgery</button><button data-dt="cust" class="${DT==='cust'?'on':''}">Customize</button><button data-dt="info" class="${DT==='info'?'on':''}">Profile</button></div>
-    <div class="dbody">${DT==='limbs'?`<div class="limg">${LIMB_KEYS.map(k=>limbCard(c,k,t,s)).join('')+earsCard(c,t,s)}</div>`:DT==='cust'?custPanel(c):DT==='surg'?surgPanel(c):info()}</div></div>`;
+    <div class="dtabs"><button data-dt="limbs" class="${DT==='limbs'?'on':''}">Limbs</button><button data-dt="surg" class="${DT==='surg'?'on':''}">Surgery</button><button data-dt="cust" class="${DT==='cust'?'on':''}">Customize</button><button data-dt="info" class="${DT==='info'?'on':''}">Traits</button><button data-dt="fam" class="${DT==='fam'?'on':''}">Family</button></div>
+    <div class="dbody">${DT==='limbs'?`<div class="limg">${LIMB_KEYS.map(k=>limbCard(c,k,t,s)).join('')+earsCard(c,t,s)}</div>`:DT==='cust'?custPanel(c):DT==='surg'?surgPanel(c):DT==='fam'?famPanel(c):info()}</div></div>`;
   fit(d);
 }
 // Bolt on a robotic limb: also rebuilds a lost one
@@ -2969,7 +3044,7 @@ function stampWild(c){const n=GS.noto||0;c.notoM=1+.05*n;c.adapt=adaptFor(myTeam
 // ---- Rival scientist ----
 const RIVALS=['Dr. Moreau','Dr. Vex','Prof. Grimsby','Dr. Kessler','Baroness Ruin','Dr. Hollow'];
 function rivalOf(team){const pool=AN.filter(a=>!a.ext||Math.random()<.3),a=pick(pool),b=pick(pool.filter(x=>x!==a)),e={a:a.id,b:b.id,p:randPicks(),nv:0},sci=pick(RIVALS);
-  const c=mkC({...e,name:`${sci}'s ${genName(e)}`,lvl:teamLvl(team)+1+Math.floor(setLv()/2),scars:4},0);c.wild=1;c.rival=sci;
+  const c=mkC({...e,name:`${sci}'s ${genName(e)}`,lvl:teamLvl(team)+1+Math.floor(setLv()/2),scars:4},0);c.wild=1;c.rival=sci;GS.metRival=1;
   const ks=LIMB_KEYS.filter(k=>bodyMove(k,resolveC(c)));if(ks.length)c.cyb={[pick(ks)]:1};c.aug=[pick(Object.keys(AUG))];c.adapt=adaptFor(team,2);c.notoM=1+.05*(GS.noto||0);return c}
 // ---- Hazard contracts: opt-in risk for more pay ----
 const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights or at camp',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
@@ -3234,7 +3309,7 @@ function mkF(c,o){
   if(c.temp==='loyal'){f.conf-=5;f.ctrl=Math.min(100,f.ctrl+10)}if(c.temp==='feral'){f.conf+=5;f.chB=1}if(c.gear==='muzzle')f.conf-=4;f.conf=Math.max(5,f.conf);
   for(const k of c.bm||[]){const m=BMUT[k];if(!m)continue;
     if(m.mv)f.graft.push({id:'mut_'+k,limb:null,n:m.mv[0],p:m.mv[1],fx:m.mv[2]});
-    if(k==='regen')f.regen=true;if(k==='sense'){f.acc+=.1;f.sense=true}if(k==='clumsy')f.acc-=.05;if(k==='twitchy')f.ctrl=Math.max(0,f.ctrl-15);
+    if(k==='regen')f.regen=true;if(k==='sense'){f.acc+=.1;f.sense=true}if(k==='clumsy')f.acc-=.05;if(k==='twitchy')f.ctrl=Math.max(0,f.ctrl-15);if(k==='calm')f.ctrl=Math.min(100,f.ctrl+15);if(k==='ironbone')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*1.25);L.hp=L.max}
     if(k==='brittle')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*.75);L.hp=L.max}}
   if(HG.ctrl&&!o.carry)f.ctrl=Math.max(0,f.ctrl+HG.ctrl);
   f.cap=f.mine&&!c.guest&&!c.wild?capOf(c):100;f.ctrl=Math.min(f.cap,f.ctrl);
@@ -3407,6 +3482,7 @@ function startBattle(me,op,o){
   if(multi){buildSide(0);buildSide(1);allF().forEach(x=>drawF(x))}else{f.forEach((x,i)=>buildCard(i));f.forEach((x,i)=>drawF(i))}
   if(multi)alog(`ALL-OUT BRAWL! ${tA.filter(x=>!x.dead).length} vs ${tB.length} in the ${T.n.toLowerCase()}. Everyone acts in speed order; tap an enemy to target it.${syA.length?` Your team synergy: ${syA.map(k=>TSYN[k].n).join(', ')}.`:''}${syB.length?` Their pack: ${syB.map(k=>TSYN[k].n).join(', ')}.`:''}`);
   else alog(`${op.boss?'BOSS FIGHT! ':''}${f[0].name} vs ${f[1].name} in the ${T.n.toLowerCase()}. ${f[first2].name} ${enc==='ambush'?'ambushes you':'is quicker and moves first'}.`);
+  {const bl=allF().map(x=>x.c&&x.c.boss&&BOSSLORE[x.c.a]).find(Boolean);if(bl)alog(`📁 ${bl[0]}: ${bl[1]}`)}
   if(enc!=='normal')alog(`${ENC[enc].n} ${ENC[enc].d}.`);
   trail();renderPreviews();
   fightLock();
@@ -4375,17 +4451,52 @@ const GRANTS=[
 const gDone=g=>{const[a,b]=g.p();return a>=b};
 const gReady=()=>GRANTS.filter(g=>!(GS.gr||{})[g.id]&&gDone(g));
 const STORY=[
-  {id:'intro',ch:0,e:'✉️',t:'A letter on your bench',w:()=>1,x:'You were Dr. Vex\'s lab assistant for six years. Last week she published your splicing research under her own name and walked off with the Institute\'s funding. All you kept was a battered gene splicer, $1000 and a fridge full of DNA samples.<br><br>The Institute has agreed to fund you again, one grant at a time, if you can prove the work is yours. Check the <b>Journal</b> for open grants.'},
-  {id:'first',ch:0,e:'📻',t:'Static on the radio',w:()=>GS.roster.length+(GS.grave||[]).length>0,x:'The lab radio crackles. "Cute," says a voice you know too well. "You always did start small. Mine bite." Then silence.<br><br>Dr. Vex is listening.'},
-  {id:'win1',ch:1,e:'🏆',t:'It works',w:()=>P_.wins()>=1,x:'Your creature limps home victorious, and something in your chest unclenches. The splicing works. It was always your work.<br><br>The wild out there is full of hybrids that shouldn\'t exist. Someone has been releasing them.'},
-  {id:'death',ch:1,e:'🪦',t:'A grave in the yard',w:()=>(GS.grave||[]).length>=1,x:'You dig the first grave behind the lab. It\'s a small one.<br><br>Vex never buried hers. She called them "units". You decide you will never call them that.'},
-  {id:'boss1',ch:1,e:'🏷️',t:'Property of V. Lab',w:()=>P_.bosses()>=1,x:'On the fallen boss\'s collar is a tag: <i>PROPERTY OF V. LAB — UNIT 07</i>.<br><br>So that\'s where the monsters are coming from. Vex is field-testing her creations in the wild, and the Institute is paying for it.'},
-  {id:'boss4',ch:1,e:'📁',t:'The Institute takes notice',w:()=>P_.bosses()>=4,x:'Four of Vex\'s units down. A courier arrives with an Institute envelope: a new grant, and a note in the director\'s handwriting.<br><br><i>"Keep going. Quietly. We are reviewing Dr. Vex\'s publications."</i>'},
-  {id:'clear1',ch:2,e:'🦴',t:'Into the Primordial',w:()=>bossW(1)>=TER.length,x:'Every terrain is clear, and Vex has gone dark. In her abandoned field station you find cryo-tanks, cracked open and empty, labelled <i>Smilodon</i>, <i>Megalodon</i>, <i>Tyrannosaurus</i>.<br><br>She isn\'t just splicing anymore. She\'s bringing back the dead. The <b>Primordial</b> world is now open.'},
-  {id:'pboss',ch:2,e:'🧊',t:'Thawed',w:()=>bossW(2)>=1,x:'The extinct giant falls, and its blood steams in the cold air. Under its skin you find a surgical scar and a serial number.<br><br>Vex is building toward something. Every unit you beat carries a piece of it.'},
-  {id:'clear2',ch:3,e:'🐉',t:'The Chimera',w:()=>bossW(2)>=TER.length,x:'The last Primordial boss falls, and the radio crackles one final time.<br><br>"Impressive. You\'ve been building a portfolio. So have I." A coordinate follows. Vex has stitched her best units into one creature: <b>the Chimera</b>.<br><br>Face her from the <b>Journal</b> when you\'re ready.'},
-  {id:'vexwin',ch:3,e:'🎓',t:'Your name on the paper',w:()=>!!GS.vexBeat,x:'The Chimera collapses, and Dr. Vex drops her clipboard. The Institute\'s inspectors are already walking up the hill behind you.<br><br>A month later the journal prints a correction: the splicing research is yours. Your name goes on the paper, and your creatures go on the cover.<br><br><i>The Endless world remains, if you want it. The wild never quite stops.</i>'}];
-const CHAPTERS=['Prologue','Chapter 1: Stolen notes','Chapter 2: The Primordial','Chapter 3: The Chimera'];
+  {id:'intro',ch:0,e:'✉️',t:'A letter on your bench',w:()=>1,x:`Eighteen months ago, something broke loose at V. Lab, Dr. Vex's research station on Ridgeline. The papers called it <b>the Bloom</b>: hundreds of spliced creatures pouring out into the countryside. They weren't sterile. They've been breeding with the wildlife ever since.<br><br>Vex told the inquiry it was her assistant's fault. That was you. She also published your splicing method under her own name.<br><br>The Linnaean Institute doesn't believe her, quite. They've given you a probationary licence, a battered gene splicer and $1000. Contain the hybrids. Catalogue their DNA. Prove the work was yours. Your goals are in the <b>Journal</b>.`},
+  {id:'first',ch:0,e:'📻',t:'Static on the radio',w:()=>GS.roster.length+(GS.grave||[]).length>0,x:`The lab radio crackles. "Cute," says a voice you know too well. "You always did start small. Mine bite."<br><br>Then, quieter: "Stay out of the hills. I mean it."<br><br>Dr. Vex is listening. You wonder why she sounds worried.`},
+  {id:'win1',ch:1,e:'🏆',t:'Fight fire with fire',w:()=>P_.wins()>=1,x:`Your creature limps home victorious, and something in your chest unclenches. The splicing works. It was always your work.<br><br>Ordinary animals can't stand up to Bloom hybrids, and traps don't hold them. Only another hybrid can. The Institute pays a bounty for every one you bring down, and every DNA sample you take helps map how far the Bloom has spread.<br><br>You promise yourself one thing: yours will be partners, not weapons.`},
+  {id:'cyber',ch:1,e:'⚙️',t:'Helix Dynamics',w:()=>!!GS.metCyb||GS.roster.some(c=>Object.values(c.cyb||{}).some(Boolean)),x:`The robotic limb is stamped with a logo you've seen on defence-budget slides: a double helix wrapped round a gun barrel. <b>Helix Dynamics.</b><br><br>So that's who paid for V. Lab. The splicing was never about science. Helix wanted living weapons with cybernetic upgrades, and their project codename is engraved on the casing: <b>WARBEAST</b>.<br><br>Helix surplus has been leaking onto the black market since the Bloom. The parts work. They also still charge a monthly firmware licence, which is why your implants cost upkeep. Yes, really.`},
+  {id:'death',ch:1,e:'🪦',t:'A grave in the yard',w:()=>(GS.grave||[]).length>=1,x:`You dig the first grave behind the lab. It's a small one.<br><br>Vex never buried hers. Helix's paperwork called them "units", and so did she. You decide you will never call them that.`},
+  {id:'rival',ch:1,e:'🥼',t:'The Consortium',w:()=>!!GS.metRival,x:`The creature you just faced had a maker's mark on it, and it wasn't Vex's.<br><br>Moreau, Grimsby, Kessler, Baroness Ruin, Hollow: Helix didn't bet on one scientist. They hired a whole consortium and pitted them against each other, winner takes the contract. Now they field-test on whatever crosses their path.<br><br>That includes you.`},
+  {id:'gen2',ch:1,e:'🥚',t:'They were never sterile',w:()=>P_.has(c=>genOf(c)>=2),x:`Your second-generation hybrid hatches healthy, strong and stranger than either parent.<br><br>Which answers the question the Institute has been avoiding: the Bloom isn't fading out. Vex's creations were built to breed true. Every generation in the wild gets a little more stable, and a little more dangerous.`},
+  {id:'boss1',ch:1,e:'🏷️',t:'Project Lazarus',w:()=>P_.bosses()>=1,x:`The Apex unit falls. It was a predator that's been extinct for thousands of years, and it was alive, and it was angry.<br><br>Its collar tag reads <i>V. LAB — PROJECT LAZARUS — APEX SERIES</i>. Vex wasn't just splicing. She was cloning extinct predators from fossil and permafrost DNA, one for every terrain, then letting them loose to see which survived.<br><br>Each one has a case file now. Check the Journal.`},
+  {id:'dna15',ch:1,e:'🧬',t:'Harvesters',w:()=>P_.dna()>=15,x:`Mapping your DNA samples, you notice a pattern. The wild hybrids aren't spreading at random. They're spreading toward biodiversity: reefs, jungles, caves, anywhere with more species to breed with.<br><br>They're collecting genomes. The Bloom wasn't an accident. It was a harvest.`},
+  {id:'boss4',ch:1,e:'📁',t:'The Institute takes notice',w:()=>P_.bosses()>=4,x:`Four Apex units down. A courier arrives with an Institute envelope: a new grant, and a note in the director's handwriting.<br><br><i>"We've seen the Helix invoices. Vex was paid in full the week before the Bloom. Keep going, quietly. We are reopening the inquiry."</i>`},
+  {id:'noto',ch:1,e:'⭐',t:'The wild is learning',w:()=>(GS.noto||0)>=3,x:`Word travels, even among animals. The hybrids out there have started to adapt to you: thicker hides, faster reflexes, new tricks.<br><br>Helix designed them to evolve under pressure. You're the pressure now. Winning easily makes them stronger; a hard fight or two lets them settle.`},
+  {id:'clear1',ch:2,e:'🦴',t:'Into the Primordial',w:()=>bossW(1)>=TER.length,x:`Every Apex unit in the present-day terrains is down, and Vex has gone dark. In her abandoned field station you find cryo-tanks, cracked open and empty, labelled <i>Paraceratherium</i>, <i>Dunkleosteus</i>, <i>Arthropleura</i>.<br><br>These go back far further than the last ice age. Lazarus II: deep-time clones from hundreds of millions of years ago, released into the remote zones where nobody would notice. The Institute calls those zones <b>the Primordial</b>. It's now open to you.`},
+  {id:'ext',ch:2,e:'🧊',t:'Fossil DNA',w:()=>Object.keys(GS.dna||{}).some(k=>BY[k]&&BY[k].ext),x:`You hold a vial of DNA from an animal that hasn't drawn breath in ten thousand years. You could splice it. Bring it back. Make it fight.<br><br>You understand Vex a little better than you'd like to. Then you put on gloves and get to work, because the Primordial isn't going to contain itself.`},
+  {id:'pboss',ch:2,e:'🦈',t:'Thawed',w:()=>bossW(2)>=1,x:`The deep-time giant falls, and its blood steams in the air. Under its skin you find a surgical scar and a Helix serial number.<br><br>Every Lazarus II unit carries a piece of something: a gene cassette, a growth module, a cortex chip. Vex isn't building an army. She's building <i>one</i> thing, out of parts.`},
+  {id:'dna40',ch:2,e:'🌳',t:'The Root Sequence',w:()=>P_.dna()>=40,x:`Forty species catalogued, and the shape of Vex's plan is finally clear.<br><br>Every living thing descends from one ancestor, the last universal common ancestor. Rebuild its genome, the <b>Root Sequence</b>, and you could write any creature from scratch. Vex needs DNA from across the entire tree of life to do it. That's what the harvest was for.<br><br>So do you. Finish the tree first, and the Institute can build a stabilizer that switches off breeding in every Bloom hybrid at once. <b>Complete the species book.</b>`},
+  {id:'clear2',ch:3,e:'🐉',t:'The Chimera',w:()=>bossW(2)>=TER.length,x:`The last Primordial unit falls, and the radio crackles one final time.<br><br>"You've been building a portfolio. So have I." Vex sounds exhausted. "Helix wants a demonstration: one creature that can beat anything. They'll mass-produce whatever wins."<br><br>A coordinate follows. Vex has stitched her best parts into one body: tyrannosaur, megalodon, quetzalcoatlus. <b>The Chimera.</b><br><br>Build a champion that can beat it, and face her from the Journal.`},
+  {id:'vexwin',ch:3,e:'🎓',t:'Your name on the paper',w:()=>!!GS.vexBeat,x:`The Chimera collapses. Dr. Vex sits down in the mud and laughs, and it isn't a happy sound.<br><br>"Good. If it lost to you, Helix won't buy it." She hands you a data drive. "Their whole programme. Every facility. I wanted out after the Bloom. They wouldn't let me."<br><br>The Institute's inspectors arrive within the hour. A month later the journal prints a correction: the splicing method is yours.<br><br>But Vex's drive lists one site she never controlled: a Helix breeding complex where the hybrids now raise themselves. The Institute calls it <b>the Endless</b>.`},
+  {id:'endless',ch:4,e:'♾️',t:'The Endless',w:()=>bossW(3)>=1||(GS.endless||0)>0,x:`Nobody runs this place anymore. The pens are open, the automated feeders still hum, and the hybrids here are generations beyond anything Vex designed.<br><br>Helix's lawyers deny it exists. The Institute keeps paying bounties. You keep going, because somewhere in here are the last species you need to finish the tree.`},
+  {id:'root',ch:4,e:'🌱',t:'The stabilizer',w:()=>P_.dna()>=AN.length,x:`The final sample goes into the sequencer, and the Root Sequence resolves on the screen: four billion years of life, written in one line.<br><br>The Institute builds the stabilizer within the week. Released on the wind, it quietly switches off breeding in every Bloom hybrid on the continent. The ones alive today will live out their lives. There won't be more.<br><br>Your creatures, the partners you made by hand, are untouched. The director asks what you'll do with the Root Sequence now.<br><br>You lock it in a drawer, and go feed the beasts.<br><br><b>The end.</b> <i>(The wild never quite stops. Play on as long as you like.)</i>`}];
+const CHAPTERS=['Prologue','Chapter 1: The Bloom','Chapter 2: Lazarus','Chapter 3: The Chimera','Epilogue: The Endless'];
+// case files for each Apex unit, unlocked when you beat it
+const BOSSLORE={
+  smilodon:['APEX-01 "Sabre"','The first Lazarus unit to survive the thaw. Vex raised it by hand and named it like a pet. It still waits by gates at feeding time.'],
+  megalodon:['APEX-02 "Leviathan"','Cloned from a fossil tooth the size of a hand. Fed by Helix supply ships until the Bloom, then by everything else in the reef.'],
+  haast:['APEX-03 "Hoka"','Haast\'s eagle once hunted moa twice its weight. Helix liked the dive speed and fitted it with a targeting chip. It took the chip out itself.'],
+  mammoth:['APEX-04 "Old Frost"','Grown from permafrost marrow. The gentlest unit in the programme until Helix tried to make it angrier. It worked.'],
+  megalania:['APEX-05 "Bogking"','A seven-metre monitor lizard with a venomous bite. Vex\'s notes say: "Do not feed by hand. Do not feed by arm."'],
+  trex:['APEX-06 "Tyrant"','Not a true T. rex. Too much DNA was missing, so Vex patched the gaps with crocodile and bird. It doesn\'t seem to mind.'],
+  cavebear:['APEX-07 "Hollowmaw"','Hibernates through anything, including two Helix extraction attempts. Wakes up hungry.'],
+  dodo:['APEX-08 "Gerald"','Vex\'s first successful de-extinction, and her favourite. Helix\'s upgrades made it four times bigger. It is still very, very stupid.'],
+  paraceratherium:['LAZARUS II-01 "Colossus"','The largest land mammal that ever lived, from 30 million years ago. Helix wanted a living tank. It ate the tank.'],
+  dunkleosteus:['LAZARUS II-02 "Platejaw"','An armoured fish from 360 million years ago with self-sharpening bone blades for jaws. The oldest vertebrate Vex ever woke.'],
+  quetzalcoatlus:['LAZARUS II-03 "Skybreaker"','A pterosaur as tall as a giraffe. It walks more than it flies, and that is somehow worse.'],
+  woollyrhino:['LAZARUS II-04 "Ramfrost"','Its horn is a metre of keratin and grudges. Ice-age humans painted it on cave walls. Helix painted a serial number on it.'],
+  deinosuchus:['LAZARUS II-05 "Terror Croc"','An alligator relative that ate dinosaurs. Vex used it as the jaw template for the Chimera.'],
+  arthropleura:['LAZARUS II-06 "Coilback"','A millipede the length of a car, from when Earth\'s air held more oxygen. Helix had to pump extra oxygen into its pen. It wants out to find more.'],
+  andrewsarchus:['LAZARUS II-07 "Grinhead"','The biggest skull of any land predator mammal, attached to something that never stops smiling.'],
+  meganeura:['LAZARUS II-08 "Hawkwing"','A dragonfly with a 70 cm wingspan. Fast enough that Helix\'s drones couldn\'t tag it, so they tagged the pond instead.']};
+const objective=()=>{const r=GS.roster.length+(GS.grave||[]).length;
+  if(!r)return 'Splice your first creature in the Lab.';if(P_.wins()<1)return 'Win a fight from the Hunt tab.';
+  if(P_.bosses()<1)return 'Go on an expedition and defeat an Apex unit.';
+  if(bossW(1)<TER.length)return `Defeat every Apex unit in the Present day (${bossW(1)}/${TER.length}).`;
+  if(bossW(2)<TER.length)return `Clear the Lazarus II units in the Primordial (${bossW(2)}/${TER.length}).`;
+  if(!GS.vexBeat)return 'Build a champion and face Vex\'s Chimera, below.';
+  if(P_.dna()<AN.length)return `Finish the tree of life: catalogue every species (${P_.dna()}/${AN.length}).`;
+  return 'You did it. The wild is yours to explore.'};
 // existing players keep every feature and skip the beats and grants they've already passed
 function progInit(){if(GS.labUp)return;const vet=GS.roster.length||(GS.grave||[]).length||Object.keys(GS.bossW||{}).length;
   GS.labUp={};GS.seen={};GS.gr={};
@@ -4411,11 +4522,14 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   document.querySelectorAll('#jtabs button').forEach(b=>b.classList.toggle('on',b.dataset.jt===JTAB));
   const n=gReady().length;$('jtg').textContent=n?` (${n})`:'';
   let h=JMSG?`<p class="jmsg">${esc(JMSG)}</p>`:'';JMSG='';
-  if(JTAB==='story'){const seen=STORY.filter(s=>(GS.seen||{})[s.id]);
+  if(JTAB==='story'){const seen=STORY.filter(s=>(GS.seen||{})[s.id]);h+=`<div class="jobj"><small>Current objective</small><b>${esc(objective())}</b></div>`;
     h+=CHAPTERS.map((c,i)=>{const L=seen.filter(s=>s.ch===i);if(!L.length)return i===0?'':`<div class="jch lock"><h3>${esc(c)}</h3><p>🔒 Keep beating Dr. Vex\'s creations to continue the story.</p></div>`;
       return `<div class="jch"><h3>${esc(c)}</h3>${L.map(s=>`<details${s===seen[seen.length-1]?' open':''}><summary>${s.e} ${esc(s.t)}</summary><p>${s.x}</p></details>`).join('')}</div>`}).filter(Boolean).join('');
     if((GS.seen||{}).clear2&&!GS.vexBeat){const ok=GS.roster.filter(c=>!plantOnly(c)&&atHome(c));
       h+=`<div class="jvex"><div class="ste">🐉</div><div><h3>Confront Dr. Vex</h3><p>Her Chimera: tyrannosaur, megalodon and quetzalcoatlus in one body. Around level ${Math.max(12,P_.lvl()+3)}. A loss can be fatal.</p>${ok.length?`<select id="vxsel" aria-label="Champion">${ok.map(c=>`<option value="${c.id}">${esc(c.name)} (Lv ${c.lvl})</option>`).join('')}</select> <button class="go" id="vxgo">Face the Chimera</button>`:'<p>You need a creature at home that can fight.</p>'}</div></div>`}}
+  if(JTAB==='files'){const beat=(n,id)=>!!((GS.bossW||{})[n]||{})[id];
+    h+=`<p class="jint">Vex's Apex units, one for each terrain. Beat one to open its file.</p>`+[[1,'boss','Project Lazarus: Apex series'],[2,'boss2','Lazarus II: deep-time series']].map(([n,key,ttl])=>`<div class="jbk"><h4>${ttl} <small>${TER.filter(T=>beat(n,T.id)).length}/${TER.length}</small></h4><div class="jfl">${TER.map(T=>{const k=T[key],L=BOSSLORE[k]||['Unit','No file'],ok=beat(n,T.id);
+      return `<div class="jfile${ok?'':' unk'}"><div class="jsp${ok?'':' unk'}">${svgOf(BY[k],'jf'+k)}</div><div><b>${ok?esc(L[0]):'Classified'}</b><small>${esc(T.n)}${ok?' · '+esc(BY[k].n):''}</small><p>${ok?esc(L[1]):'Defeat the boss of the '+esc(T.n.toLowerCase())+(n===2?' in the Primordial':'')+' to open this file.'}</p></div></div>`}).join('')}</div></div>`).join('')}
   if(JTAB==='grants'){h+=`<p class="jint">The Institute funds proven results. Meet a goal, then claim it.</p><div class="jgr">${GRANTS.map(g=>{const[a,b]=g.p(),st=(GS.gr||{})[g.id],done=a>=b,rw=[g.r.money?`$${g.r.money}`:'',g.r.up?`${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''].filter(Boolean).join(' + ');
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);

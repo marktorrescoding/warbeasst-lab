@@ -258,3 +258,21 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Fixes
 - Your chosen target on a foe now stays selected across turns until that limb breaks, instead of jumping back to the body.
+
+### Story, expanded
+- **The Bloom:** a containment breach at Dr. Vex's lab released hundreds of spliced creatures that breed in the wild. Vex blamed you. The Institute gives you probation and bounty work: contain the hybrids, catalogue their DNA, clear your name.
+- **Helix Dynamics and Project WARBEAST:** the defence contractor behind Vex. Cyborg wild foes are escaped units, shop cyberware is Helix surplus, and implant upkeep is Helix's firmware subscription. The rival scientists are a Helix consortium.
+- **Project Lazarus:** each boss is a de-extinct Apex unit with a case file in the Journal. Lazarus II deep-time clones overran the Primordial. The Endless is Helix's abandoned breeding complex.
+- **The goal:** beat Vex's Chimera superbeast, then finish the species book to rebuild the Root Sequence and release a stabilizer that ends the Bloom (the true ending).
+- 20 story beats across a prologue, three chapters and an epilogue, a current-objective banner, and case files for all 16 bosses (also shown in the battle log at the start of boss fights).
+
+### Family trees and inbreeding
+- **Family tab:** a pedigree going back to great-grandparents, with sprites, generations, inbreeding levels, fallen ancestors and offspring.
+- **Inbreeding:** calculated from shared ancestors (25% for siblings or parent × young, 12.5% for half siblings, about 6% for cousins). It costs hybrid vigour and breeding odds and often brings a defect, but can concentrate a pure-line strength. The Breed tab warns you first.
+- **New boons:** Mighty, Steady temper, Iron bones. **New defects:** Sluggish, Feeble bite, Thin skin.
+
+### Looks
+- **Horns:** each horned animal has its own shaded, outlined horn: goat scimitars, curled ram horns, a rhino nose horn and a toothed beetle horn. Antlers are outlined too.
+- **Eyes:** always drawn in front of everything else.
+- **Plants and fungi:** spliced with an animal, they never reshape it. Body, legs, neck, head and size come from the animal; the plant adds colours, skin and add-ons. The builder shows those switches as locked.
+- The Profile tab is now **Traits**, with a small PvP code line at the bottom.
