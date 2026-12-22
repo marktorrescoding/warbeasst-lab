@@ -74,6 +74,11 @@ section[data-hide]{display:none!important}
 @media(min-width:900px){.main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 .stage{border-radius:22px;background:radial-gradient(110% 90% at 50% 15%,var(--vat1),var(--vat2));padding:14px;position:relative;border:3px solid light-dark(#7fc3cc,#1d5560)}
 #stg{width:100%;height:clamp(260px,40vw,420px);display:block}
+.stgw{position:relative}
+.quip{position:absolute;right:6%;top:4%;max-width:min(320px,52%);padding:10px 14px;border-radius:18px;background:#ffffffb8;color:#1a1418;font:600 clamp(14px,1.4vw,17px)/1.3 Barlow,sans-serif;backdrop-filter:blur(4px);box-shadow:0 6px 18px #0004;pointer-events:none;opacity:0;transform:translateY(8px) scale(.9);transform-origin:20% 100%;transition:opacity .35s,transform .35s;z-index:2}
+.quip::after{content:"";position:absolute;left:18%;bottom:-11px;border:12px solid transparent;border-top-color:#ffffffb8;border-bottom:0}
+.quip.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.quip{transition:none}}
 #stg svg{width:100%;height:100%;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .par{position:absolute;top:12px;left:16px;font-size:14px;font-weight:700;color:light-dark(#0e4b54,#a8ecf4)}
@@ -112,7 +117,7 @@ section[data-hide]{display:none!important}
   <div class="mid">
     <div class="stage">
       <div class="shd"><span id="nm" class="spname"></span><span id="tier"></span></div>
-      <div id="stg"></div>
+      <div class="stgw"><div id="stg"></div><div class="quip" id="quip" role="status" aria-live="polite"></div></div>
       <div class="sbtn"><button class="ghost" id="cross" data-tip="Shuffle which parent gives each body part">Shuffle genes</button><button class="ghost" id="swap" data-tip="Swap parents A and B">Swap A/B</button></div>
     </div>
     <div class="cost" id="cost"></div>
@@ -1737,9 +1742,54 @@ function buildPickers(){
   fit($('pA'));fit($('pB'));
 }
 function markPickers(){for(const side of ['A','B'])$('p'+side).querySelectorAll('button[data-id]').forEach(b=>{const on=b.dataset.id===S[side.toLowerCase()];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+// ---- The creature on the lab table talks: jokes picked from its actual build ----
+function quipsFor(st){const t=resolve(st),a=BY[st.a],b=BY[st.b],n=htax(a,b).n,S=stats(t),big=t.body.w*t.body.h,an=a.n.toLowerCase(),bn=b.n.toLowerCase(),K=[a.tax[0],b.tax[0]],L=[],G=[];
+  const add=(x,cond)=>{if(cond)L.push(x)};
+  add(`Can these little ${t.wings==='butterfly'?'butterfly ':''}wings actually lift me?`,['feather','bat','butterfly'].includes(t.wings)&&big>=1800);
+  add('I weigh as much as a car and I have butterfly wings. Grace is my middle name.',t.wings==='butterfly'&&big>=2400);
+  add('Pegasus? Never heard of her.',['feather','bat'].includes(t.wings)&&t.legs.hoof);
+  add('Why do I have fins? We are in a lab. There is no water here.',(t.wings==='flipper'||t.tail==='fin')&&['quad','biped'].includes(t.legs.type));
+  add("Where are my legs? Asking for a friend.",t.legs.type==='none'&&!['fin'].includes(t.tail)&&t.wings!=='flipper');
+  add("I have roots. Please don't make me walk to the arena.",!!t.legs.roots&&!t.legs.myc);
+  add("My feet are made of mushroom. Don't ask how I stand.",!!t.legs.myc);
+  add('Is this a nose or an arm? Both? Cool.',t.snout==='trunk');
+  add('I can only drink through a straw. Forever.',t.snout==='proboscis');
+  add("I'd smile, but it scares the interns.",['jaws','sabre'].includes(t.snout));
+  add('These antlers keep getting stuck in the doorway.',t.extra==='antlers');
+  add('Headbutts are my love language.',t.extra==='horns');
+  add('I brought my house. You never know.',t.extra==='shell');
+  add('Snip snip. Who wants a haircut?',t.extra==='pincers');
+  add("Don't worry, I only sting people I like. I like everyone.",t.tail==='stinger');
+  add('Please do NOT lick my cap.',t.extra==='cap');
+  add('He loves me, he loves me not… HE LOVES ME.',t.extra==='petals');
+  add('Boing.',t.legs.type==='frog');
+  add("Great view up here. Bit lonely though.",t.neck>=30);
+  add('I could punch a mammoth. Point me at one.',S.atk>=80);
+  add("I'm not slow. I'm dramatic.",S.spd<30);
+  add('Big boned. Very big boned.',S.hp>=150);
+  add("Six legs and I still trip over myself.",t.legs.type==='six'&&big>=1500);
+  add('Photosynthesis is my cardio.',K.includes('Plantae'));
+  add("I'm a fungus. Basically a fun guy.",K.includes('Fungi'));
+  add('Half animal, half salad, all fury.',n===0&&K.includes('Plantae'));
+  add("I'm made of two kingdoms. Do I pay taxes twice?",n===0);
+  add('Even I have no idea what I am.',n>=0&&n<=2);
+  add('My parents were basically cousins. Just saying.',n===6);
+  add('Back from extinction and THIS is what you do with me?',!!(a.ext||b.ext));
+  add(`Part of me wants to eat the other part of me.`,(PER[st.a]||[])[0]==='pred'&&(PER[st.b]||[])[0]==='prey'||(PER[st.b]||[])[0]==='pred'&&(PER[st.a]||[])[0]==='prey');
+  add(`The ${an} half wants a nap. The ${bn} half wants a fight.`,true);
+  G.push('Is this legal?','Why does the lab smell like burnt fur?','Do I get a name, or just a number?','Mad science looks good on me.','Please tell me there are snacks.','I can feel my DNA arguing.');
+  return L.length?(Math.random()<.85?L:G):G}
+let QT=null,QH=null;
+function quip(now){const el=$('quip');if(!el)return;clearTimeout(QH);
+  const go=()=>{if(document.body.dataset.tab!=='lab'||document.hidden){QT=setTimeout(go,4000);return}
+    const ls=quipsFor(S);let q=pick(ls);if(q===el.dataset.last&&ls.length>1)q=pick(ls.filter(x=>x!==q));el.dataset.last=q;
+    el.textContent=q;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');QH=setTimeout(()=>el.classList.remove('on'),4200);
+    QT=setTimeout(go,7000+Math.random()*5000)};
+  clearTimeout(QT);el.classList.remove('on');QT=setTimeout(go,now?900:7000)}
 function renderStage(){
   const a=BY[S.a],b=BY[S.b];
   $('stg').innerHTML=svgOf(resolve(S),'st',{prop:true});fit($('stg'));
+  const key=S.a+S.b+JSON.stringify(S.p);if(key!==S.qk){S.qk=key;quip(true)}
   $('tier').innerHTML=tierTag(htax(a,b).n);
   S.name=genName({a:S.a,b:S.b,nv:0});$('nm').innerHTML=esc(S.name)+brk(S);
   if(!S.nick)S.nick=randName();
