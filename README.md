@@ -311,3 +311,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Gene check before creating
 - If you click Create without changing any genes (and have edits left), a quick prompt offers to fine-tune first or create as is. It asks once per combo.
+
+### New and redrawn animals
+- **Gorilla:** redrawn as a knuckle-walking silverback, with massive arms and fists, short hind legs, a sloping back with a silver saddle, a crested head, a heavy brow and a dark leathery face.
+- **American pit bull terrier:** a stocky, broad-headed dog with a Lockjaw signature bite (+10 attack). Found in the savanna and jungle.
+- **American cockroach:** a flat, glossy, banded insect with long antennae and an Unkillable scuttle signature (+8 speed, +14 health). Found in swamps, caves and volcanoes.
