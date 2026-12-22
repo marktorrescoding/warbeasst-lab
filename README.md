@@ -60,3 +60,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Robotic parts** are weaker and can no longer be bought. You salvage them from escaped lab cyborgs, rival scientists and bosses, and fit them for $150.
 - **PvP arena:** two players fight their own custom creatures, either player 2 from another save slot on the same device, or a friend's creature code (share codes from the arena or a creature's profile). Nobody dies: winners get a PvP record.
 - Kill effects finish before the results slide up.
+
+### Starters and the $1 rabbit
+- Starter DNA is rabbit, goat, deer and horse. The Venus flytrap has to be found on expedition again. Saves that got it free from the starter list lose it, unless a living or fallen creature already uses flytrap parts.
+- The lab always offers a plain, unspliced rabbit for $1, so you can never be fully locked out.

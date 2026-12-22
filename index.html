@@ -749,6 +749,7 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
 .tph{font-weight:600;color:#cfe0e4;font-size:12px}
 .encb{color:#ffd75a}
+.rab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.rab button{min-height:36px;padding:0 12px;font-weight:700}.rab small{color:var(--soft);font-size:12px}
 .tags i.rook{background:#1f6b5a;color:#d6fff2}
 .shcode{width:100%;min-height:60px;font:11px ui-monospace,monospace;border-radius:8px;padding:6px;background:#0006;color:inherit;border:1px solid #ffffff22}
 #pvp{background:linear-gradient(#1a1024,#0d0912)}
@@ -907,7 +908,7 @@ const HKIND={lion:'bigcat',tiger:'bigcat',smilodon:'bigcat',cat:'cat',bat:'cat',
  X('meganeura','butterfly',{n:'Meganeura',pre:'Mega',suf:'neura',tax:['Animalia','Arthropoda','Insecta','Meganisoptera','Meganeuridae','Meganeura','monyi'],colors:{main:'#2f6a6a',belly:'#4f9a8a',acc:'#9ad8e8'},body:{w:60,h:10},head:{r:14},snout:'nibble',ears:'none',pattern:'stripes'})}
 AN.forEach(a=>{if(BOUT[a.id])a.body={...a.body,o:a.id};if(HKIND[a.id])a.head={...a.head,sh:HKIND[a.id],mk:a.id}});
 const BY=Object.fromEntries(AN.map(a=>[a.id,a]));
-const STARTERS=['rabbit','goat','deer','horse','flytrap'];
+const STARTERS=['rabbit','goat','deer','horse'];
 const SLOTS=[['body','Body'],['pattern','Coat & skin'],['colors','Colours'],['neck','Neck'],['head','Head & eyes'],['ears','Ears & horns'],['snout','Snout'],['legs','Legs'],['tail','Tail'],['wings','Wings & fins'],['extra','Special']];
 const RANKS=['Kingdom','Phylum','Class','Order','Family','Genus','Species'];
 const $=i=>document.getElementById(i);
@@ -1749,6 +1750,7 @@ try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
 }catch(e){}
 if((GS.dnaV||0)<2){GS.dna={};GS.dnaV=2}
 GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
+if(!GS.ftFix){GS.ftFix=1;const uses=c=>c&&[c.a,c.b,c.c3,...Object.values(c.graft||{})].includes('flytrap');if(GS.dna.flytrap&&!(GS.roster||[]).some(uses)&&!(GS.grave||[]).some(uses))delete GS.dna.flytrap}
 GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
@@ -1848,6 +1850,7 @@ function renderCost(){
   $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[n]*100)}% mutation</span></div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
+  <p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
   ${short?`<p class="msg inj">$${cost-GS.money} short. <a href="#quiz">Earn cash</a></p>`:''}${labMsg?`<p class="ok msg">${labMsg}</p>`:''}`;
   updFunds();
 }
@@ -1890,6 +1893,8 @@ function renderTax(){
   $('ver').innerHTML=verdict(n,a,out);
 }
 function renderLab(){markPickers();renderStage();renderTraits();renderTax()}
+function createRabbit(){if(GS.money<1)return;GS.money-=1;const nick=randName(),c=mkC({a:'rabbit',b:'rabbit',p:randPicks(),sp:'Rabbit',nick},GS.nid++);c.cost=1;c.temp=$('tmp')?.value||'skittish';c.bm=[];c.bio=bioOf(c);
+  GS.roster.unshift(c);SEL=c.id;save();labMsg=`${esc(c.name)} the rabbit hops into your roster. <a href="#roster">Go to your beasts</a>`;refresh()}
 function create(){
   const{n}=htax(BY[S.a],BY[S.b]);if(n===7)return;
   const cost=costOf(S).total;if(GS.money<cost)return;
@@ -3052,6 +3057,7 @@ $('lab').addEventListener('click',e=>{
   const tb=e.target.closest('.gene');if(tb){S.p[tb.dataset.k]=tb.dataset.v;labMsg='';renderStage();renderTraits()}
   if(e.target.closest('#shuf')){S.nick=randName();$('nk').value=S.nick;return}
   if(e.target.closest('#mk'))create();
+  if(e.target.closest('#rabbit1')){createRabbit();return}
 });
 $('cross').onclick=()=>{S.p=randPicks();labMsg='';renderStage();renderTraits()};
 $('swap').onclick=()=>{[S.a,S.b]=[S.b,S.a];for(const k in S.p)S.p[k]=S.p[k]==='A'?'B':S.p[k]==='B'?'A':'M';renderLab()};
