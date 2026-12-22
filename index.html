@@ -749,6 +749,14 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
 .tph{font-weight:600;color:#cfe0e4;font-size:12px}
 .encb{color:#ffd75a}
+.gr{display:inline-block;min-width:22px;text-align:center;font-style:normal;font-weight:800;border-radius:5px;padding:1px 5px;color:#1b1517;font-size:12px}.gr.S{background:#ffd75a;box-shadow:0 0 8px #ffd75a88}.gr.A{background:#c39bff}.gr.B{background:#8fb0ff}.gr.C{background:#8fd8e3}.gr.D{background:#9a9a9a}
+i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font-style:normal;font-size:11px;color:var(--soft)}
+.fz{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fz h4{margin:0 0 6px;display:flex;gap:8px;align-items:center}.fz h4 small{color:var(--soft);font-weight:400}
+.fzg h5{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.fzg h5 small{opacity:.7}
+.fzr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff10}.fzn{display:flex;flex-direction:column;gap:4px;min-width:0}.fzt{line-height:1.3}.fzn small{color:var(--soft)}.fzs{display:flex;flex-wrap:wrap;gap:4px}.fzb{display:flex;gap:6px}.fzb button{min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}
+.fzm{color:var(--soft);font-size:12px;align-self:center}button.ext{border-color:#c39bff!important}
+@media(max-width:700px){.fzr{grid-template-columns:auto minmax(0,1fr)}.fzb{grid-column:2}}
+.brpair{flex-basis:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.brc{margin:0;background:var(--bg);border-radius:12px;padding:8px;text-align:center;container-type:inline-size}.brc svg{width:100%;height:auto;max-height:180px}.brc figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}.brc small{color:var(--soft)}.brx{font-size:26px;color:#e2304a}
 .serum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.serum button{min-height:34px;padding:0 10px;font-size:13px}.serum button.on{outline:2px solid var(--haz);background:#ffffff14}.serum small{opacity:.75}
 .odds{margin:6px 0 8px}.odds .obar{height:10px;border-radius:6px;background:#e2304a55;overflow:hidden;margin-bottom:5px}.odds .obar i{display:block;height:100%;background:#4fd18b}.odds span{font-size:13px}
 .rab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.rab button{min-height:36px;padding:0 12px;font-weight:700}.rab small{color:var(--soft);font-size:12px}
@@ -1591,13 +1599,61 @@ function stats(t){
   atk+=t.neck*.12;
   return{hp,atk,def,spd};
 }
+// ================= signature parts =================
+// A species' standout feature. Whoever carries that part (bred, spliced or grafted) gets the bonus.
+// k is the limb (or 'ears'); tier S is elite, A is excellent.
+const SIG={
+ rabbit:{k:'ears',n:'Radar ears',tier:'A',st:{ev:6,spd:4},d:'Hears every attack coming'},
+ hare:{k:'legs',n:'Sprinter legs',tier:'A',st:{spd:14},d:'Top speed off the mark'},
+ bat:{k:'ears',n:'Echolocation',tier:'A',st:{ev:5,atk:3},d:'Sees with sound'},
+ anglerfish:{k:'ears',n:'Lure light',tier:'A',st:{ev:6},d:'A glowing decoy dangles in front of the real jaws'},
+ croc:{k:'snout',n:'Death-roll jaws',tier:'S',st:{atk:16},d:'The strongest bite of any living animal'},
+ eagle:{k:'legs',n:'Raptor talons',tier:'S',st:{atk:12,spd:4},d:'Grips with the force of a car door'},
+ shark:{k:'snout',n:'Serrated jaws',tier:'S',st:{atk:14},d:'Rows of self-replacing teeth'},
+ smilodon:{k:'snout',n:'Sabre fangs',tier:'S',st:{atk:18},d:'Twenty-centimetre canines'},
+ trex:{k:'snout',n:'Bone-crusher jaws',tier:'S',st:{atk:20},d:'Bites through bone like bread'},
+ megalodon:{k:'snout',n:'Megatooth jaws',tier:'S',st:{atk:20},d:'Teeth the size of your hand'},
+ mammoth:{k:'extra',n:'Mammoth tusks',tier:'S',st:{atk:12,def:8},d:'Four-metre spiral tusks'},
+ beetle:{k:'extra',n:'Titan horn',tier:'S',st:{atk:10,def:10},d:'Lifts 850 times its own weight'},
+ mantisshrimp:{k:'extra',n:'Bullet clubs',tier:'S',st:{atk:16,spd:4},d:'Punches as fast as a bullet'},
+ tortoise:{k:'extra',n:'Fortress shell',tier:'S',st:{def:22},d:'A house you cannot break into'},
+ lion:{k:'extra',n:'Royal mane',tier:'A',st:{def:10,atk:3},d:'Protects the neck and scares rivals'},
+ tiger:{k:'legs',n:'Pouncer legs',tier:'A',st:{atk:6,spd:8},d:'Leaps ten metres in one bound'},
+ elephant:{k:'snout',n:'Grasping trunk',tier:'A',st:{atk:8,def:6},d:'Forty thousand muscles'},
+ mantis:{k:'extra',n:'Raptorial arms',tier:'A',st:{atk:10},d:'Spiked arms that snap shut'},
+ scorpion:{k:'tail',n:'Venom stinger',tier:'A',st:{atk:10},d:'Loaded with neurotoxin'},
+ octopus:{k:'legs',n:'Eight-arm grip',tier:'A',st:{def:6,ev:3},d:'Every arm thinks for itself'},
+ porcupine:{k:'extra',n:'Quill coat',tier:'A',st:{def:12},d:'Thirty thousand needles'},
+ armadillo:{k:'extra',n:'Rolling armour',tier:'A',st:{def:14},d:'Curls into a bony ball'},
+ gorilla:{k:'legs',n:'Silverback arms',tier:'A',st:{atk:10,def:4},d:'Ten times human strength'},
+ hippo:{k:'snout',n:'Gaping maw',tier:'A',st:{atk:12},d:'Opens 150 degrees'},
+ cobra:{k:'snout',n:'Venom fangs',tier:'A',st:{atk:10},d:'Spits and bites'},
+ orca:{k:'tail',n:'Breach fluke',tier:'A',st:{spd:10,atk:3},d:'Launches a six-tonne body clear of the water'},
+ ostrich:{k:'legs',n:'Gutting kick',tier:'A',st:{atk:8,spd:10},d:'Kicks hard enough to kill a lion'},
+ horse:{k:'legs',n:'Gallop legs',tier:'A',st:{spd:12},d:'Bred for speed for six thousand years'},
+ deer:{k:'extra',n:'Crown antlers',tier:'A',st:{atk:6,def:6},d:'Regrown sharper every year'},
+ goat:{k:'extra',n:'Ram horns',tier:'A',st:{atk:8},d:'Built for head-on collisions'},
+ owl:{k:'wings',n:'Silent wings',tier:'A',st:{ev:6,atk:2},d:'Fringed feathers make no sound'},
+ butterfly:{k:'wings',n:'Dazzle wings',tier:'A',st:{ev:7},d:'Flashing eyespots confuse attackers'},
+ frog:{k:'legs',n:'Spring legs',tier:'A',st:{spd:8,ev:4},d:'Jumps twenty times its length'},
+ wolf:{k:'snout',n:'Pack jaws',tier:'A',st:{atk:8,spd:4},d:'Tireless bite built for the chase'},
+ flytrap:{k:'snout',n:'Snap trap',tier:'A',st:{atk:12},d:'Shuts in a tenth of a second'},
+ platypus:{k:'extra',n:'Venom spurs',tier:'A',st:{atk:8},d:'The only venomous ankle in mammals'},
+ giraffe:{k:'legs',n:'Stilt kick',tier:'A',st:{atk:8,spd:4},d:'One kick can decapitate a lion'},
+ honeybee:{k:'tail',n:'Barbed sting',tier:'A',st:{atk:8},d:'Pumps venom even after it lets go'},
+};
+const SIG_PRICE={S:150,A:90};
+// which species a slot comes from
+const srcSp=(c,k)=>{if(c.graft&&c.graft[k])return c.graft[k];const v=(c.p||{})[k]||'A';return v==='C'&&c.c3?c.c3:v==='B'?c.b:c.a};
+const sigsOf=c=>[...LIMB_KEYS,'ears'].map(k=>{const sp=srcSp(c,k),g=SIG[sp];return g&&g.k===k&&!(c.lost||{})[k]&&!(c.ext||{})[k]?{...g,sp,k}:null}).filter(Boolean);
+const sigChip=g=>`<i class="sig gr ${g.tier}" data-tip="${esc(`${g.tier}-tier signature from the ${BY[g.sp].n.toLowerCase()}: ${g.d}. ${Object.entries(g.st).map(([s,v])=>`+${v}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')}`)}">★ ${esc(g.n)}</i>`;
 // meek starter stock is weaker; the penalty is shared out over a hybrid's parents
 const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*(RB[nOf(c)]||1)*(cybOn(c).length>3?1.05:1),L=c.lvl||1,m=c.mut||{};
   const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=hasBM(c,'hide')?1.15:1,sm=hasBM(c,'reflex')?1.15:1;
-  const u={atk:0,def:0,spd:0,ev:0};for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
+  const u={atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
   const t0=resolveC(c);for(const k of cybOn(c))for(const S of[CYB[k].st,bodyMove(k,t0)?{}:CYB[k].bare])for(const x in S)u[x]+=S[x];
@@ -1903,7 +1959,8 @@ const nextGene=(k,v)=>k==='colors'?{A:'B',B:'M',M:'A'}[v]:v==='A'?'B':'A';
 function renderTraits(){
   const a=BY[S.a],b=BY[S.b],now=cStats(labC(S.p));
   $('tr').innerHTML=SLOTS.map(([k,l])=>{const v=S.p[k]||'A',n=nextGene(k,v),d=statDiff(cStats(labC({...S.p,[k]:n})),now);
-    return `<button class="gene ${v}" data-k="${k}" data-v="${n}"><small>${l}</small><b>${v==='M'?'Blend':esc(v==='B'?b.n:a.n)}</b><span>${Object.keys(d).length?'⇄ '+chips(d):''}</span></button>`}).join('');
+    const cur=v==='M'?null:SIG[v==='B'?b.id:a.id],alt=SIG[v==='B'?a.id:v==='M'?'':b.id]||(v==='M'?null:null),on=cur&&cur.k===k?cur:null,off=!on&&[SIG[a.id],SIG[b.id]].find(g=>g&&g.k===k)||null;
+    return `<button class="gene ${v}" data-k="${k}" data-v="${n}"><small>${l}</small><b>${v==='M'?'Blend':esc(v==='B'?b.n:a.n)}</b>${on?`<i class="sig gr ${on.tier}">★ ${esc(on.n)}</i>`:off?`<i class="sigh">⇄ ★ ${esc(off.n)} (${off.tier})</i>`:''}<span>${Object.keys(d).length?'⇄ '+chips(d):''}</span></button>`}).join('');
 }
 function verdict(n,a,out){
   const V={
@@ -2047,7 +2104,7 @@ function renderGrave(){
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>
     <span class="st ${st[0]}">${nem?'Nemesis still at large: body unrecovered':st[1]}${x.harvK?` (${esc(LKN[x.harvK].toLowerCase())})`:''}</span></div></article>`}).join(''):'<p class="cemp">No one has died yet. Keep it that way.</p>';
   fit($('grave'));
-  const ice=GS.ice||[];$('icebox').innerHTML=ice.length?`<div class="ice"><b>❄ Parts freezer:</b> ${ice.map(partLabel).join(' · ')}. </div>`:'';
+  $('icebox').innerHTML=freezerPanel(null);
 }
 // ================= breeding =================
 // Any two of your creatures, pure or hybrid, can breed for a fee. Success is a chance:
@@ -2101,7 +2158,8 @@ function renderBreed(){
   else{
     const Q=breedQuote(x,y,brdS),ok=Math.round(Q.ok*100),three=new Set([...kinds(x),...kinds(y)]).size>2,busy=EXP||BT&&!BT.over,short=GS.money<Q.total;
     const tip=`Base ${Math.round(Q.parts.base*100)}% (closer relatives take more easily)${Q.parts.vet?` + ${Math.round(Q.parts.vet*100)}% veterans`:''}${Q.parts.serum?` + ${Math.round(Q.parts.serum*100)}% serum`:''}. Capped at ${BREED.cap*100}%. Each young a parent has makes its next breeding cost more.`;
-    body=`<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
+    const card=(c,u)=>`<figure class="brc">${cSvg(c,u)}<figcaption><b>${esc(c.name)}</b><small>${esc(kinds(c).length>1?mixN(c):BY[c.a].n)} · Lv ${c.lvl}${c.vet?' · ★ Vet':''}</small>${sigsOf(c).map(sigChip).join('')}</figcaption></figure>`;
+    body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div><div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
     <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span></div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
@@ -2110,7 +2168,7 @@ function renderBreed(){
 }
 $('brd').addEventListener('change',e=>{if(e.target.id==='bra')brdA=+e.target.value;else if(e.target.id==='brb')brdB=+e.target.value;else return;brdMsg='';const id=e.target.id;renderBreed();$(id).focus()});
 $('brd').addEventListener('click',e=>{const sv=e.target.closest('[data-serum]');if(sv){brdS=+sv.dataset.serum;renderBreed();$('brd').querySelector(`[data-serum="${brdS}"]`)?.focus();return}if(e.target.closest('#brgo'))breed()});
-const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1)+cybOn(c).length*Math.round(CY_FEE*.5));
+const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)]||60)*.4+20*(c.lvl-1)+cybOn(c).length*Math.round(CY_FEE*.5));
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
 let DT='limbs';
@@ -2125,10 +2183,20 @@ function limbCard(c,k,t,s){
   const cinv=(GS.cyInv||{})[k]||0;
   if(!cy&&cinv>0)btn.push(`<button class="cb" data-cyb="${k}" ${GS.money<CY_FEE?'disabled':''} data-tip="${esc(`${lost?'Rebuilds the lost limb as a machine. ':''}Keeps the limb's move and effects at +20% power, and adds: ${FX[C.mv[2]]}. You have ${cinv} salvaged`)}">${ico('cyb','Robotic limb')} Fit ${C.n} ×${cinv} ${chips(statDiff(cStats(withCyb(c,k)),s))} <i class="fxw w">${FXW[C.mv[2]]}</i> $${CY_FEE}</button>`);
   else if(!cy)btn.push(`<span class="cbl" data-tip="${esc(`Robotic parts can't be bought. Salvage them from escaped lab cyborgs (always), rival scientists' creations (always) and bosses (sometimes)`)}">${ico('cyb','Robotic limb')} ${C.n}: not found yet</span>`);
-  for(const x of ice)btn.push(`<button class="ice" data-spl="${x.i}" ${GS.money<40?'disabled':''} data-tip="Splice this part on. The old one goes in the freezer">❄ ${partLabel(x)} $40</button>`);
+  const sgk=sigsOf(c).find(g=>g.k===k);
+  if(sgk)btn.push(`<button class="ext" data-ext="${k}" ${GS.money<SIG_PRICE[sgk.tier]?'disabled':''} data-tip="${esc(`Moves the ${sgk.n.toLowerCase()} into the parts freezer so you can splice it on to another creature. This one keeps the limb but loses the signature bonus for good`)}">${extArm===k?'Click again to extract':`🧪 Extract signature $${SIG_PRICE[sgk.tier]}`}</button>`);
+  const best=ice.filter(x=>x.bare||donorOK(k,x.sp)).sort((a,b)=>GRADES.indexOf(partGrade(a))-GRADES.indexOf(partGrade(b)));
+  if(best.length)btn.push(`<button class="ice" data-spl="${best[0].i}" ${GS.money<40?'disabled':''} data-tip="Best part in the freezer for this limb. The old one goes in the freezer">❄ ${gradeTag(best[0])} ${partLabel(best[0])} $40</button>${best.length>1?`<small class="fzm">+${best.length-1} more in the freezer below</small>`:''}`);
   if(lost)return `<div class="lim lost"><h4>${ico('broken','Lost')} No ${PSHORT[k]} <small>back in ${lost} win${lost>1?'s':''}</small></h4><div class="val">${chips(statDiff(cStats({...c,lost:without(c.lost,k)}),s),1)}</div><div class="do">${btn.join('')}</div></div>`;
   if(!m)return `<div class="lim none"><h4><small>No ${PSHORT[k]}</small></h4><div class="val"></div><div class="do">${btn.join('')}</div></div>`;
-  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}</div>`;
+  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}</div>`;
+}
+function earsCard(c,t){
+  const g=sigsOf(c).find(x=>x.k==='ears'),ice=(GS.ice||[]).map((x,i)=>({...x,i})).filter(x=>x.k==='ears'&&fitsPart('ears',x.sp));
+  if(!g&&!ice.length)return '';const btn=[];
+  if(g)btn.push(`<button class="ext" data-ext="ears" ${GS.money<SIG_PRICE[g.tier]?'disabled':''} data-tip="Moves the signature into the freezer. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract signature $${SIG_PRICE[g.tier]}`}</button>`);
+  for(const x of ice)btn.push(`<button class="ice" data-spl="${x.i}" ${GS.money<40?'disabled':''}>❄ ${gradeTag(x)} ${partLabel(x)} $40</button>`);
+  return `<div class="lim"><h4>👂 Ears ${g?sigChip(g):''}<small>${esc(BY[srcSp(c,'ears')].n.toLowerCase())} ears</small></h4><div class="val">${g?chips(g.st):''}</div><div class="do">${btn.join('')}</div></div>`;
 }
 function synLine(c,t){const on=synOf(c,t);const hint=Object.keys(SYN).filter(k=>!on.includes(k)).slice(0,0);
   return `<div class="synl"><b>Synergies</b> ${on.length?on.map(synChip).join(''):'<small>None yet. Combine limbs that work together: killer jaws with claws, horns with hooves, wings with a beak, three upgrades, parts from three species…</small>'}</div>`}
@@ -2158,7 +2226,7 @@ function renderDossier(msg){
     ${augOn(c).length?`<p>${augOn(c).map(augChip).join(' ')}</p>`:''}
     ${c.traits.length?`<div class="trs">${c.traits.map(k=>`<span class="${TR[k].bad?'bad':''}"><b>${TR[k].n}</b> ${TR[k].d}</span>`).join('')}</div>`:''}
     <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p></div>`;
-  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${tierTag(nOf(c))}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
+  d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${tierTag(nOf(c))}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
     <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
@@ -2166,7 +2234,7 @@ function renderDossier(msg){
     <div class="cset" aria-label="Cyber set">${CSET.map(x=>`<i class="${cn>=x.at?'on':''}" data-tip="${esc(x.n+': '+x.d)}">${x.at} · ${x.n}</i>`).join('')}</div>
     ${synLine(c,t)}
     <div class="dtabs"><button data-dt="limbs" class="${DT==='limbs'?'on':''}">Limbs</button><button data-dt="surg" class="${DT==='surg'?'on':''}">Surgery</button><button data-dt="cust" class="${DT==='cust'?'on':''}">Customize</button><button data-dt="info" class="${DT==='info'?'on':''}">Profile</button></div>
-    ${DT==='limbs'?LIMB_KEYS.map(k=>limbCard(c,k,t,s)).join(''):DT==='cust'?custPanel(c):DT==='surg'?surgPanel(c):info()}</div>`;
+    ${DT==='limbs'?LIMB_KEYS.map(k=>limbCard(c,k,t,s)).join('')+earsCard(c,t)+freezerPanel(c):DT==='cust'?custPanel(c):DT==='surg'?surgPanel(c):info()}</div>`;
   fit(d);
 }
 // Bolt on a robotic limb: also rebuilds a lost one
@@ -2199,13 +2267,16 @@ function customize(kind,v){const c=GS.roster.find(x=>x.id===SEL);if(!c)return;
     if(c.gear){GS.gear[c.gear]=(GS.gear[c.gear]||0)+1}GS.gear[v]--;c.gear=v;save();return refresh(`${esc(c.name)} now wears the ${G.n.toLowerCase()}.`)}}
 function splice(i){
   const c=GS.roster.find(x=>x.id===SEL),x=(GS.ice||[])[i];if(!c||!x||GS.money<40)return;const k=x.k;
+  if(k==='ears'){if(!fitsPart('ears',x.sp))return;const old=srcSp(c,'ears'),og=SIG[old];GS.money-=40;GS.ice.splice(i,1);
+    if(og&&og.k==='ears'&&!(c.ext||{}).ears)GS.ice.push({k:'ears',sp:old,from:c.nick||'',sig:1});
+    c.graft.ears=x.sp;if(c.ext)delete c.ext.ears;save();return refresh(`Spliced on ${partLabel(x)}.`)}
   if(!x.bare&&!donorOK(k,x.sp))return renderDossier('That part does not fit.');
   const had=c.cyb[k]&&!c.lost[k];
   if(x.bare){if(had)return;GS.money-=40;GS.ice.splice(i,1);c.cyb[k]=1;delete c.lost[k];save();return refresh(`Fitted ${partLabel(x)}.`)}
   GS.money-=40;GS.ice.splice(i,1);
   // a robotic part already on this limb moves over to the new one
-  if(!c.lost[k]&&bodyMove(k,resolveC(c)))GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:!!(c.up&&c.up[k]),cyb:had&&x.cyb?1:0});
-  c.graft[k]=x.sp;c.heir=c.heir||{};if(x.from)c.heir[k]=x.from;else delete c.heir[k];c.up=c.up||{};c.up[k]=!!x.up;if(x.cyb||had)c.cyb[k]=1;else delete c.cyb[k];delete c.lost[k];save();
+  if(!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:!!(c.up&&c.up[k]),cyb:had&&x.cyb?1:0});
+  if(c.ext)delete c.ext[k];c.graft[k]=x.sp;c.heir=c.heir||{};if(x.from)c.heir[k]=x.from;else delete c.heir[k];c.up=c.up||{};c.up[k]=!!x.up;if(x.cyb||had)c.cyb[k]=1;else delete c.cyb[k];delete c.lost[k];save();
   const ss=sspOf(c);refresh(`Spliced on ${partLabel(x)}.${ss?` New subspecies: <em>${esc(ss.lat)}</em>`:''}`);
 }
 
@@ -2865,7 +2936,7 @@ function progress(f,won,opp,spar,final){
   if(c.lvl>=5)add('cunning');
   return{c,name:c.name,lines,newScars:c.scars>scars0};
 }
-const PSUF={snout:['odon','jawed'],legs:['pes','legged'],wings:['pterus','winged'],tail:['urus','tailed'],extra:['ceros','horned']};
+const PSUF={ears:['otis','eared'],snout:['odon','jawed'],legs:['pes','legged'],wings:['pterus','winged'],tail:['urus','tailed'],extra:['ceros','horned']};
 function partSp(c,k){if(c.graft&&c.graft[k])return c.graft[k];const t=resolveC(c),f=k==='snout'?'snout':k==='legs'?'legs':k==='wings'?'wings':k==='tail'?'tail':'extra';
   const same=x=>JSON.stringify(BY[x][f])===JSON.stringify(t[f]);return kinds(c).find(same)||c.a}
 // Subspecies: grafted parts give the creature a third Latin name
@@ -2873,13 +2944,70 @@ function sspOf(c){const g=Object.entries(c.graft||{}).filter(([k,sp])=>BY[sp]&&!
   const stem=x=>BY[x].tax[6].replace(/(us|um|is|es|ii|ae|a|i|e|o)$/,'');
   const ep=g.map(([k,sp])=>stem(sp)+PSUF[k][0]).join('-'),common=g.map(([k,sp])=>`${BY[sp].n.split(' ').pop().toLowerCase()}-${PSUF[k][1]}`).join(', ');
   const tx=htax(BY[c.a],BY[c.b]).out;return{lat:`${tx[5]} ${tx[6]} ${ep}`,ep,common}}
-const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${esc(BY[x.sp].n)} ${esc(LKN[x.k].toLowerCase())}${x.up?' (upgraded)':''}${x.cyb?' + '+CYB[x.k].n.toLowerCase():''}`;
+// ================= part grades =================
+// Every part is scored by what it adds (stats plus its move) and graded against every other
+// part of the same kind: S top 12%, A next 23%, B 30%, C 22%, D the rest. Signatures set a floor.
+const GRADES=['S','A','B','C','D'],GCOL={S:'#ffd75a',A:'#c39bff',B:'#8fb0ff',C:'#8fd8e3',D:'#9a9a9a'};
+const GSELL={S:80,A:45,B:25,C:12,D:6};
+let PSC=null;
+function partBase(k,sp){
+  PSC=PSC||{};const key=k+':'+sp;if(PSC[key])return PSC[key];
+  let d={},sc=0;
+  if(k==='ears'){const g=SIG[sp];if(g&&g.k==='ears'){d={...g.st};sc=(d.ev||0)*2.5+(d.spd||0)*.6+(d.atk||0)}}
+  else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);d=limbContrib(c,k)||{};const m=bodyMove(k,BY[sp]);
+    sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0):0)}
+  return PSC[key]={d,sc};
+}
+let GCUT=null;
+function gradeCuts(k){
+  GCUT=GCUT||{};if(GCUT[k])return GCUT[k];
+  const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc).sort((x,y)=>y-x);
+  const at=f=>v[Math.min(v.length-1,Math.floor(v.length*f))]??0;
+  return GCUT[k]=[at(.12),at(.35),at(.65),at(.87)];
+}
+function partGrade(x){
+  if(x.bare)return 'B';
+  if(x.k==='ears'){const sg=SIG[x.sp];return sg&&sg.k==='ears'?GRADES[Math.max(0,GRADES.indexOf(sg.tier)-(x.up?1:0))]:'D'}
+  const sc=partBase(x.k,x.sp).sc,cut=gradeCuts(x.k);let g=sc>=cut[0]?0:sc>=cut[1]?1:sc>=cut[2]?2:sc>=cut[3]?3:4;
+  const sg=SIG[x.sp];if(sg&&sg.k===x.k)g=Math.min(g,sg.tier==='S'?0:1);
+  if(x.up||x.cyb)g=Math.max(0,g-1);
+  return GRADES[g];
+}
+const gradeTag=x=>{const g=partGrade(x);return `<i class="gr ${g}" data-tip="Grade ${g}: ${{S:'elite, top of its kind',A:'excellent',B:'solid',C:'average',D:'weak'}[g]}">${g}</i>`};
+const partSig=x=>{const g=SIG[x.sp];return !x.bare&&g&&g.k===x.k?g:null};
+const FZK=['snout','legs','wings','tail','extra','ears'],FZN={snout:'Jaws',legs:'Legs',wings:'Wings & fins',tail:'Tails',extra:'Special',ears:'Ears'};
+let fzArm=null;
+function freezerPanel(c){
+  const ice=(GS.ice||[]).map((x,i)=>({...x,i,g:partGrade(x),sc:x.bare?0:partBase(x.k,x.sp).sc}));
+  if(!ice.length)return `<div class="fz"><h4>❄ Parts freezer</h4><small>Empty. Harvest fallen creatures, salvage parts from wild fights, or extract a signature.</small></div>`;
+  const busy=c&&(BT&&!BT.over&&BT.f.some(f=>f.c.id===c.id)||EXP&&EXP.cid===c.id);
+  const groups=FZK.map(k=>{const L=ice.filter(x=>x.k===k).sort((a,b)=>GRADES.indexOf(a.g)-GRADES.indexOf(b.g)||b.sc-a.sc);if(!L.length)return '';
+    return `<div class="fzg"><h5>${FZN[k]} <small>${L.length}</small></h5>${L.map(x=>{const sg=partSig(x),d=x.bare?{}:partBase(x.k,x.sp).d,mv=!x.bare&&x.k!=='ears'?bodyMove(x.k,BY[x.sp]):null;
+      const fits=c&&!busy&&(x.bare?x.k!=='ears'&&!(c.cyb&&c.cyb[x.k]&&!c.lost[x.k]):fitsPart(x.k,x.sp))&&!(x.k!=='ears'&&!x.bare&&srcSp(c,x.k)===x.sp&&!c.lost[x.k]&&!(c.ext||{})[x.k]);
+      return `<div class="fzr">${gradeTag(x)}<span class="fzn"><span class="fzt"><b>${x.bare?esc(CYB[x.k].n):esc(BY[x.sp].n)}</b> ${x.bare?'':`<small>${esc(x.k==='ears'?'ears':limbName(x.k,BY[x.sp]).toLowerCase())}</small>`}${x.up?' <small>⚙ upgraded</small>':''}${x.cyb?' <small>+ robotic</small>':''}${x.from?` <small>· from ${esc(x.from)}</small>`:''}${sg?` ${sigChip({...sg,sp:x.sp})}`:''}</span>
+      <span class="fzs">${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])} ${Math.round(mv[1]*100)}</i>`:''}${chips(d)}</span></span>
+      <span class="fzb">${fits?`<button class="feed" data-spl="${x.i}" ${GS.money<40?'disabled':''} data-tip="Splice this on to ${esc(c.name)}. The old part goes in the freezer">Splice $40</button>`:''}<button class="ghost" data-fzsell="${x.i}" data-tip="Sell this part">${fzArm===x.i?'Sure?':'Sell $'+GSELL[x.g]}</button></span></div>`}).join('')}</div>`}).join('');
+  return `<div class="fz"><h4>❄ Parts freezer <small>${ice.length} part${ice.length>1?'s':''}, best first</small> <button class="q" aria-label="Help" data-tip="Parts are graded against every part of the same kind: S elite, A excellent, B solid, C average, D weak. Signature parts (★) carry their species' standout bonus. Upgrades and robotics raise a grade.">?</button></h4>${groups}</div>`;
+}
+const fitsPart=(k,sp)=>k==='ears'?BY[sp].ears!=='none':donorOK(k,sp);
+function sellPart(i){const x=(GS.ice||[])[i];if(!x)return;if(fzArm!==i){fzArm=i;clearTimeout(window.__fz);window.__fz=setTimeout(()=>{fzArm=null;refresh()},4000);return refresh()}
+  const pr=GSELL[partGrade(x)];GS.ice.splice(i,1);GS.money+=pr;fzArm=null;save();refresh()}
+let extArm=null;
+function extract(k){
+  const c=GS.roster.find(x=>x.id===SEL);if(!c)return;const g=sigsOf(c).find(x=>x.k===k);if(!g)return;
+  if(BT&&!BT.over&&BT.f.some(f=>f.c.id===c.id)||EXP&&EXP.cid===c.id)return renderDossier('It is out on an expedition or in a fight.');
+  const pr=SIG_PRICE[g.tier];if(GS.money<pr)return;
+  if(extArm!==k){extArm=k;clearTimeout(window.__ex);window.__ex=setTimeout(()=>{extArm=null;renderDossier()},4000);return renderDossier()}
+  GS.money-=pr;c.ext=c.ext||{};c.ext[k]=1;GS.ice=GS.ice||[];GS.ice.push({k,sp:g.sp,from:c.nick||'',sig:1});extArm=null;save();
+  refresh(`Extracted the ${esc(g.n.toLowerCase())} into the freezer. ${esc(c.name)} keeps the ${k==='ears'?'ears':'limb'} but loses its signature bonus.`);
+}
+const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${esc(BY[x.sp].n)} ${esc((LKN[x.k]||'Ears').toLowerCase())}${partSig(x)?' ★ '+esc(partSig(x).n):''}${x.up?' (upgraded)':''}${x.cyb?' + '+CYB[x.k].n.toLowerCase():''}`;
 function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k]);let k=null;
   if(own.length&&((c.aff||[]).includes('cyborg')||c.rival))k=pick(own);else if(c.boss&&Math.random()<.2)k=pick(LIMB_KEYS);else if(c.wild&&Math.random()<.02)k=pick(LIMB_KEYS);
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
-function dropPart(f,lines){if(!f||!f.limbs)return;dropCyber(f,lines);if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
+function dropPart(f,lines){if(!f||!f.limbs)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for the parts freezer`)}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
   let k=null;if(br.length&&Math.random()<.6)k=pick(br);else if(c.boss||Math.random()<.22)k=pick(all);if(!k)return;
-  const sp=partSp(c,k);GS.ice=GS.ice||[];GS.ice.push({k,sp,from:''});lines.push(`Salvaged a ${BY[sp].n} ${LKN[k].toLowerCase()} for the parts freezer`)}
+  const sp=partSp(c,k);GS.ice=GS.ice||[];GS.ice.push({k,sp,from:''});const px={k,sp};lines.push(`Salvaged a ${partGrade(px)}-grade ${BY[sp].n} ${LKN[k].toLowerCase()}${partSig(px)?` (signature: ${partSig(px).n})`:''} for the parts freezer`)}
 function dropDNA(wildC,lines){
   const got=[];
   const sp=wildC.boss?[wildC.a]:[wildC.a,wildC.b].filter((s,j)=>j===0||Math.random()<.35);
@@ -3127,6 +3255,8 @@ $('rg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)
 $('soldbox').addEventListener('click',e=>{const bb=e.target.closest('[data-buyback]');if(bb)buyBackC(+bb.dataset.buyback)});
 $('dos').addEventListener('click',e=>{
   const sg=e.target.closest('[data-spl]');if(sg){splice(+sg.dataset.spl);return}
+  const fzs=e.target.closest('[data-fzsell]');if(fzs){sellPart(+fzs.dataset.fzsell);return}
+  const ex=e.target.closest('[data-ext]');if(ex){extract(ex.dataset.ext);return}
   const cb=e.target.closest('[data-cyb]');if(cb){cyborg(cb.dataset.cyb);return}
   const dt=e.target.closest('[data-dt]');if(dt){DT=dt.dataset.dt;renderDossier();return}
   const ug=e.target.closest('[data-upg]');if(ug){upgrade(ug.dataset.upg);return}
@@ -3141,6 +3271,7 @@ $('dos').addEventListener('click',e=>{
     if(sellArm!==id){sellArm=id;renderDossier();clearTimeout(window.__sa);window.__sa=setTimeout(()=>{if(sellArm===id){sellArm=null;renderDossier()}},4000);return}
     const c=GS.roster.find(x=>x.id===id),pr=sellPrice(c);GS.money+=pr;GS.roster=GS.roster.filter(x=>x.id!==id);GS.sold=[{c,pr,at:Date.now()},...(GS.sold||[])].slice(0,8);SEL=null;sellArm=null;save();refresh();return}
 });
+$('icebox').addEventListener('click',e=>{const b=e.target.closest('[data-fzsell]');if(b)sellPart(+b.dataset.fzsell)});
 $('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(GS.money<p.price)return;GS.money-=p.price;GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
 $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
 $('s2').addEventListener('change',renderPreviews);

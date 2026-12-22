@@ -77,3 +77,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Static battle background
 - Attacks no longer shake the field or fire a beam across it, and terrain events no longer play full-screen overlays. Hit effects stay on the creatures.
+
+### Signature parts, part grades and the parts freezer
+- `SIG` gives about 40 species a signature part (S or A tier), such as crocodile death-roll jaws, eagle raptor talons, rabbit radar ears or tortoise fortress shell. Any creature whose part comes from that species (picked in the lab, bred, or spliced on) gets the stat bonus and a ★ badge. The lab's part picker shows which parent carries a signature.
+- **Extract signature** (S $150, A $90, two clicks) moves a signature into the freezer so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
+- Every part gets a grade (S top 12%, A next 23%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures set a floor, and upgrades or robotics raise a grade by one.
+- The parts freezer is now a panel on each creature's Limbs tab and in the Graveyard. It's grouped by limb type, sorted best first, and labelled by grade, with splice and sell (S $80 down to D $6) buttons. Limb cards suggest the best matching part. Ears can be spliced too.
+- The breeding panel shows both chosen parents side by side.
