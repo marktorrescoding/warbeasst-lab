@@ -64,3 +64,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Starters and the $1 rabbit
 - Starter DNA is rabbit, goat, deer and horse. The Venus flytrap has to be found on expedition again. Saves that got it free from the starter list lose it, unless a living or fallen creature already uses flytrap parts.
 - The lab always offers a plain, unspliced rabbit for $1, so you can never be fully locked out.
+
+### Rarity rework and 29 new organisms
+- Rarity labels follow how far apart the parents sit in the tree of life: same genus or family is Common, same order Uncommon, same class Rare, same phylum Epic, same kingdom Mythic, and different kingdoms Cross-kingdom. Fees are a bit cheaper for close splices and steeper for far ones.
+- Starters are now rabbit, hare, goat, sheep and deer. Every starter has a close relative, and no starter splice is Epic. The horse is found in the savanna (saves that already have it keep it).
+- 29 new species across the tree: hare, sheep, hippo, gorilla, porcupine, armadillo, platypus, orca, ostrich, chameleon, Galápagos tortoise, cobra, axolotl, piranha, anglerfish, seahorse, tarantula, Hercules beetle, honeybee, giant squid, mantis shrimp, earthworm, tardigrade, sea anemone, pitcher plant, rose, giant kelp (kingdom Chromista), glowing bonnet mushroom and slime mold (kingdom Protozoa). Each lives in one or more biomes.
+- Armoured shells (armadillo, tortoise) draw as plated domes; slimy skin ("slick") is inherited with the coat, so axolotl, kelp and slime-mold hybrids shimmer.
