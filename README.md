@@ -83,6 +83,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Extract signature** ($90, or $150 for the ten strongest, two clicks) moves a signature into the inventory so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
 - Every part gets a grade (A top 35%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures are at least A. Upgrades and robotics raise a grade by one, but never past A: only fusion parts are S.
 - Parts from the boss species (both sets) are 12% stronger, in the stats they add and in move power. Tune it in `BOSSUP`.
+- Each limb card on the Beasts page shows the grade of the limb the creature is wearing, on the same scale as spare parts. A limb whose signature was extracted drops one grade.
 - Spare parts live on the Inventory page, and each limb card on the Beasts page has a dropdown of the spares that fit. See Inventory.
 - The breeding panel shows both chosen parents side by side.
 
