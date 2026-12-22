@@ -3498,7 +3498,10 @@ function beginTurn(){
     setTimeout(()=>{if(BT&&BT.id===id)act(i,me.want,{note:zerk?'berserk':'on its own',berserk:zerk})},900);return}}
   controls();
 }
-const missOf=(me,foe,tg)=>Math.min(.7,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-bandOf(me).acc-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)));
+// Hit chance never starts below 40%, and every miss in a row adds 15% to the next attack (f.dry counts them).
+// f.accL holds the accuracy shown on the card while an order is carried out, so paying its control cost can't lower it.
+const MISS={max:.6,dry:.15};
+const missOf=(me,foe,tg)=>Math.max(0,Math.min(MISS.max,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)))-MISS.dry*(me.dry||0));
 function preview(me,foe,m,v,tgt,bonus){
   let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
   const miss=missOf(me,foe,tg);
@@ -3511,7 +3514,7 @@ const chg=v=>`<span class="chg${v===6?' max':''}">${'<i class="f"></i>'.repeat(v
 function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'BROKEN':d.k==='legs'&&me.snare?'SNARED':'';
   const card=(mode,m)=>{const sync=j===w.di&&(!mode||w.mode===mode),fl=flowNext(me,BT.tgt),p=m.p?preview(me,foe,m,d.v,BT.tgt,(sync?1.15:1)*(1+.1*fl)):null,miss=p&&Math.round(p.miss*100);
-    const tip=`${mdesc(m)}. Charge ${d.v} of 6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects guaranteed':''}.${p?` ${Math.round(p.crit*100)}% crit.`:''} ${sync?'It wants this: +15% power, +5 control':`Costs ${me.conf} control`}`;
+    const tip=`${mdesc(m)}. Charge ${d.v} of 6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects guaranteed':''}.${p?` ${Math.round(p.crit*100)}% crit.`:''}${p&&me.dry&&p.miss<MISS.max?` Easier to hit after ${me.dry} miss${me.dry>1?'es':''} in a row.`:''} ${sync?'It wants this: +15% power, +5 control':`Costs ${me.conf} control`}`;
     const val=p?`${p.lo}-${p.hi}<small class="${p.miss>=.3?'hi':''}">${100-miss}% hit</small>`:mode==='brace'?`${Math.round(Math.min(.78,.3+.08*d.v)*100)}%<small>block</small>`:'';
     return `<button data-di="${j}"${mode?` data-mode="${mode}"`:''} data-tip="${esc(tip)}" class="die${ok?'':' dead'}${sync?' inst':''}${m.cy?' cy':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="pw2">${val}</span><span class="ft">${ok?'':`<i class="fxw no">${why}</i>`}${mode==='brace'?'':fxTags(m,d.v===6)}${ok&&p&&fl?`<i class="fxw">+${fl*10}% COMBO</i>`:''}</span>${chg(d.v)}</button>`};
   return d.k==='core'?card('slam',STRIKE)+card('brace',BRACE):card('',d.m);
@@ -3567,7 +3570,8 @@ function reroll(j){
   controls();
   const el=$('ctl').querySelector(`[data-di="${j}"]`);if(el){el.classList.remove('rolling');void el.offsetWidth;el.classList.add('rolling')}
 }
-function command(di,mode){
+function command(di,mode){const me=BT.f[BT.turn];me.accL=bandOf(me).acc;try{order(di,mode)}finally{delete me.accL}}
+function order(di,mode){
   const i=BT.turn,me=BT.f[i],w=me.want,d=me.dice[di];if(!d||!usable(me,d))return;
   const plan={di,mode:d.k==='core'?mode:'use',tgt:BT.tgt};
   if(di===w.di&&(d.k!=='core'||plan.mode===w.mode)){me.ctrl=Math.min(me.cap,me.ctrl+5);return act(i,plan,{bonus:1.15,note:'in sync',cmd:1})}
@@ -3610,7 +3614,8 @@ function act(i,plan,o){
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
       const miss=missOf(me,foe,tg);
       if(me.bl>0)me.bl--;foe.ev=0;
-      if(Math.random()<miss){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
+      const hit=Math.random()>=miss;me.dry=hit?0:(me.dry||0)+1;
+      if(!hit){landed=false;me.flow=0;me.cmbT=null;line+=` at the ${tgtName(foe,tg)}, but ${foe.name} dodges!`;setTimeout(()=>{pop(1-i,'Miss');hitfx(1-i,'dodge')},180)}
       else{
         let dmg=m.p*pm(v)*atkOf(me)*.6*50/(50+foe.st.def*foe.dm*(hf(m,'pierce')?.5:1))*(.9+Math.random()*.2)*bonus*(1+.1*fl);if(fl)line+=` (combo ×${fl})`;
         {const B=bandOf(me),T=bandOf(foe);dmg*=B.dmg*T.taken*(o.cmd&&B.cmd?B.cmd:1)}
