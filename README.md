@@ -286,3 +286,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Attacks move the body
 - Attacks animate the body part they come from: bites lunge and snap the head, horn and tusk moves duck and ram, leg moves kick, tail moves whip, wing moves beat. The part is cut from the creature's own pixel art and swung around its joint, alongside the usual lunge.
+
+### Clearer fight tooltips
+- Every tooltip in a fight follows one pattern, "name: what it does", with real numbers: targets, moves (power at this charge, crit, control cost), statuses (bleeding 5% a turn, charm's chance to skip, stun loses a turn), control, focus, swaps and size matchups. No more doubled-up text.
+
+### Inherited traits
+- Things a parent went through can show up in its young (35% each): **Roid baby** (parent on Anabolic serum: +10% attack and bulkier, 10 less control), **Overspliced** (many spliced parts: +6% to every stat, limbs break sooner), **Battle-born** (veteran or 10+ wins: +5% attack and defence), **Scar-tough hide** (5+ scars: +8% defence), **Unstable genes** (Mutagen-dosed: an extra mutation) and **Chrome-born** (cybernetics: +10% speed, a little less trusting).

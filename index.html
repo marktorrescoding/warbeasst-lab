@@ -234,7 +234,7 @@ section[data-hide]{display:none!important}
 .cemp{color:#a88f95}
 .ice{background:#13283a;border:1px solid #2b4a66;color:#d4ecff;border-radius:12px;padding:10px;margin-top:14px}
 .mchip,.tags .mchip,.rc .mchip{display:inline-block;padding:2px 8px;border-radius:99px;background:#3a1f5c;color:#e8d4ff;font:700 12px Barlow,sans-serif;font-style:normal;margin:2px 4px 2px 0}
-.mchip.bad,.tags .mchip.bad{background:#4a2a12;color:#ffd2a8}
+.mchip.bad,.tags .mchip.inh{background:#3a2a5a;color:#e2d0ff}.mchip.bad{background:#4a2a12;color:#ffd2a8}
 .mut{margin:4px 0 0;font-size:14px}.fzh,.fzn{color:#ffd75a}.pwr .mut{white-space:nowrap}.tags i.sig{color:#1b1517}.odds .mut{margin-left:10px}.fzc p{margin:0;font-size:14px;line-height:1.35}.fzc p b{color:#ffd75a}.slip{text-align:center;padding:6px 10px}.slip h3{margin:0 0 4px}.slip p{margin:0 auto 10px;max-width:60ch}.slb{display:flex;gap:10px;justify-content:center}.slb button{min-height:44px;padding:0 24px}
 .syn{display:inline-block;font-style:normal;font:700 12px Barlow,sans-serif;background:#ffcc1a22;color:#ffd75a;border:1px solid #ffcc1a66;border-radius:99px;padding:1px 8px;margin:2px 4px 2px 0}
 .synl{margin:6px 0;font-size:13px}.synl small{color:var(--soft)}
@@ -1190,8 +1190,10 @@ const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'}
 const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
 const statLine=s=>`${ico('hp','Health',s.hp)} ${ico('atk','Attack',s.atk)} ${ico('def','Defence',s.def)} ${ico('spd','Speed',s.spd)}`;
-const TIP={charm:'Has a 60% chance not to attack on each of its turns (bosses 30%)',bleed:'Loses 5% of its health at the start of each turn',stun:'Skips its next turn',blind:'Its attacks are 30% more likely to miss on its next turn, then it wears off',dodge:'Works against every attack until its next turn',guard:'The next hit against it is reduced',snare:'Speed halved and its legs move is locked',atkUp:'Deals more damage',atkDown:'Deals less damage',defUp:'Takes less damage',broken:'This limb is crippled, so its move is lost',ctrl:'Your hold over the creature. Locked in (80+) sharpens ordered moves; Steady (50+) is normal; Restless (25+) sometimes acts on its own; Rampage (under 25) hits harder but drops its guard and may go berserk. Ordering moves it does not want, taking hits and bleeding cost control; letting it loose and moves in sync win it back',paw:'Instinct: the move your creature wants to make. Ordering it gives +15% and +5 control',target:'What you are aiming at',dice:'Instinct die: one per intact limb, rolled every turn. Higher rolls hit harder; a 6 guarantees the move effect',crit:'Extra chance of a critical hit for 1.5× damage',heal:'Restores health',hp:'Health. At 0 the creature is knocked out',atk:'Attack. Raises the damage it deals',def:'Defence. Reduces the damage it takes',spd:'Speed. Decides who moves first and how often attacks miss',power:'Move power: percent of base damage at this roll',enrage:'Boss below half health: attacks 30% stronger',tide:'High tide: swimmers get +20% attack, land legs slow down',burn:'Volcano heat drains health every turn',cold:'Cold drains health every turn',graft:'A limb stitched on from the enemy, with its own move',skull:'Boss fight',fight:'Wild encounter'};
-const tipOf=(k,tt)=>TIP[k]&&tt!==TIP[k]?`${tt}: ${TIP[k]}`:tt;
+const TIP={charm:'60% chance to skip attacking each turn (bosses 30%)',bleed:'loses 5% health each turn',stun:'skips its next turn',blind:'30% more likely to miss next turn',dodge:'harder to hit until its next turn',guard:'the next hit does less damage',snare:'half speed, leg move locked',atkUp:'deals more damage',atkDown:'deals less damage',defUp:'takes less damage',broken:'crippled: its move is lost',
+  ctrl:'your hold over it. 80+ Locked in: ordered moves hit harder. 50+ Steady. 25+ Restless: may act alone. Under 25 Rampage: hits harder, may go berserk. Off-instinct orders, hits and bleeding lower it; letting it loose and instinct moves raise it',
+  paw:'the move it wants. Ordering it gives +15% power and +5 control',target:'what you are aiming at',dice:'one instinct die per working limb, rolled each turn. Higher hits harder; a 6 guarantees the effect',crit:'chance of a 1.5× critical hit',heal:'restores health',hp:'at 0 it is knocked out',atk:'raises damage dealt',def:'reduces damage taken',spd:'moves first and dodges more',power:'percent of base damage at this roll',enrage:'boss under half health: hits 30% harder',tide:'swimmers +20% attack; land legs slowed',burn:'volcano heat drains health each turn',cold:'cold drains health each turn',graft:'stitched on from an enemy, with its own move',skull:'boss fight',fight:'wild encounter'};
+const tipOf=(k,tt)=>TIP[k]&&tt!==TIP[k]&&!String(tt).includes(':')?`${tt}: ${TIP[k]}`:tt;
 const ico=(k,tt,n)=>`<span class="ic" data-tip="${esc(tipOf(k,tt))}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>${n!=null?`<b>${n}</b>`:''}<span class="vh">${esc(tt)}</span></span>`;
 
 // ================= drawing =================
@@ -1933,7 +1935,13 @@ const BMUT={
  thinskin:{n:'Thin skin',kind:'bad',d:'−10% defence'},
  mighty:{n:'Mighty',kind:'passive',d:'+10% attack'},
  calm:{n:'Steady temper',kind:'passive',d:'Starts every fight with 15 more control'},
- ironbone:{n:'Iron bones',kind:'passive',d:'Its limbs are 25% harder to break'}};
+ ironbone:{n:'Iron bones',kind:'passive',d:'Its limbs are 25% harder to break'},
+ roidbaby:{n:'Roid baby',kind:'inherit',d:'A parent was on Anabolic serum: +10% attack and bulkier, but starts fights with 10 less control'},
+ overspliced:{n:'Overspliced',kind:'inherit',d:'A parent had many parts spliced on: +6% to every stat, but its limbs break 15% sooner'},
+ battleborn:{n:'Battle-born',kind:'inherit',d:'A parent was a seasoned fighter: +5% attack and defence'},
+ thickhide:{n:'Scar-tough hide',kind:'inherit',d:'A parent was covered in scars: +8% defence'},
+ unstable:{n:'Unstable genes',kind:'inherit',d:'A parent was dosed with Mutagen: born with an extra mutation'},
+ chromeborn:{n:'Chrome-born',kind:'inherit',d:'A parent carried cybernetics: +10% speed, but a little colder (5 less trust to start)'}};
 // ===== Funny bios: each parent has a kind and a quirk; pairs of kinds pick a joke =====
 const PER={hare:['prey','can hit 70 km/h and still looks surprised','boxes other hares for fun every spring'],sheep:['prey','is mostly wool and opinions','follows the flock straight into battle'],hippo:['giant','kills more people than lions do and looks smug about it','sweats its own red sunscreen'],gorilla:['giant','shares 98% of your DNA and none of your patience','beats its chest as a formal complaint'],porcupine:['prey','has 30,000 quills and zero chill','floats, thanks to hollow quills'],armadillo:['prey','jumps straight up when startled, which helps nobody','is basically a taco with legs'],platypus:['weird','lays eggs, has venom, glows under UV and refuses to explain','was assumed to be a prank by the first scientists who saw one'],orca:['pred','is technically a dolphin, which is worse','teaches its kids to hunt sharks for fun'],ostrich:['giant','can disembowel a lion with one kick','has eyes bigger than its brain'],chameleon:['pred','changes colour with its mood, and its mood is murder','has a tongue longer than its body'],tortoise:['ancient','can live 170 years out of pure spite','has outlived every scientist who studied it'],cobra:['pred','has no legs and no problem with that','spits venom at your eyes from two metres'],axolotl:['weird','can regrow its own brain and still forgets things','smiles constantly and nobody knows why'],piranha:['pred','travels in gangs and eats in seconds','barks when annoyed. Yes, barks'],anglerfish:['weird','hunts with a glowing forehead flashlight','fuses permanently to its partner on the first date'],seahorse:['sea','is a fish where the dads give birth','swims so badly it can be beaten by a current'],tarantula:['pred','flicks itchy butt-hairs as a weapon','can go two years without eating and stay cranky'],beetle:['giant','can lift 850 times its own weight','uses its horn to bench-press rivals'],honeybee:['sky','dies after one sting and considers it worth it','dances to tell friends where the snacks are'],squid:['sea','has eyes the size of dinner plates','wrestles sperm whales in total darkness'],mantisshrimp:['pred','punches as fast as a bullet and boils the water doing it','sees colours you will never know exist'],earthworm:['prey','has five hearts and still gets eaten','is a mouth on one end and a problem on the other'],tardigrade:['weird','survived being shot into open space','can be dried out, frozen and boiled, then shrug'],anemone:['sea','looks like a flower and stings like a wasp','lets clownfish live in it rent-free'],pitcher:['weird','is a cup of soup that eats whoever falls in','has been caught digesting a rat'],rose:['weird','is a gift with knives','smells lovely while it stabs you'],kelp:['weird','grows 60 cm a day and is not even a plant','holds itself up with tiny gas balloons'],glowcap:['weird','glows green at night and will not say why','lights the forest floor one creepy patch at a time'],slimemold:['weird','has no brain and still solves mazes','redesigned a rail network better than engineers'],paraceratherium:['ancient','is the biggest land mammal that ever lived','eats the tops off trees like popcorn'],dunkleosteus:['ancient','has bone plates instead of teeth','bites harder than almost anything ever'],quetzalcoatlus:['ancient','is as tall as a giraffe and can fly','stalks prey on foot like a terrible stork'],woollyrhino:['ancient','grows a horn as long as your arm','sweeps snow aside with its face'],deinosuchus:['ancient','ate dinosaurs','is a crocodile the size of a bus'],arthropleura:['ancient','is a millipede longer than a car','has never once lost a race to a snail'],andrewsarchus:['ancient','has a skull nearly a metre long','is either a wolf, a pig or a hippo, depending who you ask'],meganeura:['ancient','is a dragonfly with the wingspan of a hawk','breathed air with far more oxygen in it'],scorpion:['pred','glows under ultraviolet light and is smug about it','carries its babies on its back to every fight'],mantis:['pred','eats its dates','prays before every meal, which is you'],crab:['prey','only walks sideways out of spite','pinches first and apologises never'],jellyfish:['weird','has no brain and still beats you at chess','is 95% water and 5% sting'],snail:['prey','carries its whole house everywhere','leaves a slime trail across your notes'],starfish:['weird','can regrow its arms and keeps showing off','eats by pushing its stomach out of its mouth'],flytrap:['pred','counts to two before it snaps','is technically a vegetarian\'s nightmare'],cactus:['prey','gives the worst hugs in the lab','has not needed a drink since March'],sunflower:['weird','turns to stare at the lab lamps','is relentlessly, suspiciously cheerful'],flyagaric:['weird','is extremely poisonous and very proud of its spots','looks like it belongs in a fairy tale, but the bad kind'],cordyceps:['weird','would like to borrow your brain for a while','turns ants into zombies as a hobby'],lion:['pred','demands to be called "Your Majesty"','naps 20 hours a day'],tiger:['pred','thinks stripes count as camouflage indoors','hates being called a big cat'],cat:['pred','knocks your test tubes off the bench on purpose','ignores every command on principle'],
  wolf:['pred','howls at the lab lights','insists on a pack meeting before every fight'],fox:['pred','steals the lab snacks','has a scheme for everything'],horse:['prey','spooks at plastic bags','is convinced it is faster than you'],
@@ -1967,10 +1975,10 @@ function bioOf(c){
   const extra=[A[1],B[2],B[1],A[2]].filter(q=>!main.includes(q)).slice(0,2);
   return `${main} Also ${extra.join(', and ')}.`;
 }
-const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptation',bad:'Defect'};
-function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>(BMUT[k].kind==='bad')===bad))}
+const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptation',bad:'Defect',inherit:'Inherited from a parent'};
+function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>BMUT[k].kind!=='inherit'&&(BMUT[k].kind==='bad')===bad))}
 const hasBM=(c,k)=>!!(c&&c.bm&&c.bm.includes(k));
-const mutChip=k=>{const m=BMUT[k];return `<i class="mchip${m.kind==='bad'?' bad':''}" data-tip="${esc(`${MKIND[m.kind]}: ${m.d}`)}">${m.kind==='bad'?'⚠ ':'✦ '}${esc(m.n)}</i>`};
+const mutChip=k=>{const m=BMUT[k];return `<i class="mchip${m.kind==='bad'?' bad':m.kind==='inherit'?' inh':''}" data-tip="${esc(`${MKIND[m.kind]}: ${m.d}`)}">${m.kind==='bad'?'⚠ ':m.kind==='inherit'?'🧬 ':'✦ '}${esc(m.n)}</i>`};
 const tierTag=(n,c)=>`<i class="tier t${n}" data-tip="${n<7?`Rarity comes from how cool the combo is${c?`: ${esc(coolOf(c).why.join(', ')||'nothing special yet')}`:''}. ${Math.round(MCH[n]*100)}% chance of a birth mutation, rarity fee $${Math.round(RC[n]*.6/10)*10} plus a strength fee, +${Math.round((RB[n]-1)*100)}% to every stat`:'A pure species'}">${RT[n]}</i>`;
 
 // ================= stats, limbs, moves =================
@@ -2119,7 +2127,7 @@ const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
-  const hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1);
+  const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os,dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
@@ -2248,7 +2256,7 @@ const fxTags=(m,max)=>(m.pas?`<i class="fxw pasv" data-tip="${esc(PAS[m.pas].d)}
 const mvCard=(m,t)=>`<div class="mvc" data-tip="${esc(mdesc(m))}">${gx(gxOf(m))}<span><b>${esc(m.n)}</b><small>${limbName(m.limb,t)}</small> ${fxTags(m)}</span><em>${m.p?Math.round(m.p*100):''}</em></div>`;
 const cyTag=c=>{const n=cybOn(c).length;return n?`<i class="cyt r${n>3?4:n}" data-tip="${esc(CSET.filter(x=>x.at<=n).map(x=>x.n+': '+x.d).join('. '))}">${cyRank(n)}</i>`:''};
 const STRIKE={id:'strike',limb:null,n:'Body slam',p:.6,fx:'',cdn:0},BRACE={id:'brace',limb:null,n:'Brace',p:0,fx:'guard',cdn:0};
-const FX={crit:'high crit chance',stun:'may stun',heal:'heals 25%',dodge:'harder to hit for a full round',blind:'blinds foe for a round',accUp:'accuracy up for the rest of the fight',atkUp:'attack up',defUp:'defence up',atkDown:'lowers foe attack',poison:'poisons: 4% of health a turn for 3 turns, stacks up to 3 times',charm:'charms: for 2 turns the foe has a 60% chance not to attack',snare:'snares: half speed and no leg move',bleed:'causes bleeding',burn:'sets the foe on fire',shock:'drains the charge of every enemy move, may stun',pierce:'ignores half the defence',guard:'take 60% less damage from the next hit'};
+const FX={crit:'high crit chance',stun:'may stun (foe loses a turn)',heal:'heals 25%',dodge:'harder to hit for a round',blind:'blinds the foe for a round',accUp:'accuracy up for the fight',atkUp:'raises attack',defUp:'raises defence',atkDown:'lowers foe attack',poison:'poison: 4% health a turn for 3 turns (stacks ×3)',charm:'charm: foe may skip attacking for 2 turns',snare:'snare: foe at half speed, no leg move',bleed:'bleeding: 5% health a turn',burn:'fire: 5% health a turn',shock:'drains foe charge, may stun',pierce:'ignores half of defence',guard:'next hit does 60% less'};
 const mdesc=m=>[m.pas?'Always on. '+PAS[m.pas].d+(m.en>1?` (${Math.round(m.en*100-100)}% stronger)`:''):'',m.p?'Power '+Math.round(m.p*100):'',...fxOf(m).map(x=>FX[x]+(fxR(m,x)>1?` (lasts ${LONG_R} rounds)`:''))].filter(Boolean).join(' · ');
 const MX={hp:300,atk:110,def:80,spd:110,ev:30},SL={hp:'Health',atk:'Attack',def:'Defence',spd:'Speed',ev:'Dodge'};
 // ================= body sizes =================
@@ -2264,8 +2272,8 @@ const SIZE_FIX={penguin:1,dodo:1,haast:1,giraffe:2};   // where the drawn body m
 AN.forEach(a=>{a.from=Object.fromEntries(['snout','legs','wings','tail','extra'].map(k=>[k,a.id]));const w=a.body.w*a.body.h;a.body={...a.body,size:SIZE_FIX[a.id]??(w<1250?0:w<2300?1:2)}});
 const sizeOf=t=>SIZES[t.body.size];
 const vsOf=(me,foe)=>(SIZEVS[sizeOf(me.t).k]||{})[sizeOf(foe.t).k]||{};
-const vsText=v=>[v.dmg?`${Math.round(v.dmg*100-100)}% more damage`:'',v.crit?`+${Math.round(v.crit*100)}% crit`:'',v.miss?`${Math.round(Math.abs(v.miss)*100)}% ${v.miss>0?'less':'more'} likely to hit`:''].filter(Boolean).join(', ');
-const sizeTip=z=>`${z.n} body: ${z.ev>0?'+':'−'}${Math.abs(z.ev)}% dodge. `+Object.entries(SIZEVS[z.k]||{}).map(([k,v])=>`Against ${SIZES.find(x=>x.k===k).n.toLowerCase()}: ${vsText(v)}`).join('. ')+`. Strong against ${SIZES[z.beats].n.toLowerCase()} bodies.`;
+const vsText=v=>[v.dmg?`+${Math.round(v.dmg*100-100)}% damage`:'',v.crit?`+${Math.round(v.crit*100)}% crit`:'',v.miss?`${v.miss>0?'−':'+'}${Math.round(Math.abs(v.miss)*100)}% hit chance`:''].filter(Boolean).join(', ');
+const sizeTip=z=>`${z.n}: ${z.ev>0?'+':'−'}${Math.abs(z.ev)}% dodge. `+Object.entries(SIZEVS[z.k]||{}).map(([k,v])=>`Vs ${SIZES.find(x=>x.k===k).n.toLowerCase()}: ${vsText(v)}`).join('. ');
 const sizeChip=(t,cls='')=>{const z=sizeOf(t);return `<i class="szc z${z.k} ${cls}" data-tip="${esc(sizeTip(z))}">${z.n}</i>`};
 // ▲ when a's size counters b's, ▼ when it is countered
 const edgeChip=(a,b)=>{const x=sizeOf(a),y=sizeOf(b);if(x===y)return '';const up=SIZES[x.beats]===y;return `<i class="szc ${up?'eup':'edn'}" data-tip="${esc(up?`${x.n} beats ${y.n}: ${vsText(SIZEVS[x.k][y.k])}`:`${y.n} beats ${x.n}: it does ${vsText(SIZEVS[y.k][x.k])}`)}">${up?'▲ Size edge':'▼ Outsized'}</i>`};
@@ -2784,6 +2792,14 @@ function relName(x,y){if((y.ped||[]).some(q=>q&&q.id===x.id)||(x.ped||[]).some(q
   if(gx.some(i=>i!=null&&gy.includes(i)))return 'cousins';return 'distant relatives'}
 // Inbreeding is a gamble: it saps hybrid vigour and often brings a defect, but sometimes concentrates a strength
 const INB_BAD=['sickly','brittle','clumsy','twitchy','sluggish','feeble','thinskin'],INB_GOOD=['heart','hide','reflex','sense','mighty','calm','ironbone'];
+// traits a parent picked up during its life: each one has a 35% chance to show up in the young
+function inheritLife(c,x,y){const got=[],has0=k=>(c.bm||[]).includes(k),add=k=>{if(!has0(k)){c.bm=[...(c.bm||[]),k];got.push(k)}};
+  const life=z=>[(z.roid||0)>0&&'roidbaby',Object.keys(z.graft||{}).length+Object.keys(z.fz||{}).length>=2&&'overspliced',(z.vet||(z.wins||0)>=10)&&'battleborn',(z.scars||0)>=5&&'thickhide',(z.muts||0)>=2&&'unstable',Object.values(z.cyb||{}).some(Boolean)&&'chromeborn'].filter(Boolean);
+  for(const k of [...new Set([...life(x),...life(y)])])if(Math.random()<.35)add(k);
+  if(got.includes('roidbaby'))c.roid=Math.max(c.roid||0,1);
+  if(got.includes('unstable')){const m=pick(Object.keys(BMUT).filter(k=>!['bad','inherit'].includes(BMUT[k].kind)&&!has0(k)));if(m)add(m)}
+  if(got.includes('chromeborn'))addDis(c,5);
+  return got.filter(k=>BMUT[k].kind==='inherit').map(k=>`<b class="prize">Inherited: ${esc(BMUT[k].n)}</b>`).join(' ')}
 function inbreedOutcome(c,F){if(F<=0)return '';c.inb=Math.round(F*1000)/1000;c.bm=c.bm||[];const notes=[];
   if(Math.random()<Math.min(.85,F*2.6)){const k=pick(INB_BAD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);notes.push(`<span class="inj">Inbred: ${esc(BMUT[k].n)}</span>`)}}
   if(Math.random()<Math.min(.4,F*1.3)){const k=pick(INB_GOOD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);c.pure=1;notes.push(`<b class="prize">Pure line: ${esc(BMUT[k].n)}</b>`)}}
@@ -2846,7 +2862,7 @@ function breed(){
   if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
   const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed);
   c.par=[x.name,y.name];c.ped=[pedSnap(x,2),pedSnap(y,2)];c.cost=Q.total;c.temp=x.temp||c.temp;
-  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=inbreedOutcome(c,Q.F);c.bio=bioOf(c);
+  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=[inbreedOutcome(c,Q.F),inheritLife(c,x,y)].filter(Boolean).join(' ');c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
   brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;
   save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:fz?`⚛ Fusion! ${esc(c.name)} is born!`:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
@@ -3320,7 +3336,7 @@ function mkF(c,o){
   if(c.temp==='loyal'){f.conf-=5;f.ctrl=Math.min(100,f.ctrl+10)}if(c.temp==='feral'){f.conf+=5;f.chB=1}if(c.gear==='muzzle')f.conf-=4;f.conf=Math.max(5,f.conf);
   for(const k of c.bm||[]){const m=BMUT[k];if(!m)continue;
     if(m.mv)f.graft.push({id:'mut_'+k,limb:null,n:m.mv[0],p:m.mv[1],fx:m.mv[2]});
-    if(k==='regen')f.regen=true;if(k==='sense'){f.acc+=.1;f.sense=true}if(k==='clumsy')f.acc-=.05;if(k==='twitchy')f.ctrl=Math.max(0,f.ctrl-15);if(k==='calm')f.ctrl=Math.min(100,f.ctrl+15);if(k==='ironbone')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*1.25);L.hp=L.max}
+    if(k==='regen')f.regen=true;if(k==='sense'){f.acc+=.1;f.sense=true}if(k==='clumsy')f.acc-=.05;if(k==='twitchy')f.ctrl=Math.max(0,f.ctrl-15);if(k==='calm')f.ctrl=Math.min(100,f.ctrl+15);if(k==='roidbaby')f.ctrl=Math.max(0,f.ctrl-10);if(k==='overspliced')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*.85);L.hp=L.max}if(k==='ironbone')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*1.25);L.hp=L.max}
     if(k==='brittle')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*.75);L.hp=L.max}}
   if(HG.ctrl&&!o.carry)f.ctrl=Math.max(0,f.ctrl+HG.ctrl);
   f.cap=f.mine&&!c.guest&&!c.wild?capOf(c):100;f.ctrl=Math.min(f.cap,f.ctrl);
@@ -3349,7 +3365,7 @@ const spdOf=f=>f.st.spd*(f.snare>0?.5:1)*(BT&&BT.tide&&!swimmer(f.t)&&!atEase(f,
 const CBANDS=[
  {k:'rampage',n:'Rampage',min:0,dmg:1.06,taken:1.22,acc:-.08,cost:1.6,berserk:.38,d:'Out of your hands: +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and 38% of turns it goes berserk on its own and tears into itself'},
  {k:'restless',n:'Restless',min:25,dmg:1,taken:1.06,acc:-.04,cost:1.4,auto:.22,d:'Hard to handle: −4% accuracy, takes 6% more, ordered moves cost 40% more, and 22% of turns it acts on its own'},
- {k:'steady',n:'Steady',min:50,dmg:1,taken:1,acc:0,cost:1,d:'Listening: no bonus or penalty'},
+ {k:'steady',n:'Steady',min:50,dmg:1,taken:1,acc:0,cost:1,d:'no bonus or penalty'},
  {k:'locked',n:'Locked in',min:80,dmg:1,taken:.92,acc:.1,cost:.75,cmd:1.2,crit:.08,d:'Perfectly in tune: +10% accuracy, takes 8% less, ordered moves cost 25% less and hit 20% harder with +8% crit chance'}];
 const bandOf=f=>{if(!f||f.cpu)return CBANDS[2];let b=CBANDS[0];for(const x of CBANDS)if(f.ctrl>=x.min)b=x;return b};
 const bandChip=f=>{const b=bandOf(f);return `<i class="cband ${b.k}" data-tip="${esc(b.n+': '+b.d)}">${b.n}</i>`};
@@ -3454,7 +3470,7 @@ const BLINDFX=`<svg viewBox="0 0 120 70" aria-hidden="true"><defs><filter id="bf
 </svg>`;
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
 const VINES='<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C30 20 50 60 80 35s50 20 70-5 40 10 50 0" fill="none" stroke="#3f8f45" stroke-width="7" stroke-linecap="round"/><path d="M10 58C40 35 70 55 100 40s60 15 90-10" fill="none" stroke="#5fae63" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="38" rx="8" ry="4" fill="#6fbf73"/><ellipse cx="140" cy="30" rx="8" ry="4" fill="#6fbf73"/></svg>';
-function cardHTML(x){return `<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''} ${sizeChip(x.t)} ${cyTag(x.c)}${(x.aff||[]).map(affChip).join('')}${(x.adapt||[]).map(adChip).join('')}${x.c.rival?'<i class="aff a-rival" data-tip="A rival scientist\'s creation hunting you. Pays triple.">RIVAL</i>':''} <small class="spn">${esc(mixN(x.c))}</small></span><small>${x.mine&&isRookie(x.c)?'🛟 ':''}Lv ${x.lvl}</small></div>
+function cardHTML(x){return `<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''} ${sizeChip(x.t)} ${cyTag(x.c)}${(x.aff||[]).map(affChip).join('')}${(x.adapt||[]).map(adChip).join('')}${x.c.rival?'<i class="aff a-rival" data-tip="Rival scientist\'s creature: tougher, pays triple">RIVAL</i>':''} <small class="spn">${esc(mixN(x.c))}</small></span><small>${x.mine&&isRookie(x.c)?'🛟 ':''}Lv ${x.lvl}</small></div>
     <div class="hpl">${ico('hp','Health')}<div class="bar hp"><u></u></div><b class="hpt"></b></div>
     ${x.cpu?'':`<div class="hpl">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><b class="ctt"></b></div>`}
     <div class="stl"></div>
@@ -3464,7 +3480,7 @@ function buildCard(i){const x=BT.f[i];$('f'+i).innerHTML=cardHTML(x);x.el=null;x
 function buildSide(sd){const tm=BT.team[sd];$('f'+sd).innerHTML=tm.map((x,j)=>`<div class="fm" data-fi="${sd}:${j}">${cardHTML(x)}</div>`).join('');
   tm.forEach((x,j)=>{x.el=$('f'+sd).children[j];x.drawn='';x.s0=x.s0||{atk:atkOf(x),def:x.st.def*x.dm,spd:spdOf(x)}})}
 function benchRender(i){return;const x=BT.f[i],tm=BT.team[i],key=tm.map(m=>(m===x?'*':'')+(m.hp>0?Math.round(m.hp/m.max*10):'x')).join(',');if(BT['bk'+i]===key)return;BT['bk'+i]=key;
-  const el=$('f'+i).querySelector('.bnch');if(!el)return;el.innerHTML=tm.filter(m=>m!==x).map((m,j)=>`<div class="bm${m.hp>0?'':' down'}" data-tip="${esc(`${m.name}: ${m.hp>0?`${m.hp}/${m.max} health, waiting on the bench`:'down'}`)}">${cSvg(m.c,'bn'+i+'_'+j)}<i><u style="width:${Math.max(0,m.hp/m.max*100)}%"></u></i></div>`).join('');fit(el)}
+  const el=$('f'+i).querySelector('.bnch');if(!el)return;el.innerHTML=tm.filter(m=>m!==x).map((m,j)=>`<div class="bm${m.hp>0?'':' down'}" data-tip="${esc(`${m.name}: ${m.hp>0?`${m.hp}/${m.max}, on the bench`:'knocked out'}`)}">${cSvg(m.c,'bn'+i+'_'+j)}<i><u style="width:${Math.max(0,m.hp/m.max*100)}%"></u></i></div>`).join('');fit(el)}
 const TSYN={bond:{n:'Pack bond',d:'Two or more of the same class: they get +5% attack'},menagerie:{n:'Menagerie',d:'Three different classes: everyone +4% dodge'},
  hunters:{n:'Hunting party',d:'All killer jaws: +5% critical chance for everyone'},herd:{n:'Herd',d:'All plant-eaters: +8% defence for everyone'},
  banner:{n:'War banner',d:'+6% attack for the banner carrier\'s allies'},alpha:{n:'Alpha',d:'An alpha leads the pack: +10% attack for the rest'}};
@@ -3538,29 +3554,29 @@ function upd(){
     fv.classList.toggle('guarding',x.guard>0);fv.classList.toggle('bleeding',x.bleed>0);fv.classList.toggle('stunned',x.stun);fv.classList.toggle('blinded',x.bl>0||!!x.blNow);fv.classList.toggle('downed',x.hp<=0);fv.classList.toggle('raging',!!x.enraged);fv.classList.toggle('snared',x.snare>0);fv.classList.toggle('burning',x.burn>0);fv.classList.toggle('poisoned',x.psn>0);fv.classList.toggle('charmed',x.chm>0);
     drawF(x);
     const humanFoe=!foe.cpu&&!BT.over&&BT.turn===1-i&&!BT.busy&&(!BT.team||x===BT.f[i]);
-    c.querySelector('.limbs').innerHTML=(humanFoe?`<button class="lb bd${BT.tgt==='body'?' sel':''}" data-tg="body" data-tip="Full damage to health">Body</button>`:'')+Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):L.cy?ico('cyb','Robotic limb'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i><small>${chips(L.val||{},1)}</small>`;
-      const tip=L.broken?`${L.n}: broken. Its move and stats are gone`:`${L.n}: ${L.hp}/${L.max}. Break it to remove ${limbMove(k,x.t)[0]} and these stats. Limb hits do 125% to the limb, 50% to the body`,cl=(L.broken?' br':'')+(L.cy?' cy':'');
+    c.querySelector('.limbs').innerHTML=(humanFoe?`<button class="lb bd${BT.tgt==='body'?' sel':''}" data-tg="body" data-tip="Body: hits do full damage to health">Body</button>`:'')+Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):L.cy?ico('cyb','Robotic limb'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i><small>${chips(L.val||{},1)}</small>`;
+      const tip=L.broken?`${L.n}: broken. ${limbMove(k,x.t)[0]} and its stats are gone`:`${L.n} ${L.hp}/${L.max}: hits here do 125% to the limb and 50% to health. Break it to disable ${limbMove(k,x.t)[0]}`,cl=(L.broken?' br':'')+(L.cy?' cy':'');
       return humanFoe&&!L.broken?`<button class="lb${cl}${BT.tgt===k?' sel':''}" data-tg="${k}" data-tip="${esc(tip)}">${inner}</button>`:`<span class="lb${cl}" data-tip="${esc(tip)}">${inner}</span>`}).join('')+(x.graft.length?`<span class="lb">${ico('graft','Grafted')} ${esc(x.graft.map(g=>g.n).join(', '))}</span>`:'');
     const st=[];
-    if(x.guard)st.push(ico('guard',`Braced: next hit −${Math.round(x.guard*100)}%`));
-    if(x.bleed)st.push(ico('bleed','Bleeding',x.bleed));
-    if(x.burn)st.push(ico('burn','On fire: 5% health each turn',x.burn));
+    if(x.guard)st.push(ico('guard',`Braced: next hit does ${Math.round(x.guard*100)}% less`));
+    if(x.bleed)st.push(ico('bleed','Bleeding: loses 5% health each turn',x.bleed));
+    if(x.burn)st.push(ico('burn','On fire: loses 5% health each turn',x.burn));
     if(x.psn)st.push(ico('poison',`Poisoned: loses ${Math.round(POISON.frac*100*x.psnS)}% health each turn`,'×'+x.psnS));
-    if(x.chm)st.push(ico('charm','Charmed',x.chm));
+    if(x.chm)st.push(ico('charm',`Charmed: ${x.boss?'30%':'60%'} chance to skip attacking`,x.chm));
     for(const q of pasOn(x))st.push(`<i class="fxw pasv" data-tip="${esc(PAS[q.k].d)}">${esc(PAS[q.k].n)}</i>`);
     if(x.shield)st.push(ico('guard','Force shield: absorbs 65% of the next hit'));
     if(x.hud)st.push(ico('target','Targeting HUD: +5% accuracy and crit'));
-    if(x.stun)st.push(ico('stun','Stunned'));
-    {const n=x.bl+(x.blNow?1:0);if(n)st.push(ico('blind','Blinded',n>1?n:null))}
+    if(x.stun)st.push(ico('stun','Stunned: loses its next turn'));
+    {const n=x.bl+(x.blNow?1:0);if(n)st.push(ico('blind','Blinded: much more likely to miss',n>1?n:null))}
     if(x.ev)st.push(ico('dodge',`Evasive: ${Math.round(x.ev*100)}% harder to hit`,x.evT>1&&!x.evR?x.evT:null));
-    if(x.snare)st.push(ico('snare','Snared',x.snare));
-    if(x.am>1.01)st.push(ico('atkUp','Attack up','×'+x.am.toFixed(2)));
-    if(x.aim)st.push(ico('target','Accuracy up','+'+Math.round(x.aim*100)+'%'));
-    if(x.am<.99)st.push(ico('atkDown','Attack down','×'+x.am.toFixed(2)));
-    if(x.dm>1.01)st.push(ico('defUp','Defence up','×'+x.dm.toFixed(2)));
-    if(x.enraged)st.push(ico('enrage',x.enraged===2?'Last stand':'Enraged'));
+    if(x.snare)st.push(ico('snare','Snared: half speed',x.snare));
+    if(x.am>1.01)st.push(ico('atkUp',`Attack ×${x.am.toFixed(2)}`,'×'+x.am.toFixed(2)));
+    if(x.aim)st.push(ico('target',`Accuracy +${Math.round(x.aim*100)}%`,'+'+Math.round(x.aim*100)+'%'));
+    if(x.am<.99)st.push(ico('atkDown',`Attack ×${x.am.toFixed(2)}`,'×'+x.am.toFixed(2)));
+    if(x.dm>1.01)st.push(ico('defUp',`Defence ×${x.dm.toFixed(2)}`,'×'+x.dm.toFixed(2)));
+    if(x.enraged)st.push(ico('enrage',x.enraged===2?'Last stand: hits much harder and is harder to hit':'Enraged: hits 30% harder'));
     if(BT.tide&&swimmer(x.t))st.push(ico('tide','High tide: +20% attack'));
-    if(x.drain)st.push(ico(TERR().id==='volcano'?'burn':TERR().id==='reef'?'tide':'cold','Terrain drain each turn'));
+    if(x.drain)st.push(ico(TERR().id==='volcano'?'burn':TERR().id==='reef'?'tide':'cold','Terrain: loses a little health each turn here'));
     c.querySelector('.sts').innerHTML=st.join('');
   });
 }
@@ -3639,7 +3655,7 @@ const chg=v=>`<span class="chg${v===6?' max':''}">${'<i class="f"></i>'.repeat(v
 function dieCard(me,foe,d,j,w){
   const ok=usable(me,d),why=!alive(me,d)?'BROKEN':d.k==='legs'&&me.snare?'SNARED':'';
   const card=(mode,m)=>{const sync=j===w.di&&(!mode||w.mode===mode),fl=flowNext(me,BT.tgt),p=m.p?preview(me,foe,m,d.v,BT.tgt,(sync?1.15:1)*(1+.1*fl)):null,miss=p&&Math.round(p.miss*100);
-    const tip=`${mdesc(m)}. Charge ${d.v} of 6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects guaranteed':''}.${p?` ${Math.round(p.crit*100)}% crit.`:''} ${sync?'It wants this: +15% power, +5 control':`Costs ${me.conf} control`}`;
+    const tip=[mdesc(m),`Charge ${d.v}/6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects certain':''}`,p?`${Math.round(p.crit*100)}% crit`:'',sync?'Its instinct: +15% power, +5 control':`Not its instinct: costs ${me.conf} control`].filter(Boolean).join(' · ');
     const val=p?`${p.lo}-${p.hi}<small class="${p.miss>=.3?'hi':''}">${100-miss}% hit</small>`:mode==='brace'?`${Math.round(Math.min(.78,.3+.08*d.v)*100)}%<small>block</small>`:'';
     return `<button data-di="${j}"${mode?` data-mode="${mode}"`:''} data-tip="${esc(tip)}" class="die${ok?'':' dead'}${sync?' inst':''}${m.cy?' cy':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="pw2">${val}</span><span class="ft">${ok?'':`<i class="fxw no">${why}</i>`}${mode==='brace'?'':fxTags(m,d.v===6)}${ok&&p&&fl?`<i class="fxw">+${fl*10}% COMBO</i>`:''}</span>${chg(d.v)}</button>`};
   return d.k==='core'?card('slam',STRIKE)+card('brace',BRACE):card('',d.m);
@@ -3649,14 +3665,14 @@ function controls(){
   const pots=me.mine&&BT.mode!=='pvp'&&!(EXP&&EXP.haz&&EXP.haz.nopot)?POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0):[];
   const graftable=me.mine&&!me.grafted?Object.entries(foe.limbs).filter(([k,L])=>L.broken&&!me.mv.some(m=>m.limb===k&&!me.limbs[k]?.broken)).map(([k])=>k):[];
   const wm=dieAct(me.dice[w.di],w.mode);
-  $('ctl').innerHTML=`<div class="trh"><b>${BT.f.every(x=>!x.cpu)?`Player ${i+1} · `:''}${esc(me.name)}</b> <span data-tip="Moves it does not want cost ${Math.round(me.conf*bandOf(me).cost)} control. Out of control, it may disobey">${ico('ctrl','Control')} <b>${me.ctrl}</b></span> ${bandChip(me)} ${edgeChip(me.t,foe.t)} <span>${ico('target','Target')} <b>${BT.team?esc(foe.name.replace(/^Wild /,''))+' · ':''}${BT.tgt==='body'?'Body':esc(foe.limbs[BT.tgt].n)}</b>${me.flow?` ×${me.flow} combo`:''}</span>${BT.team?' <small class="tph">Tap an enemy to switch target</small>':''} ${BT.team?orderStrip():''}</div>
+  $('ctl').innerHTML=`<div class="trh"><b>${BT.f.every(x=>!x.cpu)?`Player ${i+1} · `:''}${esc(me.name)}</b> <span data-tip="Control: your hold over it. Moves against its instinct cost ${Math.round(me.conf*bandOf(me).cost)}. Run low and it may ignore you">${ico('ctrl','Control')} <b>${me.ctrl}</b></span> ${bandChip(me)} ${edgeChip(me.t,foe.t)} <span>${ico('target','Target')} <b>${BT.team?esc(foe.name.replace(/^Wild /,''))+' · ':''}${BT.tgt==='body'?'Body':esc(foe.limbs[BT.tgt].n)}</b>${me.flow?` ×${me.flow} combo`:''}</span>${BT.team?' <small class="tph">Tap an enemy to switch target</small>':''} ${BT.team?orderStrip():''}</div>
   ${BT.rr==='od'?`<p class="rrh">⚡ Overdrive: pick one move to fully charge. <button class="mini" data-rr="0">Cancel</button></p>`:BT.rr?`<p class="rrh">Pick a move: +2 charge, −10 control. <button class="mini" data-rr="0">Done</button></p>`:''}
   <div class="dice">${me.dice.map((d,j)=>dieCard(me,foe,d,j,w)).join('')}</div>
   <div class="tools"><button class="ls" data-loose="1">${ico('paw','Let it loose')}<span>Let loose<small>+12 control</small></span></button>
-  ${me.odr?`<button class="od" data-od="1" aria-pressed="${BT.rr==='od'}" data-tip="Once per fight: fully charge one move of your choice">⚡ OVERDRIVE</button>`:''}
-  <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Spend 10 control to add 2 charge to one move right now">${ico('ctrl','Focus')}<span>Focus<small>+2 charge · −10 control</small></span></button>
+  ${me.odr?`<button class="od" data-od="1" aria-pressed="${BT.rr==='od'}" data-tip="Once per fight: charge one move to full (6)">⚡ OVERDRIVE</button>`:''}
+  <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Focus: +2 charge to one move, costs 10 control">${ico('ctrl','Focus')}<span>Focus<small>+2 charge · −10 control</small></span></button>
   ${graftable.map(k=>`<button class="tool gf" data-graft="${k}" ${me.ctrl<25?'disabled':''}>${ico('graft','Graft')}<span>Graft ${esc(foe.limbs[k].n.toLowerCase())}<small>Adds its move · −25 control</small></span></button>`).join('')}
-  ${false?BT.team[i].filter(x=>x!==me&&x.hp>0&&!x.dead).map(x=>`<button class="tool tag" data-tag="${BT.team[i].indexOf(x)}" data-tip="${esc(`Swap ${me.name} out for ${x.name} (${x.hp}/${x.max} health). Uses your turn; ${me.name} keeps its wounds on the bench`)}">${ico('dodge','Tag in')}<span>Tag in ${esc(x.name)}<small>${x.hp}/${x.max}</small></span></button>`).join(''):''}
+  ${false?BT.team[i].filter(x=>x!==me&&x.hp>0&&!x.dead).map(x=>`<button class="tool tag" data-tag="${BT.team[i].indexOf(x)}" data-tip="${esc(`Swap in ${x.name} (${x.hp}/${x.max}). Uses your turn. ${me.name} keeps its wounds`)}">${ico('dodge','Tag in')}<span>Tag in ${esc(x.name)}<small>${x.hp}/${x.max}</small></span></button>`).join(''):''}
   ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" ${dosed(me,p.id)?'disabled':''} data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}${dosed(me,p.id)?'<small>Already active</small>':''}</span></button>`).join('')}</div>`;
   BT.rolled=false;
   upd();
@@ -3685,7 +3701,7 @@ function fieldCheck(){
   if(slip){save();shedAsk(slip,nextTurn);return 'end'}
   if(any){save();upd()}return any?'ko':'';
 }
-function orderStrip(){const q=(BT.q||[]).filter(up2).slice(0,6);return q.length?`<span class="ord" data-tip="Who acts next, fastest first">Next: ${q.map(x=>`<i class="${x.side?'en':'me'}">${esc(x.name.replace(/^Wild /,''))}</i>`).join('')}</span>`:''}
+function orderStrip(){const q=(BT.q||[]).filter(up2).slice(0,6);return q.length?`<span class="ord" data-tip="Turn order: fastest acts first">Next: ${q.map(x=>`<i class="${x.side?'en':'me'}">${esc(x.name.replace(/^Wild /,''))}</i>`).join('')}</span>`:''}
 function reroll(j){
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],d=me.dice[j];if(!d||me.ctrl<10||!usable(me,d))return;
   if(me.ch[d.k]>=6)return;
