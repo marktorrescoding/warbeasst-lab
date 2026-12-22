@@ -31,3 +31,15 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Graveyard:** every death is recorded with the killer, the killing move, the place and the date.
 - **Nemesis:** a creature killed by a wild animal leaves a nemesis that ambushes your next expedition (encounter 3). Beat it to recover the body: bury it with honours (insurance plus the Avenger trait) or harvest a limb, kept on ice and spliced on for free.
 - **Ink layer:** outlines and eyes are drawn crisp on top of the pixel bodies.
+
+## Party brawls, customization and surgery
+
+- **All-out party mode:** your three creatures and the whole enemy pack fight on the field together. Everyone acts in speed order (shown in the tray), you tap an enemy to target it, and several allies hitting the same enemy in a round gang up for up to +20% damage.
+- **Team synergies:** Pack bond, Menagerie, Hunting party, Herd, War banner, and Alpha for enemy packs.
+- **Encounters:** ambushes, wounded beasts, den defences, stampedes and fog. Wild animals can roll affixes: Rabid, Armoured, Swift, Giant, Alpha, Albino, Escaped lab cyborg, Old warrior.
+- **Customization:** a temperament chosen at creation (retrain later), gear (Spiked collar, Bone charm, Leech harness, Camo cloak, War banner, Shock muzzle) and cosmetic dyes.
+- **Upgrades:** each limb upgrade has a Mk II tier, and upgrades now show on the body (silver for Mk I, glowing cyan for Mk II).
+- **Body-plan synergies:** Apex hunter, Charger, Aerial ace, Amphibious, Bruiser, Venom kit, Chimera, Reinforced, Bio-mech.
+- **Surgery unit:** two implant slots for extras that change the look and add perks (Bone crest, Back quills, Third eye, Armour plates, Neck frills, Venom sacs, Horn crown, Glow spots). Implants can also drop in the field.
+- **New organisms:** scorpion, mantis, crab, moon jellyfish, garden snail, starfish, Venus flytrap, saguaro cactus, sunflower, fly agaric and zombie-ant fungus. Crossing kingdoms makes a Cross-kingdom hybrid with an invented kingdom name.
+- **Fair play:** leaving or reloading the page mid-fight counts as abandoning it (badly hurt creatures are left for dead, the rest come home injured). Sold animals can be bought back for 125%.
