@@ -652,7 +652,7 @@ svg.cy{filter:drop-shadow(0 0 5px #39e6f577)}svg.cy3{filter:drop-shadow(0 0 9px 
 .cset{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 10px}.cset i{font:700 12px Barlow,sans-serif;font-style:normal;text-align:center;border-radius:8px;padding:5px 4px;background:#ffffff0d;color:var(--soft);border:1px solid var(--line)}.cset i.on{background:#0f5f6d;color:#fff;border-color:var(--neon);box-shadow:0 0 10px #39e6f555}
 .inf{display:grid;gap:10px;font-size:15px}.inf .trs{margin:0}.inf p{margin:0}.inf .trs span{background:#ffffff0c}
 .dmsg:empty{display:none}.dmsg{background:#0f5f6d55;border-left:4px solid var(--neon);border-radius:8px;padding:7px 11px;margin:0 0 10px;min-height:0}
-.brd{margin-top:14px;background:var(--panel);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px}.brd h3{font-size:20px;display:flex;gap:8px;align-items:center}.brd .sprow{flex:1;max-width:640px}.brd .dmsg{margin:0;flex-basis:100%}
+.brd{margin-top:14px;background:var(--panel);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px}.brd h3{font-size:20px;display:flex;gap:8px;align-items:center}.brd>h3,.brd>.dmsg{flex-basis:100%}.brd .sprow{flex:1 1 100%;max-width:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.brd .sprow select{flex:1 1 220px;min-width:180px}.brd .serum{flex-basis:100%;margin:0}.brd .odds{flex-basis:100%;margin:0}.brd #brgo{white-space:nowrap;min-height:40px;padding:0 18px}.brd .dmsg{margin:0;flex-basis:100%}
 /* hunt */
 .setup{grid-template-columns:minmax(0,1fr)}
 .slot{background:var(--panel);border:1px solid var(--line)}.slot h3{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -684,7 +684,7 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .dmg.limb{font-size:clamp(13px,7.5cqmin,40px);color:#ff9aa6;left:12%;right:0;top:26%;animation-duration:1.5s}
 .beam{position:absolute;left:24%;right:24%;top:46%;height:16px;z-index:5;pointer-events:none}.beam i{display:block;height:100%;border-radius:9px;background:linear-gradient(#39e6f500,#39e6f5,#fff 45%,#fff 55%,#39e6f5,#39e6f500);box-shadow:0 0 24px #39e6f5;transform-origin:0 50%;animation:beam .6s forwards}.beam.rev i{transform-origin:100% 50%}.beam.blast i,.beam.impact i{background:linear-gradient(#ff7a1a00,#ff7a1a,#fff3c4,#ff7a1a,#ff7a1a00);box-shadow:0 0 24px #ff7a1a}
 @keyframes beam{0%{transform:scaleX(0)}35%{transform:scaleX(1) scaleY(1.5);opacity:1}100%{transform:scaleX(1) scaleY(.1);opacity:0}}
-.quake .bfield{animation:quake .4s}@keyframes quake{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+.quake .bfield{animation:none}@keyframes quake{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
 .fv.od .art{filter:drop-shadow(0 0 16px #ff7a1a)}
 .wndg{pointer-events:none}.wndg .wm{opacity:.92;animation:wmin .35s ease-out}.wndg .wm.bruise{mix-blend-mode:multiply;animation:wmin 1.2s ease-out}
 @keyframes wmin{from{opacity:0}}
@@ -749,6 +749,8 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
 .tph{font-weight:600;color:#cfe0e4;font-size:12px}
 .encb{color:#ffd75a}
+.serum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.serum button{min-height:34px;padding:0 10px;font-size:13px}.serum button.on{outline:2px solid var(--haz);background:#ffffff14}.serum small{opacity:.75}
+.odds{margin:6px 0 8px}.odds .obar{height:10px;border-radius:6px;background:#e2304a55;overflow:hidden;margin-bottom:5px}.odds .obar i{display:block;height:100%;background:#4fd18b}.odds span{font-size:13px}
 .rab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.rab button{min-height:36px;padding:0 12px;font-weight:700}.rab small{color:var(--soft);font-size:12px}
 .tags i.rook{background:#1f6b5a;color:#d6fff2}
 .shcode{width:100%;min-height:60px;font:11px ui-monospace,monospace;border-radius:8px;padding:6px;background:#0006;color:inherit;border:1px solid #ffffff22}
@@ -2048,17 +2050,25 @@ function renderGrave(){
   const ice=GS.ice||[];$('icebox').innerHTML=ice.length?`<div class="ice"><b>❄ Parts freezer:</b> ${ice.map(partLabel).join(' · ')}. </div>`:'';
 }
 // ================= breeding =================
-// Two veterans that share a parent animal get one attempt between expeditions.
-// A pair can only ever have one young.
-const BREED={ok:.25,three:.1};
-const VET='<i class="vet" data-tip="Veteran: finished an expedition, so it can breed">★ Vet</i>';
-let brdMsg='',brdA=null,brdB=null;
-const pairKey=(x,y)=>[x.id,y.id].sort((m,n)=>m-n).join('-');
-const canPair=(x,y)=>x!==y&&x.vet&&y.vet&&kinds(x).some(k=>kinds(y).includes(k))&&!(GS.bredPairs||[]).includes(pairKey(x,y));
+// Any two of your creatures, pure or hybrid, can breed for a fee. Success is a chance:
+// close relatives and veterans take more easily, and fertility serum raises the odds.
+// The fee is spent either way.
+const BREED={three:.1,cap:.95};
+const SERUM=[['None',0,0],['Mild serum',.12,.3],['Strong serum',.24,.7],['Max serum',.36,1.2]];
+const VET='<i class="vet" data-tip="Veteran: finished an expedition. Veterans breed more easily">★ Vet</i>';
+let brdMsg='',brdA=null,brdB=null,brdS=0;
+const closeN=(x,y)=>Math.max(...kinds(x).flatMap(k=>kinds(y).map(j=>k===j?7:htax(BY[k],BY[j]).n)));
+const allN=(x,y)=>{const K=[...new Set([...kinds(x),...kinds(y)])];let n=7;for(const k of K)for(const j of K)if(k!==j)n=Math.min(n,htax(BY[k],BY[j]).n);return n};
+function breedQuote(x,y,lvl){
+  const n=allN(x,y),base=(n===7?60:RC[n]*.45)*(1+.5*((x.kids||0)+(y.kids||0))),fee=Math.round(base/10)*10,sv=Math.round(fee*SERUM[lvl][2]/10)*10;
+  const parts={base:.15+.07*closeN(x,y),vet:.08*((x.vet?1:0)+(y.vet?1:0)),serum:SERUM[lvl][1]};
+  const ok=Math.min(BREED.cap,parts.base+parts.vet+parts.serum);
+  return{fee,sv,total:fee+sv,ok,parts};
+}
 function mixYoung(x,y){
   const a=pick(kinds(x)),others=kinds(y).filter(k=>k!==a),b=others.length?pick(others):kinds(x).find(k=>k!==a)||a;
   const e={a,b,p:randPicks()},rest=[...new Set([...kinds(x),...kinds(y)])].filter(k=>k!==a&&k!==b);
-  if(rest.length&&Math.random()<BREED.three){
+  if(a!==b&&rest.length&&Math.random()<BREED.three){
     const c3=pick(rest),same=(k,z)=>JSON.stringify(BY[c3][k])===JSON.stringify(BY[z][k]);
     // give the third animal two body parts that neither of the others has
     const ks=shuffle(['head','ears','snout','legs','tail','wings','extra','body'].filter(k=>!same(k,a)&&!same(k,b))).slice(0,2);
@@ -2068,31 +2078,38 @@ function mixYoung(x,y){
 }
 function breed(){
   const x=GS.roster.find(c=>c.id===brdA),y=GS.roster.find(c=>c.id===brdB);
-  if(!x||!y||GS.bredTry||EXP||BT&&!BT.over||!canPair(x,y))return;
-  GS.bredTry=true;
-  if(Math.random()>=BREED.ok){brdMsg=`${esc(x.name)} and ${esc(y.name)} showed no interest. Try again after your next expedition.`;save();refresh();return}
-  const e=mixYoung(x,y),c=mkC({...e,nick:randName(),sp:genName(e)},GS.nid++);
+  if(!x||!y||x===y||EXP||BT&&!BT.over)return;
+  const Q=breedQuote(x,y,brdS);if(GS.money<Q.total)return;
+  GS.money-=Q.total;x.kids=(x.kids||0)+1;y.kids=(y.kids||0)+1;
+  if(Math.random()>=Q.ok){brdMsg=`<span class="inj">It didn't take.</span> ${esc(x.name)} and ${esc(y.name)} showed no interest, and the $${Q.total} is gone.`;save();refresh();return}
+  const e=mixYoung(x,y),c=mkC({...e,nick:randName(),sp:e.a===e.b?BY[e.a].n:genName(e)},GS.nid++);
   if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
-  c.par=[x.name,y.name];c.cost=costOf(e)?.total||RC[nOf(c)];
-  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];c.bio=bioOf(c);
-  (GS.bredPairs=GS.bredPairs||[]).push(pairKey(x,y));GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)} (${esc(mixN(c))}).${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
+  c.par=[x.name,y.name];c.cost=Q.total;c.temp=x.temp||c.temp;
+  const mu=e.a===e.b?null:rollMutation(nOf(c));c.bm=mu?[mu]:[];c.bio=bioOf(c);
+  GS.roster.unshift(c);SEL=c.id;
+  brdMsg=`${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}`;
   save();refresh();
 }
 function renderBreed(){
-  const V=GS.roster.filter(c=>c.vet),A=V.filter(x=>V.some(y=>canPair(x,y)));
-  if(!A.some(c=>c.id===brdA))brdA=A.length?A[0].id:null;
-  const x=A.find(c=>c.id===brdA),B=x?V.filter(y=>canPair(x,y)):[];
-  if(!B.some(c=>c.id===brdB))brdB=B.length?B[0].id:null;
-  const y=B.find(c=>c.id===brdB),opt=(L,sel)=>L.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)} (${esc(mixN(c))})</option>`).join('');
-  const why=V.length<2?`Needs 2 veterans. You have ${V.length}.`:!A.length?'No veterans that share an animal.':'';
-  const three=x&&y&&new Set([...kinds(x),...kinds(y)]).size>2;
-  $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair two veterans that share an animal. Beating an expedition boss makes a veteran. One try between expeditions, one young per pair.${three?` ${Math.round(BREED.three*100)}% chance to combine three animals`:''}">?</button></h3>`+
-    (why?`<small>${why}</small>`:`<div class="sprow"><select id="bra" aria-label="First parent">${opt(A,brdA)}</select><select id="brb" aria-label="Second parent">${opt(B,brdB)}</select><button class="feed" id="brgo"${GS.bredTry?' disabled':''}>Try to breed</button></div><small>${GS.bredTry?'Next try after an expedition':Math.round(BREED.ok*100)+'% chance'}</small>`)+
-    `<p class="dmsg" role="status">${brdMsg}</p>`;
+  const R=GS.roster;
+  if(!R.some(c=>c.id===brdA))brdA=R.length?R[0].id:null;
+  if(!R.some(c=>c.id===brdB)||brdB===brdA)brdB=(R.find(c=>c.id!==brdA)||{}).id??null;
+  const x=R.find(c=>c.id===brdA),y=R.find(c=>c.id===brdB);
+  const opt=(sel,skip)=>R.filter(c=>c.id!==skip).map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)} (${esc(kinds(c).length>1?mixN(c):BY[c.a].n)})${c.vet?' ★':''}</option>`).join('');
+  let body;
+  if(R.length<2)body=`<small>You need 2 creatures to breed. You have ${R.length}.</small>`;
+  else{
+    const Q=breedQuote(x,y,brdS),ok=Math.round(Q.ok*100),three=new Set([...kinds(x),...kinds(y)]).size>2,busy=EXP||BT&&!BT.over,short=GS.money<Q.total;
+    const tip=`Base ${Math.round(Q.parts.base*100)}% (closer relatives take more easily)${Q.parts.vet?` + ${Math.round(Q.parts.vet*100)}% veterans`:''}${Q.parts.serum?` + ${Math.round(Q.parts.serum*100)}% serum`:''}. Capped at ${BREED.cap*100}%. Each young a parent has makes its next breeding cost more.`;
+    body=`<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
+    <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
+    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span></div>
+    <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
+  }
+  $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
 }
 $('brd').addEventListener('change',e=>{if(e.target.id==='bra')brdA=+e.target.value;else if(e.target.id==='brb')brdB=+e.target.value;else return;brdMsg='';const id=e.target.id;renderBreed();$(id).focus()});
-$('brd').addEventListener('click',e=>{if(e.target.closest('#brgo'))breed()});
+$('brd').addEventListener('click',e=>{const sv=e.target.closest('[data-serum]');if(sv){brdS=+sv.dataset.serum;renderBreed();$('brd').querySelector(`[data-serum="${brdS}"]`)?.focus();return}if(e.target.closest('#brgo'))breed()});
 const sellPrice=c=>Math.round((c.cost||costOf(c)?.total||RC[nOf(c)])*.4+20*(c.lvl-1)+cybOn(c).length*Math.round(CY_FEE*.5));
 const LKN={snout:'Jaws / snout',legs:'Legs',wings:'Wings / fins',tail:'Tail',extra:'Special'};
 const donorOK=(k,sp)=>{const d=BY[sp];return k==='snout'?!!SN[d.snout]&&d.snout!=='none':k==='legs'?!!legMove(d.legs):k==='wings'?d.wings!=='none':k==='tail'?d.tail!=='none':d.extra!=='none'};
@@ -2347,7 +2364,7 @@ function buildScene(T){const S=SCN[T.id]||SCN.savanna,el=$('scene');let pts='';
   for(let i=0;i<S.n;i++)pts+=`<i class="ptc ${S.pt}" style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*100).toFixed(1)}%;--d:${(S.pt==='snow'?6:S.pt==='wind'?2.2:S.pt==='drip'?2.6:8)+Math.random()*6}s;--dl:${(-Math.random()*12).toFixed(2)}s;--s:${(.5+Math.random()).toFixed(2)}"></i>`;
   el.className='scene sc-'+T.id;el.innerHTML=scenery(T)+`<div class="pts">${pts}</div><div class="evfx"></div>`}
 // big animated effect when a terrain event fires
-function sceneEvent(id){const el=$('scene');if(!el)return;const fx=el.querySelector('.evfx');let h='';
+function sceneEvent(id){return;const el=$('scene');if(!el)return;const fx=el.querySelector('.evfx');let h='';
   const n=(k,c)=>Array.from({length:k},(_,i)=>c(i)).join('');
   if(id==='savanna')h=`<div class="dustwall"></div>`;
   if(id==='cliffs')h=n(26,i=>`<i class="gust" style="top:${Math.random()*90}%;animation-delay:${Math.random()*.8}s;width:${120+Math.random()*260}px"></i>`);
@@ -2759,7 +2776,7 @@ function act(i,plan,o){
     line=`${me.name}${o.note?` (${o.note})`:''} uses ${m.n}${v>=6?' at full force':v===5?' hard':v<=2?' half-heartedly':''}`;
     if(m.id==='brace'){me.guard=Math.min(.78,(.3+.08*v)*bonus);line+=`, bracing to block ${Math.round(me.guard*100)}% of the next hit and banking charge.`;hitfx(i,'shield')}
     else if(m.p>0){
-      if(m.cy)beam(i,m);else anim(i,'lunge');
+      anim(i,'lunge');
       let tg=plan.tgt||'body';if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
       const miss=Math.min(.6,Math.max(0,.05+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0?.3:0)-me.acc-(me.hud?.1:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)));
       if(me.bl>0)me.bl--;foe.ev=0;
@@ -2893,11 +2910,11 @@ function koOrEnd(wi){
     BT.f[li]=next;buildCard(li);if(next.cpu){roll(next);next.intent=pickDie(next,W)}
     alog(`${next.name} ${li===0?'leaps in to take its place':'charges out of the pack'}!`);BT.busy=false;BT.tgt='body';upd();pass(wi)},1100);
 }
-// An expedition is over. Creatures that beat the boss become veterans; any run that got past
-// the first encounter gives you a new breeding attempt.
+// An expedition is over. Creatures that beat the boss become veterans, which breed more easily.
+//
 function expOver(won){
   if(won)for(const id of EXP.ids){const c=GS.roster.find(x=>x.id===id);if(c)c.vet=true}
-  if(won||EXP.node>0)GS.bredTry=false;
+
   brdMsg='';save();
 }
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];

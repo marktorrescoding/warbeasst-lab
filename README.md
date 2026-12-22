@@ -26,7 +26,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **Birth mutations:** the rarer the cross, the likelier a mutation (5% for same-genus up to 55% for Abominations). Most are gifts: a signature attack (Venom bite, Thunder stomp, Acid spit, Spike burst, Sonic howl), a passive (Regeneration, Armoured hide, Second heart, Reflexes, Predator sense) or a terrain adaptation (Gills, Gliding membranes, Thermal coat, Night eyes). About 1 in 8 is a defect. Rarity's raw stat bonus is now smaller (up to +10%).
 - **Destinations:** a random drop is free; choosing a terrain costs $40, $70 or $100 by danger.
-- **Breeding:** a creature that finishes an expedition becomes a veteran. Two veterans that share a parent animal get one attempt between expeditions (25% chance), and a pair can only ever have one young. The young is a random mix of its parents' animals, with a 10% chance of combining three when the parents have three between them. Tune the odds in `BREED`.
+- **Breeding:** pair any two of your creatures, pure or hybrid, for a fee. Success is a chance shown before you try: 15% plus 7% per rank the closest parent animals share (64% for the same animal), +8% per veteran parent, plus optional fertility serum (+12/24/36% for 30/70/120% of the fee), capped at 95%. The fee is lost if it fails. Each young a parent has makes its next breeding cost 50% more. Pure × pure of the same animal gives a pure young; otherwise the young mixes the parents' animals, with a 10% chance of a three-way combo. Tune it in `BREED` and `SERUM`.
 - **Saves:** three separate slots, each with its own game, plus *Start over* to erase the slot you are playing. Older saves load as slot 1.
 - **Graveyard:** every death is recorded with the killer, the killing move, the place and the date.
 - **Nemesis:** a creature killed by a wild animal leaves a nemesis that ambushes your next expedition (encounter 3). Beat it to recover the body: bury it with honours (insurance plus the Avenger trait) or harvest a limb, kept on ice and spliced on for free.
@@ -73,3 +73,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Weaker starter stock
 - Rabbit, hare, goat, sheep and deer are meek: their stats are scaled to 70–78%. A hybrid shares the penalty across its parents, so rabbit × lion is about 85%. Weaker creatures also cost less to splice, because the strength fee drops.
+
+
+### Static battle background
+- Attacks no longer shake the field or fire a beam across it, and terrain events no longer play full-screen overlays. Hit effects stay on the creatures.
