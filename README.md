@@ -179,14 +179,21 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Breed tab:** breeding has its own tab next to Beasts.
 
 ### Battle polish
-- **Blinded:** shows a soft drifting mist at head height with a small "can't see" badge, instead of a dark smudge.
 - **Shadows:** a creature's shadow fades away when it's knocked out.
 - **Wounds:** bites, slashes and bruises are clipped to the creature's own silhouette, and sized from its body.
 - **Wild foes:** never get environment penalties in their own biome.
 - **Bosses:** go into a red-glowing Rage at half health (+30% attack, shake off stuns, heal 10%) and a Last stand at 20% (+15% more attack and harder to hit). Every boss brings minions, including solo bosses.
 
-### Trail events
-- Between expedition fights you may stumble on a pond, glowing berries, an abandoned lab crate, a hot spring, a strange mushroom or a sleeping giant. Take the gamble or leave it: it might heal, buff, pay, or hurt.
+### Trail encounters
+- Between expedition fights you may stumble on one of 11 encounters: a still pond, glowing berries, Dr. Vex's booby-trapped crate, a hot spring, a strange mushroom, a sleeping giant, Dr. Vex herself, a trapped animal, a smoking meteorite, ancient bones, or a lost field biologist who quizzes you on taxonomy.
+- Each has 2–3 choices labelled safe, gamble or big gamble. Some choices only appear for creatures with the right body (🐟 swimmers dive, 🦅 fliers swoop, 🍖 predators eat the bird, 🦏 horns smash, 🍄 fungus blood, 🐘 giants, 🦖 extinct blood).
+- A dice roll reveals the outcome in a result card with chips showing exactly what changed. No encounter repeats within a run.
+
+### Field surgery at camp
+- "Swap parts" at camp lists the spare parts that fit each creature on the run, with their stat changes. Parts salvaged on this run are marked NEW. Grafting costs $40 and the part is ready for the next fight.
+
+### Status effects you can see
+- On fire: flames lick the creature's feet. Poisoned: rising green bubbles and a sickly tint. Charmed: floating hearts. Blinded: a drifting mist.
 
 ### Rarity from cool combos
 - Rarity (Common to Legendary) is now a coolness score: signature parts, crossing kingdoms, extinct blood, predator with prey, tiny with giant, flying and swimming (or a flying plant), a full arsenal of weapons, three-animal bodies and elite generations. The rarity tag's tooltip says why. Picking cooler parts in the builder makes a rarer creature.
@@ -206,3 +213,19 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Rage serum, Ironhide elixir and Smelling salts used at camp last for the next fight.
 - **Boosts don't stack:** one Rage serum and one Ironhide elixir per creature per fight, counting doses taken at camp. The two can be combined.
 - The No potions contract also blocks potions at camp.
+
+### Story: Dr. Vex
+- You were Dr. Vex's lab assistant until she published your splicing research as her own. A letter on your bench opens the story, and chapters unlock as you beat her creations:
+  - Prologue
+  - Chapter 1: Stolen notes
+  - Chapter 2: The Primordial
+  - Chapter 3: The Chimera
+- Beats pop up as short story cards and can be reread in the Journal. After the Primordial world is cleared you can face her Chimera (tyrannosaur, megalodon and quetzalcoatlus in one body) from the Journal for the ending.
+
+### Field journal (new tab)
+- **Grants:** 17 Institute goals with progress bars, such as winning fights, cataloguing mammal orders, collecting 8 classes, crossing kingdoms, breeding generation 2 and clearing worlds. Claim them for cash or lab upgrades. A red badge on Journal shows how many are ready to claim.
+- **Lab upgrades:** the gene sequencer, cryo freezer, breeding pen and surgery bay unlock gene fine-tuning, the Inventory tab and camp field surgery, the Breed tab, and implants and cybernetics. New players start with a simpler lab; existing saves keep everything.
+- **Species book:** every species grouped by class. Undiscovered ones are silhouettes, and hovering one says where to find it.
+
+### Plants
+- A creature made only of plants (or algae) has no face and can't move or fight on its own; splice in an animal to make a fighter. Pure plants are still useful for breeding and parts. Wild foes always include an animal.
