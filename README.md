@@ -43,3 +43,11 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Surgery unit:** two implant slots for extras that change the look and add perks (Bone crest, Back quills, Third eye, Armour plates, Neck frills, Venom sacs, Horn crown, Glow spots). Implants can also drop in the field.
 - **New organisms:** scorpion, mantis, crab, moon jellyfish, garden snail, starfish, Venus flytrap, saguaro cactus, sunflower, fly agaric and zombie-ant fungus. Crossing kingdoms makes a Cross-kingdom hybrid with an invented kingdom name.
 - **Fair play:** leaving or reloading the page mid-fight counts as abandoning it (badly hurt creatures are left for dead, the rest come home injured). Sold animals can be bought back for 125%.
+
+## Battle scenery and wounds
+
+- Every terrain has a layered, animated battle background (savanna sun and acacias, reef light rays, coral and bubbles, drifting cliff clouds, tundra snowfall, swamp fog and fireflies, volcano lava and embers, cave stalactites and glowing eyes, jungle canopy and falling leaves).
+- Terrain events play a full-screen effect: dust wall, tide surge, gale, whiteout, leeches, eruption with falling rocks, bat swarm, vines.
+- Wounds match the attack: bite rings, claw slashes, bruises (with dizzy stars), punctures, scorch marks and electric burns, placed on the part that was hit. Each creature reacts in its own way when hit.
+- Overkill hits **decimate** the loser: gibs, a blood explosion and a red flash.
+- Mutagen is capped at 3 doses per creature, and each dose is riskier than the last. The Venus flytrap is a starter specimen.
