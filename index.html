@@ -1046,10 +1046,11 @@ function draw(t,uid,x){
   x=x||{};
   const c=t.colors,M=c.main,Bl=c.belly,Ac=c.acc,H=c.head||M,D='#241b19',O='#16100f',SC='#f4d3c4',BD='#f6f1e4';
   const lv=x.lvl||1,gm=Math.min(1.25,1+.03*(lv-1));
-  const b=t.body,rx=b.w*gm,ry=b.h*gm,up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
+  const bulk=Math.min(1,x.mus||0),roid=x.roid||0;
+  const b=t.body,rx=b.w*gm*(1+.08*bulk),ry=b.h*gm*(1+.2*bulk),up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
   const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len;
   const cy=G-ll-ry*(up?.85:.7);
-  const r=t.head.r*Math.min(1.15,1+.015*(lv-1));
+  const r=t.head.r*Math.min(1.15,1+.015*(lv-1))*(1+.04*bulk);
   let hx,hy;
   if(up){hx=cx+rx*.1;hy=cy-ry-r*.55-t.neck*.6}
   else if(bs==='torpedo'&&t.neck<15){hx=cx+rx*.92+r*.2;hy=cy-ry*.15}
@@ -1126,11 +1127,11 @@ function draw(t,uid,x){
     wire(o,`M${F(X-9*s)} ${F(Y-30*s)}l${F(5*s)} ${F(5*s)}l${F(2*s)} ${F(-7*s)}l${F(5*s)} ${F(8*s)}l${F(5*s)} ${F(-7*s)}`,2.6*s);lamp(o,X,Y-13*s,5*s)}
   if(T==='stump')o.push(`<circle cx="${F(tx-3*s)}" cy="${F(ty)}" r="${F(7*s)}" fill="${M}" stroke="${O}" stroke-width="2"/><path d="M${F(tx-8*s)} ${F(ty-5*s)}l${F(9*s)} ${F(10*s)}" stroke="${BD}" stroke-width="${F(3*s)}"/>`);
   if(L.type==='quad'){
-    const lw=Math.max(7,Math.min(rx,ry)*.34)*(L.thick||1),pil=(L.thick||1)>1.5,low=L.len<30&&!L.hop,yt=cy+ry*(low?.35:.12),h=G-yt;
+    const lw=Math.max(7,Math.min(rx,ry)*.34)*(L.thick||1)*(1+.4*bulk),pil=(L.thick||1)>1.5,low=L.len<30&&!L.hop,yt=cy+ry*(low?.35:.12),h=G-yt;
     for(const[x0,far,hind] of [[cx-rx*.62+9,1,1],[cx+rx*.5+9,1,0],[cx-rx*.58,0,1],[cx+rx*.62,0,0]]){
       const f=far?sh(M,-.24):M,fw=L.hoof?.62:.8;
       const P=pil?[[x0,yt],[x0,yt+h*.5],[x0,G-3]]:low?[[x0,yt],[x0+(hind?-1:1)*lw*.75,yt+h*.45],[x0+lw*.1,G-3]]:hind?[[x0,yt],[x0+lw*.45,yt+h*.42],[x0-lw*.55,yt+h*.7],[x0,G-3]]:[[x0,yt],[x0-lw*.12,yt+h*.45],[x0+lw*.08,yt+h*.72],[x0,G-3]];
-      const Z=(pil?[1.3,1.05,1.12]:low?[1.5,1.2,.85]:hind?[2.3,1.45,fw,fw*.95]:[1.7,1.05,fw*1.05,fw*.95]).map(v=>v*lw);
+      const Z=(pil?[1.3,1.05,1.12]:low?[1.5,1.2,.85]:hind?[2.3,1.45,fw,fw*.95]:[1.7,1.05,fw*1.05,fw*.95]).map((v,j)=>v*lw*(j<2?1+.35*bulk:1));
       let mk='';if(stripeCol)for(const v of [.35,.5,.65,.8])mk+=`<path d="M${F(x0-lw*1.3)} ${F(yt+h*v)}q${F(lw*1.2)} ${F(lw*.35)} ${F(lw*1.5)} 0" stroke="${stripeCol}" stroke-width="${F(Math.max(2.4,lw*.2))}" fill="none"/>`;
       const l2=[],i2=[],add=(Q,c2,e)=>{const g=form(Q,c2,e);i2.push(g.ink);l2.push(g.fill)};
       add(tube(P,Z),f,{in:mk});
@@ -1181,7 +1182,7 @@ function draw(t,uid,x){
   else S=`<ellipse cx="${cx}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}"/>`;
   // shoulder and haunch: a soft light with a shadow behind it
   const mus=(X,Y,w,h2)=>`<ellipse cx="${F(X-w*.22)}" cy="${F(Y+h2*.14)}" rx="${F(w)}" ry="${F(h2)}" fill="#140a1e" opacity=".15"/><ellipse cx="${F(X)}" cy="${F(Y)}" rx="${F(w)}" ry="${F(h2)}" fill="${M}" opacity=".75"/><ellipse cx="${F(X+w*.08)}" cy="${F(Y-h2*.22)}" rx="${F(w*.62)}" ry="${F(h2*.5)}" fill="#fff6dc" opacity=".16"/>`;
-  const det=!up&&!tor&&bs!=='segmented'&&L.type==='quad'&&t.pattern==='none'?mus(cx+rx*.62,cy+ry*.02,rx*.27,ry*.7)+mus(cx-rx*.6,cy+ry*.02,rx*.32,ry*.68):'';
+  const mz=1+.3*bulk,det=!up&&!tor&&bs!=='segmented'&&L.type==='quad'&&(t.pattern==='none'||bulk>.3)?mus(cx+rx*.62,cy+ry*.02,rx*.27*mz,ry*.7*mz)+mus(cx-rx*.6,cy+ry*.02,rx*.32*mz,ry*.68*mz):'';
   const belly=up?`<ellipse cx="${F(cx+rx*.3)}" cy="${F(cy+ry*.12)}" rx="${F(rx*.68)}" ry="${F(ry*.84)}" fill="${Bl}"/>`:tor?`<path d="M${F(cx-rx*1.3)} ${F(cy+ry*.3)}Q${F(cx)} ${F(cy+ry*.05)} ${F(cx+rx*1.2)} ${F(cy+ry*.3)}V${F(cy+ry*1.2)}H${F(cx-rx*1.3)}Z" fill="${Bl}"/>`:`<path d="M${F(cx-rx)} ${F(cy+ry*.62)}Q${F(cx-rx*.2)} ${F(cy+ry*.12)} ${F(cx+rx*.5)} ${F(cy+ry*.42)}T${F(cx+rx*1.1)} ${F(cy+ry*.1)}V${F(cy+ry*1.1)}H${F(cx-rx)}Z" fill="${Bl}"/>`;
   let pt='';
   // tapered stripes, long and short, some forked
@@ -1189,6 +1190,14 @@ function draw(t,uid,x){
   if(t.pattern==='spots')for(let i=0;i<16;i++)pt+=`<ellipse cx="${F(cx+(q(i+1)-.5)*1.9*rx)}" cy="${F(cy-ry*.2+(q(i+50)-.5)*1.5*ry)}" rx="${F(ry*(.1+q(i+99)*.13))}" ry="${F(ry*(.08+q(i+77)*.09))}" fill="${Ac}" opacity=".8"/>`;
   if(t.pattern==='patches'){const z=ry*.42;let n=0;for(let x0=cx-rx;x0<cx+rx;x0+=z*1.22)for(let y=cy-ry;y<cy+ry;y+=z*1.22){n++;pt+=`<rect x="${F(x0+(q(n)-.5)*3)}" y="${F(y+(q(n+40)-.5)*3)}" width="${F(z)}" height="${F(z)}" rx="${F(z*.3)}" fill="${Ac}"/>`}}
   let tz='';const tc=sh(M,-.45);
+  // muscle definition grows with level and steroid doses; veins pop out on steroids
+  if(bulk>.12&&!up){const a=Math.min(.9,.35+bulk*.7),sw=Math.max(2.4,rx*.05),hl=sh(M,.35);
+    tz+=`<path d="M${F(cx+rx*.28)} ${F(cy-ry*.75)}C${F(cx+rx*.62)} ${F(cy-ry*.9)} ${F(cx+rx*.82)} ${F(cy-ry*.3)} ${F(cx+rx*.62)} ${F(cy+ry*.25)}" stroke="${O}" stroke-width="${F(sw)}" fill="none" stroke-linecap="round" opacity="${F(a*.7)}"/>
+    <path d="M${F(cx-rx*.25)} ${F(cy-ry*.8)}C${F(cx-rx*.7)} ${F(cy-ry*.85)} ${F(cx-rx*.92)} ${F(cy-ry*.1)} ${F(cx-rx*.62)} ${F(cy+ry*.45)}" stroke="${O}" stroke-width="${F(sw)}" fill="none" stroke-linecap="round" opacity="${F(a*.7)}"/>
+    <path d="M${F(cx+rx*.34)} ${F(cy-ry*.6)}C${F(cx+rx*.58)} ${F(cy-ry*.68)} ${F(cx+rx*.68)} ${F(cy-ry*.35)} ${F(cx+rx*.6)} ${F(cy-ry*.1)}" stroke="${hl}" stroke-width="${F(sw*1.6)}" fill="none" stroke-linecap="round" opacity="${a*.8}"/>
+    <path d="M${F(cx-rx*.3)} ${F(cy-ry*.62)}C${F(cx-rx*.6)} ${F(cy-ry*.66)} ${F(cx-rx*.72)} ${F(cy-ry*.3)} ${F(cx-rx*.62)} ${F(cy)}" stroke="${hl}" stroke-width="${F(sw*1.6)}" fill="none" stroke-linecap="round" opacity="${a*.8}"/>`;
+    if(bulk>.45)for(let i=0;i<3;i++){const x0=cx+rx*(.02+i*.12);tz+=`<path d="M${F(x0)} ${F(cy+ry*.15)}q${F(rx*.05)} ${F(ry*.12)} 0 ${F(ry*.28)}" stroke="${O}" stroke-width="${F(sw*.8)}" fill="none" stroke-linecap="round" opacity="${F(a*.6)}"/>`}}
+  if(roid>0)for(let i=0;i<roid*2;i++){const x0=cx+rx*(-.55+i*.22),y0=cy-ry*(.55-q(i+9)*.3);tz+=`<path d="M${F(x0)} ${F(y0)}q${F(rx*.06)} ${F(ry*.1)} ${F(rx*.02)} ${F(ry*.22)}t${F(rx*.05)} ${F(ry*.2)}m${F(-rx*.03)} ${F(-ry*.24)}l${F(rx*.07)} ${F(ry*.05)}" stroke="#7a1f4a" stroke-width="${F(Math.max(2,rx*.034))}" fill="none" stroke-linecap="round" opacity=".75"/>`}
   if(t.tex==='fur')for(let i=0;i<46;i++){const x0=cx+(q(i+3)-.5)*2*rx,y=cy+(q(i+70)-.5)*2*ry;tz+=`<path d="M${F(x0)} ${F(y)}l-4 7M${F(x0+4)} ${F(y)}l-3 6" stroke="${tc}" stroke-width="1.4" opacity=".45"/>`}
   if(t.tex==='scales'){let n=0;for(let y=cy-ry;y<cy+ry;y+=7){n++;for(let x0=cx-rx*1.2+(n%2)*5;x0<cx+rx*1.2;x0+=10)tz+=`<path d="M${F(x0)} ${F(y)}a5 5 0 0 0 10 0" stroke="${tc}" stroke-width="1.3" fill="none" opacity=".55"/>`}}
   if(t.tex==='feathers'){let n=0;for(let y=cy-ry;y<cy+ry*.4;y+=10){n++;for(let x0=cx-rx+(n%2)*7;x0<cx+rx;x0+=14)tz+=`<path d="M${F(x0)} ${F(y)}a7 7 0 0 0 14 0" stroke="${tc}" stroke-width="1.5" fill="none" opacity=".5"/>`}}
@@ -1285,6 +1294,17 @@ function draw(t,uid,x){
   const Y=t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
   const shine=(x0,y0,rr)=>`<circle cx="${F(x0-rr*.32)}" cy="${F(y0-rr*.38)}" r="${F(rr*.38)}" fill="#fff"/><circle cx="${F(x0+rr*.38)}" cy="${F(y0+rr*.36)}" r="${F(rr*.17)}" fill="#fff"/>`;
   const blush=`<ellipse cx="${F(hx+r*.2)}" cy="${F(hy+r*.3)}" rx="${F(r*.2)}" ry="${F(r*.11)}" fill="#ff8fa3" opacity=".6"/>`;
+  const fx2=Y==='bulge'?hx-r*.32:Y==='compound'?hx+r*.78:ex+r*.44+(Y==='side'?r*.1:0),fy2=Y==='bulge'?hy-r*.86:Y==='compound'?hy-r*.12:(Y==='side'?hy-r*.25:ey)-r*.05,fs=.78;
+  const farEye=()=>{const z=fs;
+    if(Y==='dot')return `<g class="eye"><ellipse cx="${F(fx2)}" cy="${F(fy2)}" rx="${F(r*.2*z)}" ry="${F(r*.25*z)}" fill="${x.mut?'#0a7f8f':'#16100f'}"/>${shine(fx2,fy2,r*.22*z)}</g>`;
+    if(Y==='big')return `<g class="eye"><circle cx="${F(fx2)}" cy="${F(fy2)}" r="${F(r*.36*z)}" fill="${Bl}" stroke="${O}" stroke-width="2"/><circle cx="${F(fx2)}" cy="${F(fy2)}" r="${F(r*.27*z)}" fill="${x.mut?'#39e6f5':'#ffb000'}" stroke="${O}" stroke-width="1.4"/><circle cx="${F(fx2)}" cy="${F(fy2)}" r="${F(r*.19*z)}" fill="#16100f"/>${shine(fx2,fy2,r*.22*z)}</g>`;
+    if(Y==='bulge')return `<g class="eye"><circle cx="${F(fx2)}" cy="${F(fy2)}" r="${F(r*.34)}" fill="${sh(H,-.12)}" stroke="${O}" stroke-width="2.4"/><circle cx="${F(fx2+r*.04)}" cy="${F(fy2-r*.02)}" r="${F(r*.24)}" fill="${x.mut?'#39e6f5':'#d8b030'}" stroke="${O}" stroke-width="1.2"/><circle cx="${F(fx2+r*.06)}" cy="${F(fy2-r*.01)}" r="${F(r*.16)}" fill="#16100f"/>${shine(fx2+r*.06,fy2-r*.01,r*.17)}</g>`;
+    if(Y==='compound')return `<g class="eye"><ellipse cx="${F(fx2)}" cy="${F(fy2)}" rx="${F(r*.34)}" ry="${F(r*.45)}" fill="#16100f"/>${shine(fx2,fy2,r*.32)}</g>`;
+    if(Y==='side')return `<g class="eye"><ellipse cx="${F(fx2)}" cy="${F(fy2)}" rx="${F(r*.13*z)}" ry="${F(r*.15*z)}" fill="#16100f"/>${shine(fx2,fy2,r*.13*z)}</g>`;
+    return ''};
+  // the far eye goes down first so the near eye overlaps it
+  if(Y==='bulge')o.push(farEye());
+  else if(!((x&&x.pain)>=2))o.push(farEye());
   if(Y==='dot')o.push(`${blush}<g class="eye"><ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.2)}" ry="${F(r*.25)}" fill="${x.mut?'#0a7f8f':'#16100f'}"/>${x.mut?`<ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.2)}" ry="${F(r*.25)}" fill="none" stroke="#39e6f5" stroke-width="1.6"/>`:''}${shine(ex,ey,r*.22)}</g>`);
   if(Y==='big')o.push(`${blush}<g class="eye"><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.36)}" fill="${Bl}" stroke="${O}" stroke-width="2"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.27)}" fill="${x.mut?'#39e6f5':'#ffb000'}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(ex+r*.02)}" cy="${F(ey+r*.02)}" r="${F(r*.19)}" fill="#16100f"/>${shine(ex,ey,r*.22)}</g>`);
   if(Y==='bulge')o.push(`${blush}<g class="eye"><circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.75)}" r="${F(r*.38)}" fill="${H}" stroke="${O}" stroke-width="2.6"/><circle cx="${F(hx+r*.25)}" cy="${F(hy-r*.78)}" r="${F(r*.27)}" fill="${x.mut?'#39e6f5':'#e8c040'}" stroke="${O}" stroke-width="1.4"/><circle cx="${F(hx+r*.27)}" cy="${F(hy-r*.77)}" r="${F(r*.18)}" fill="#16100f"/>${shine(hx+r*.27,hy-r*.77,r*.2)}</g>`);
@@ -1293,8 +1313,10 @@ function draw(t,uid,x){
   if(sc>=3)o.push(`<path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="#5a1f24" stroke-width="5.2" stroke-linecap="round"/><path d="M${F(hx-r*.15)} ${F(hy-r*.75)}L${F(hx+r*.55)} ${F(hy+r*.25)}" stroke="${SC}" stroke-width="3" stroke-linecap="round"/><path d="M${F(hx-r*.02)} ${F(hy-r*.45)}l7 -4M${F(hx+r*.2)} ${F(hy-r*.12)}l7 -4" stroke="${SC}" stroke-width="1.6"/>`);
   if(sc>=6&&(Y==='dot'||Y==='big'||Y==='side'))o.push(`<path d="M${F(hx-r*.95)} ${F(hy-r*.55)}L${F(ex)} ${F(ey)}" stroke="#111" stroke-width="2.5"/><ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.28)}" ry="${F(r*.24)}" fill="#111"/>`);
   const pn=(x&&x.pain)||0;
-  if(Y!=='compound'&&!pn){const by=Y==='bulge'?hy-r*1.2:ey-r*(Y==='big'?.46:.4),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.24)} ${F(by-r*.03)}Q${F(bx)} ${F(by-r*.06)} ${F(bx+r*.22)} ${F(by+r*.06)}" stroke="#16100f" stroke-width="${F(Math.max(2.4,r*.09))}" fill="none" stroke-linecap="round"/>`)}
+  if(Y!=='compound'&&!pn){const by=Y==='bulge'?hy-r*1.2:ey-r*(Y==='big'?.46:.4),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.24)} ${F(by-r*.03)}Q${F(bx)} ${F(by-r*.06)} ${F(bx+r*.22)} ${F(by+r*.06)}" stroke="#16100f" stroke-width="${F(Math.max(2.4,r*.09))}" fill="none" stroke-linecap="round"/>`);
+    if(Y!=='bulge'){const b2y=fy2-r*(Y==='big'?.4:.34);o.push(`<path d="M${F(fx2-r*.16)} ${F(b2y+r*.04)}Q${F(fx2)} ${F(b2y-r*.04)} ${F(fx2+r*.15)} ${F(b2y+r*.02)}" stroke="#16100f" stroke-width="${F(Math.max(2,r*.075))}" fill="none" stroke-linecap="round"/>`)}}
   if(pn&&Y!=='compound'){const bx=Y==='bulge'?hx+r*.25:ex+(Y==='side'?r*.1:0),by=Y==='bulge'?hy-r*.77:Y==='side'?hy-r*.25:ey,lw=F(Math.max(2.6,r*.1));
+    if(pn>=2&&Y!=='bulge')o.push(`<path d="M${F(fx2-r*.14)} ${F(fy2-r*.12)}L${F(fx2+r*.1)} ${F(fy2)}L${F(fx2-r*.14)} ${F(fy2+r*.12)}" stroke="${O}" stroke-width="${F(Math.max(2.2,r*.08))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
     if(pn>=2&&!(sc>=6&&Y!=='bulge'))o.push(`<g class="eye"><ellipse cx="${F(bx)}" cy="${F(by)}" rx="${F(r*.42)}" ry="${F(r*.4)}" fill="${H}"/><path d="M${F(bx-r*.2)} ${F(by-r*.17)}L${F(bx+r*.14)} ${F(by)}L${F(bx-r*.2)} ${F(by+r*.17)}" stroke="${O}" stroke-width="${lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${F(bx-r*.02)} ${F(by+r*.26)}q${F(-r*.1)} ${F(r*.18)} 0 ${F(r*.26)}q${F(r*.1)} ${F(-r*.08)} 0 ${F(-r*.26)}Z" fill="#8fdcff" stroke="${O}" stroke-width="1"/></g>`);
     o.push(`<path d="M${F(bx+r*.26)} ${F(by-r*.36)}L${F(bx-r*.26)} ${F(by-r*.62)}" stroke="${O}" stroke-width="${lw}" stroke-linecap="round"/>`);
     o.push(`<g class="eye"><path d="M${F(hx-r*.6)} ${F(hy-r*1.05)}q${F(-r*.2)} ${F(r*.3)} 0 ${F(r*.42)}q${F(r*.2)} ${F(-r*.12)} 0 ${F(-r*.42)}Z" fill="#9fe0ff" stroke="${O}" stroke-width="1.4"/>${pn>=2?`<path d="M${F(hx-r*.9)} ${F(hy-r*.7)}q${F(-r*.16)} ${F(r*.24)} 0 ${F(r*.34)}q${F(r*.16)} ${F(-r*.1)} 0 ${F(-r*.34)}Z" fill="#9fe0ff" stroke="${O}" stroke-width="1.2"/>`:''}</g>`);
@@ -1330,7 +1352,10 @@ function draw(t,uid,x){
   if(t.extra==='cap'){const W=r*1.75,Y0=hy-r*.45;o.push(`<path d="M${F(hx-W)} ${F(Y0)}C${F(hx-W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0-r*1.9)} ${F(hx+W)} ${F(Y0)}Q${F(hx)} ${F(Y0+r*.35)} ${F(hx-W)} ${F(Y0)}Z" fill="${Ac}" stroke="${O}" stroke-width="3.2"/>`+[[-.9,-.55,.2],[-.3,-1.05,.24],[.45,-.8,.19],[1.05,-.35,.15],[-.25,-.35,.13]].map(([a,b,z])=>`<ellipse cx="${F(hx+W*a*.8)}" cy="${F(Y0+r*b)}" rx="${F(r*z)}" ry="${F(r*z*.8)}" fill="#fbf6ea" stroke="${O}" stroke-width="1.2"/>`).join(''))}
   if(t.extra==='pincers')for(const far of [1,0]){const X=cx+rx*(far?.7:.9),Y=cy+ry*(far?.05:.4),z=Math.max(r*1.25,ry*1.05,14),col=far?sh(Ac,-.2):Ac;
     o.push(`<path d="M${F(X)} ${F(Y)}Q${F(X+z*.8)} ${F(Y+z*.3)} ${F(X+z*1.2)} ${F(Y-z*.1)}" stroke="${O}" stroke-width="${F(z*.42+3)}" fill="none" stroke-linecap="round"/><path d="M${F(X)} ${F(Y)}Q${F(X+z*.8)} ${F(Y+z*.3)} ${F(X+z*1.2)} ${F(Y-z*.1)}" stroke="${col}" stroke-width="${F(z*.42)}" fill="none" stroke-linecap="round"/><path d="M${F(X+z*1.05)} ${F(Y-z*.05)}C${F(X+z*1.4)} ${F(Y-z*.95)} ${F(X+z*2.2)} ${F(Y-z*.7)} ${F(X+z*2.1)} ${F(Y-z*.15)}L${F(X+z*1.6)} ${F(Y-z*.3)}Z" fill="${col}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${F(X+z*1.1)} ${F(Y+z*.05)}C${F(X+z*1.5)} ${F(Y+z*.5)} ${F(X+z*2)} ${F(Y+z*.35)} ${F(X+z*2.05)} ${F(Y)}L${F(X+z*1.55)} ${F(Y-z*.05)}Z" fill="${col}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
-  if(t.extra==='tusks')o.push(`<path d="M${F(hx+r*.6)} ${F(hy+r*.55)}Q${F(hx+r*1.1)} ${F(hy+r*1.25)} ${F(hx+r*1.65)} ${F(hy+r*.85)}" stroke="#f3ead8" stroke-width="${F(r*.18)}" fill="none" stroke-linecap="round"/>`);
+  if(t.extra==='tusks'){const big=t.head.sh==='mammoth'||t.head.mk==='mammoth',len=big?1.5:1.05,mx=hx+r*(N==='trunk'?.42:.55),my=hy+r*(N==='trunk'?.42:.5);
+    const R2=Math.max(r,26),tusk=(ox,oy,col,L0)=>{const bx=mx+ox,by=my+oy,L=R2*L0,cu=big?.75:.45,hw=R2*.14;
+      return `<path d="M${F(bx)} ${F(by-hw)}C${F(bx+L*.42)} ${F(by+L*.42)} ${F(bx+L*.88)} ${F(by+L*.58)} ${F(bx+L*1.05)} ${F(by+L*(.6-cu))}C${F(bx+L*.66)} ${F(by+L*.5+hw*.6)} ${F(bx+L*.22)} ${F(by+L*.42+hw)} ${F(bx-hw*.3)} ${F(by+hw)}Z" fill="${col}" stroke="${O}" stroke-width="${F(Math.max(2,r*.07))}" stroke-linejoin="round"/><path d="M${F(bx+L*.2)} ${F(by+L*.22)}C${F(bx+L*.5)} ${F(by+L*.48)} ${F(bx+L*.8)} ${F(by+L*.48)} ${F(bx+L*.95)} ${F(by+L*(.6-cu)+L*.08)}" stroke="#fff" stroke-opacity=".55" stroke-width="${F(Math.max(1.2,r*.04))}" fill="none" stroke-linecap="round"/>`};
+    o.push(tusk(-r*.14,-r*.08,'#d9cdb2',len*.92)+tusk(0,0,'#f7f0df',len)+`<ellipse cx="${F(mx)}" cy="${F(my)}" rx="${F(r*.13)}" ry="${F(r*.11)}" fill="${sh(H,-.25)}" stroke="${O}" stroke-width="1.6"/>`)}
   if(t.extra==='horns')for(const dx of [0,r*.25])o.push(`<path d="M${F(hx-r*.15+dx)} ${F(hy-r*.75)}C${F(hx-r*.6+dx)} ${F(hy-r*1.9)} ${F(hx-r*1.5+dx)} ${F(hy-r*1.5)} ${F(hx-r*1.15+dx)} ${F(hy-r*.55)}" stroke="${dx?'#9a8a70':'#7d6d55'}" stroke-width="${F(r*.26)}" fill="none" stroke-linecap="round"/>`);
   if(t.extra==='antlers')for(const dx of [0,r*.3])o.push(`<path d="M${F(hx-r*.2+dx)} ${F(hy-r*.8)}L${F(hx-r*.6+dx)} ${F(hy-r*2.3)}M${F(hx-r*.38+dx)} ${F(hy-r*1.45)}L${F(hx-r*.05+dx)} ${F(hy-r*2)}M${F(hx-r*.52+dx)} ${F(hy-r*1.95)}L${F(hx-r*1.05+dx)} ${F(hy-r*2.35)}M${F(hx-r*.45+dx)} ${F(hy-r*1.2)}L${F(hx-r*.95+dx)} ${F(hy-r*1.45)}" stroke="${dx?'#d9c49a':'#bfa77a'}" stroke-width="${F(Math.max(3,r*.14))}" fill="none" stroke-linecap="round"/>`);
   if(W==='flipper')put([[2,-4],[7,10],[0,30],[-18,48],[-40,58],[-32,42],[-20,24],[-12,6]].map(([a,b2])=>[cx+rx*.15+a*k,cy-ry*.05+b2*k]),sh(M,.1),{w:4.4});
@@ -1665,8 +1690,8 @@ function cStats(c){
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
   const t0=resolveC(c);for(const k of cybOn(c))for(const S of[CYB[k].st,bodyMove(k,t0)?{}:CYB[k].bare])for(const x in S)u[x]+=S[x];
-  const T=TEMP[c.temp]||{},sy=synOf(c,t0),Y=k=>sy.includes(k);
-  const ga=(T.atk||1)*(Y('apex')?1.05:1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gd=(T.def||1)*(Y('amphib')?1.1:1)*(Y('chimera')?1.05:1)*(Y('reinforced')?1.08:1),gs=(T.spd||1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gh=(Y('bruiser')?1.1:1)*(Y('chimera')?1.05:1);
+  const T=TEMP[c.temp]||{},sy=synOf(c,t0),Y=k=>sy.includes(k),rd=c.roid||0;
+  const ga=(1+.07*rd)*(T.atk||1)*(Y('apex')?1.05:1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gd=(T.def||1)*(Y('amphib')?1.1:1)*(Y('chimera')?1.05:1)*(Y('reinforced')?1.08:1),gs=(1-.03*rd)*(T.spd||1)*(Y('chimera')?1.05:1)*(Y('hybridtech')?1.06:1),gh=(1+.05*rd)*(Y('bruiser')?1.1:1)*(Y('chimera')?1.05:1);
   return{hp:Math.round((s.hp*rm*(1+.07*(L-1))+(m.hp||0))*hm*gh),atk:Math.round((s.atk*rm+2.5*(L-1)+(m.atk||0)+u.atk)*ga),def:Math.round((s.def*rm+2*(L-1)+(c.scars||0)*1.5+(m.def||0)+u.def)*dm2*gd),spd:Math.round((s.spd*rm+1.5*(L-1)+(m.spd||0)+u.spd)*sm*gs),ev:dodgeOf(t0)+u.ev+(T.ev||0)+(Y('aerial')?5:0)};
 }
 // What scars do: every scar toughens the hide; milestones change how the creature fights.
@@ -1814,6 +1839,7 @@ const POT=[
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
+  {id:'roid',n:'Anabolic serum',price:140,col:'#9a3a6a',lab:1,d:'Lab: bulks it up for good. Each dose gives +7% attack and +5% health but −3% speed, and visibly more muscle and veins. Up to 3 doses; each risks Roid rage (the Unstable trait): 25%, 40%, 55%.'},
   {id:'muta',n:'Mutagen',price:250,col:'#39e6f5',lab:1,d:'Lab: permanently boosts a random stat by 10%. Up to 3 doses per creature; the risk of a scar and the Unstable trait grows each dose (30%, 50%, 70%).'}
 ];
 const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
@@ -1864,7 +1890,8 @@ GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.gr
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
 function save(){if(noSave)return;GS.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
-const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{lvl:c.lvl,sc:c.scars,mut:c.muts>0||(c.bm||[]).some(k=>BMUT[k]&&BMUT[k].kind!=='bad'),prop:!!prop});
+const musOf=c=>Math.min(1,Math.min(.6,((c.lvl||1)-1)*.06)+(c.roid||0)*.2);
+const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{lvl:c.lvl,mus:musOf(c),roid:c.roid||0,sc:c.scars,mut:c.muts>0||(c.bm||[]).some(k=>BMUT[k]&&BMUT[k].kind!=='bad'),prop:!!prop});
 function updFunds(){document.querySelectorAll('.fund').forEach(e=>e.textContent='$'+GS.money.toLocaleString());const n=Object.keys(GS.dna).length;document.querySelectorAll('.dnac').forEach(e=>e.textContent=`${n} of ${AN.length}`)}
 function checkGrant(){if(!GS.roster.length&&GS.money<100){GS.money+=200;GS.grant++;save();return true}return false}
 
@@ -2075,7 +2102,7 @@ function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v
   const ag=(c.aug||[]).filter(k=>CAUG.includes(k)).slice(0,2);w(ag[0]!=null?CAUG.indexOf(ag[0])+1:0,4);w(ag[1]!=null?CAUG.indexOf(ag[1])+1:0,4);
   const m=c.mut||{};for(const k of['hp','atk','def','spd'])w(Math.round(m[k]||0),7);w(c.muts||0,2);
   const nm=String(c.nick||'').split('').filter(ch=>NCH.includes(ch)).join('').slice(0,20);w(nm.length,5);for(const ch of nm)w(NCH.indexOf(ch),6);
-  w(c.gen||0,3);w((c.graft||{}).ears?CSP.indexOf(c.graft.ears)+1:0,7);w([...LIMB_KEYS,'ears'].reduce((m,k,i)=>m|((c.ext||{})[k]?1<<i:0),0),6);
+  w(c.gen||0,3);w((c.graft||{}).ears?CSP.indexOf(c.graft.ears)+1:0,7);w([...LIMB_KEYS,'ears'].reduce((m,k,i)=>m|((c.ext||{})[k]?1<<i:0),0),6);w(c.roid||0,2);
   while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
   by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
   return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2089,7 +2116,7 @@ function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.
   o.up={};o.cyb={};o.graft={};for(const k of LIMB_KEYS){const u=r(2);if(u)o.up[k]=u===2?2:1;if(r(1))o.cyb[k]=1;const g=r(7);if(g&&sp(g-1))o.graft[k]=sp(g-1)}
   o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
   const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();
-  const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}return o}
+  const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}const rd=r(2);if(rd)o.roid=rd;return o}
 const codeOf=c=>'WB2-'+packC(c);
 function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
   const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
@@ -2130,7 +2157,7 @@ function pvpEnd(wi){
 function renderGrave(){
   const gr=GS.grave||[];
   $('grave').innerHTML=gr.length?gr.map((x,i)=>{const st=GST[x.status]||GST.gone,nem=GS.nemesis&&GS.nemesis.gid===x.gid;
-    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,p:x.p||{},graft:x.graft||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{lvl:x.lvl,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
+    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,p:x.p||{},graft:x.graft||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{lvl:x.lvl,mus:musOf(x),roid:x.roid||0,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
     <dl><dt>Record</dt><dd>Lv ${x.lvl} · ${x.wins||0}W ${x.losses||0}L${x.scars?` · ${x.scars} scars`:''}</dd>
     <dt>Killed by</dt><dd class="kb">${esc(x.by)}</dd><dt>Cause</dt><dd>${esc(x.move?x.move.charAt(0).toUpperCase()+x.move.slice(1):'Unknown')}</dd><dt>Where</dt><dd>${esc(x.terr)}${x.when?` · ${esc(x.when)}`:''}</dd>
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>
@@ -2286,7 +2313,7 @@ function renderDossier(msg){
     <p>${ico('scar','Scars')} <b>${c.scars} scars</b> · ${SCARFX.map(x=>`<i class="dc${c.scars>=x.at?' def':''}" style="opacity:${c.scars>=x.at?1:.45}" data-tip="${esc(x.d)}">${x.at}: ${x.n}</i>`).join(' ')}</p></div>`;
   d.innerHTML=`<div><div class="dv"><div class="dhd"><h3>${esc(c.name)}<small>${esc(mixN(c))}</small></h3><span class="tags">${isRookie(c)?`<i class="rook" data-tip="Rookie: its first ${ROOKIE} fights can't kill it (${ROOKIE-fightsOf(c)} left)">🛟 Rookie</i>`:''}${cyTag(c)}<i>Lv ${c.lvl}</i>${genTag(c)}${tierTag(nOf(c))}${sigsOf(c).map(sigChip).join('')}${c.vet?VET:''}${c.injured?'<i class="inj" data-tip="15% less health next fight">Injured</i>':''}</span></div>${cSvg(c,'dos',1)}
     <div class="lvb" data-tip="XP ${c.xp} of ${c.lvl*100}"><u style="width:${Math.min(100,c.xp/c.lvl)}%"></u></div>
-    <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
+    <div class="dact"><button class="go" data-arena="${c.id}">Hunt</button>${feeds.map(p=>`<button class="feed" data-feed="${p.id}" data-tip="${esc(p.d)}" ${p.id==='muta'&&(c.muts||0)>=3||p.id==='roid'&&(c.roid||0)>=3?'disabled':''}>${p.n} ×${GS.inv[p.id]}${p.id==='muta'?` (${c.muts||0}/3)`:p.id==='roid'?` (${c.roid||0}/3)`:''}</button>`).join('')}<button class="sell" data-sell="${c.id}">${sellArm===c.id?'Click again to sell':'Sell $'+sellPrice(c)}</button></div></div>
     <div class="pwr">Power <b>${pw(s)}</b></div>${statBars(s)}</div>
   <div class="di"><p class="dmsg" role="status">${msg||''}</p>
     <div class="cset" aria-label="Cyber set">${CSET.map(x=>`<i class="${cn>=x.at?'on':''}" data-tip="${esc(x.n+': '+x.d)}">${x.at} · ${x.n}</i>`).join('')}</div>
@@ -2311,6 +2338,8 @@ function feed(id){
   if(id==='tonic'){if(!c.injured)return renderDossier(`${esc(c.name)} isn't injured.`);c.injured=false;msg=`${esc(c.name)}'s wounds are patched up.`}
   if(id==='calm'){const bad=c.traits.filter(k=>TR[k].bad);if(!bad.length)return renderDossier(`${esc(c.name)} has nothing to calm down.`);c.traits=c.traits.filter(k=>!TR[k].bad);msg=`${esc(c.name)} settles down. Removed: ${bad.map(k=>TR[k].n).join(', ')}.`}
   if(id==='regrow'){const l=Object.keys(c.lost);if(!l.length)return renderDossier(`${esc(c.name)} has all its limbs.`);c.lost={};msg=`Flesh knits and bone grows: ${esc(c.name)} regrows its ${l.map(k=>LKN[k].toLowerCase()).join(', ')}.`}
+  if(id==='roid'){if((c.roid||0)>=3)return renderDossier(`${esc(c.name)} is as big as biology allows (3 doses).`);c.roid=(c.roid||0)+1;msg=`${esc(c.name)} swells up: +7% attack, +5% health, −3% speed. Dose ${c.roid}/3.`;
+    if(Math.random()<.1+.15*c.roid&&!c.traits.includes('unstable')){c.traits.push('unstable');msg+=' Side effect: Roid rage (Unstable).'}}
   if(id==='muta'){if((c.muts||0)>=3)return renderDossier(`${esc(c.name)} can't take any more mutagen: its genes are at their limit (3 doses).`);const k=pick(['hp','atk','def','spd']),s=cStats(c),g=Math.max(2,Math.round(s[k]*.1));c.mut[k]+=g;c.muts++;msg=`Mutation! ${SL[k]} +${g}.`;
     if(Math.random()<.3+.2*(c.muts-1)){c.scars=Math.min(12,c.scars+1);if(!c.traits.includes('unstable'))c.traits.push('unstable');msg+=' Side effect: a new scar and the Unstable trait.'}}
   GS.inv[id]--;save();refresh(msg);
@@ -2648,7 +2677,7 @@ function drawF(i){
   const pool=fv.querySelector('.pool');if(pool){const lost=1-Math.max(0,r);pool.style.width=Math.round(10+lost*70)+'%';pool.style.opacity=Math.min(.9,lost*1.4)}
   if(f.drawn===key)return;f.drawn=key;
   const a=fv.querySelector('.art');if(!a)return;const keepW=a.querySelector('svg>.wndg');
-  a.innerHTML=svgOf(applyLost(f.t,br),'ar'+(f.uid||i),{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0||(f.c.bm||[]).length>0,fresh:f.wounds,prop:true,pain});
+  a.innerHTML=svgOf(applyLost(f.t,br),'ar'+(f.uid||i),{lvl:f.c.lvl,mus:musOf(f.c),roid:f.c.roid||0,sc:f.c.scars,mut:f.c.muts>0||(f.c.bm||[]).length>0,fresh:f.wounds,prop:true,pain});
   if(keepW){const nv=a.querySelector('svg');if(nv)nv.append(keepW)}
   fit(a);
 }

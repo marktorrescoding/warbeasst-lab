@@ -92,3 +92,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Nicknames
 - Default nicknames mix about 150 base names with titles, odd adjectives and suffixes (Damp Kevin, Agnes the Moist, Count Crouton, Beans of Accounting), plus jokes on the creature's own species (McCrocface, Crocinator, Sir Goat-a-lot).
+
+### Two eyes, better tusks, muscle
+- Every eye style draws a second, slightly smaller far eye (three-quarter view) with its own brow, and it squints in pain too.
+- Tusks are tapered and outlined, a near and a far one rooted at the corner of the mouth, so they sit right on any head. Mammoth tusks are longer and curl more.
+- Muscle builds with level (up to level 11) and with the new **Anabolic serum** (shop, $140, lab use, up to 3 doses): a bigger chest, thicker bulging legs, muscle lines and, on serum, veins. Each dose gives +7% attack and +5% health but −3% speed, and risks Roid rage (Unstable). Doses are saved in share codes.
