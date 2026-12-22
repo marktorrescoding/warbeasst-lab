@@ -632,7 +632,15 @@ svg.cy{filter:drop-shadow(0 0 5px #39e6f577)}svg.cy3{filter:drop-shadow(0 0 9px 
 .mvs{display:grid;gap:5px}.mvc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:#ffffff0c;border-radius:9px;padding:4px 9px;font-size:14px;font-weight:600;line-height:1.15}.mvc .gx{width:26px;height:26px}.mvc b{font:700 16px "Saira Condensed",sans-serif;display:block}.mvc small{color:var(--soft);font-size:12px}.mvc em{font:800 18px "Saira Condensed",sans-serif;color:#ffab6b}
 #tr{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));margin-top:8px}
 .gene{display:grid;gap:2px;text-align:left;padding:7px 11px;border-radius:12px;border:2px solid var(--line);background:var(--panel);line-height:1.2;align-content:start;min-height:66px}.gene small{color:var(--soft);font-weight:600;font-size:12px}.gene b{font:700 17px "Saira Condensed",sans-serif}
-.gene.A{border-left:6px solid var(--chem)}.gene.B{border-left:6px solid var(--red)}.gene.M{border-left:6px solid var(--haz)}.gene span{display:flex;flex-wrap:wrap;gap:3px}.gene.chg{box-shadow:inset 0 0 0 2px var(--haz)}.gene.chg small::after{content:' · edited';color:var(--haz)}.gene.lock{opacity:.5;cursor:not-allowed}.gedits{font:600 14px system-ui,sans-serif;color:var(--soft);margin-left:6px}.gedits b{color:var(--haz)}.gedits b.none{color:#ff6b7a}.gene i.sig{justify-self:start;margin:2px 0 1px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.gene .sigh{justify-self:start;margin:1px 0}.gene .dc{font-size:11px;padding:1px 5px}
+.gene.A{border-left:6px solid var(--chem)}
+.gene{gap:6px}.gpills{display:grid;gap:6px}.gpills.n2{grid-template-columns:1fr 1fr}.gpills.n3{grid-template-columns:1fr .8fr 1fr}
+.gp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:6px 8px;border-radius:9px;border:2px solid var(--line);background:#0c1317;color:var(--soft);min-height:48px;cursor:pointer;line-height:1.15}
+.gp b{font:700 15px "Saira Condensed",sans-serif;color:var(--ink);opacity:.7}.gp .gl{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;font:800 12px system-ui,sans-serif;border:1.5px solid currentColor}
+.gp.A .gl{color:var(--chem)}.gp.B .gl{color:var(--red)}.gp.M .gl{color:var(--haz)}
+.gp.on{color:#0b1014}.gp.on b{opacity:1;color:#0b1014}.gp.on .gl{border-color:#0b1014;background:#0b101422;color:#0b1014}
+.gp.A.on{background:var(--chem);border-color:var(--chem)}.gp.B.on{background:var(--red);border-color:var(--red)}.gp.B.on,.gp.B.on b,.gp.B.on .gl{color:#fff;border-color:#fff}.gp.M.on{background:var(--haz);border-color:var(--haz)}
+.gp:not(.on):hover{border-color:var(--soft)}.gp:disabled{opacity:.4;cursor:not-allowed}.gp .gd{display:flex;flex-wrap:wrap;gap:3px}.gp .gd i{font-size:11px}.gp i.sig{margin:0}
+.gene.lock{opacity:1}.gene.B{border-left:6px solid var(--red)}.gene.M{border-left:6px solid var(--haz)}.gene span{display:flex;flex-wrap:wrap;gap:3px}.gene.gedit{box-shadow:inset 0 0 0 2px var(--haz)}.gene.gedit small::after{content:' · edited';color:var(--haz)}.gene.lock{opacity:.5;cursor:not-allowed}.gedits{font:600 14px system-ui,sans-serif;color:var(--soft);margin-left:6px}.gedits b{color:var(--haz)}.gedits b.none{color:#ff6b7a}.gene i.sig{justify-self:start;margin:2px 0 1px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.gene .sigh{justify-self:start;margin:1px 0}.gene .dc{font-size:11px;padding:1px 5px}
 /* beasts */
 .rosg{display:grid;gap:14px;grid-template-columns:236px minmax(0,1fr);align-items:start}
 .rg{display:grid;gap:8px;grid-template-columns:1fr;max-height:calc(100vh - 110px);overflow:auto;padding:2px}
@@ -761,7 +769,7 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 .fzm{color:var(--soft);font-size:12px;align-self:center}button.ext{border-color:#c39bff!important}
 @media(max-width:700px){.fzr{grid-template-columns:auto minmax(0,1fr)}.fzb{grid-column:2}}
 .brpair{flex-basis:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.brc{margin:0;background:var(--bg);border-radius:12px;padding:8px;text-align:center;container-type:inline-size}.brc svg{width:100%;height:auto;max-height:180px}.brc figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}.brc small{color:var(--soft)}.brx{font-size:26px;color:#e2304a}
-#ctl:has(>.cpuw){visibility:hidden}
+#ctl:has(>.cpuw),#ctl:empty{visibility:hidden}
 .serum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.serum button{min-height:34px;padding:0 10px;font-size:13px}.serum button.on{outline:2px solid var(--haz);background:#ffffff14}.serum small{opacity:.75}
 .odds{margin:6px 0 8px}.odds .obar{height:10px;border-radius:6px;background:#e2304a55;overflow:hidden;margin-bottom:5px}.odds .obar i{display:block;height:100%;background:#4fd18b}.odds span{font-size:13px}
 .rab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.rab button{min-height:36px;padding:0 12px;font-weight:700}.rab small{color:var(--soft);font-size:12px}
@@ -2025,10 +2033,13 @@ function renderTraits(){
   const a=BY[S.a],b=BY[S.b],now=cStats(labC(S.p)),R0=rollOf(),left=GENE_EDITS-editsUsed();
   if($('gedits'))$('gedits').innerHTML=`<b class="${left?'':'none'}">✎ ${left}/${GENE_EDITS} edits</b> · 🎲 ${GENE_REROLLS-R0.rr}/${GENE_REROLLS} reshuffles`;
   if($('cross')){$('cross').disabled=R0.rr>=GENE_REROLLS;$('cross').textContent=`Shuffle genes (${GENE_REROLLS-R0.rr})`}
-  $('tr').innerHTML=SLOTS.map(([k,l])=>{const v=S.p[k]||'A',n=nextGene(k,v),d=statDiff(cStats(labC({...S.p,[k]:n})),now);
-    const cur=v==='M'?null:SIG[v==='B'?b.id:a.id],alt=SIG[v==='B'?a.id:v==='M'?'':b.id]||(v==='M'?null:null),on=cur&&cur.k===k?cur:null,off=!on&&[SIG[a.id],SIG[b.id]].find(g=>g&&g.k===k)||null;
-    const R=rollOf().p,chg=k!=='colors'&&v!==(R[k]||'A'),lock=k!=='colors'&&!chg&&editsUsed()>=GENE_EDITS;
-    return `<button class="gene ${v}${chg?' chg':''}${lock?' lock':''}" data-k="${k}" data-v="${n}" ${lock?'aria-disabled="true"':''} data-tip="${lock?'No gene edits left':chg?'Edited: tap to change back and get the edit back':k==='colors'?'Colours are free to change':'Uses 1 gene edit'}"><small>${l}</small><b>${v==='M'?'Blend':esc(v==='B'?b.n:a.n)}</b>${on?`<i class="sig gr ${on.tier}">★ ${esc(on.n)}</i>`:off?`<i class="sigh">⇄ ★ ${esc(off.n)} (${off.tier})</i>`:''}<span>${Object.keys(d).length?'⇄ '+chips(d):''}</span></button>`}).join('');
+  const R=R0.p,used=editsUsed();
+  $('tr').innerHTML=SLOTS.map(([k,l])=>{const v=S.p[k]||'A',opts=k==='colors'?['A','M','B']:['A','B'];
+    const chg=k!=='colors'&&v!==(R[k]||'A'),lock=k!=='colors'&&!chg&&used>=GENE_EDITS;
+    const sg=x=>{const g=x==='M'?null:SIG[x==='B'?b.id:a.id];return g&&g.k===k?g:null};
+    const pill=x=>{const on=x===v,g=sg(x),d=on?{}:statDiff(cStats(labC({...S.p,[k]:x})),now),dis=!on&&lock;
+      return `<button class="gp ${x}${on?' on':''}" data-gk="${k}" data-gv="${x}" aria-pressed="${on}" ${dis?'disabled':''} data-tip="${esc(on?'Selected':dis?'No gene edits left':k==='colors'?'Colours are free to change':chg&&x===(R[k]||'A')?'Change back and get the edit back':'Uses 1 gene edit')}"><span class="gl">${on?'✓':x==='M'?'½':x}</span><b>${x==='M'?'Blend':esc(x==='B'?b.n:a.n)}</b>${g?`<i class="sig gr ${g.tier}" data-tip="${esc(g.n+': '+g.d)}">★ ${esc(g.n)}</i>`:''}${!on&&Object.keys(d).length?`<span class="gd">${chips(d)}</span>`:''}</button>`};
+    return `<div class="gene ${v}${chg?' gedit':''}${lock?' lock':''}"><small>${l}</small><div class="gpills n${opts.length}" role="group" aria-label="${esc(l)}">${opts.map(pill).join('')}</div></div>`}).join('');
 }
 function verdict(n,a,out){
   const V={
@@ -3344,9 +3355,10 @@ function refresh(msg){
 function setParent(side,id){if(!has(id))return;S[side]=id;S.p={...rollOf().p};labMsg='';renderLab()}
 $('lab').addEventListener('click',e=>{
   const pb=e.target.closest('.strip button[data-id]');if(pb){setParent(pb.dataset.s.toLowerCase(),pb.dataset.id);return}
-  const tb=e.target.closest('.gene');if(tb){const k=tb.dataset.k,R=rollOf().p,newChange=k!=='colors'&&(S.p[k]||'A')===(R[k]||'A');
+  const tb=e.target.closest('[data-gk]');if(tb){const k=tb.dataset.gk,v=tb.dataset.gv,R=rollOf().p,cur=S.p[k]||'A';if(v===cur)return;
+    const newChange=k!=='colors'&&cur===(R[k]||'A');
     if(newChange&&editsUsed()>=GENE_EDITS){labMsg=`<span class="mbad">No gene edits left. Change a gene back, reshuffle, or create this one.</span>`;renderCost();renderTraits();return}
-    S.p[k]=tb.dataset.v;labMsg='';renderStage();renderTraits()}
+    S.p[k]=v;labMsg='';renderStage();renderTraits();$('tr').querySelector(`[data-gk="${k}"][data-gv="${v}"]`)?.focus()}
   if(e.target.closest('#shuf')){S.nick=randName([S.a,S.b]);$('nk').value=S.nick;return}
   if(e.target.closest('#mk'))create();
   if(e.target.closest('#rabbit1')){createRabbit();return}
