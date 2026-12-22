@@ -179,14 +179,21 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Breed tab:** breeding has its own tab next to Beasts.
 
 ### Battle polish
-- **Blinded:** shows a soft drifting mist at head height with a small "can't see" badge, instead of a dark smudge.
 - **Shadows:** a creature's shadow fades away when it's knocked out.
 - **Wounds:** bites, slashes and bruises are clipped to the creature's own silhouette, and sized from its body.
 - **Wild foes:** never get environment penalties in their own biome.
 - **Bosses:** go into a red-glowing Rage at half health (+30% attack, shake off stuns, heal 10%) and a Last stand at 20% (+15% more attack and harder to hit). Every boss brings minions, including solo bosses.
 
-### Trail events
-- Between expedition fights you may stumble on a pond, glowing berries, an abandoned lab crate, a hot spring, a strange mushroom or a sleeping giant. Take the gamble or leave it: it might heal, buff, pay, or hurt.
+### Trail encounters
+- Between expedition fights you may stumble on one of 11 encounters: a still pond, glowing berries, Dr. Vex's booby-trapped crate, a hot spring, a strange mushroom, a sleeping giant, Dr. Vex herself, a trapped animal, a smoking meteorite, ancient bones, or a lost field biologist who quizzes you on taxonomy.
+- Each has 2–3 choices labelled safe, gamble or big gamble. Some choices only appear for creatures with the right body (🐟 swimmers dive, 🦅 fliers swoop, 🍖 predators eat the bird, 🦏 horns smash, 🍄 fungus blood, 🐘 giants, 🦖 extinct blood).
+- A dice roll reveals the outcome in a result card with chips showing exactly what changed. No encounter repeats within a run.
+
+### Field surgery at camp
+- "Swap parts" at camp lists the spare parts that fit each creature on the run, with their stat changes. Parts salvaged on this run are marked NEW. Grafting costs $40 and the part is ready for the next fight.
+
+### Status effects you can see
+- On fire: flames lick the creature's feet. Poisoned: rising green bubbles and a sickly tint. Charmed: floating hearts. Blinded: a drifting mist.
 
 ### Rarity from cool combos
 - Rarity (Common to Legendary) is now a coolness score: signature parts, crossing kingdoms, extinct blood, predator with prey, tiny with giant, flying and swimming (or a flying plant), a full arsenal of weapons, three-animal bodies and elite generations. The rarity tag's tooltip says why. Picking cooler parts in the builder makes a rarer creature.

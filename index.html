@@ -427,6 +427,21 @@ section[data-hide]{display:none!important}
 .smoke .bw1{animation:bw 3.2s ease-in-out infinite alternate}.smoke .bw2{animation:bw 2.6s ease-in-out infinite alternate-reverse}.smoke .bw3{animation:bw 3.8s ease-in-out infinite alternate}@keyframes bw{to{transform:translateX(9px)}}
 .smoke .bbadge{animation:bbob 1.6s ease-in-out infinite}@keyframes bbob{50%{transform:translateY(-3px)}}.smoke .bq text{animation:bq 2s ease-in-out infinite}.smoke .bq text+text{animation-delay:1s}@keyframes bq{0%,100%{opacity:0}50%{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.smoke *{animation:none!important}}
+.flames,.bubs,.hearts{position:absolute;pointer-events:none;display:none;inset:30% 22% 8%}
+.burning .flames,.poisoned .bubs,.charmed .hearts{display:block}
+.flames i{position:absolute;bottom:0;width:8cqmin;height:8cqmin;border-radius:0 50% 50% 50%;background:radial-gradient(circle at 62% 62%,#fff6b0 0 16%,#ffc23a 36%,#ff6a1f 66%,#d8321066 90%);transform-origin:50% 100%;animation:flk .5s ease-in-out infinite alternate;opacity:.92}
+.flames i:nth-child(1){left:8%;animation-delay:.1s}.flames i:nth-child(2){left:28%;bottom:8%;width:10cqmin;height:10cqmin;animation-delay:.3s}.flames i:nth-child(3){left:48%;animation-delay:0s}.flames i:nth-child(4){left:66%;bottom:6%;animation-delay:.22s}.flames i:nth-child(5){left:84%;width:6cqmin;height:6cqmin;animation-delay:.4s}
+@keyframes flk{from{transform:rotate(45deg) scale(.8);opacity:.7}to{transform:translateY(-1.5cqmin) rotate(40deg) scale(1.08,1.2);opacity:1}}
+.burning .art{filter:sepia(.25) saturate(1.3) brightness(1.05) drop-shadow(0 0 8px #ff7a1a)}
+.bubs i{position:absolute;bottom:10%;width:5.5cqmin;height:5.5cqmin;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbffe8 0 14%,#b6f25a 30%,#6fcf2a 62%,#2f7a12);box-shadow:0 0 8px #9cf04a;border:1px solid #e8ffc099;opacity:0;animation:bub 1.8s ease-in infinite}
+.bubs i:nth-child(1){left:15%}.bubs i:nth-child(2){left:38%;animation-delay:.6s;width:3.5cqmin;height:3.5cqmin}.bubs i:nth-child(3){left:58%;animation-delay:1.1s}.bubs i:nth-child(4){left:76%;animation-delay:.35s;width:4cqmin;height:4cqmin}.bubs i:nth-child(5){left:48%;animation-delay:1.45s}
+@keyframes bub{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.95}85%{opacity:.8}100%{transform:translateY(-26cqmin) scale(1.1);opacity:0}}
+.poisoned .art{filter:sepia(.35) hue-rotate(45deg) saturate(1.3) brightness(.92) drop-shadow(0 0 8px #8fe33a)}
+.hearts{inset:0 20% 40%}.hearts i{position:absolute;bottom:0;font-style:normal;font-size:11cqmin;color:#ff7ab8;text-shadow:0 0 8px #ff2f8a,0 0 2px #fff;opacity:0;animation:hrt 2.2s ease-out infinite}
+.hearts i:nth-child(1){left:20%}.hearts i:nth-child(2){left:50%;animation-delay:.75s;font-size:8cqmin}.hearts i:nth-child(3){left:75%;animation-delay:1.4s}
+@keyframes hrt{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-20cqmin) scale(1.15) rotate(-10deg);opacity:0}}
+.charmed .art{filter:saturate(1.15) drop-shadow(0 0 8px #ff7ab8)}
+@media(prefers-reduced-motion:reduce){.flames i,.bubs i,.hearts i{animation:none;opacity:.8}}
 @keyframes puff{to{transform:scale(1.1) translateX(6px)}}
 .snared .vines{display:block;left:0;right:0;bottom:0;height:35%}
 .vines svg{width:100%;height:100%}
@@ -791,7 +806,20 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 .food{font-style:normal}.tags i.food.fed{background:#2d4a2a;color:#d8f5c8;letter-spacing:-2px}.food .emp{filter:grayscale(1);opacity:.3}.tags i.food.hungry{background:#ff9a3a;color:#1b1517}.tags i.food.starving{background:#e2304a;color:#fff;animation:cbp 1s ease-in-out infinite}.dact .fd{font-size:13px}
 .res.rooksave{border:2px solid #1f9a7a;background:#1f6b5a33;border-radius:10px;padding:8px 10px}
 .fv.raging .art{filter:drop-shadow(0 0 10px #ff2a3a) drop-shadow(0 0 22px #ff2a3a88);animation:rage .9s ease-in-out infinite}@keyframes rage{50%{filter:drop-shadow(0 0 4px #ff2a3a) drop-shadow(0 0 14px #ff2a3a55)}}
-.trail{border:1px solid #3a6a8a;background:#12283a;border-radius:12px;padding:10px 12px;margin:6px 0 10px}.trail p{margin:4px 0}.trail .trb{display:flex;gap:8px;margin-top:6px}.trail .tres{font-weight:700}
+.cparts{border:1px solid #3a6a8a;background:#12283a;border-radius:14px;padding:10px 12px;margin:10px 0}.cparts h4{margin:0 0 6px}.cparts h4 small{font-weight:600;opacity:.7;font-size:12px}
+.cparts .cpm{margin:6px 0}.cparts .cpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:4px}
+.cparts .cpl button{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 9px;border-radius:10px;background:#0b1a26;border:1px solid #2c5470;color:#fff;cursor:pointer;min-height:44px}.cparts .cpl button:hover:not(:disabled){border-color:var(--haz)}
+.cparts .cpl small{display:block;font-size:11px;opacity:.75}.cparts .pg{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:800;background:#ffffff22}
+.cparts .pg.gS{background:#ffcc1a;color:#1b1517}.cparts .pg.gA{background:#c39bff;color:#1b1517}.cparts .pg.gB{background:#8fd8e3;color:#1b1517}.cparts .cpmsg{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:#1f6b4a55;border:1px solid #3ccf8e66;font-weight:600}.cparts em.nw{flex:none;font-style:normal;font-size:10px;font-weight:800;background:#3ccf8e;color:#06222b;border-radius:6px;padding:1px 5px}
+.trev{border:1px solid #3a6a8a;background:linear-gradient(160deg,#173247,#0f2231);border-radius:14px;padding:12px 14px;margin:6px 0 12px;animation:trin .35s ease-out}
+.trev .tvh{display:flex;gap:12px;align-items:center}.trev .tvem{font-size:40px;line-height:1;flex:none}.trev b{font-size:19px}.trev p{margin:3px 0;line-height:1.35}
+.trev .trb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.trev .trb button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:6px 12px;text-align:left}
+.trev .trb small{font-size:11px;font-weight:700;opacity:.85}.trev .trb em{font-style:normal;font-size:11px;font-weight:700;opacity:.8}.trev em.rk2{color:#ff8a7a}.trev em.rk1{color:#ffd166}.trev em.rk0{color:#9df0c0}
+.trev .tvh>div{flex:1;min-width:0}.trev .tgo{background:#1fb8cc;color:#06222b;border:0;border-radius:10px;font-weight:800;cursor:pointer}.trev .tgo:disabled{opacity:.45;cursor:default}.trev .tgo em.rk1{color:#7a4a00}.trev .tgo em.rk2{color:#9a1a0a}.trev .tgo em.rk0{color:#0b5a32}.trev .tsp{background:linear-gradient(135deg,#ffcc1a,#ff9f43);color:#1b1517;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.trev .trroll{margin-top:10px;font-size:22px;font-weight:800}.trev .trroll span{display:inline-block;animation:trspin .7s ease-in-out}
+.trev .tres{margin-top:10px;padding:10px 12px;border-radius:10px;animation:trin .35s ease-out}.trev .tres.good{background:#1f6b4a55;border:1px solid #3ccf8e66}.trev .tres.bad{background:#7a2a2a55;border:1px solid #ff6b6b66}
+.trev .tres p{font-weight:600}.trev .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.trev .tchips i{font-style:normal;font-weight:700;font-size:13px;padding:2px 9px;border-radius:99px}.trev .tchips i.ok{background:#3ccf8e33;color:#9df0c0}.trev .tchips i.bad{background:#ff6b6b33;color:#ffb3a8}
+@keyframes trin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes trspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.4)}100%{transform:rotate(360deg) scale(1)}}
 .cband{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:1px 8px;margin-left:2px}.cband.rampage{background:#e2304a;color:#fff;animation:cbp 1s ease-in-out infinite}.cband.restless{background:#ff9a3a;color:#1b1517}.cband.steady{background:#ffffff22;color:#dfe9ec}.cband.locked{background:#39e6f5;color:#06181c;box-shadow:0 0 8px #39e6f588}@keyframes cbp{50%{opacity:.6}}
 .bar.ct[data-band="rampage"] u{background:#e2304a}.bar.ct[data-band="restless"] u{background:#ff9a3a}.bar.ct[data-band="locked"] u{background:#39e6f5;box-shadow:0 0 6px #39e6f5}
 .szc{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap;color:#0b1014;background:#ffd166;display:inline-block;line-height:1.3}.szc.zS,.szl.zS{background:#7fe0a8}.szc.zM,.szl.zM{background:#ffd166}.szc.zL,.szl.zL{background:#ff9a6b}.szc.eup{background:#1f9a5a;color:#fff}.szc.edn{background:#c8283f;color:#fff}.tags i.szc{color:#0b1014}.fh .szc{font-family:system-ui,sans-serif;vertical-align:middle}
@@ -2629,21 +2657,37 @@ function customize(kind,v){const c=GS.roster.find(x=>x.id===SEL);if(!c)return;
   if(kind==='gear'){const G=GEAR[v];if(!G)return;GS.gear=GS.gear||{};if(c.gear===v){c.gear='';GS.gear[v]=(GS.gear[v]||0)+1;save();return refresh(`Took the ${G.n.toLowerCase()} off.`)}
     if(!(GS.gear[v]>0)){if(GS.money<G.price)return;GS.money-=G.price;GS.gear[v]=1}
     if(c.gear){GS.gear[c.gear]=(GS.gear[c.gear]||0)+1}GS.gear[v]--;c.gear=v;save();return refresh(`${esc(c.name)} now wears the ${G.n.toLowerCase()}.`)}}
-function splice(i){
-  const c=GS.roster.find(x=>x.id===SEL),x=(GS.ice||[])[i];if(!c||!x||GS.money<40)return;const k=x.k;if(!atHome(c))return renderDossier('It is out on an expedition or in a fight.');
+function splice(i,cid){const atCamp=cid!=null;
+  const c=GS.roster.find(x=>x.id===(atCamp?cid:SEL)),x=(GS.ice||[])[i];if(!c||!x||GS.money<40)return;const k=x.k;
+  const done=m=>atCamp?campPartsDone(m):refresh(m),fail=m=>atCamp?campPartsDone(`<span class="inj">${m}</span>`):renderDossier(m);
+  if(atCamp?!(EXP&&EXP.ids.includes(c.id)):!atHome(c))return fail('It is out on an expedition or in a fight.');
   if(k==='ears'){if(!fitsPart('ears',x.sp))return;const old=srcSp(c,'ears'),og=SIG[old];GS.money-=40;GS.ice.splice(i,1);
     if(og&&og.k==='ears'&&!(c.ext||{}).ears)GS.ice.push({k:'ears',sp:old,from:c.nick||'',sig:1});
-    applyPart(c,x);save();return refresh(`Spliced on ${partLabel(x)}.`)}
-  if(!x.bare&&!donorOK(k,x.sp))return renderDossier('That part does not fit.');
+    applyPart(c,x);save();return done(`${esc(c.name)}: spliced on ${partLabel(x)}.`)}
+  if(!x.bare&&!donorOK(k,x.sp))return fail('That part does not fit.');
   const had=c.cyb[k]&&!c.lost[k],cw0=(c.cyw||{})[k]||0;
-  if(roboP(x)&&!had&&!cyOK(c))return renderDossier(`${esc(c.name)} needs level ${cyNeed(c)} to carry another robotic part.`);
+  if(roboP(x)&&!had&&!cyOK(c))return fail(`${esc(c.name)} needs level ${cyNeed(c)} to carry another robotic part.`);
   if(x.bare&&had)return;
   GS.money-=40;GS.ice.splice(i,1);
   // a robotic part already on this limb moves over to the new one
   if(!x.bare&&!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:upLv((c.up||{})[k]),cyb:had&&x.cyb?1:0,cw:had&&x.cyb?cw0:0});
-  applyPart(c,x);save();if(x.bare)return refresh(`Fitted ${partLabel(x)}.`);
-  const ss=sspOf(c);refresh(`Spliced on ${partLabel(x)}.${ss?` New subspecies: <em>${esc(ss.lat)}</em>`:''}`);
+  applyPart(c,x);save();
+  // at camp a freshly grafted limb starts whole
+  if(atCamp){const cc=EXP.party?EXP.carryMap[c.id]:EXP.carry;if(cc&&cc.broken)cc.broken=cc.broken.filter(b=>b!==k)}
+  if(x.bare)return done(`${esc(c.name)}: fitted ${partLabel(x)}.`);
+  const ss=sspOf(c);done(`${esc(c.name)}: spliced on ${partLabel(x)}.${ss?` New subspecies: <em>${esc(ss.lat)}</em>`:''}`);
 }
+// Field surgery at camp: graft spare parts (including ones found on this run) between expedition fights
+let campPartsMsg='';
+function campPartsDone(m){campPartsMsg=m;const el=$('campparts');if(el)el.innerHTML=campParts();updFunds();alog(m.replace(/<[^>]+>/g,''))}
+function campTeam(){return EXP?EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(c=>c&&!(c.dead||c.status==='dead')&&(EXP.party?EXP.carryMap[c.id]:EXP.carry)):[]}
+function campFitList(c){const out=[];(GS.ice||[]).forEach((x,i)=>{if(!partFits(c,x))return;if(roboP(x)&&!(c.cyb[x.k]&&!c.lost[x.k])&&!cyOK(c))return;
+  let d='';try{const n=cloneC(c);applyPart(n,x);d=diffTx(statDiff(cStats(n),cStats(c)))}catch(e){}out.push({x,i,d,nw:EXP&&x.fr===EXP.t0})});
+  return out.sort((a,b)=>b.nw-a.nw||GRADES.indexOf(partGrade(a.x))-GRADES.indexOf(partGrade(b.x))).slice(0,6)}
+const campHasParts=()=>campTeam().some(c=>campFitList(c).length);
+function campParts(){const T=campTeam();
+  return `<h4>🧬 Field surgery <small>$40 a graft · the new part is ready for the next fight</small></h4>${campPartsMsg?`<p class="cpmsg">${campPartsMsg}</p>`:''}
+  ${T.map(c=>{const L=campFitList(c);return `<div class="cpm"><b>${esc(c.name)}</b>${L.length?`<div class="cpl">${L.map(q=>`<button data-cpart="${q.i}" data-cfor="${c.id}" ${GS.money<40?'disabled':''}>${q.nw?'<em class="nw">NEW</em>':''}<span class="pg g${partGrade(q.x)}">${partGrade(q.x)}</span><span><b>${esc(LKN[q.x.k]||'Ears')}</b> ${partLabel(q.x)}<small>${esc(q.d)}</small></span></button>`).join('')}</div>`:'<small> no spare parts fit</small>'}</div>`}).join('')}`}
 // Put a part on a creature (also used on a copy, to preview the change)
 const upLv=v=>v===2?2:v?1:0,roboP=x=>!!(x.bare||x.cyb);
 function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
@@ -3050,14 +3094,14 @@ function drawF(i){
 const BLINDFX=`<svg viewBox="0 0 120 70" aria-hidden="true"><defs><filter id="bfb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter><radialGradient id="bfg"><stop offset="0" stop-color="#ece6ff" stop-opacity=".95"/><stop offset="1" stop-color="#b9aee0" stop-opacity="0"/></radialGradient></defs>
 <g filter="url(#bfb)"><ellipse class="bw1" cx="48" cy="40" rx="30" ry="14" fill="url(#bfg)"/><ellipse class="bw2" cx="76" cy="34" rx="26" ry="12" fill="url(#bfg)"/><ellipse class="bw3" cx="62" cy="48" rx="34" ry="11" fill="url(#bfg)"/></g>
 <g transform="translate(84 6)"><g class="bbadge"><circle cx="12" cy="12" r="12" fill="#2b2140" stroke="#c9b8ff" stroke-width="2"/><path d="M4 12C7 7 9.5 6 12 6s5 1 8 6c-3 5-5.5 6-8 6s-5-1-8-6Z" fill="none" stroke="#e8e0ff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="#e8e0ff"/><path d="M5 19 19 5" stroke="#ff8fa3" stroke-width="2.4" stroke-linecap="round"/></g></g>
-<g class="bq" fill="#e8e0ff" font-family="system-ui" font-weight="800" font-size="11"><text x="22" y="20">?</text><text x="104" y="52">?</text></g></svg>`;
+</svg>`;
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
 const VINES='<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C30 20 50 60 80 35s50 20 70-5 40 10 50 0" fill="none" stroke="#3f8f45" stroke-width="7" stroke-linecap="round"/><path d="M10 58C40 35 70 55 100 40s60 15 90-10" fill="none" stroke="#5fae63" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="38" rx="8" ry="4" fill="#6fbf73"/><ellipse cx="140" cy="30" rx="8" ry="4" fill="#6fbf73"/></svg>';
 function cardHTML(x){return `<div class="fh"><span>${esc(x.name)}${x.boss?' '+ico('skull','Boss'):''} ${sizeChip(x.t)} ${cyTag(x.c)}${(x.aff||[]).map(affChip).join('')}${(x.adapt||[]).map(adChip).join('')}${x.c.rival?'<i class="aff a-rival" data-tip="A rival scientist\'s creation hunting you. Pays triple.">RIVAL</i>':''} <small class="spn">${esc(mixN(x.c))}</small></span><small>${x.mine&&isRookie(x.c)?'🛟 ':''}Lv ${x.lvl}</small></div>
     <div class="hpl">${ico('hp','Health')}<div class="bar hp"><u></u></div><b class="hpt"></b></div>
     ${x.cpu?'':`<div class="hpl">${ico('ctrl','Control')}<div class="bar ct"><u></u></div><b class="ctt"></b></div>`}
     <div class="stl"></div>
-    <div class="fv"><div class="pool"></div><div class="splats"></div><div class="art"></div><div class="drops"><i></i><i></i><i></i><i></i></div><div class="stars">${STARS}</div><div class="smoke">${BLINDFX}</div><div class="vines">${VINES}</div></div>
+    <div class="fv"><div class="pool"></div><div class="splats"></div><div class="art"></div><div class="drops"><i></i><i></i><i></i><i></i></div><div class="stars">${STARS}</div><div class="smoke">${BLINDFX}</div><div class="vines">${VINES}</div><div class="flames"><i></i><i></i><i></i><i></i><i></i></div><div class="bubs"><i></i><i></i><i></i><i></i><i></i></div><div class="hearts"><i>♥</i><i>♥</i><i>♥</i></div></div>
     ${x.E.tags.length?etags(x.E):''}<div class="limbs"></div><div class="sts"></div>`}
 function buildCard(i){const x=BT.f[i];$('f'+i).innerHTML=cardHTML(x);x.el=null;x.drawn='';x.s0=x.s0||{atk:atkOf(x),def:x.st.def*x.dm,spd:spdOf(x)}}
 function buildSide(sd){const tm=BT.team[sd];$('f'+sd).innerHTML=tm.map((x,j)=>`<div class="fm" data-fi="${sd}:${j}">${cardHTML(x)}</div>`).join('');
@@ -3132,7 +3176,7 @@ function upd(){
     const ct=c.querySelector('.bar.ct u');if(ct){ct.style.width=x.ctrl+'%';c.querySelector('.ctt').textContent=x.cap<100?`${x.ctrl}/${x.cap}`:x.ctrl;ct.parentElement.style.setProperty('--cap',x.cap+'%');ct.parentElement.dataset.band=bandOf(x).k}
     c.querySelector('.stl').innerHTML=[['atk','Attack',atkOf(x)],['def','Defence',x.st.def*x.dm],['spd','Speed',spdOf(x)]].map(([k,n,v])=>`<span class="${v<x.s0[k]*.97?'dn':v>x.s0[k]*1.03?'upg2':''}">${ico(k,n,Math.round(v))}</span>`).join(' ');
     const fv=c.querySelector('.fv');
-    fv.classList.toggle('guarding',x.guard>0);fv.classList.toggle('bleeding',x.bleed>0);fv.classList.toggle('stunned',x.stun);fv.classList.toggle('blinded',x.bl>0);fv.classList.toggle('downed',x.hp<=0);fv.classList.toggle('raging',!!x.enraged);fv.classList.toggle('snared',x.snare>0);
+    fv.classList.toggle('guarding',x.guard>0);fv.classList.toggle('bleeding',x.bleed>0);fv.classList.toggle('stunned',x.stun);fv.classList.toggle('blinded',x.bl>0);fv.classList.toggle('downed',x.hp<=0);fv.classList.toggle('raging',!!x.enraged);fv.classList.toggle('snared',x.snare>0);fv.classList.toggle('burning',x.burn>0);fv.classList.toggle('poisoned',x.psn>0);fv.classList.toggle('charmed',x.chm>0);
     drawF(x);
     const humanFoe=!foe.cpu&&!BT.over&&BT.turn===1-i&&!BT.busy&&(!BT.team||x===BT.f[i]);
     c.querySelector('.limbs').innerHTML=(humanFoe?`<button class="lb bd${BT.tgt==='body'?' sel':''}" data-tg="body" data-tip="Full damage to health">Body</button>`:'')+Object.entries(x.limbs).map(([k,L])=>{const inner=`${L.broken?ico('broken','Crippled'):L.cy?ico('cyb','Robotic limb'):''}${esc(L.n)}<i><u style="width:${L.hp/L.max*100}%"></u></i><small>${chips(L.val||{},1)}</small>`;
@@ -3514,9 +3558,9 @@ const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${esc(BY[x.s
 function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k]);let k=null;
   if(own.length&&((c.aff||[]).includes('cyborg')||c.rival)){if(Math.random()<(c.rival?.5:.35))k=pick(own)}else if(c.boss&&Math.random()<.1)k=pick(LIMB_KEYS);else if(c.wild&&Math.random()<.005)k=pick(LIMB_KEYS);
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
-function dropPart(f,lines){if(!f||!f.limbs)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
+function dropPart(f,lines){if(!f||!f.limbs)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
   let k=null;if(br.length&&Math.random()<.6)k=pick(br);else if(c.boss||Math.random()<.22)k=pick(all);if(!k)return;
-  const sp=partSp(c,k);GS.ice=GS.ice||[];GS.ice.push({k,sp,from:''});const px={k,sp};lines.push(`Salvaged a ${partGrade(px)}-grade ${BY[sp].n} ${LKN[k].toLowerCase()}${partSig(px)?` (signature: ${partSig(px).n})`:''} for your inventory`)}
+  const sp=partSp(c,k);GS.ice=GS.ice||[];GS.ice.push({k,sp,from:'',fr:EXP&&EXP.t0});const px={k,sp};lines.push(`Salvaged a ${partGrade(px)}-grade ${BY[sp].n} ${LKN[k].toLowerCase()}${partSig(px)?` (signature: ${partSig(px).n})`:''} for your inventory`)}
 function dropDNA(wildC,lines){
   const got=[];
   const sp=wildC.boss?[wildC.a]:[wildC.a,wildC.b].filter((s,j)=>j===0||Math.random()<.35);
@@ -3588,7 +3632,7 @@ function endFight(wi){
         html+=`<div class="recov" id="recov"><h3 class="camph">${ico('enrage','Nemesis')} Nemesis defeated. You recover ${esc(nemG.name)}'s body.</h3><p>Choose what to do with it:</p><div class="camp"><button data-rec="bury">${ico('heal','Bury')}<span>Bury with honours<small>+$${Math.round((nemG.cost||200)*.4)} insurance, and ${esc(meF.name)} becomes an Avenger (+8% attack)</small></span></button>${ls.map(k=>`<button data-rec="harv:${k}">${ico('graft','Harvest')}<span>Harvest its ${esc(limbName(k,lt).toLowerCase())}<small>Kept on ice: splice onto any creature for free</small></span></button>`).join('')}</div></div>`}
       const status=BT.team?BT.team[0].filter(x=>!x.dead).map(x=>`${esc(x.name)} ${ico('hp','Health')} ${x.hp}/${x.max}`).join(' · '):`${esc(meF.name)}: ${ico('hp','Health')} ${meF.hp}/${meF.max} · ${ico('ctrl','Control')} ${meF.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''}`;
       html+=`<div id="campbox"${nemG?' hidden':''}><h3 class="camph">Camp</h3><p>${status}. Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>
-      ${trailEvent()}<div class="camp">${EXP.haz&&EXP.haz.iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${EXP.haz&&EXP.haz.iron?'':''}${(BT.team?BT.team[0].some(x=>!x.dead&&Object.values(x.limbs).some(L=>L.broken)):br.length)?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${br.length?'the '+esc(br[0]):'a crippled limb'}</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div></div>`;
+      ${trailEvent()}<div class="camp">${EXP.haz&&EXP.haz.iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${EXP.haz&&EXP.haz.iron?'':''}${(BT.team?BT.team[0].some(x=>!x.dead&&Object.values(x.limbs).some(L=>L.broken)):br.length)?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${br.length?'the '+esc(br[0]):'a crippled limb'}</small></span></button>`:''}${campHasParts()?`<button data-camp="parts">${ico('graft','Parts')}<span>Swap parts<small>Graft spare parts, $40 each</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div><div class="cparts" id="campparts" hidden></div></div>`;
     }else{
       html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
       expOver(wi===0);EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
@@ -3603,36 +3647,93 @@ function recover(how){
   if(!EXP||EXP.rec==null)return;const g=(GS.grave||[]).find(x=>x.gid===EXP.rec),me=GS.roster.find(x=>x.id===EXP.cid);EXP.rec=null;if(!g)return;let note;
   if(how==='bury'){const ins=Math.round((g.cost||200)*.4);GS.money+=ins;EXP.loot+=ins;g.status='buried';if(me&&!me.traits.includes('avenger'))me.traits.push('avenger');note=`You bury ${g.name} with honours. Insurance pays $${ins}. ${me?me.name:'Your creature'} is now an Avenger.`}
   else{const k=how.split(':')[1],t=resolveC(g);const sp=(g.graft&&g.graft[k])||kinds(g).find(x=>donorOK(k,x))||g.a;
-    GS.ice=GS.ice||[];GS.ice.push({k,sp,from:g.name,up:upLv((g.up||{})[k]),cyb:g.cyb&&g.cyb[k]?1:0,cw:(g.cyw||{})[k]||0,bare:bodyMove(k,t)?0:1});g.status='harv';g.harvK=k;note=`You harvest ${g.name}'s ${limbName(k,t).toLowerCase()} and pack it on ice.`}
+    GS.ice=GS.ice||[];GS.ice.push({k,sp,from:g.name,up:upLv((g.up||{})[k]),cyb:g.cyb&&g.cyb[k]?1:0,cw:(g.cyw||{})[k]||0,bare:bodyMove(k,t)?0:1,fr:EXP&&EXP.t0});g.status='harv';g.harvK=k;note=`You harvest ${g.name}'s ${limbName(k,t).toLowerCase()} and pack it on ice.`}
   save();updFunds();$('recov').innerHTML=`<p class="prize">${esc(note)}</p>`;$('campbox').hidden=false;alog(note);fit($('ctl'));refresh();
 }
 // ================= trail events =================
-// Between expedition fights something may turn up: a pond, berries, a crate... a gamble, good or bad.
+// Between expedition fights something may turn up. Each one is a small choice; some choices only appear for creatures with the right body.
+const abil=c=>{let t;try{t=resolveC(c)}catch(e){t=resolve(c)}const K=kinds(c),tx=K.map(k=>BY[k].tax),P=K.map(k=>(PER[k]||[])[0]);
+  return{fly:['feather','bat','butterfly'].includes(t.wings),swim:t.tail==='fin'||t.wings==='flipper'||(t.legs.type==='tentacles'&&!t.legs.roots),
+    plant:tx.some(x=>x[0]==='Plantae'),fungus:tx.some(x=>x[0]==='Fungi'),pred:P.includes('pred'),big:Math.max(...K.map(k=>BY[k].sz||.6))>=1.2||P.includes('giant'),
+    ram:['horns','tusks','antlers'].includes(t.extra),jaws:['jaws','sabre','trap','hook'].includes(t.snout),ext:K.some(k=>BY[k].ext),sting:t.tail==='stinger'}};
 const TRAIL=[
- {k:'pond',n:'A still pond',d:'Cool, quiet water. Something glints at the bottom.',go:'Drink',out:[[.5,'heal',.25,'The water is clean and cold. Everyone recovers 25% health.'],[.25,'ctrl',20,'Refreshing! +20 control.'],[.25,'hurt',.12,'Stagnant water. Everyone loses 12% health.']]},
- {k:'berries',n:'Glowing berries',d:'A bush heavy with berries that glow faintly.',go:'Eat them',out:[[.45,'heal',.2,'Sweet and filling: +20% health.'],[.3,'rage',1,'A rush of energy: +25% attack in the next fight.'],[.25,'hurt',.1,'They were not food. −10% health and a queasy stomach.']]},
- {k:'crate',n:'An abandoned lab crate',d:'Stamped with a rival scientist\'s logo. The lock is rusted.',go:'Pry it open',out:[[.45,'potion',1,'Inside: a potion!'],[.35,'money',0,''],[.2,'hurt',.12,'Booby-trapped! −12% health.']]},
- {k:'spring',n:'A steaming hot spring',d:'Bubbling, mineral-rich and very warm.',go:'Soak',out:[[.6,'heal',.35,'Bliss. +35% health and +10 control.'],[.4,'hurt',.08,'Too hot! Scalded for 8%.']]},
- {k:'mushroom',n:'A strange mushroom',d:'Spotted, pulsing slightly. It smells like burnt sugar.',go:'Take a bite',out:[[.35,'mut',2,'Its body tingles: +2 attack for good.'],[.4,'ctrl',-20,'It sees colours that do not exist. −20 control.'],[.25,'heal',.15,'Surprisingly nutritious: +15% health.']]},
- {k:'sleeper',n:'A sleeping giant',d:'A huge beast snores beside a pile of bones and shiny scraps.',go:'Sneak past and loot',out:[[.55,'money',1,''],[.45,'hurt',.15,'It wakes and swats you away. −15% health.']]}];
+ {k:'pond',e:'💧',n:'A still pond',d:'{n} sniffs the water. Something glints at the bottom.',opts:[
+   {l:'Drink',risk:1,out:[[.5,'Clean and ice cold. {n} drinks until its belly sloshes.',{heal:.25}],[.25,'A tadpole goes down the wrong way. Worth it for the rush.',{ctrl:20}],[.25,'Stagnant. {n} makes a face you will never forget.',{hurt:.12}]]},
+   {l:'Dive for the glint',need:'swim',out:[[1,'{n} slides under like it was born there and surfaces with treasure in its mouth.',{money:[90,180],heal:.1}]]}]},
+ {k:'berries',e:'🫐',n:'Glowing berries',d:'A bush heavy with berries that glow faintly. A fat bird is gorging on them.',opts:[
+   {l:'Eat the berries',risk:1,out:[[.45,'Sweet, fizzy and filling.',{heal:.2}],[.3,'{n}\'s pupils go huge. It wants to fight something. Now.',{rage:1}],[.25,'They were not food. {n} spends ten minutes behind a rock.',{hurt:.1}]]},
+   {l:'Eat the bird',need:'pred',out:[[.8,'One pounce. The bird was full of berries, so technically {n} ate both.',{heal:.25,rage:1}],[.2,'The bird escapes and poops on {n} from a branch. Morale drops.',{ctrl:-10}]]}]},
+ {k:'crate',e:'📦',n:'An abandoned lab crate',d:'Stamped with Dr. Vex\'s logo. The lock is rusted. It is ticking. Probably fine.',opts:[
+   {l:'Pry it open',risk:1,out:[[.45,'Inside: {potion}!',{potion:1}],[.35,'Inside: a stack of grant money.',{money:[50,110]}],[.2,'Booby-trapped. Of course it was.',{hurt:.14}]]},
+   {l:'Smash it from a distance',need:'ram',out:[[1,'{n} charges. Splinters everywhere. The trap goes off harmlessly and the loot rolls out.',{potion:1,money:[30,70]}]]}]},
+ {k:'spring',e:'♨️',n:'A steaming hot spring',d:'Bubbling, mineral-rich and very warm. A family of monkeys glares at you.',opts:[
+   {l:'Cannonball in',risk:1,out:[[.6,'Bliss. The monkeys leave in disgust. More room for {n}.',{heal:.35,ctrl:10}],[.4,'TOO HOT. {n} exits the spring faster than it entered.',{hurt:.08}]]},
+   {l:'Dip a toe',out:[[1,'A cautious soak. Nice, if a little boring.',{heal:.12}]]}]},
+ {k:'mushroom',e:'🍄',n:'A strange mushroom',d:'Spotted, pulsing slightly. It smells like burnt sugar and bad decisions.',opts:[
+   {l:'Take a bite',risk:1,out:[[.35,'{n} glows briefly. Its muscles twitch and grow.',{mut:2}],[.4,'{n} sees colours that do not exist and tries to fight a cloud.',{ctrl:-20}],[.25,'Surprisingly nutritious, like a forest steak.',{heal:.15}]]},
+   {l:'Talk to it',need:'fungus',out:[[1,'Its fungal blood recognises a cousin. They share secrets through the soil.',{ctrl:25,mut:1}]]}]},
+ {k:'giant',e:'💤',n:'A sleeping giant',d:'A huge beast snores beside a pile of bones and shiny scraps.',opts:[
+   {l:'Tiptoe and loot',risk:1,out:[[.55,'Not a single snore missed. {n} is a natural thief.',{money:[80,170]}],[.45,'A twig snaps. One lazy swat sends {n} tumbling.',{hurt:.15}]]},
+   {l:'Swoop in from above',need:'fly',out:[[1,'A silent dive, a grab, gone. The giant dreams on.',{money:[110,200]}]]},
+   {l:'Wake it up and fight',need:'big',risk:2,out:[[.5,'Two titans collide. The giant limps off and leaves its hoard. {n} is unbearable about it.',{money:[180,300],rage:1}],[.5,'It was a bigger giant than it looked.',{hurt:.25}]]}]},
+ {k:'vex',e:'🥼',n:'Dr. Vex blocks the path',d:'Your rival scientist, clipboard in hand. "Nice specimen. Shame if it wandered off with me."',opts:[
+   {l:'Pay her off ($40)',cost:40,out:[[1,'She pockets the cash and sneers, "Same time next week."',{}]]},
+   {l:'Stare her down',risk:1,out:[[.5,'{n} just looks at her. She drops her clipboard and runs. It had notes in it.',{money:[60,120],ctrl:10}],[.5,'She zaps {n} with a stun prod and cackles away.',{hurt:.1,ctrl:-15}]]},
+   {l:'ROAR',need:'pred',out:[[1,'She leaves faster than physics should allow, and so does her wallet.',{money:[90,160],ctrl:15}]]}]},
+ {k:'snare',e:'🪤',n:'A trapped animal',d:'A small creature is caught in a poacher\'s snare. {n} looks at you.',opts:[
+   {l:'Free it',out:[[.75,'It scampers off. {n} seems to trust you a little more after that.',{trust:12,ctrl:10}],[.25,'It bites {n} on the way out. Ungrateful, but the right thing to do.',{trust:12,hurt:.05}]]},
+   {l:'Walk past',out:[[1,'{n} keeps looking back at it. Then at you.',{trust:-6}]]}]},
+ {k:'meteor',e:'☄️',n:'A smoking meteorite',d:'Still warm, faintly humming, definitely not from around here.',opts:[
+   {l:'Lick it',risk:2,out:[[.4,'Space minerals! {n} feels different. Stronger.',{mut:3}],[.6,'Space minerals! {n} feels different. Worse.',{hurt:.18}]]},
+   {l:'Pocket a chunk to sell',out:[[1,'A collector will pay good money for this.',{money:[50,90]}]]}]},
+ {k:'bones',e:'🦴',n:'Ancient bones',d:'Half-buried bones of something enormous and long extinct.',opts:[
+   {l:'Dig them out',risk:1,out:[[.6,'A perfect fossil. Museums pay well.',{money:[70,150]}],[.4,'The ground gives way. {n} digs itself out, embarrassed.',{hurt:.08}]]},
+   {l:'Sniff them',need:'ext',out:[[1,'{n} goes very still. It knows these bones. Something old wakes up inside it.',{rage:1,ctrl:20}]]}]},
+ {k:'quiz',e:'🧑‍🔬',n:'A lost field biologist',d:'Muddy, map upside down. "Quick! Settle a bet. What class is the {sp}?"',quiz:1}];
+const NEED={swim:'🐟 Swimmer',pred:'🍖 Predator',ram:'🦏 Horns',fungus:'🍄 Fungus blood',fly:'🦅 Flier',big:'🐘 Giant',ext:'🦖 Extinct blood'};
 function trailMembers(){const L=EXP.party?Object.keys(EXP.carryMap).map(id=>({c:GS.roster.find(x=>x.id===+id),cc:EXP.carryMap[id]})):[{c:GS.roster.find(x=>x.id===EXP.cid),cc:EXP.carry}];return L.filter(x=>x.c&&x.cc)}
-function trailEvent(){if(!EXP||EXP.node>=4)return '';EXP.trail=EXP.trail||{};if(!(EXP.node in EXP.trail))EXP.trail[EXP.node]=Math.random()<.55?pick(TRAIL).k:'';const k=EXP.trail[EXP.node];if(!k)return '';
-  const E=TRAIL.find(x=>x.k===k),done=EXP.trailDone&&EXP.trailDone[EXP.node];
-  return `<div class="trail" id="trev"><b>🧭 ${esc(E.n)}</b><p>${esc(E.d)}</p>${done?`<p class="tres">${done}</p>`:`<div class="trb"><button class="feed" data-trail="go">${esc(E.go)}</button><button class="ghost" data-trail="skip">Leave it</button></div>`}</div>`}
-function trailChoose(go){if(!EXP)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;EXP.trailDone=EXP.trailDone||{};let txt='You leave it alone and move on.';
-  if(go){let r=Math.random(),o=E.out[E.out.length-1];for(const x of E.out){if(r<x[0]){o=x;break}r-=x[0]}const[,kind,v,msg]=o;txt=msg;
-    for(const{c,cc} of trailMembers()){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));
-      if(kind==='heal'){cc.hp=Math.min(mx,cc.hp+Math.round(mx*v));if(E.k==='spring')cc.ctrl=Math.min(100,cc.ctrl+10)}
-      if(kind==='hurt')cc.hp=Math.max(1,cc.hp-Math.round(mx*v));
-      if(kind==='ctrl')cc.ctrl=Math.max(0,Math.min(100,cc.ctrl+v));
-      if(kind==='mut'){c.mut=c.mut||{};c.mut.atk=(c.mut.atk||0)+v}}
-    if(kind==='rage')EXP.trailRage=1.25;
-    if(kind==='potion'){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;txt=`Inside: a ${pp.n.toLowerCase()}!`}
-    if(kind==='money'){const m=v?80+rnd(90):40+rnd(60);GS.money+=m;EXP.loot+=m;txt=v?`You slip away with $${m} of scrap.`:`Inside: $${m} of lab salvage.`}
-    txt=`<span class="${kind==='hurt'||(kind==='ctrl'&&v<0)?'inj':'ok'}">${esc(txt)}</span>`}
-  EXP.trailDone[EXP.node]=txt;save();updFunds();const el=$('trev');if(el)el.outerHTML=trailEvent();alog(txt.replace(/<[^>]+>/g,''))}
+const trLead=()=>(trailMembers()[0]||{}).c;
+function trQuiz(){if(EXP.trQ)return EXP.trQ;const ks=Object.keys(BY).filter(k=>BY[k].tax[0]==='Animalia'),k=pick(ks),cl=BY[k].tax[2];
+  const others=[...new Set(ks.map(x=>BY[x].tax[2]))].filter(x=>x!==cl).sort(()=>Math.random()-.5).slice(0,2);
+  return EXP.trQ={sp:BY[k].n,k,cl,opts:[cl,...others].sort(()=>Math.random()-.5)}}
+function trailEvent(){if(!EXP||EXP.node>=4)return '';EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];
+  if(!(EXP.node in EXP.trail)){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));EXP.trail[EXP.node]=Math.random()<.6&&pool.length?pick(pool).k:'';if(EXP.trail[EXP.node])EXP.trSeen.push(EXP.trail[EXP.node]);EXP.trQ=null}
+  const k=EXP.trail[EXP.node];if(!k)return '';const E=TRAIL.find(x=>x.k===k),done=EXP.trailDone&&EXP.trailDone[EXP.node],L=trLead();if(!L)return '';
+  const nm=esc(L.name),q=E.quiz?trQuiz():null,fill=s=>esc(s).replace(/\{n\}/g,nm).replace(/\{sp\}/g,q?esc(q.sp):'');
+  let btns='';
+  if(E.quiz)btns=q.opts.map(o=>`<button class="tgo" data-trail="q:${esc(o)}">${esc(o)}</button>`).join('');
+  else{const A=abil(L);btns=E.opts.map((o,i)=>{if(o.need&&!A[o.need])return '';const poor=o.cost&&GS.money<o.cost;
+    return `<button class="${o.need?'tsp':'tgo'}" data-trail="${i}" ${poor?'disabled':''}>${o.need?`<small>${NEED[o.need]}</small>`:''}${esc(o.l)}${o.risk?`<em class="rk${o.risk}">${o.risk>1?'big gamble':'gamble'}</em>`:o.need?'':'<em class="rk0">safe</em>'}</button>`}).join('')}
+  return `<div class="trev" id="trev"><div class="tvh"><span class="tvem">${E.e}</span><div><b>${esc(E.n)}</b><p>${fill(E.d)}</p></div></div>${done?done:`<div class="trb">${btns}<button class="ghost" data-trail="skip">Leave it</button></div>`}</div>`}
+function trailApply(fx){const chips=[];const L=trailMembers();
+  for(const{c,cc} of L){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));
+    if(fx.heal)cc.hp=Math.min(mx,cc.hp+Math.round(mx*fx.heal));if(fx.hurt)cc.hp=Math.max(1,cc.hp-Math.round(mx*fx.hurt));
+    if(fx.ctrl)cc.ctrl=Math.max(0,Math.min(100,cc.ctrl+fx.ctrl));if(fx.mut){c.mut=c.mut||{};c.mut.atk=(c.mut.atk||0)+fx.mut}
+    if(fx.trust)addDis(c,-fx.trust)}
+  if(fx.heal)chips.push(['ok',`❤️ +${Math.round(fx.heal*100)}% health`]);if(fx.hurt)chips.push(['bad',`❤️ −${Math.round(fx.hurt*100)}% health`]);
+  if(fx.ctrl)chips.push([fx.ctrl>0?'ok':'bad',`🎮 ${fx.ctrl>0?'+':'−'}${Math.abs(fx.ctrl)} control`]);if(fx.mut)chips.push(['ok',`💪 +${fx.mut} attack for good`]);
+  if(fx.trust)chips.push([fx.trust>0?'ok':'bad',fx.trust>0?'💞 more trust':'💔 less trust']);
+  if(fx.rage){EXP.trailRage=1.25;chips.push(['ok','🔥 +25% attack next fight'])}
+  let pn='';if(fx.potion){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
+  if(fx.money){const m=fx.money[0]+rnd(fx.money[1]-fx.money[0]);GS.money+=m;EXP.loot+=m;chips.push(['ok',`💰 +$${m}`])}
+  if(fx.cost){GS.money-=fx.cost;chips.push(['bad',`💰 −$${fx.cost}`])}
+  return{chips,pn}}
+let trBusy=0;
+function trailChoose(v){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;EXP.trailDone=EXP.trailDone||{};const L=trLead(),nm=L?L.name:'Your beast';
+  let txt,fx={},good=1;
+  if(v==='skip'){txt=`${nm} gives it one last look and moves on.`}
+  else if(E.quiz){const q=trQuiz(),ans=v.slice(2);good=ans===q.cl;
+    txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and points you to a shortcut.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
+    fx=good?{money:[60,120],ctrl:10}:{}}
+  else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let r=Math.random(),pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}
+    txt=pick_[1];fx={...pick_[2]};if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0)}
+  const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`a ${R.pn}`:'a potion'));
+  const res=`<div class="tres ${good?'good':'bad'}"><p>${txt}</p>${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
+  EXP.trailDone[EXP.node]=res;save();
+  const el=$('trev');trBusy=1;if(el){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>🎲</span>${v==='skip'?'':'…'}</div>`}
+  setTimeout(()=>{trBusy=0;updFunds();const e2=$('trev');if(e2)e2.outerHTML=trailEvent();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:750)}
 function camp(kind){
-  if(!EXP)return;if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
+  if(!EXP)return;if(kind==='parts'){const el=$('campparts');if(!el)return;campPartsMsg='';el.hidden=!el.hidden;if(!el.hidden){el.innerHTML=campParts();el.scrollIntoView({block:'nearest',behavior:'smooth'})}return}if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
   if(EXP.party){for(const id in EXP.carryMap){const cc=EXP.carryMap[id],m=GS.roster.find(x=>x.id===+id);if(!m)continue;const mm=Math.round(cStats(m).hp*(m.injured?.85:1));
       if(kind==='rest'){cc.hp=Math.min(mm,cc.hp+Math.round(mm*.3));cc.ctrl=Math.min(capOf(m),cc.ctrl+20)}}
@@ -3670,7 +3771,7 @@ function eatForOuting(team){const st=team.filter(c=>mealsOf(c)<1),m=$('amsg');
   if(m)m.hidden=true;for(const c of team){c.meals=mealsOf(c)-1;delete c.food}save();return true}
 function startExp(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;
   if(!eatForOuting(team))return;const TT=curTier();
-  EXP={cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1};if(EXP.rivalAt===EXP.nem)EXP.rivalAt=-1;nextEncounter()}
+  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1};if(EXP.rivalAt===EXP.nem)EXP.rivalAt=-1;nextEncounter()}
 const wildLvl=(team,TT,bump)=>Math.max(teamLvl(team),TT.base)+bump+setLv()+Math.floor((GS.noto||0)/2);
 function pack(team,TT,n,boss){const L=Math.max(1,wildLvl(team,TT,0)-1),out=[];for(let k=0;k<n;k++)out.push(genWild(L+(k===n-1&&n>2?1:0),TERR(),false));if(boss)out.push(genWild(L,TERR(),true));return out}
 function startSkirmish(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;if(!eatForOuting(team))return;EXP=null;const TT=curTier();
@@ -3829,7 +3930,7 @@ $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
-$('fall').onclick=feedAll;document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail==='go')});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
+$('fall').onclick=feedAll;document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;controls();return}
