@@ -78,11 +78,11 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Static battle background
 - Attacks no longer shake the field or fire a beam across it, and terrain events no longer play full-screen overlays. Hit effects stay on the creatures.
 
-### Signature parts, part grades and the parts freezer
+### Signature parts and part grades
 - `SIG` gives about 40 species a signature part (S or A tier), such as crocodile death-roll jaws, eagle raptor talons, rabbit radar ears or tortoise fortress shell. Any creature whose part comes from that species (picked in the lab, bred, or spliced on) gets the stat bonus and a ★ badge. The lab's part picker shows which parent carries a signature.
-- **Extract signature** (S $150, A $90, two clicks) moves a signature into the freezer so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
+- **Extract signature** (S $150, A $90, two clicks) moves a signature into the inventory so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
 - Every part gets a grade (S top 12%, A next 23%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures set a floor, and upgrades or robotics raise a grade by one.
-- The parts freezer is now a panel on each creature's Limbs tab and in the Graveyard. It's grouped by limb type, sorted best first, and labelled by grade, with splice and sell (S $80 down to D $6) buttons. Limb cards suggest the best matching part. Ears can be spliced too.
+- Spare parts live on the Inventory page, and each limb card on the Beasts page has a dropdown of the spares that fit. See Inventory.
 - The breeding panel shows both chosen parents side by side.
 
 ### Elite generations
@@ -193,3 +193,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Shapes and muscle
 - Feathered wings fold back along the shoulders at a sensible size instead of fanning over the body, and pincers reach forward from under the chin. Muscle grows more visibly with level, Anabolic serum and limb upgrades.
+
+### Inventory
+- One column per part type, best tier first. Matching parts (same slot, species, upgrade level) stack.
+- **Combine:** two matching parts become Mk I, two Mk I become Mk II. Each level raises the grade by one and works like a limb upgrade. Two worn robotic parts merge their remaining fights, up to 20. Ears can't combine.
+- **Sell everything below** S, A, B or C, for all types or the chosen one (two clicks). Robotic parts are skipped and only sell one at a time.
+- **Beasts page:** a card per slot with a dropdown of the spares that fit, by tier, showing what each would change. Swapped-out parts keep their Mk I or Mk II.
+- On desktop both pages fit the window, and long lists scroll inside their own box.
