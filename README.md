@@ -41,7 +41,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Upgrades:** each limb upgrade has a Mk II tier, and upgrades now show on the body (silver for Mk I, glowing cyan for Mk II).
 - **Body-plan synergies:** Apex hunter, Charger, Aerial ace, Amphibious, Bruiser, Venom kit, Chimera, Reinforced, Bio-mech.
 - **Surgery unit:** two implant slots for extras that change the look and add perks (Bone crest, Back quills, Third eye, Armour plates, Neck frills, Venom sacs, Horn crown, Glow spots). Implants can also drop in the field.
-- **New organisms:** scorpion, mantis, crab, moon jellyfish, garden snail, starfish, Venus flytrap, saguaro cactus, sunflower, fly agaric and zombie-ant fungus. Crossing kingdoms makes a Cross-kingdom hybrid with an invented kingdom name.
+- **New organisms:** scorpion, mantis, crab, moon jellyfish, garden snail, starfish, Venus flytrap, saguaro cactus, sunflower, fly agaric and zombie-ant fungus. Plants and fungi are grafts (see Plants and fungi).
 - **Fair play:** leaving or reloading the page mid-fight counts as abandoning it (badly hurt creatures are left for dead, the rest come home injured). Sold animals can be bought back for 125%.
 
 ## Battle scenery and wounds
@@ -132,7 +132,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
   - **Restless (25+):** −4% accuracy, takes 6% more, ordered moves cost 40% more, and it has a 12% chance each turn to act on its own.
   - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and it has a 25% chance each turn to go berserk and hurt itself for 7% of its health.
   - A creature never acts alone two turns in a row. The Unstable trait adds its own 8% chance at any control level. The prompt names the cause: the trait, or low control and what wore it down. Tune it in `CBANDS` and `ZERK`.
-  - **Calming spray ($180):** +40 control without using a turn, and it stops a creature that is about to act alone. With none in stock, an emergency spray costs 50% more on the spot.
+  - **Calming spray ($180):** +40 control without using a turn, and it stops a creature that is about to act alone. It can't be bought during a fight, so pack one.
 - **Hit chance:** the percentage on a card is exactly what gets rolled, even if the move's control cost drops the creature into a worse control state. It never goes below 30%.
 - **Dodge and blind last one round.** Dodge works against every attack until the creature's next turn. Blind covers the victim's whole next turn, then wears off whether or not it attacked. Two rounds instead: octopus and squid ink, the fox's Feint, and the Mirage plume and Prism wings fusions. Tune it in `LONG`, `LONG_FZ` and `LONG_R`.
 - **Accuracy moves (ACC+):** raise a creature's accuracy for the rest of the fight, by 4% per charge for a pure buff and 2% per charge for an attack that hits, up to +35% in total. Pure buffs: Steady stance (tufted tails), Blood frenzy (dorsal fins, along with attack) and Lock on (the Hawk eyes birth mutation). Attacks: Tail lash (long tails) and the eagle's beak, owl's wings, chameleon's tongue and mantis shrimp's jaws. Tune it in `AIM` and `KEEN`.
@@ -172,11 +172,15 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Creating or breeding plays a short petri dish scene: a drop from each parent, mixing, then the creature rises or the culture dies. Tap or press Escape to skip. Reduced motion goes straight to the result.
 
 ### Plants and fungi
-- **Plant** parts are mostly passives: always on, no move, and gone when the limb is broken. Each plant keeps one modest attack.
-  - Deep roots heal 5% a turn. Spines (cactus) return 35% of the damage and can cause bleeding. Briar roots (rose) return 30% and bleed. Toxic sap (flytrap, pitcher) poisons attackers. Pollen (sunflower) blinds them and heals. Sweet scent (rose) charms them. Tangling fronds (kelp) snare and weaken them.
-- **Fungus and slime** moves inflict status effects: poison, charm, snare, blindness and weaker attacks.
+- Plants, algae, fungi and slime molds are never parents or body parts. They are a **graft**: one per creature, added on the **Botany** tab of the Beasts page for $250 (reputation changes the price).
+- It needs a mix of two animals, at level 4 or higher, and two different bosses beaten. You also need the plant's DNA, won from the wild creatures that carry one (about a quarter of them where plants grow, `WILD_FLO`).
+- A graft tints the coat and grows leaves, vines, flowers or caps on it. It adds no limbs and no stats, can't be broken, and isn't passed on by breeding.
+- **Plants** give one passive: Spines (cactus) return 35% of the damage and can cause bleeding, Pollen (sunflower) blinds and heals 4% a turn, Sweet scent (rose) charms, Poison coat (flytrap) poisons, Regeneration (pitcher plant) heals 5% a turn, Tangling vines (kelp) snare and weaken.
+- **Fungi and slime** give one active move: Spore burst (fly agaric) confuses, Mind control (zombie-ant fungus) charms and weakens, Glow burst (glowing bonnet) blinds and poisons, Slime wave (slime mold) snares and weakens.
+- **Confusion:** for 2 turns, a 40% chance to hit itself for 6% health instead of acting (20% for bosses), then the same short immunity as charm.
+- Older saves convert when they load: a plant parent or limb becomes the creature's graft, animal parts take its place, and loose plant parts are paid out (`floMigrate`). Old PvP codes convert too.
 - **Poison:** 4% of max health a turn for 3 turns, stacking up to 3 times (half on bosses). **Charm:** for 2 turns, a 60% chance not to attack (30% for bosses), then a short immunity.
-- The effects follow the part, so splicing or grafting a plant limb brings its passive. Upgrades and robotic parts strengthen a passive and never remove it. Tune in `BOT`, `PAS`, `POISON` and `CHARM`.
+- Tune in `BOTA`, `PAS`, `POISON`, `CHARM` and `CONFUSE`.
 
 ### Bosses beaten
 - On the Hunt page every terrain shows a skull: dim until its boss is beaten, green with a tick after. The boss in the terrain panel also changes to "Beaten". It follows the chosen Set, because each Set has its own bosses. Set III clears its ticks each time you finish a loop.
@@ -249,11 +253,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Lab upgrades:** the gene sequencer, cryo freezer, breeding pen and surgery bay unlock gene fine-tuning, the Inventory tab and camp field surgery, the Breed tab, and implants and cybernetics. New players start with a simpler lab; existing saves keep everything.
 - **Species book:** every species grouped by class. Undiscovered ones are silhouettes, and hovering one says where to find it.
 
-### Plants
-- A creature made only of plants (or algae) has no face and can't move or fight on its own; splice in an animal to make a fighter. Pure plants are still useful for breeding and parts. Wild foes always include an animal.
-
 ### Home parts
-- Every native, including both bosses of each biome, has one real part that suits it to its home: an elephant's snorkel trunk on the savanna, a rose's crevice roots on the cliffs, a wolf's cave-tracking nose in the caves. The full list is `HOME` in `index.html`.
+- Every native, including both bosses of each biome, has one real part that suits it to its home: an elephant's snorkel trunk on the savanna, a wolf's cave-tracking nose in the caves. The full list is `HOME` in `index.html`.
 - While that part works, the biome's penalties don't apply and its event can't hurt or hinder the creature. Natives with no other terrain bonus at home also get a small one (`HOMEB`).
 - It belongs to the limb. Splice a native's home part onto any creature and that creature is protected too. Lose the limb and the protection goes; cripple it mid-fight and terrain events hit again.
 - Wild hybrids always keep at least one home part.
@@ -281,7 +282,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Looks
 - **Horns:** each horned animal has its own shaded, outlined horn: goat scimitars, curled ram horns, a rhino nose horn and a toothed beetle horn. Antlers are outlined too.
 - **Eyes:** always drawn in front of everything else.
-- **Plants and fungi:** spliced with an animal, they never reshape it. Body, legs, neck, head and size come from the animal; the plant adds colours, skin and add-ons. The builder shows those switches as locked.
 - The Profile tab is now **Traits**, with a small PvP code line at the bottom.
 
 ### Counter-beasts and captures
