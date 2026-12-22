@@ -200,3 +200,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Sell everything below** S, A, B or C, for all types or the chosen one (two clicks). Robotic parts are skipped and only sell one at a time.
 - **Beasts page:** a card per slot with a dropdown of the spares that fit, by tier, showing what each would change. Swapped-out parts keep their Mk I or Mk II.
 - On desktop both pages fit the window, and long lists scroll inside their own box.
+
+### Potions at camp
+- Between expedition fights you can use any number of battle potions, on any creature in the party. It doesn't use up your camp action (rest, patch, forage or press on).
+- Rage serum, Ironhide elixir and Smelling salts used at camp last for the next fight.
+- **Boosts don't stack:** one Rage serum and one Ironhide elixir per creature per fight, counting doses taken at camp. The two can be combined.
+- The No potions contract also blocks potions at camp.

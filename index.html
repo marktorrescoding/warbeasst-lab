@@ -507,6 +507,8 @@ button.die{min-height:0}
 .camp{display:flex;flex-wrap:wrap;gap:8px}
 .camp button{display:flex;align-items:center;gap:8px;background:#13505a;color:#fff;font-weight:700;text-align:left;padding:8px 12px;line-height:1.2}
 .camp button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.cpbox{background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:6px 0}.cpbox p{margin:4px 0 0}.cpbox>small{opacity:.8}.cprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cprow button{display:flex;align-items:center;gap:7px;background:#ffffff18;color:#fff;font-weight:700;text-align:left;padding:5px 10px;line-height:1.2;min-height:40px}.cprow button svg{height:24px;width:auto;flex:none}.cprow small{display:block;font-weight:600;font-size:12px;opacity:.85}.cprow button:disabled{opacity:.45}.cprow .fxw{white-space:nowrap;display:inline-block}@media(max-width:760px){.cpbox .cprow{display:grid;grid-template-columns:1fr 1fr}.cprow button{padding:5px 7px}}.cptgt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--haz)}
 .camp button.rt{background:#ffffff18}
 .result .go{justify-self:start;margin-top:6px}
 .log{list-style:none;padding:6px 10px;margin:0;display:grid;align-content:start;gap:3px;font-size:13px;color:#e3c7cc;max-height:3.6em;overflow:auto;background:#0009;border-radius:10px}
@@ -2065,8 +2067,8 @@ const TR={
 const POT=[
   {id:'tonic',n:'Healing tonic',price:60,col:'#e2304a',bat:1,lab:1,d:'Battle: heal 35% of max health. Lab: cures an injury.'},
   {id:'splint',n:'Field splint',price:60,col:'#f4d3c4',bat:1,d:'Battle: repairs your most damaged crippled limb to half strength.'},
-  {id:'rage',n:'Rage serum',price:80,col:'#ff7a1a',bat:1,d:'Battle: attack ×1.35 for the rest of the fight.'},
-  {id:'iron',n:'Ironhide elixir',price:80,col:'#8b96a8',bat:1,d:'Battle: defence ×1.4 for the rest of the fight.'},
+  {id:'rage',n:'Rage serum',price:80,col:'#ff7a1a',bat:1,d:'Battle: attack ×1.35 for the rest of the fight. One dose per creature per fight.'},
+  {id:'iron',n:'Ironhide elixir',price:80,col:'#8b96a8',bat:1,d:'Battle: defence ×1.4 for the rest of the fight. One dose per creature per fight.'},
   {id:'adren',n:'Neural sedative',price:70,col:'#1fb8cc',bat:1,d:'Battle: +35 control and harder to hit next turn.'},
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
@@ -2688,7 +2690,7 @@ function rivalOf(team){const pool=AN.filter(a=>!a.ext||Math.random()<.3),a=pick(
   const c=mkC({...e,name:`${sci}'s ${genName(e)}`,lvl:teamLvl(team)+1+Math.floor(setLv()/2),scars:4},0);c.wild=1;c.rival=sci;
   const ks=LIMB_KEYS.filter(k=>bodyMove(k,resolveC(c)));if(ks.length)c.cyb={[pick(ks)]:1};c.aug=[pick(Object.keys(AUG))];c.adapt=adaptFor(team,2);c.notoM=1+.05*(GS.noto||0);return c}
 // ---- Hazard contracts: opt-in risk for more pay ----
-const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
+const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights or at camp',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
 const hazPay=()=>EXP&&EXP.haz?Object.keys(EXP.haz).filter(k=>EXP.haz[k]).reduce((a,k)=>a+HAZ[k].pay,0):0;
 const TPRICE={1:40,2:70,3:100};
 function pickDest(){
@@ -2953,13 +2955,18 @@ function mkF(c,o){
     if(k==='brittle')for(const L of Object.values(f.limbs)){L.max=Math.round(L.max*.75);L.hp=L.max}}
   if(HG.ctrl&&!o.carry)f.ctrl=Math.max(0,f.ctrl+HG.ctrl);
   f.cap=f.mine&&!c.guest&&!c.wild?capOf(c):100;f.ctrl=Math.min(f.cap,f.ctrl);
-  if(o.carry){f.hp=Math.max(1,Math.min(max,o.carry.hp));f.ctrl=Math.min(f.cap,o.carry.ctrl);for(const k of o.carry.broken||[])if(f.limbs[k]){f.limbs[k].broken=true;f.limbs[k].hp=0}}
+  if(o.carry){f.hp=Math.max(1,Math.min(max,o.carry.hp));f.ctrl=Math.min(f.cap,o.carry.ctrl);for(const k of o.carry.broken||[])if(f.limbs[k]){f.limbs[k].broken=true;f.limbs[k].hp=0}
+    for(const k in o.carry.boost||{})dose(f,k)}
   for(const L of Object.values(f.limbs)){const v=L.val||{};L.val={};for(const q in v){const n=Math.round(v[q]*(q==='ev'?1:f.mu[q]));if(n)L.val[q]=n}}
   relimb(f);f.shield=cyN(f)>3;f.odr=cyN(f)>2;
   return f;
 }
 // A crippled limb takes its stats, its upgrade and its share of the cyber set bonus with it until it is repaired.
 const cyN=f=>Object.values(f.limbs).filter(L=>L.cy&&!L.broken).length;
+// Boost potions do not stack: one dose of each per creature per fight, whether taken at camp or mid-fight.
+function dose(f,k){f.dosed=f.dosed||{};if(f.dosed[k])return false;f.dosed[k]=1;
+  if(k==='rage')f.am=Math.min(2,f.am*1.35);if(k==='iron')f.dm=Math.min(2.2,f.dm*1.4);if(k==='salts')f.nostun=true;return true}
+const dosed=(f,k)=>(k==='rage'||k==='iron')&&!!(f.dosed&&f.dosed[k]);
 function relimb(f){
   const lost={...f.c.lost};for(const k in f.limbs)if(f.limbs[k].broken)lost[k]=1;
   const s=cStats({...f.c,lost}),was={hp:f.max,atk:f.st.atk,def:f.st.def,spd:f.st.spd,ev:f.ev0*100};
@@ -3246,7 +3253,7 @@ function controls(){
   <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Spend 10 control to add 2 charge to one move right now">${ico('ctrl','Focus')}<span>Focus<small>+2 charge · −10 control</small></span></button>
   ${graftable.map(k=>`<button class="tool gf" data-graft="${k}" ${me.ctrl<25?'disabled':''}>${ico('graft','Graft')}<span>Graft ${esc(foe.limbs[k].n.toLowerCase())}<small>Adds its move · −25 control</small></span></button>`).join('')}
   ${false?BT.team[i].filter(x=>x!==me&&x.hp>0&&!x.dead).map(x=>`<button class="tool tag" data-tag="${BT.team[i].indexOf(x)}" data-tip="${esc(`Swap ${me.name} out for ${x.name} (${x.hp}/${x.max} health). Uses your turn; ${me.name} keeps its wounds on the bench`)}">${ico('dodge','Tag in')}<span>Tag in ${esc(x.name)}<small>${x.hp}/${x.max}</small></span></button>`).join(''):''}
-  ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}</span></button>`).join('')}</div>`;
+  ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" ${dosed(me,p.id)?'disabled':''} data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}${dosed(me,p.id)?'<small>Already active</small>':''}</span></button>`).join('')}</div>`;
   BT.rolled=false;
   upd();
 }
@@ -3304,8 +3311,8 @@ function act(i,plan,o){
     const p=PB[o.pot];GS.inv[o.pot]--;save();line=`${me.name} is given a ${p.n.toLowerCase()}.`;
     if(o.pot==='tonic'){const h=Math.round(me.max*.35);me.hp=Math.min(me.max,me.hp+h);line+=` Heals ${h} HP.`;hitfx(i,'heal');pop(i,'+'+h,'heal')}
     if(o.pot==='splint'){const br=Object.keys(me.limbs).filter(k=>me.limbs[k].broken);if(br.length){const L=me.limbs[br[0]];L.broken=false;L.hp=Math.round(L.max/2);const g=relimb(me);line+=` Its ${L.n.toLowerCase()} works again: ${lossT(Object.fromEntries(Object.entries(g).map(([k,v])=>[k,-v])))}.`;pop(i,lossT(Object.fromEntries(Object.entries(g).map(([k,v])=>[k,-v]))),'heal')}else line+=' Nothing to splint.';hitfx(i,'heal')}
-    if(o.pot==='rage'){me.am=Math.min(2,me.am*1.35);line+=' Attack surges!';hitfx(i,'buff')}
-    if(o.pot==='iron'){me.dm=Math.min(2.2,me.dm*1.4);line+=' Its hide hardens!';hitfx(i,'shield')}
+    if(o.pot==='rage'){dose(me,'rage');line+=' Attack surges!';hitfx(i,'buff')}
+    if(o.pot==='iron'){dose(me,'iron');line+=' Its hide hardens!';hitfx(i,'shield')}
     if(o.pot==='adren'){me.ctrl=Math.min(me.cap,me.ctrl+35);me.ev=.35;line+=' It calms and listens.';hitfx(i,'dodge')}
     if(o.pot==='salts'){me.bleed=0;me.burn=0;me.bl=0;me.psn=0;me.psnS=0;me.chm=0;me.nostun=true;line+=' Its head clears.';hitfx(i,'heal')}
   }else if(o.tag!=null){
@@ -3586,9 +3593,7 @@ function endFight(wi){
       if(nemC.nemesis&&wi===0)GS.nemesis=null;
       if(nemG){const lt=resolveC(nemG),ls=limbsOf(lt);EXP.rec=nemG.gid;
         html+=`<div class="recov" id="recov"><h3 class="camph">${ico('enrage','Nemesis')} Nemesis defeated. You recover ${esc(nemG.name)}'s body.</h3><p>Choose what to do with it:</p><div class="camp"><button data-rec="bury">${ico('heal','Bury')}<span>Bury with honours<small>+$${Math.round((nemG.cost||200)*.4)} insurance, and ${esc(meF.name)} becomes an Avenger (+8% attack)</small></span></button>${ls.map(k=>`<button data-rec="harv:${k}">${ico('graft','Harvest')}<span>Harvest its ${esc(limbName(k,lt).toLowerCase())}<small>Kept on ice: splice onto any creature for free</small></span></button>`).join('')}</div></div>`}
-      const status=BT.team?BT.team[0].filter(x=>!x.dead).map(x=>`${esc(x.name)} ${ico('hp','Health')} ${x.hp}/${x.max}`).join(' · '):`${esc(meF.name)}: ${ico('hp','Health')} ${meF.hp}/${meF.max} · ${ico('ctrl','Control')} ${meF.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''}`;
-      html+=`<div id="campbox"${nemG?' hidden':''}><h3 class="camph">Camp</h3><p>${status}. Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>
-      ${trailEvent()}<div class="camp">${EXP.haz&&EXP.haz.iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${EXP.haz&&EXP.haz.iron?'':''}${(BT.team?BT.team[0].some(x=>!x.dead&&Object.values(x.limbs).some(L=>L.broken)):br.length)?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${br.length?'the '+esc(br[0]):'a crippled limb'}</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div></div>`;
+      html+=`<div id="campbox"${nemG?' hidden':''}>${campHTML()}</div>`;
     }else{
       html+=wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
       expOver(wi===0);EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
@@ -3615,6 +3620,29 @@ const TRAIL=[
  {k:'spring',n:'A steaming hot spring',d:'Bubbling, mineral-rich and very warm.',go:'Soak',out:[[.6,'heal',.35,'Bliss. +35% health and +10 control.'],[.4,'hurt',.08,'Too hot! Scalded for 8%.']]},
  {k:'mushroom',n:'A strange mushroom',d:'Spotted, pulsing slightly. It smells like burnt sugar.',go:'Take a bite',out:[[.35,'mut',2,'Its body tingles: +2 attack for good.'],[.4,'ctrl',-20,'It sees colours that do not exist. −20 control.'],[.25,'heal',.15,'Surprisingly nutritious: +15% health.']]},
  {k:'sleeper',n:'A sleeping giant',d:'A huge beast snores beside a pile of bones and shiny scraps.',go:'Sneak past and loot',out:[[.55,'money',1,''],[.45,'hurt',.15,'It wakes and swats you away. −15% health.']]}];
+// ================= camp =================
+// Potions at camp are free actions: use as many as you like, then pick one camp action to move on.
+const campF=x=>mkF(x.c,{mine:true,carry:x.cc});
+function campHTML(){const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';
+  const iron=EXP.haz&&EXP.haz.iron,cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f,hurt=M.find(x=>x.cc.broken.length),bl=x=>Object.keys(x.cc.boost||{}).map(k=>`<i class="fxw">${esc(PB[k].n)}</i>`).join('');
+  const st=x=>{const br=x.cc.broken.map(k=>x.f.limbs[k]?x.f.limbs[k].n.toLowerCase():k);return `<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''} ${bl(x)}`};
+  const have=POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0),pots=EXP.haz&&EXP.haz.nopot?'':`<div class="cpbox"><b>Potions</b> <small>Use as many as you like. Boosts last for the next fight and don't stack.</small>
+    ${have.length?`<div class="cprow">${have.map(p=>{const no=campNo(cur,f,p.id);return `<button data-cpot="${p.id}" ${no?'disabled':''}>${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${no||CAMPD[p.id]}</small></span></button>`}).join('')}</div>`:'<p>None left. Buy more in the shop between hunts.</p>'}</div>`;
+  return `<h3 class="camph">Camp</h3><p>Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>
+      ${M.length>1?`<div class="cprow">${M.map(x=>`<button class="cptgt" data-cptgt="${x.c.id}" aria-pressed="${x===cur}"><span>${st(x)}</span></button>`).join('')}</div>`:`<p>${st(cur)}</p>`}
+      ${pots}${trailEvent()}<div class="camp">${iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${hurt&&!iron?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${M.length>1?esc(hurt.c.name)+"'s":'the'} ${esc(hurt.f.limbs[hurt.cc.broken[0]]?hurt.f.limbs[hurt.cc.broken[0]].n.toLowerCase():'limb')}</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div>`}
+const CAMPD={tonic:'Heal 35%',splint:'Repair one crippled limb',rage:'Attack ×1.35 next fight',iron:'Defence ×1.4 next fight',adren:'+35 control',salts:'No stuns next fight'};
+// why a potion would be wasted right now ('' = it can be used)
+const campNo=(x,f,id)=>id==='tonic'?(f.hp>=f.max?'Full health':''):id==='splint'?(x.cc.broken.length?'':'Nothing crippled'):id==='adren'?(f.ctrl>=f.cap?'Control is full':''):(x.cc.boost||{})[id]?'Already active':id==='salts'&&f.nostun?"Can't be stunned already":'';
+function campDraw(){const el=$('campbox');if(el&&EXP)el.innerHTML=campHTML()}
+function campPotion(id){
+  if(!EXP||!(GS.inv[id]>0)||!CAMPD[id]||EXP.haz&&EXP.haz.nopot)return;const M=trailMembers(),x=M.find(y=>y.c.id===EXP.pt)||M[0];if(!x)return;const f=campF(x);if(campNo(x,f,id))return;
+  const cc=x.cc;GS.inv[id]--;
+  if(id==='tonic')cc.hp=Math.min(f.max,f.hp+Math.round(f.max*.35));
+  else if(id==='splint')cc.broken.shift();
+  else if(id==='adren')cc.ctrl=Math.min(f.cap,f.ctrl+35);
+  else cc.boost={...cc.boost,[id]:1};
+  save();alog(`${x.c.name} is given a ${PB[id].n.toLowerCase()} at camp.`);campDraw();renderShop();const b=document.querySelector(`[data-cpot="${id}"]`);if(b&&!b.disabled)b.focus()}
 function trailMembers(){const L=EXP.party?Object.keys(EXP.carryMap).map(id=>({c:GS.roster.find(x=>x.id===+id),cc:EXP.carryMap[id]})):[{c:GS.roster.find(x=>x.id===EXP.cid),cc:EXP.carry}];return L.filter(x=>x.c&&x.cc)}
 function trailEvent(){if(!EXP||EXP.node>=4)return '';EXP.trail=EXP.trail||{};if(!(EXP.node in EXP.trail))EXP.trail[EXP.node]=Math.random()<.55?pick(TRAIL).k:'';const k=EXP.trail[EXP.node];if(!k)return '';
   const E=TRAIL.find(x=>x.k===k),done=EXP.trailDone&&EXP.trailDone[EXP.node];
@@ -3630,7 +3658,7 @@ function trailChoose(go){if(!EXP)return;const E=TRAIL.find(x=>x.k===EXP.trail[EX
     if(kind==='potion'){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;txt=`Inside: a ${pp.n.toLowerCase()}!`}
     if(kind==='money'){const m=v?80+rnd(90):40+rnd(60);GS.money+=m;EXP.loot+=m;txt=v?`You slip away with $${m} of scrap.`:`Inside: $${m} of lab salvage.`}
     txt=`<span class="${kind==='hurt'||(kind==='ctrl'&&v<0)?'inj':'ok'}">${esc(txt)}</span>`}
-  EXP.trailDone[EXP.node]=txt;save();updFunds();const el=$('trev');if(el)el.outerHTML=trailEvent();alog(txt.replace(/<[^>]+>/g,''))}
+  EXP.trailDone[EXP.node]=txt;save();updFunds();const el=$('trev');if($('campbox'))campDraw();else if(el)el.outerHTML=trailEvent();alog(txt.replace(/<[^>]+>/g,''))}
 function camp(kind){
   if(!EXP)return;if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
@@ -3838,6 +3866,8 @@ $('bt').addEventListener('click',e=>{
   const fm=e.target.closest('.fm');if(fm&&BT&&BT.team&&!BT.over&&!BT.busy&&!e.target.closest('[data-tg]')){const[sd,j]=fm.dataset.fi.split(':').map(Number),x=BT.team[sd][j],me=BT.f[BT.turn];
     if(x&&!me.cpu&&sd!==BT.turn&&up2(x)&&x!==BT.f[1-BT.turn]){BT.selT=x;BT.f[1-BT.turn]=x;BT.tgt='body';me.want=pickDie(me,x);controls();return}}
   const tgb=e.target.closest('[data-tag]');if(tgb&&BT&&!BT.over&&!BT.busy&&!BT.f[BT.turn].cpu){act(BT.turn,null,{tag:+tgb.dataset.tag});return}
+  const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}
+  const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;campDraw();return}
   const cp=e.target.closest('[data-camp]');if(cp){camp(cp.dataset.camp);return}
   if(!BT||BT.over||BT.busy)return;const i=BT.turn,me=BT.f[i];if(me.cpu)return;
   const rr=e.target.closest('[data-rr]');if(rr){BT.rr=rr.dataset.rr==='1';controls();return}
@@ -3845,7 +3875,7 @@ $('bt').addEventListener('click',e=>{
   if(e.target.closest('[data-od]')){BT.rr=BT.rr==='od'?false:'od';controls();return}
   if(e.target.closest('[data-loose]')){me.ctrl=Math.min(me.cap,me.ctrl+12);act(i,me.want,{note:'let loose'});return}
   const gf=e.target.closest('[data-graft]');if(gf&&me.ctrl>=25){act(i,null,{graft:gf.dataset.graft});return}
-  const p=e.target.closest('[data-p]');if(p&&(GS.inv[p.dataset.p]||0)>0)act(i,null,{pot:p.dataset.p});
+  const p=e.target.closest('[data-p]');if(p&&(GS.inv[p.dataset.p]||0)>0&&!dosed(me,p.dataset.p))act(i,null,{pot:p.dataset.p});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BT&&BT.over)closeBT()});
 $('hlp').onclick=()=>{const h=$('help');h.hidden=!h.hidden;$('hlp').setAttribute('aria-expanded',String(!h.hidden))};
