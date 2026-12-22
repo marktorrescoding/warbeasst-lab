@@ -116,3 +116,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
   - **Rampage (under 25):** +6% damage but takes 22% more, −8% accuracy, ordered moves cost 60% more, and 38% of turns it goes berserk and hurts itself for 7%.
 - Getting hit (more for big hits and crits), having a limb crippled and bleeding all drain control. Let loose gives +12 (was +20) and in-sync moves +5.
 - A coloured badge next to the control number shows the state, and the control bar changes colour with it. In simulations, managing control (ordering when it's high, letting loose when it's low) beat both ordering every move and letting loose every time. Tune in `CBANDS`.
+
+### Permadeath
+- Rookie protection is off (`ROOKIE=0`): a knockout in any real fight (skirmish, expedition, party) kills the creature for good and sends it to the graveyard. Fleeing, sparring your own creatures and PvP never kill. Set `ROOKIE` above 0 to spare new creatures' first fights again.

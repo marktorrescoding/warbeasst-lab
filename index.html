@@ -3059,7 +3059,8 @@ function settleLimbs(c,broken,lines){for(const k of broken){if(c.lost[k])continu
   lines.push(`Lost its ${own?[LKN[k].toLowerCase(),...also].join(' and '):also[0]}: ${lossT(d)}${own?'. Regrows after 3 wins, or fit a new part':''}`)}}
 const lossT=d=>Object.entries(d||{}).map(([s,v])=>`${v>0?'−':'+'}${Math.abs(v)}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')||'no stat change';
 const rookieSave=f=>!!(f&&f.mine&&BT&&!BT.fled&&BT.mode!=='spar'&&BT.mode!=='pvp'&&isRookie(f.c));
-const ROOKIE=3,fightsOf=c=>c.fights!=null?c.fights:(c.wins||0)+(c.losses||0),isRookie=c=>!c.wild&&!c.guest&&fightsOf(c)<ROOKIE;
+// rookie protection is off: every knockout in a real fight is fatal (set ROOKIE above 0 to spare new creatures)
+const ROOKIE=0,fightsOf=c=>c.fights!=null?c.fights:(c.wins||0)+(c.losses||0),isRookie=c=>!c.wild&&!c.guest&&fightsOf(c)<ROOKIE;
 function progress(f,won,opp,spar,final){
   if(!spar)f.c.fights=fightsOf(f.c)+1;
   const c=f.c,lines=[],scars0=c.scars;
