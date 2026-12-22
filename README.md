@@ -253,6 +253,15 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Lab upgrades:** the gene sequencer, cryo freezer, breeding pen and surgery bay unlock gene fine-tuning, the Inventory tab and camp field surgery, the Breed tab, and implants and cybernetics. New players start with a simpler lab; existing saves keep everything.
 - **Species book:** every species grouped by class. Undiscovered ones are silhouettes, and hovering one says where to find it.
 
+### Abominations
+- Very rarely a mix comes out as an abomination: 1% in the lab, 5% when bred, 15% if a parent is one. Pure species never do.
+- **Strength:** +60% health, +50% attack, +40% defence and +20% speed at birth.
+- **Decline:** every real fight adds a random bad trait and takes 3% off its strength. Calm draughts don't work on it. Sparring and PvP don't count.
+- **Cost:** containment is $75 after the first fight and rises $15 each time. If you can't pay, it gains a second bad trait and 10 distrust. Meals cost three times as much, and it sells for a quarter of the usual price.
+- **The end:** after 11 fights (two expeditions and one more) it dies or escapes, 50/50. If it was alone on an expedition, the expedition ends there.
+- **Escaped:** it has a 60% chance to appear on each expedition with all its bad traits. Beating it pays a $600 bounty and +5 reputation.
+- Tune it all in `ABO`. Escaped abominations are kept in `GS.loose`.
+
 ### Home parts
 - Every native, including both bosses of each biome, has one real part that suits it to its home: an elephant's snorkel trunk on the savanna, a wolf's cave-tracking nose in the caves. The full list is `HOME` in `index.html`.
 - While that part works, the biome's penalties don't apply and its event can't hurt or hinder the creature. Natives with no other terrain bonus at home also get a small one (`HOMEB`).
