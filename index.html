@@ -761,6 +761,7 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 .fzm{color:var(--soft);font-size:12px;align-self:center}button.ext{border-color:#c39bff!important}
 @media(max-width:700px){.fzr{grid-template-columns:auto minmax(0,1fr)}.fzb{grid-column:2}}
 .brpair{flex-basis:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.brc{margin:0;background:var(--bg);border-radius:12px;padding:8px;text-align:center;container-type:inline-size}.brc svg{width:100%;height:auto;max-height:180px}.brc figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}.brc small{color:var(--soft)}.brx{font-size:26px;color:#e2304a}
+#ctl:has(>.cpuw){visibility:hidden}
 .serum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.serum button{min-height:34px;padding:0 10px;font-size:13px}.serum button.on{outline:2px solid var(--haz);background:#ffffff14}.serum small{opacity:.75}
 .odds{margin:6px 0 8px}.odds .obar{height:10px;border-radius:6px;background:#e2304a55;overflow:hidden;margin-bottom:5px}.odds .obar i{display:block;height:100%;background:#4fd18b}.odds span{font-size:13px}
 .rab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.rab button{min-height:36px;padding:0 12px;font-weight:700}.rab small{color:var(--soft);font-size:12px}
@@ -2838,7 +2839,7 @@ function beginTurn(){
   if(me.cpu){
     if(BT.team){roll(me);me.intent=pickDie(me,foe)}
     const p=validPlan(me,foe,me.intent)||pickDie(me,foe);
-    $('ctl').innerHTML=`<p class="wait" aria-hidden="true">&nbsp;</p>`;
+    $('ctl').innerHTML=`<p class="wait cpuw" aria-hidden="true">&nbsp;</p>`;
     const id=BT.id;setTimeout(()=>{if(BT&&BT.id===id)act(i,p,{})},1000);return;
   }
   roll(me);me.want=pickDie(me,foe);BT.rolled=true;BT.rr=false;
