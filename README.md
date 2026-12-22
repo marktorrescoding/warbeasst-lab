@@ -172,3 +172,24 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Weather
 - Thick fog and the savanna dust storm are painted from tileable noise with light and shadow, and drift behind and in front of the fighters. The storm lasts for the round it blinds. Tune in `WXK` (colours) and `WXL`/`WXF` (layers).
+
+### Simpler meals, cleaner builder, Breed tab
+- **Meals:** every creature holds up to 3 meals (🍖🍖🍖). Each expedition or single fight eats one, and with none left it stays home until fed. One Feed button refills it, and Feed all feeds everyone. No more food points, portions, diets or hunger penalties. Feeding still earns back trust.
+- **Builder:** gene fine-tuning starts folded into a one-line bar. With it folded, the stats, moves, name and Create button sit beside the creature, so the builder fits a laptop screen. The parent lists scroll inside their own columns.
+- **Breed tab:** breeding has its own tab next to Beasts.
+
+### Battle polish
+- **Blinded:** shows a soft drifting mist at head height with a small "can't see" badge, instead of a dark smudge.
+- **Shadows:** a creature's shadow fades away when it's knocked out.
+- **Wounds:** bites, slashes and bruises are clipped to the creature's own silhouette, and sized from its body.
+- **Wild foes:** never get environment penalties in their own biome.
+- **Bosses:** go into a red-glowing Rage at half health (+30% attack, shake off stuns, heal 10%) and a Last stand at 20% (+15% more attack and harder to hit). Every boss brings minions, including solo bosses.
+
+### Trail events
+- Between expedition fights you may stumble on a pond, glowing berries, an abandoned lab crate, a hot spring, a strange mushroom or a sleeping giant. Take the gamble or leave it: it might heal, buff, pay, or hurt.
+
+### Rarity from cool combos
+- Rarity (Common to Legendary) is now a coolness score: signature parts, crossing kingdoms, extinct blood, predator with prey, tiny with giant, flying and swimming (or a flying plant), a full arsenal of weapons, three-animal bodies and elite generations. The rarity tag's tooltip says why. Picking cooler parts in the builder makes a rarer creature.
+
+### Shapes and muscle
+- Feathered wings fold back along the shoulders at a sensible size instead of fanning over the body, and pincers reach forward from under the chin. Muscle grows more visibly with level, Anabolic serum and limb upgrades.
