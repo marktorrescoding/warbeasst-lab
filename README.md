@@ -181,7 +181,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Battle polish
 - **Shadows:** a creature's shadow fades away when it's knocked out.
 - **Wounds:** bites, slashes and bruises are clipped to the creature's own silhouette, and sized from its body.
-- **Wild foes:** never get environment penalties in their own biome.
+- **Wild foes:** never get environment penalties in their own biome. See Home parts.
 - **Bosses:** go into a red-glowing Rage at half health (+30% attack, shake off stuns, heal 10%) and a Last stand at 20% (+15% more attack and harder to hit). Every boss brings minions, including solo bosses.
 
 ### Trail encounters
@@ -229,3 +229,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Plants
 - A creature made only of plants (or algae) has no face and can't move or fight on its own; splice in an animal to make a fighter. Pure plants are still useful for breeding and parts. Wild foes always include an animal.
+
+### Home parts
+- Every native, including both bosses of each biome, has one real part that suits it to its home: an elephant's snorkel trunk on the savanna, a rose's crevice roots on the cliffs, a wolf's cave-tracking nose in the caves. The full list is `HOME` in `index.html`.
+- While that part works, the biome's penalties don't apply and its event can't hurt or hinder the creature. Natives with no other terrain bonus at home also get a small one (`HOMEB`).
+- It belongs to the limb. Splice a native's home part onto any creature and that creature is protected too. Lose the limb and the protection goes; cripple it mid-fight and terrain events hit again.
+- Wild hybrids always keep at least one home part.
+- Biome icons mark home parts on limb cards, in the part dropdowns and in the inventory. On the Hunt page, hover a native to see its part.

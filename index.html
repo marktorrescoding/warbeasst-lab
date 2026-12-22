@@ -522,6 +522,7 @@ button.die{min-height:0}
 .camp{display:flex;flex-wrap:wrap;gap:8px}
 .camp button{display:flex;align-items:center;gap:8px;background:#13505a;color:#fff;font-weight:700;text-align:left;padding:8px 12px;line-height:1.2}
 .camp button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.hmt{font:700 11px/1.3 Barlow,sans-serif;background:#1f4d3a;color:#c9f5dc;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .cpbox{background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:6px 0}.cpbox p{margin:4px 0 0}.cpbox>small{opacity:.8}.cprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .cprow button{display:flex;align-items:center;gap:7px;background:#ffffff18;color:#fff;font-weight:700;text-align:left;padding:5px 10px;line-height:1.2;min-height:40px}.cprow button svg{height:24px;width:auto;flex:none}.cprow small{display:block;font-weight:600;font-size:12px;opacity:.85}.cprow button:disabled{opacity:.45}.cprow .fxw{white-space:nowrap;display:inline-block}@media(max-width:760px){.cpbox .cprow{display:grid;grid-template-columns:1fr 1fr}.cprow button{padding:5px 7px}}.cptgt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--haz)}
 .camp button.rt{background:#ffffff18}
@@ -2142,19 +2143,44 @@ const TER=[
   {id:'swamp',tier:2,n:'Swamp',boss2:'deinosuchus',boss:'megalania',nat:['croc','frog','tiger','snail','flyagaric','hippo','platypus','cobra','axolotl','piranha','earthworm','slimemold'],ic:'bleed',ev:'Leeches: anything without scales or a shell starts bleeding.',d:'Mud and murky water. Ambush predators love it; hooves and heavy feet sink.',bg:'linear-gradient(#7d8f57,#2f3a1e)',rules:[[t=>t.legs.type==='frog'||t.tail==='croc'||t.snout==='jaws','Ambusher',{atk:1.2}],[t=>!!(t.legs.hoof||t.legs.thick),'Sinking',{spd:.75}],[t=>t.tex==='scales'||t.tex==='skin','Slick hide',{ev:.06}]]},
   {id:'volcano',tier:3,n:'Volcano',boss2:'arthropleura',boss:'trex',nat:['croc','elephant','bat','scorpion','tardigrade','cobra'],ic:'burn',ev:'Eruption: anything not braced is scorched for 9% (scales and shells half).',d:'Heat and ash. Armoured hides shrug it off; fur and feathers singe every turn.',bg:'linear-gradient(#ff7a2f,#4a120c)',rules:[[t=>t.tex==='scales'||t.tex==='chitin','Heat-proof',{def:1.2}],[t=>(t.tex==='fur'||t.tex==='feathers')&&!(t.ad&&t.ad.coat),'Singeing',{drain:.03}],[t=>t.wings==='butterfly','Fragile wings',{spd:.8}]]},
   {id:'caves',tier:3,n:'Night caves',boss2:'andrewsarchus',boss:'cavebear',nat:['bat','owl','wolf','cordyceps','flyagaric','tarantula','anglerfish','earthworm','glowcap','slimemold'],ic:'blind',ev:'Bat swarm: blinds everything that cannot see in the dark.',d:'Pitch dark. Big eyes and big ears find their prey; everyone else swings blind.',bg:'linear-gradient(#3b3552,#0e0c18)',rules:[[darkS,'Sees in the dark',{acc:.15,atk:1.1}],[t=>!darkS(t),'Fighting blind',{acc:-.12}]]},
-  {id:'jungle',tier:1,n:'Jungle',boss2:'meganeura',boss:'dodo',nat:['tiger','butterfly','frog','cat','mantis','flytrap','gorilla','chameleon','tarantula','beetle','pitcher','piranha'],ic:'snare',ev:'Strangling vines: the bigger creature is snared, halving speed and locking its legs.',d:'Dense and tangled. Patterned coats vanish; huge bodies get stuck in the vines.',bg:'linear-gradient(#5fae63,#173f24)',rules:[[t=>t.pattern!=='none','Camouflage',{ev:.12}],[t=>t.body.w*t.body.h>2600,'Too big for the trees',{spd:.8}],[t=>t.tail==='long'||t.tail==='bushy','Climber',{spd:1.1}]]}
+  {id:'jungle',tier:1,n:'Jungle',boss2:'meganeura',boss:'dodo',nat:['tiger','butterfly','frog','cat','mantis','flytrap','gorilla','chameleon','tarantula','beetle','pitcher','piranha'],ic:'snare',ev:'Strangling vines: the biggest creature without a home part is snared, halving speed and locking its legs.',d:'Dense and tangled. Patterned coats vanish; huge bodies get stuck in the vines.',bg:'linear-gradient(#5fae63,#173f24)',rules:[[t=>t.pattern!=='none','Camouflage',{ev:.12}],[t=>t.body.w*t.body.h>2600,'Too big for the trees',{spd:.8}],[t=>t.tail==='long'||t.tail==='bushy','Climber',{spd:1.1}]]}
 ];
 const TB=Object.fromEntries(TER.map(x=>[x.id,x]));
+// ================= home parts =================
+// Every native carries one real part that suits it to its biome: [limb, name]. While that limb works, the biome's
+// penalties and its event cannot hurt the creature. It stays with the limb, so splicing it on protects any creature.
+const HOME={
+ savanna:{lion:['extra','Dust-screen mane'],zebra:['snout','Closing nostrils'],giraffe:['snout','Closing nostrils'],elephant:['snout','Snorkel trunk'],horse:['legs','Open-plain legs'],scorpion:['tail','Dust-sensing stinger'],cactus:['legs','Water-storing roots'],sunflower:['extra','Sun-tracking petals'],hippo:['snout','Sealing nostrils'],armadillo:['extra','Dust-proof shell'],ostrich:['legs','Dust-sprinting legs'],tortoise:['extra','Shade shell'],honeybee:['wings','Dust-shedding wings'],hare:['legs','Dust-kicking legs'],smilodon:['snout','Dust-filtering muzzle'],paraceratherium:['legs','Above-the-dust legs']},
+ reef:{shark:['tail','Reef fin'],octopus:['legs','Gripping suckers'],penguin:['wings','Diving flippers'],crab:['legs','Reef-walking legs'],jellyfish:['legs','Drifting tentacles'],starfish:['legs','Tube feet'],orca:['tail','Power fluke'],seahorse:['tail','Anchor tail'],squid:['legs','Jet tentacles'],mantisshrimp:['tail','Paddle fan'],anemone:['legs','Holdfast tentacles'],kelp:['legs','Holdfast roots'],anglerfish:['tail','Deep-water fin'],megalodon:['tail','Giant tail fin'],dunkleosteus:['tail','Armoured tail fin']},
+ cliffs:{eagle:['wings','Soaring wings'],bat:['wings','Gale-folding wings'],butterfly:['wings','Updraft wings'],owl:['wings','Silent gliding wings'],mantis:['legs','Cliff-gripping legs'],honeybee:['wings','Gust-riding wings'],rose:['legs','Crevice roots'],sheep:['legs','Crag hooves'],haast:['wings','Storm wings'],quetzalcoatlus:['wings','Giant soaring wings']},
+ tundra:{wolf:['tail','Snow-brush tail'],fox:['tail','Blanket tail'],penguin:['wings','Insulated flippers'],snail:['extra','Frost-sealed shell'],porcupine:['extra','Frost quills'],tardigrade:['legs','Cryo claws'],orca:['extra','Blubber fin'],hare:['legs','Snowshoe feet'],mammoth:['extra','Ice-sweeping tusks'],woollyrhino:['extra','Snow-plough horn']},
+ swamp:{croc:['tail','Mud-paddle tail'],frog:['legs','Webbed feet'],tiger:['legs','Wading paws'],snail:['extra','Leech-proof shell'],flyagaric:['legs','Bog threads'],hippo:['legs','Splayed mud toes'],platypus:['snout','Mud-sensing bill'],cobra:['tail','Reed-gliding tail'],axolotl:['tail','Newt tail'],piranha:['tail','Murk fin'],earthworm:['snout','Mud-burrowing snout'],slimemold:['legs','Leech-repelling slime'],megalania:['tail','Mud-rudder tail'],deinosuchus:['tail','Bog-churning tail']},
+ volcano:{croc:['extra','Fireproof scutes'],elephant:['snout','Ash-blowing trunk'],bat:['wings','Ash-proof wings'],scorpion:['legs','Heat-proof legs'],tardigrade:['legs','Heat-hardened claws'],cobra:['tail','Basking coils'],trex:['legs','Lava-treading feet'],arthropleura:['legs','Armour-plated legs']},
+ caves:{bat:['wings','Echo-guided wings'],owl:['wings','Whisper wings'],wolf:['snout','Cave-tracking nose'],cordyceps:['extra','Spore-sensing cap'],flyagaric:['extra','Faint-glow cap'],tarantula:['legs','Vibration-sensing legs'],anglerfish:['tail','Current-sensing fin'],earthworm:['snout','Tremor-sensing snout'],glowcap:['extra','Glowing cap'],slimemold:['legs','Trail-sensing slime'],cavebear:['snout','Cave-wise nose'],andrewsarchus:['snout','Scent-hunting jaws']},
+ jungle:{tiger:['tail','Balancing tail'],butterfly:['wings','Leaf-mimic wings'],frog:['legs','Tree-frog toes'],cat:['tail','Branch-walking tail'],mantis:['extra','Vine-cutting pincers'],flytrap:['legs','Vine roots'],gorilla:['legs','Vine-climbing arms'],chameleon:['tail','Grasping tail'],tarantula:['legs','Canopy-gripping legs'],beetle:['extra','Vine-prying horn'],pitcher:['legs','Climbing roots'],piranha:['snout','Vine-shearing teeth'],dodo:['snout','Vine-snipping beak'],meganeura:['wings','Canopy-darting wings']}
+};
+// What being at home gives a native that has no other terrain bonus there
+const HOMEB={savanna:{spd:1.1},reef:{spd:1.1},cliffs:{def:1.1},tundra:{def:1.1},swamp:{ev:.05},volcano:{def:1.1},caves:{acc:.1},jungle:{ev:.06}};
+const HOMEI={savanna:'🌾',reef:'🌊',cliffs:'⛰️',tundra:'❄️',swamp:'🐸',volcano:'🌋',caves:'🦇',jungle:'🌴'};
+const hasLimb=(t,k)=>{const v=k==='legs'?t.legs.type:t[k];return !!v&&!['none','stump','gone'].includes(v)};
+function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const sp=t.from?t.from[k]:t.id,h=H[sp];return h&&h[0]===k&&hasLimb(t,k)?{k,sp,n:h[1]}:null}).filter(Boolean)}
+// in a fight: is a home part still working?
+const atEase=(f,T)=>homeOf(f.t,T).some(h=>!(f.limbs[h.k]&&f.limbs[h.k].broken));
+const homeBiomes=x=>x.bare?[]:TER.filter(T=>{const h=HOME[T.id][x.sp];return h&&h[0]===x.k});
+const homeChip=(x,mini)=>homeBiomes(x).map(T=>`<i class="hmt" data-tip="${esc(`${HOME[T.id][x.sp][1]}: no penalties or event damage in the ${T.n.toLowerCase()} while this part works`)}">${HOMEI[T.id]}${mini?'':` ${esc(T.n)}`}</i>`).join('');
 const FOUND={};TER.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});FOUND[T.boss]=['Boss of the '+T.n.toLowerCase()];FOUND[T.boss2]=['Primordial boss: '+T.n.toLowerCase()]});
 AN.forEach(a=>{if(!FOUND[a.id])FOUND[a.id]=['Starter specimen']});
 function envOf(t,T){
   const m={atk:1,def:1,spd:1,ev:0,acc:0,drain:0},tags=[];
-  for(const[f,l,e] of T.rules)if(f(t)){for(const k in e){if(k==='atk'||k==='def'||k==='spd')m[k]*=e[k];else m[k]+=e[k]}
-    tags.push({l,e,good:Object.entries(e).every(([k,v])=>k==='drain'?false:(k==='ev'||k==='acc')?v>0:v>1)})}
+  const good=e=>Object.entries(e).every(([k,v])=>k==='drain'?false:(k==='ev'||k==='acc')?v>0:v>1),home=homeOf(t,T)[0];
+  const R=T.rules.filter(([f,l,e])=>f(t)&&(!home||good(e)));
+  if(home)R.unshift([0,home.n,R.length?{}:HOMEB[T.id],home]);
+  for(const[,l,e,h] of R){for(const k in e){if(k==='atk'||k==='def'||k==='spd')m[k]*=e[k];else m[k]+=e[k]}
+    tags.push({l,e,good:good(e),home:h})}
   return{m,tags};
 }
 const effDesc=e=>Object.entries(e).map(([k,v])=>k==='drain'?`loses ${Math.round(v*100)}% health every turn`:k==='ev'?`${v>0?'+':''}${Math.round(v*100)}% dodge`:k==='acc'?`${v>0?'+':''}${Math.round(v*100)}% accuracy`:`${v>1?'+':''}${Math.round((v-1)*100)}% ${{atk:'attack',def:'defence',spd:'speed'}[k]}`).join(', ');
-const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="${esc(`${x.l} (terrain ${x.good?'bonus':'penalty'}): ${effDesc(x.e)}`)}">${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
+const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="${esc(x.home?`Home part (${LKN[x.home.k].toLowerCase()}, ${BY[x.home.sp].n}): no terrain penalties, and terrain events can't hurt it while this part works${effDesc(x.e)?'. Also '+effDesc(x.e):''}`:`${x.l} (terrain ${x.good?'bonus':'penalty'}): ${effDesc(x.e)}`)}">${x.home?'🏠 ':''}${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
 
 // ================= game state =================
 // Three save slots. Slot 1 keeps the original key, so older saves carry over into it.
@@ -2593,7 +2619,7 @@ function limbCard(c,k,t,s){
   const pk=partPick(c,k,s);
   if(lost)return `<div class="lim lost"><h4>${ico('broken','Lost')} No ${PSHORT[k]} <small>back in ${lost} win${lost>1?'s':''}</small></h4><div class="val">${chips(statDiff(cStats({...c,lost:without(c.lost,k)}),s),1)}</div><div class="do">${btn.join('')}</div>${pk}</div>`;
   if(!m)return `<div class="lim none"><h4><small>No ${PSHORT[k]}</small></h4><div class="val"></div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
-  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
+  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
 }
 function earsCard(c,t,s){
   const g=sigsOf(c).find(x=>x.k==='ears'),btn=g?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<SIG_PRICE[g.tier]?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${SIG_PRICE[g.tier]}`}</button></div>`:'';
@@ -2611,7 +2637,7 @@ function partPick(c,k,s){
   if(!L.length)return `<div class="ptpick"><select disabled aria-label="Spare ${nm}"><option>No spare ${nm}</option></select></div>`;
   const val=SPK.id===c.id&&SPK[k],sel=L.find(q=>q.key===val);
   const diff=q=>{const n=cloneC(c);applyPart(n,q.x);return statDiff(cStats(n),s)},need=q=>roboP(q.x)&&!(c.cyb[k]&&!c.lost[k])&&!cyOK(c);
-  return `<div class="ptpick"><select data-pick="${k}" aria-label="Spare ${nm}"><option value="">Swap for… ${L.reduce((a,q)=>a+q.n,0)} spare, best ${L[0].g}</option>${GRADES.map(g=>{const G=L.filter(q=>q.g===g);return G.length?`<optgroup label="${g} tier">${G.map(q=>`<option value="${esc(q.key)}" ${q===sel?'selected':''} ${need(q)?'disabled':''}>${g} · ${stackName(q)}${q.n>1?' ×'+q.n:''} (${need(q)?'needs Lv '+cyNeed(c):diffTx(diff(q))})</option>`).join('')}</optgroup>`:''}).join('')}</select>${sel?`<button class="ice" data-spl="${sel.i}" ${GS.money<40?'disabled':''} data-tip="Splice it on. The old part goes back to your inventory">Splice $40</button><span class="pkd">${chips(diff(sel))||'<small>No stat change</small>'}</span>`:''}</div>`}
+  return `<div class="ptpick"><select data-pick="${k}" aria-label="Spare ${nm}"><option value="">Swap for… ${L.reduce((a,q)=>a+q.n,0)} spare, best ${L[0].g}</option>${GRADES.map(g=>{const G=L.filter(q=>q.g===g);return G.length?`<optgroup label="${g} tier">${G.map(q=>`<option value="${esc(q.key)}" ${q===sel?'selected':''} ${need(q)?'disabled':''}>${g} · ${stackName(q)}${q.n>1?' ×'+q.n:''}${homeBiomes(q.x).map(T=>' '+HOMEI[T.id]).join('')} (${need(q)?'needs Lv '+cyNeed(c):diffTx(diff(q))})</option>`).join('')}</optgroup>`:''}).join('')}</select>${sel?`<button class="ice" data-spl="${sel.i}" ${GS.money<40?'disabled':''} data-tip="Splice it on. The old part goes back to your inventory">Splice $40</button><span class="pkd">${chips(diff(sel))||'<small>No stat change</small>'}</span>`:''}</div>`}
 function synLine(c,t){const on=synOf(c,t);const hint=Object.keys(SYN).filter(k=>!on.includes(k)).slice(0,0);
   return `<div class="synl"><b>Synergies</b> ${on.length?on.map(synChip).join(''):'<small>None yet. Combine limbs that work together: killer jaws with claws, horns with hooves, wings with a beak, three upgrades, parts from three species…</small>'}</div>`}
 function surgPanel(c){const inv=GS.augInv||{},on=augOn(c),free=AUG_SLOTS-on.length;
@@ -2772,6 +2798,7 @@ function genWild(L,T,boss){
   if(boss){const B=bossOf(T),tl=EXP&&EXP.ids?teamLvl(EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean)):teamLvl(myTeam());const c=mkC({a:B,b:B,name:BY[B].n,lvl:Math.min(L+2,Math.max(1,tl)+2+(curSet()>1?1:0)),scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
   const a=pick(T.nat);let b=pick(T.nat);let g=0;while((b===a||isPlantSp(a)&&isPlantSp(b))&&g++<20)b=pick(T.nat);if(b===a||isPlantSp(a)&&isPlantSp(b))b=pick(AN.filter(x=>!x.ext&&x.id!==a&&!isPlantSp(x.id))).id;
   const lvl=Math.max(1,L+(rnd(3)===0&&curTierN()>1?1:0)+(T.tier===3&&curTierN()>1?1:0)),e={a,b,p:randPicks(),nv:0};
+  {const h=HOME[T.id][a];if(h){e.p[h[0]]='A';if(Object.values(e.p).every(v=>v==='A'))e.p.pattern='B'}}
   const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
 }
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
@@ -2822,7 +2849,7 @@ function renderPreviews(){
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='linear-gradient(135deg,#3a2650,#1a0a0f)';$('terr').innerHTML=`<b>Random</b><p>Free. Lands you in any terrain.</p>${nem}${dm}`}
   else{$('terr').style.background=T.bg;
-    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${has(x)?'':'Beat one to collect its DNA'}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs${bossBeat(T.id)?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bossBeat(T.id)?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}${bossBeat(T.id)?'✓ Beaten':'Boss'}</div></div>${nem}${dm}`;fit($('terr'))}
+    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><p><small>🏠 Natives carry a part that makes them immune to this place. Splice one on and your creature is too.</small></p><div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${esc(`${has(x)?'':'Beat one to collect its DNA. '}Home part: ${HOME[T.id][x][1]} (${LKN[HOME[T.id][x][0]].toLowerCase()})`)}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs${bossBeat(T.id)?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bossBeat(T.id)?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}${bossBeat(T.id)?'✓ Beaten':'Boss'}</div></div>${nem}${dm}`;fit($('terr'))}
   $('threat').innerHTML=threat(team,TT,rand?TER:[T]);
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
@@ -3038,7 +3065,7 @@ function relimb(f){
   const s=cStats({...f.c,lost}),was={hp:f.max,atk:f.st.atk,def:f.st.def,spd:f.st.spd,ev:f.ev0*100};
   f.max=Math.max(1,Math.round(s.hp*f.mu.hp));f.hp=Math.min(f.hp,f.max);f.st={atk:s.atk*f.mu.atk,def:s.def*f.mu.def,spd:s.spd*f.mu.spd};f.ev0=f.mu.ev+s.ev/100;f.hud=cyN(f)>1;
   const d={};for(const[k,v] of Object.entries({hp:f.max,atk:f.st.atk,def:f.st.def,spd:f.st.spd,ev:f.ev0*100})){const x=Math.round(was[k])-Math.round(v);if(x)d[k]=x}return d}
-const spdOf=f=>f.st.spd*(f.snare>0?.5:1)*(BT&&BT.tide&&!swimmer(f.t)?.8:1);
+const spdOf=f=>f.st.spd*(f.snare>0?.5:1)*(BT&&BT.tide&&!swimmer(f.t)&&!atEase(f,TERR())?.8:1);
 // ================= control states =================
 // Your creature's control is a live state, not just a cost. High control sharpens ordered moves;
 // low control makes it restless (acts on its own) or sends it on a rampage (hits harder, drops its
@@ -3239,15 +3266,16 @@ function roundEvent(){
   const u=((2-BT.rnd%3)+3)%3;
   BT.dust=!u&&T.id==='savanna';wxSync();
   if(u){$('evb').innerHTML=`${encTag()}${ico(T.ic,'Terrain event')} <span>Round ${BT.rnd} · ${esc(T.n)} event in ${u} round${u>1?'s':''}</span>`;return}
-  let msg='';
-  if(T.id==='savanna'){f.forEach(x=>{if(x.t.pattern==='none')x.bl=Math.max(x.bl,1)});msg='A dust storm sweeps the plain. Creatures without patterned coats are blinded.'}
+  let msg='';const safe=new Set(f.filter(x=>atEase(x,T)));
+  if(T.id==='savanna'){f.forEach(x=>{if(x.t.pattern==='none'&&!safe.has(x))x.bl=Math.max(x.bl,1)});msg='A dust storm sweeps the plain. Creatures without patterned coats are blinded.'}
   if(T.id==='reef'){BT.tide=!BT.tide;msg=BT.tide?'High tide! Swimmers hit 20% harder and land legs slow down.':'Low tide. The water drains back.'}
-  if(T.id==='cliffs'){const hit=[];f.forEach((x,i)=>{if(flier(x.t)&&!x.limbs.wings?.broken)x.ev=.3;else{const d=dmgFrac(x,.06);hit.push(`${x.name} −${d}`);pop(x,d);hitfx(x,'impact')}});msg='A gale howls across the cliffs. Fliers ride it; grounded creatures are slammed into rock'+(hit.length?` (${hit.join(', ')})`:'')+'.'}
-  if(T.id==='tundra'){const h=f.map((x,i)=>{const d=dmgFrac(x,coldB(x.t)?.08:.02);pop(x,d);return `${x.name} −${d}`});msg=`Blizzard! (${h.join(', ')})`}
-  if(T.id==='swamp'){f.forEach(x=>{if(x.t.tex!=='scales'&&x.t.tex!=='chitin')x.bleed=Math.max(x.bleed,2)});msg='Leeches rise from the mud and latch on to soft hides.'}
-  if(T.id==='volcano'){const h=[];f.forEach((x,i)=>{if(x.guard){h.push(`${x.name} braced`);return}const d=dmgFrac(x,(x.t.tex==='scales'||x.t.tex==='chitin')?.045:.09);pop(x,d);h.push(`${x.name} −${d}`)});msg=`The volcano erupts! (${h.join(', ')})`}
-  if(T.id==='caves'){f.forEach(x=>{if(!darkS(x.t))x.bl=Math.max(x.bl,1)});msg="A bat swarm fills the cave, blinding anything that can't see in the dark."}
-  if(T.id==='jungle'){const big=f.reduce((a,b)=>b.t.body.w*b.t.body.h>a.t.body.w*a.t.body.h?b:a);big.snare=2;msg=`Strangling vines snare ${big.name}.`}
+  if(T.id==='cliffs'){const hit=[];f.forEach((x,i)=>{if(flier(x.t)&&!x.limbs.wings?.broken)x.ev=.3;else if(!safe.has(x)){const d=dmgFrac(x,.06);hit.push(`${x.name} −${d}`);pop(x,d);hitfx(x,'impact')}});msg='A gale howls across the cliffs. Fliers ride it; grounded creatures are slammed into rock'+(hit.length?` (${hit.join(', ')})`:'')+'.'}
+  if(T.id==='tundra'){const h=f.filter(x=>!safe.has(x)).map((x,i)=>{const d=dmgFrac(x,coldB(x.t)?.08:.02);pop(x,d);return `${x.name} −${d}`});msg=`Blizzard!${h.length?` (${h.join(', ')})`:''}`}
+  if(T.id==='swamp'){f.forEach(x=>{if(x.t.tex!=='scales'&&x.t.tex!=='chitin'&&!safe.has(x))x.bleed=Math.max(x.bleed,2)});msg='Leeches rise from the mud and latch on to soft hides.'}
+  if(T.id==='volcano'){const h=[];f.forEach((x,i)=>{if(safe.has(x))return;if(x.guard){h.push(`${x.name} braced`);return}const d=dmgFrac(x,(x.t.tex==='scales'||x.t.tex==='chitin')?.045:.09);pop(x,d);h.push(`${x.name} −${d}`)});msg=`The volcano erupts!${h.length?` (${h.join(', ')})`:''}`}
+  if(T.id==='caves'){f.forEach(x=>{if(!darkS(x.t)&&!safe.has(x))x.bl=Math.max(x.bl,1)});msg="A bat swarm fills the cave, blinding anything that can't see in the dark."}
+  if(T.id==='jungle'){const E=f.filter(x=>!safe.has(x));if(E.length){const big=E.reduce((a,b)=>b.t.body.w*b.t.body.h>a.t.body.w*a.t.body.h?b:a);big.snare=2;msg=`Strangling vines snare ${big.name}.`}else msg='Strangling vines creep in, but nobody gets caught.'}
+  if(safe.size)msg+=` At home here and unharmed: ${[...safe].map(x=>x.name).join(', ')}.`;
   sceneEvent(T.id);$('scene').classList.toggle('tide-high',!!BT.tide);
   $('evb').innerHTML=`${encTag()}${ico(T.ic,'Terrain event')} <span><b>${esc(T.n)} event:</b> ${esc(msg)}</span>`;
   alog(msg);
@@ -3569,7 +3597,7 @@ function renderInv(){const S=partStacks(),cnt=k=>S.filter(q=>q.k===k).reduce((a,
   $('ivm').textContent=ivMsg;ivMsg='';
   const row=q=>{const x=q.x,sg=partSig(x),cb=combineOf(q),pr=partPrice(q.fresh?x:q.all[q.n-1].x),who=[...new Set(q.all.map(y=>y.x.from).filter(Boolean))],mv=!x.bare&&x.k!=='ears'?bodyMove(x.k,BY[x.sp]):null,on=ivArm==='1'+q.key;
     return `<div class="ivrow"><div class="ph"><div class="pn">${gradeTag(x)}<b>${x.bare?CYB[x.k].n:esc(BY[x.sp].n)}</b>${x.up?`<i class="mklv">Mk ${upLv(x.up)===2?'II':'I'}</i>`:''}${roboP(x)?`<i class="cyl" data-tip="Robotic: fights left before it burns out">${lifeOf(x)}/${CY_LIFE}</i>`:''}${q.n>1?`<i class="pxn">×${q.n}</i>`:''}</div><button class="ghost${on?' arm':''}" data-ivs="${esc(q.key)}">${on?'Sure?':`Sell $${pr}`}</button></div>
-      <div class="pc2">${sg?sigChip({...sg,sp:x.sp}):''}${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])}${mv[1]?' '+Math.round(mv[1]*100):''}</i>`:''}${x.bare?'':chips(partBase(x.k,x.sp).d)}${who.length?`<small>from ${esc(who.join(', '))}</small>`:''}</div>
+      <div class="pc2">${homeChip(x)}${sg?sigChip({...sg,sp:x.sp}):''}${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])}${mv[1]?' '+Math.round(mv[1]*100):''}</i>`:''}${x.bare?'':chips(partBase(x.k,x.sp).d)}${who.length?`<small>from ${esc(who.join(', '))}</small>`:''}</div>
       ${cb?`<div class="ivcomb"><button class="feed" data-ivc="${esc(q.key)}">${combName(q)}</button></div>`:''}</div>`};
   const ks=IVF==='all'?FZK:[IVF],g=$('ivg');g.className='ivg'+(IVF==='all'?'':' one');
   g.innerHTML=S.length?ks.map(k=>{const L=V.filter(q=>q.k===k);return `<div class="ivc"><h3>${FZN[k]} <small>${cnt(k)}</small></h3><div class="ivl" tabindex="0" aria-label="${FZN[k]}">${L.map(row).join('')||'<p class="ive">None yet</p>'}</div></div>`}).join(''):'<p class="ive">No parts yet. Salvage them from wild fights, harvest fallen creatures, or extract a signature on the Beasts page.</p>'}
