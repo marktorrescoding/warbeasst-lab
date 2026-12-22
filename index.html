@@ -374,7 +374,7 @@ section[data-hide]{display:none!important}
 .bar u{display:block;height:100%;transition:width .4s}
 .bar.ct{height:9px}.bar.ct u{background:#1fb8cc}
 .stl{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
-.fv{position:relative;flex:1 1 auto;min-height:56px}
+.fv{position:relative;flex:1 1 auto;min-height:56px;container-type:size}
 .art{position:absolute;inset:0}
 .art,.art svg{width:100%;height:100%}
 #f1 .art svg{transform:scaleX(-1)}
@@ -394,15 +394,15 @@ section[data-hide]{display:none!important}
 @keyframes woozy{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .pool{position:absolute;left:50%;bottom:2%;height:14%;width:10%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#8e0b22,#5c0716 60%,#5c071600 72%);opacity:0;transition:width .6s,opacity .6s;pointer-events:none}
 .splats{position:absolute;inset:0;pointer-events:none}
-.splats i{position:absolute;width:var(--w);height:calc(var(--w)*.55);background:#9c0c25;border-radius:48% 52% 40% 60%/55% 45% 55% 45%;opacity:.85;box-shadow:calc(var(--w)*.5) 3px 0 -3px #9c0c25,calc(var(--w)*-.4) -2px 0 -4px #9c0c25}
-.spray{position:absolute;left:50%;top:42%;width:8px;height:8px;border-radius:50%;background:#c3112f;pointer-events:none;opacity:0;transform:scale(var(--s));animation:spray .8s cubic-bezier(.2,.7,.4,1) forwards;z-index:3}
-@keyframes spray{0%{opacity:1;transform:translate(0,0) scale(var(--s))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 60px)) scale(calc(var(--s)*.6))}}
+.splats i{position:absolute;width:var(--w);height:calc(var(--w)*.55);background:#9c0c25;border-radius:48% 52% 40% 60%/55% 45% 55% 45%;opacity:.85;box-shadow:calc(var(--w)*.5) .8cqmin 0 -.8cqmin #9c0c25,calc(var(--w)*-.4) -.5cqmin 0 -1cqmin #9c0c25}
+.spray{position:absolute;left:50%;top:42%;width:2.2cqmin;height:2.2cqmin;border-radius:50%;background:#c3112f;pointer-events:none;opacity:0;transform:scale(var(--s));animation:spray .8s cubic-bezier(.2,.7,.4,1) forwards;z-index:3}
+@keyframes spray{0%{opacity:1;transform:translate(0,0) scale(var(--s))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 18cqmin)) scale(calc(var(--s)*.6))}}
 .ko .art{animation:ko .8s forwards!important}
 @keyframes ko{40%{transform:translateY(-6px) rotate(-8deg)}to{transform:translateY(18%) rotate(80deg) scale(.95);opacity:.6;filter:grayscale(.8) brightness(.7)}}
 .guarding .art{filter:drop-shadow(0 0 10px #1fb8cc)}
 .drops,.stars,.smoke,.vines{position:absolute;pointer-events:none;display:none}
 .bleeding .drops{display:block;inset:20% 25% 0}
-.drops i{position:absolute;width:9px;height:13px;background:#c0122e;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:drip 1.3s infinite ease-in;opacity:0}
+.drops i{position:absolute;width:2.4cqmin;height:3.4cqmin;background:#c0122e;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:drip 1.3s infinite ease-in;opacity:0}
 .drops i:nth-child(1){left:20%;animation-delay:0s}.drops i:nth-child(2){left:45%;animation-delay:.45s}.drops i:nth-child(3){left:65%;animation-delay:.85s}.drops i:nth-child(4){left:82%;animation-delay:.25s}
 @keyframes drip{0%{top:10%;opacity:0}15%{opacity:1}100%{top:85%;opacity:0}}
 .stunned .stars{display:block;left:30%;right:30%;top:0;animation:spin 1.6s linear infinite}
@@ -412,9 +412,9 @@ section[data-hide]{display:none!important}
 .snared .vines{display:block;left:0;right:0;bottom:0;height:35%}
 .vines svg{width:100%;height:100%}
 .hitfx{position:absolute;inset:15% 25%;display:grid;place-items:center;pointer-events:none;animation:fx .7s forwards}
-.hitfx svg{width:100%;height:100%;max-width:150px;max-height:150px;filter:drop-shadow(0 0 6px #000)}
+.hitfx svg{width:100%;height:100%;max-width:45cqmin;max-height:45cqmin;filter:drop-shadow(0 0 6px #000)}
 @keyframes fx{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1.3);opacity:0}}
-.dmg{position:absolute;left:45%;top:8%;font:800 34px "Saira Condensed",sans-serif;color:var(--haz);animation:rise 1s forwards;pointer-events:none;text-shadow:0 2px 0 #000;z-index:2}
+.dmg{position:absolute;left:45%;top:8%;font:800 clamp(16px,11cqmin,60px) "Saira Condensed",sans-serif;color:var(--haz);animation:rise 1s forwards;pointer-events:none;text-shadow:0 2px 0 #000;z-index:2}
 .dmg.blood{color:#ff6b7f}.dmg.heal{color:#5fd0a0}
 @keyframes rise{to{transform:translateY(-44px);opacity:0}}
 .limbs{display:flex;flex-wrap:wrap;gap:4px}
@@ -670,23 +670,23 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .chg{display:flex;gap:2px;grid-column:1/-1}.chg i{flex:1;height:5px;border-radius:2px;background:#ffffff1f}.chg i.f{background:#39e6f5}.chg.max i.f{background:#ffcc1a;box-shadow:0 0 6px #ffcc1a}
 .trh{margin-bottom:6px;font-weight:700}.tray{padding:8px 10px}
 .tools button{min-height:42px}.tools .od{background:linear-gradient(90deg,#ff3b4d,#ffb02e);color:#1a0508;border:0;font:800 18px "Saira Condensed",sans-serif;animation:odp 1s infinite alternate}@keyframes odp{to{box-shadow:0 0 18px #ff7a1a}}
-.dmg.limb{font-size:24px;color:#ff9aa6;left:12%;right:0;top:26%;animation-duration:1.5s}
+.dmg.limb{font-size:clamp(13px,7.5cqmin,40px);color:#ff9aa6;left:12%;right:0;top:26%;animation-duration:1.5s}
 .beam{position:absolute;left:24%;right:24%;top:46%;height:16px;z-index:5;pointer-events:none}.beam i{display:block;height:100%;border-radius:9px;background:linear-gradient(#39e6f500,#39e6f5,#fff 45%,#fff 55%,#39e6f5,#39e6f500);box-shadow:0 0 24px #39e6f5;transform-origin:0 50%;animation:beam .6s forwards}.beam.rev i{transform-origin:100% 50%}.beam.blast i,.beam.impact i{background:linear-gradient(#ff7a1a00,#ff7a1a,#fff3c4,#ff7a1a,#ff7a1a00);box-shadow:0 0 24px #ff7a1a}
 @keyframes beam{0%{transform:scaleX(0)}35%{transform:scaleX(1) scaleY(1.5);opacity:1}100%{transform:scaleX(1) scaleY(.1);opacity:0}}
 .quake .bfield{animation:quake .4s}@keyframes quake{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
 .fv.od .art{filter:drop-shadow(0 0 16px #ff7a1a)}
-.wnds{position:absolute;inset:0;pointer-events:none;z-index:2}.wm{position:absolute;display:block;aspect-ratio:1;opacity:.92;animation:wmin .35s ease-out}.wm svg{width:100%;height:100%}.wm.bruise{mix-blend-mode:multiply;animation:wmin 1.2s ease-out}
-@keyframes wmin{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+.wndg{pointer-events:none}.wndg .wm{opacity:.92;animation:wmin .35s ease-out}.wndg .wm.bruise{mix-blend-mode:multiply;animation:wmin 1.2s ease-out}
+@keyframes wmin{from{opacity:0}}
 .fv.r-bruise .art{animation:squash .45s!important}@keyframes squash{30%{transform:scale(1.12,.82)}60%{transform:scale(.95,1.06)}}
 .fv.r-slash .art,.fv.r-puncture .art{animation:recoil .4s!important}@keyframes recoil{30%{transform:translateX(calc(var(--d,40px)*-.4)) rotate(-6deg)}}
 .fv.r-bite .art{animation:shake2 .45s!important}@keyframes shake2{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .fv.r-scorch .art{filter:sepia(.6) brightness(.6) saturate(1.4);transition:filter 1.2s}.fv.r-zap .art{animation:zapf .5s steps(2) 2!important}@keyframes zapf{50%{filter:invert(1) brightness(2)}}
-.dizzy{position:absolute;left:30%;right:30%;top:6%;height:30px;pointer-events:none;animation:spin3 1.4s linear}.dizzy i{position:absolute;font-style:normal;color:#ffe24a;font-size:20px;text-shadow:0 0 4px #000}.dizzy i:nth-child(1){left:0}.dizzy i:nth-child(2){left:45%;top:-10px}.dizzy i:nth-child(3){right:0}@keyframes spin3{to{transform:rotate(360deg)}}
+.dizzy{position:absolute;left:30%;right:30%;top:6%;height:9cqmin;pointer-events:none;animation:spin3 1.4s linear}.dizzy i{position:absolute;font-style:normal;color:#ffe24a;font-size:6.5cqmin;text-shadow:0 0 4px #000}.dizzy i:nth-child(1){left:0}.dizzy i:nth-child(2){left:45%;top:-3cqmin}.dizzy i:nth-child(3){right:0}@keyframes spin3{to{transform:rotate(360deg)}}
 .sparks{position:absolute;inset:10% 20%;pointer-events:none;background:repeating-conic-gradient(from 0deg,#fff27a 0 4deg,#0000 4deg 30deg);border-radius:50%;mask:radial-gradient(#0000 40%,#000 42%,#000 60%,#0000 62%);animation:fl .9s forwards}
-.smolder{position:absolute;inset:0 25% 30%;pointer-events:none;background:radial-gradient(circle at 50% 80%,#3a2a28aa,#0000 60%);animation:smk2 1.8s forwards}@keyframes smk2{to{transform:translateY(-40px);opacity:0}}
+.smolder{position:absolute;inset:0 25% 30%;pointer-events:none;background:radial-gradient(circle at 50% 80%,#3a2a28aa,#0000 60%);animation:smk2 1.8s forwards}@keyframes smk2{to{transform:translateY(-12cqmin);opacity:0}}
 .spray.ash{background:#2a2220}.spray.spark{background:#fff27a;box-shadow:0 0 6px #ffe24a}
 .gib{position:absolute;left:50%;top:50%;border-radius:40% 60% 45% 55%;background:#8e0b22;box-shadow:inset -3px -3px #5c0716;z-index:4;pointer-events:none;animation:gib 1.6s cubic-bezier(.2,.6,.4,1) forwards}.gib.bone{background:#f1e6cf;border-radius:30%;box-shadow:inset -2px -2px #c9b88f}
-@keyframes gib{0%{transform:translate(-50%,-50%) scale(.6)}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 140px)) rotate(var(--r));opacity:0}}
+@keyframes gib{0%{transform:translate(-50%,-50%) scale(.6)}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 40cqmin)) rotate(var(--r));opacity:0}}
 .fv.decimated .art{filter:sepia(1) hue-rotate(-40deg) saturate(5) brightness(.55)!important}.fv.decimated .pool{width:95%!important;opacity:.95!important}
 .redflash{position:absolute;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle,#ff1a3a66,#5a000ccc);animation:fl .7s forwards}
 .scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}.scene>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1316,7 +1316,7 @@ function quantize(d,P){
 function cropOf(svg){const b=svg.querySelector('.cr').getBBox(),p=Math.max(b.width,b.height)*.06;return{x:b.x-p,y:b.y-p,w:b.width+p*2,h:b.height+p*2}}
 async function rasterize(svg,P,R,gwide){
   const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
-  const c=svg.cloneNode(true);c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
   try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
     const big=document.createElement('canvas');big.width=gw*4;big.height=gh*4;big.getContext('2d').drawImage(img,0,0);
@@ -1326,13 +1326,13 @@ async function rasterize(svg,P,R,gwide){
 }
 // soft contact shadow under the feet for a grounded, 3D feel
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
-function pxImage(svg,url,R,lines){svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;svg.dataset.px='done'}
+function pxImage(svg,url,R,lines){const keepW=svg.querySelector(':scope>.wndg');svg.innerHTML=`${shadowOf(R)}<g class="cr"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(keepW)svg.append(keepW);svg.dataset.px='done'}
 // Crisp ink layer: outlines and eyes stay sharp vector-quality on top of the pixel body.
 // Every colour that isn't black ink is painted magenta so it hides lines underneath it, then magenta is cut away.
 const isInk=c=>{if(!c||c==='none')return false;const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim());if(!m)return false;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r*.3+g*.59+b*.11<34};
 async function inkLayer(svg,R,gw){
   const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
-  const c=svg.cloneNode(true);c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   c.querySelectorAll('.cr, .cr *').forEach(el=>{if(el.closest('.eye')||/^(defs|linearGradient|radialGradient|stop|pattern|clipPath|mask|filter)$/i.test(el.tagName)||el.closest('defs'))return;
     const op=+(el.getAttribute('opacity')||1),fo=+(el.getAttribute('fill-opacity')||1);
     if(el.style){for(const a of['fill','stroke']){const v=el.style[a];if(v&&v!=='none'&&!isInk(v))el.style[a]='#ff00ff'}}
@@ -2319,10 +2319,10 @@ function hitfx(i,k){const v=fvOf(i),d=document.createElement('div');d.className=
 function beam(i,m){const F0=$('f0').parentElement,d=document.createElement('div');d.className=`beam ${gxOf(m)}${i?' rev':''}`;d.innerHTML='<i></i>';F0.append(d);$('bt').classList.remove('quake');void d.offsetWidth;$('bt').classList.add('quake');setTimeout(()=>{d.remove();$('bt')?.classList.remove('quake')},620)}
 // Gore: blood spray on every hit, splats that stay on the ground for big ones
 function gore(i,frac,cr,kind){const v=fvOf(i),n=Math.min(kind==='bruise'?5:14,3+Math.round(frac*40)+(cr?5:0));
-  for(let k=0;k<n;k++){const d=document.createElement('i');d.className='spray'+(kind==='scorch'?' ash':kind==='zap'?' spark':'');const a=(-160+Math.random()*140)*Math.PI/180,dist=30+Math.random()*90*(.5+frac*3);
-    d.style.setProperty('--x',Math.round(Math.cos(a)*dist*((fOf(i)||{}).side?-1:1))+'px');d.style.setProperty('--y',Math.round(Math.sin(a)*dist)+'px');d.style.setProperty('--s',(.5+Math.random()*1.1).toFixed(2));
+  for(let k=0;k<n;k++){const d=document.createElement('i');d.className='spray'+(kind==='scorch'?' ash':kind==='zap'?' spark':'');const a=(-160+Math.random()*140)*Math.PI/180,dist=10+Math.random()*30*(.5+frac*3);
+    d.style.setProperty('--x',(Math.cos(a)*dist*((fOf(i)||{}).side?-1:1)).toFixed(1)+'cqmin');d.style.setProperty('--y',(Math.sin(a)*dist).toFixed(1)+'cqmin');d.style.setProperty('--s',(.5+Math.random()*1.1).toFixed(2));
     d.style.animationDelay=(180+Math.random()*80)+'ms';v.append(d);setTimeout(()=>d.remove(),1200)}
-  if(frac>=.08||cr){const sp=v.querySelector('.splats');if(sp&&sp.children.length<10){const g=document.createElement('i');g.style.left=(10+Math.random()*75)+'%';g.style.bottom=(Math.random()*14)+'%';g.style.setProperty('--w',Math.round(16+frac*120)+'px');g.style.transform=`rotate(${rnd(360)}deg)`;sp.append(g)}}}
+  if(frac>=.08||cr){const sp=v.querySelector('.splats');if(sp&&sp.children.length<10){const g=document.createElement('i');g.style.left=(10+Math.random()*75)+'%';g.style.bottom=(Math.random()*14)+'%';g.style.setProperty('--w',(5+frac*40).toFixed(1)+'cqmin');g.style.transform=`rotate(${rnd(360)}deg)`;sp.append(g)}}}
 // ---- Attack-specific wounds, reactions and overkill ----
 function woundKind(m){const g=gxOf(m),n=(m.n||'').toLowerCase();
   if(hf(m,'burn')||/plasma|rocket|fire/.test(n))return 'scorch';if(hf(m,'shock')||/tesla|zap/.test(n))return 'zap';
@@ -2338,12 +2338,13 @@ const WM={slash:z=>`<svg viewBox="0 0 40 40"><g stroke-linecap="round">${[8,18,2
 // where on the body the wound lands, depending on what was targeted (fighters on the right face left)
 function woundAt(x,tg){const fr=(x.side||0)===0;const R={body:[42,62,48,66],snout:fr?[66,80,30,48]:[20,34,30,48],legs:[38,66,72,86],tail:fr?[14,28,44,60]:[72,86,44,60],wings:[40,60,26,40],extra:fr?[56,72,18,34]:[28,44,18,34]}[tg]||[42,62,48,66];
   return[R[0]+Math.random()*(R[1]-R[0]),R[2]+Math.random()*(R[3]-R[2])]}
-function woundFx(i,kind,frac,cr,tg){const x=fOf(i),v=fvOf(i);if(!v)return;const a=v.querySelector('.art');let w=a.querySelector(':scope>.wnds');if(!w){w=document.createElement('div');w.className='wnds';a.append(w)}
-  const z=Math.min(1.6,.8+frac*3+(cr?.4:0)),[l,t]=woundAt(x,tg||'body'),m=document.createElement('i');m.className='wm '+kind;
-  const vr=a.getBoundingClientRect(),crt=(v.querySelector('.art .cr image')||v.querySelector('.art .cr')||v.querySelector('.art svg')).getBoundingClientRect();
-  const bx=vr.width?((crt.left-vr.left)/vr.width*100):0,bw=vr.width?crt.width/vr.width*100:100,by=vr.height?((crt.top-vr.top)/vr.height*100):0,bh=vr.height?crt.height/vr.height*100:100;
-  m.style.left=(bx+bw*l/100).toFixed(1)+'%';m.style.top=(by+bh*t/100).toFixed(1)+'%';m.style.width=Math.round(Math.min(crt.width*.45||60,22+frac*110+(cr?14:0)))+'px';m.style.transform=`translate(-50%,-50%) rotate(${rnd(360)}deg)`;m.innerHTML=WM[kind](z);
-  w.append(m);while(w.children.length>14)w.firstChild.remove();
+function woundFx(i,kind,frac,cr,tg){const x=fOf(i),v=fvOf(i);if(!v)return;const a=v.querySelector('.art'),sv=a&&a.querySelector('svg');if(!sv)return;
+  // wounds are drawn inside the creature's own SVG, so they share its coordinates and scale/move with it at any zoom
+  let g=sv.querySelector(':scope>.wndg');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','wndg');sv.append(g)}
+  let R;const im=sv.querySelector('.cr image');if(im)R={x:+im.getAttribute('x'),y:+im.getAttribute('y'),w:+im.getAttribute('width'),h:+im.getAttribute('height')};else{try{const b=sv.querySelector('.cr').getBBox();R={x:b.x,y:b.y,w:b.width,h:b.height}}catch(e){return}}
+  if(!R.w)return;const z=Math.min(1.6,.8+frac*3+(cr?.4:0)),[l,t]=woundAt({side:0},tg||'body'),W=R.w*Math.min(.38,.15+frac*.6+(cr?.07:0)),cx=R.x+R.w*l/100,cy=R.y+R.h*t/100;
+  const m=document.createElementNS('http://www.w3.org/2000/svg','g');m.setAttribute('class','wm '+kind);m.setAttribute('transform',`translate(${F(cx)} ${F(cy)}) rotate(${rnd(360)})`);
+  m.innerHTML=WM[kind](z).replace('<svg ',`<svg x="${F(-W/2)}" y="${F(-W/2)}" width="${F(W)}" height="${F(W)}" overflow="visible" `);g.append(m);while(g.children.length>14)g.firstChild.remove();
   // a reaction that matches the hit
   x.react=kind;x.reactBig=cr||frac>=.14;v.classList.remove('r-slash','r-bite','r-bruise','r-puncture','r-scorch','r-zap');void v.offsetWidth;v.classList.add('r-'+kind);
   if(kind==='bruise'&&(cr||frac>=.12)){const st=document.createElement('div');st.className='dizzy';st.innerHTML='<i>★</i><i>✦</i><i>★</i>';a.append(st);setTimeout(()=>st.remove(),1400)}
@@ -2352,8 +2353,8 @@ function woundFx(i,kind,frac,cr,tg){const x=fOf(i),v=fvOf(i);if(!v)return;const 
   drawF(x);const id=BT&&BT.id;setTimeout(()=>{if(!BT||BT.id!==id)return;x.react=null;x.reactBig=false;v.classList.remove('r-'+kind);drawF(x)},1000)}
 // massive overkill: the loser is torn apart
 function decimate(i,over){const x=fOf(i),v=fvOf(i);if(!v)return;v.classList.add('decimated');gore(i,1,true);setTimeout(()=>gore(i,1,true),160);
-  const n=10+Math.min(14,Math.round(over*30));for(let k=0;k<n;k++){const g=document.createElement('i');g.className='gib'+(k%4===0?' bone':'');const a=Math.random()*Math.PI*2,d=80+Math.random()*220;
-    g.style.setProperty('--x',Math.round(Math.cos(a)*d)+'px');g.style.setProperty('--y',Math.round(Math.sin(a)*d-80)+'px');g.style.setProperty('--r',rnd(720)+'deg');g.style.width=g.style.height=(8+rnd(14))+'px';v.append(g);setTimeout(()=>g.remove(),1800)}
+  const n=10+Math.min(14,Math.round(over*30));for(let k=0;k<n;k++){const g=document.createElement('i');g.className='gib'+(k%4===0?' bone':'');const a=Math.random()*Math.PI*2,d=25+Math.random()*70;
+    g.style.setProperty('--x',(Math.cos(a)*d).toFixed(1)+'cqmin');g.style.setProperty('--y',(Math.sin(a)*d-25).toFixed(1)+'cqmin');g.style.setProperty('--r',rnd(720)+'deg');g.style.width=g.style.height=(2.5+Math.random()*4.5).toFixed(1)+'cqmin';v.append(g);setTimeout(()=>g.remove(),1800)}
   const fl=document.createElement('div');fl.className='redflash';$('bt').append(fl);setTimeout(()=>fl.remove(),700);
   pop(i,'DECIMATED','limb');$('bt').classList.remove('quake');void $('bt').offsetWidth;$('bt').classList.add('quake')}
 function dmgFrac(f,fr){const d=Math.max(1,Math.round(f.max*fr));f.hp=Math.max(0,f.hp-d);return d}
@@ -2362,9 +2363,9 @@ function drawF(i){
   const fv=fvOf(i);fv.classList.toggle('hurt',pain===1);fv.classList.toggle('dying',pain===2&&f.hp>0);
   const pool=fv.querySelector('.pool');if(pool){const lost=1-Math.max(0,r);pool.style.width=Math.round(10+lost*70)+'%';pool.style.opacity=Math.min(.9,lost*1.4)}
   if(f.drawn===key)return;f.drawn=key;
-  const a=fv.querySelector('.art'),keepW=a.querySelector(':scope>.wnds');
+  const a=fv.querySelector('.art'),keepW=a.querySelector('svg>.wndg');
   a.innerHTML=svgOf(applyLost(f.t,br),'ar'+(f.uid||i),{lvl:f.c.lvl,sc:f.c.scars,mut:f.c.muts>0||(f.c.bm||[]).length>0,fresh:f.wounds,prop:true,pain});
-  if(keepW)a.append(keepW);
+  if(keepW){const nv=a.querySelector('svg');if(nv)nv.append(keepW)}
   fit(a);
 }
 const STARS='<svg viewBox="0 0 60 20" aria-hidden="true"><path d="M10 2l2 5 5 .5-4 3.5 1.2 5L10 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/><path d="M30 4l1.6 4 4 .4-3 2.8 1 4L30 13l-3.6 2.2 1-4-3-2.8 4-.4Z" fill="#fff4b0"/><path d="M50 2l2 5 5 .5-4 3.5 1.2 5L50 13l-4.2 3 1.2-5-4-3.5 5-.5Z" fill="#ffcc1a"/></svg>';
