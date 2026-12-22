@@ -300,6 +300,7 @@ section[data-hide]{display:none!important}
 .etags i{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#ffffff22}
 .etags i.g{background:#1fb8cc;color:#04262b}.etags i.b{background:var(--red)}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}.pm button{min-height:40px;background:#ffffff1a;color:#fff;font-weight:700;border:2px solid transparent}.pm button.on{border-color:var(--haz);background:#ffb00033}
+.ptip{margin:8px 0;padding:10px 12px;border-left:4px solid #ffcc1f;background:#ffcc1f1f}.ptip p{margin:0 0 8px;font-size:14px}.ptip .ghost{width:100%;margin:0;min-height:44px;display:flex;align-items:center;justify-content:center}.ptipc{border-left:4px solid #ffcc1f;padding-left:10px}
 .pty{display:none;gap:6px;margin-top:6px}.party .pty{display:grid}
 .party .prev{display:block}.pprev{display:flex;gap:6px;width:100%}.pprev>div{flex:1;text-align:center;font-size:12px;font-weight:700}.pprev svg{width:100%;height:60px}
 .tiers{display:grid;gap:4px;margin-bottom:6px}
@@ -356,6 +357,7 @@ section[data-hide]{display:none!important}
       <details class="hazb" id="hazb"><summary>Hazard contracts <small id="hazp"></small></summary><div id="haz"></div></details>
       <div id="rescues"></div><p class="msg inj" id="amsg" hidden></p>
       <button class="go big" id="exb">Expedition<small>4 fights, then the boss<span id="exup"></span></small></button>
+      <div class="ptip" id="ptip" hidden></div>
       <button class="ghost" id="skb">Single fight<small id="skbs"></small></button>
       <details id="sparbox"><summary>Spar at home</summary><select id="s2" aria-label="Sparring partner"></select>
       <select id="c2" aria-label="Who controls the partner"><option value="cpu">vs computer</option><option value="you">vs player 2</option></select>
@@ -3296,6 +3298,9 @@ function renderPreviews(){
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
   const tOK=PARTY()?team.length===3:!!me;
+  // nudge towards a party: every boss has a minion with it and stays two levels above you, so levelling a lone beast doesn't close the gap
+  {const n=GS.roster.filter(c=>!plantOnly(c)&&!c.capt).length,el=$('ptip');el.hidden=PARTY()||!n;
+    el.innerHTML=el.hidden?'':`<p><b>Bring a party to the boss.</b> It has a minion with it and is always a higher level than you. Three beasts win far more often than one.</p>${n>2?'<button class="ghost" data-pm="party">Take a party of 3</button>':`<a class="ghost lk" href="#lab">Create another beast (${n} of 3)</a>`}`}
   $('skbs').textContent=PARTY()?'Your three vs a pack':'Quick cash and DNA';
   if(PARTY()){$('p1').innerHTML=`<div class="pprev">${team.map((c,j)=>`<div>${cSvg(c,'pp'+j)}${esc(c.name)}<br><small>Lv ${c.lvl}${c.injured?' · injured':''}</small></div>`).join('')}</div>${team.length<3?'<p style="margin:0;color:#ffd166">Pick three beasts</p>':`<p style="margin:4px 0 0">${teamSynOf(team).map(tsynChip).join('')||'<small style="opacity:.8">No team synergy yet: two of the same class, three different classes, all killer jaws or all plant-eaters.</small>'}</p>`}`;fit($('p1'))}
   $('exb').disabled=!tOK||busy;$('skb').disabled=!tOK||busy;$('spb').disabled=!me||!sp||sp===me||busy;
@@ -4380,7 +4385,7 @@ function campHTML(){const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.len
   const st=x=>{const br=x.cc.broken.map(k=>x.f.limbs[k]?x.f.limbs[k].n.toLowerCase():k);return `<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''} ${bl(x)}`};
   const have=POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0),pots=EXP.haz&&EXP.haz.nopot?'':`<div class="cpbox"><b>Potions</b> <small>Use as many as you like. Boosts last for the next fight and don't stack.</small>
     ${have.length?`<div class="cprow">${have.map(p=>{const no=campNo(cur,f,p.id);return `<button data-cpot="${p.id}" ${no?'disabled':''}>${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${no||CAMPD[p.id]}</small></span></button>`}).join('')}</div>`:'<p>None left. Buy more in the shop between hunts.</p>'}</div>`;
-  return `<h3 class="camph">Camp</h3><p>Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>
+  return `<h3 class="camph">Camp</h3><p>Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>${EXP.node===4&&!EXP.party?'<p class="ptipc"><b>You are alone, and the boss has a minion with it.</b> Heal up first, or head home and keep your winnings. Next time, bring a party of 3.</p>':''}
       ${M.length>1?`<div class="cprow">${M.map(x=>`<button class="cptgt" data-cptgt="${x.c.id}" aria-pressed="${x===cur}"><span>${st(x)}</span></button>`).join('')}</div>`:`<p>${st(cur)}</p>`}
       ${pots}${trailEvent()}<div class="camp">${iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${hurt&&!iron?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${M.length>1?esc(hurt.c.name)+"'s":'the'} ${esc(hurt.f.limbs[hurt.cc.broken[0]]?hurt.f.limbs[hurt.cc.broken[0]].n.toLowerCase():'limb')}</small></span></button>`:''}${campHasParts()?`<button data-camp="parts">${ico('graft','Parts')}<span>Swap parts<small>Graft spare parts, $40 each</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div><div class="cparts" id="campparts" hidden></div>`}
 const CAMPD={tonic:'Heal 35%',splint:'Repair one crippled limb',rage:'Attack ×1.35 next fight',iron:'Defence ×1.4 next fight',adren:'+35 control',spray:'+40 control',salts:'No stuns next fight'};
@@ -4596,7 +4601,7 @@ $('s2').addEventListener('change',renderPreviews);
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;const v='c'+b.dataset.sq;
   if(PARTY()){if(['s1','s1b','s1c'].some(k=>$(k).value===v))return;$('s1').value=$('s1b').value;$('s1b').value=$('s1c').value;$('s1c').value=v}else $('s1').value=v;$('s1').dispatchEvent(new Event('change'))});
 $('s1b').addEventListener('change',renderPreviews);$('s1c').addEventListener('change',renderPreviews);
-$('pm').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b||BT||EXP)return;GS.pmode=b.dataset.pm;save();fillArena()});
+for(const id of['pm','ptip'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b||BT||EXP)return;GS.pmode=b.dataset.pm;save();fillArena()});
 $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');if(!b||b.disabled||BT||EXP)return;GS.wset=+b.dataset.wset;save();renderPreviews()});
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
