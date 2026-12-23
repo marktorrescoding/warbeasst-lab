@@ -856,6 +856,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .sayb{position:absolute;z-index:6;max-width:min(200px,42%);padding:4px 9px;border-radius:9px;background:#0b141ad9;color:#e8f2f4;font:600 12px/1.3 Barlow,sans-serif;font-style:italic;border:1px solid #ffffff33;pointer-events:none;animation:sayin 2.6s ease-out forwards}
 .sayb::after{content:'';position:absolute;border:5px solid transparent}.sayb.tdn::after{left:calc(50% - 5px);bottom:-10px;border-top-color:#0b141ad9}.sayb.tlf::after{left:-10px;top:calc(50% - 5px);border-right-color:#0b141ad9}.sayb.trt::after{right:-10px;top:calc(50% - 5px);border-left-color:#0b141ad9}
 @keyframes sayin{0%{opacity:0}12%,82%{opacity:.95}100%{opacity:0}}
+.rev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.rev .revb{min-height:36px;padding:0 14px;background:linear-gradient(160deg,#9b7bff,#6a4bd6);border-color:#c9b8ff}.rev small{color:var(--soft);font-size:13px}.revn{margin:8px 0 0;color:var(--soft);font-style:italic;font-size:13px}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
 .tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
 .tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
@@ -2027,6 +2028,7 @@ const BMUT={
  battleborn:{n:'Battle-born',kind:'inherit',d:'A parent was a seasoned fighter: +5% attack and defence'},
  thickhide:{n:'Scar-tough hide',kind:'inherit',d:'A parent was covered in scars: +8% defence'},
  unstable:{n:'Unstable genes',kind:'inherit',d:'A parent was dosed with Mutagen: born with an extra mutation'},
+ revenant:{n:'Revenant',kind:'bad',d:'Came back from the dead: −12% health, +8% attack'},
  chromeborn:{n:'Chrome-born',kind:'inherit',d:'A parent carried cybernetics: +10% speed, but a little colder (5 less trust to start)'}};
 // ===== Funny bios: each parent has a kind and a quirk; pairs of kinds pick a joke =====
 const PER={hare:['prey','can hit 70 km/h and still looks surprised','boxes other hares for fun every spring'],sheep:['prey','is mostly wool and opinions','follows the flock straight into battle'],hippo:['giant','kills more people than lions do and looks smug about it','sweats its own red sunscreen'],gorilla:['giant','shares 98% of your DNA and none of your patience','beats its chest as a formal complaint'],porcupine:['prey','has 30,000 quills and zero chill','floats, thanks to hollow quills'],armadillo:['prey','jumps straight up when startled, which helps nobody','is basically a taco with legs'],platypus:['weird','lays eggs, has venom, glows under UV and refuses to explain','was assumed to be a prank by the first scientists who saw one'],orca:['pred','is technically a dolphin, which is worse','teaches its kids to hunt sharks for fun'],ostrich:['giant','can disembowel a lion with one kick','has eyes bigger than its brain'],chameleon:['pred','changes colour with its mood, and its mood is murder','has a tongue longer than its body'],tortoise:['ancient','can live 170 years out of pure spite','has outlived every scientist who studied it'],cobra:['pred','has no legs and no problem with that','spits venom at your eyes from two metres'],axolotl:['weird','can regrow its own brain and still forgets things','smiles constantly and nobody knows why'],piranha:['pred','travels in gangs and eats in seconds','barks when annoyed. Yes, barks'],anglerfish:['weird','hunts with a glowing forehead flashlight','fuses permanently to its partner on the first date'],seahorse:['sea','is a fish where the dads give birth','swims so badly it can be beaten by a current'],tarantula:['pred','flicks itchy butt-hairs as a weapon','can go two years without eating and stay cranky'],pitbull:['pred','was bred for loyalty and has a lot of it','wags its whole body, not just its tail'],cockroach:['prey','can live a week without its head','has outlasted the dinosaurs and plans to outlast you'],beetle:['giant','can lift 850 times its own weight','uses its horn to bench-press rivals'],honeybee:['sky','dies after one sting and considers it worth it','dances to tell friends where the snacks are'],squid:['sea','has eyes the size of dinner plates','wrestles sperm whales in total darkness'],mantisshrimp:['pred','punches as fast as a bullet and boils the water doing it','sees colours you will never know exist'],earthworm:['prey','has five hearts and still gets eaten','is a mouth on one end and a problem on the other'],tardigrade:['weird','survived being shot into open space','can be dried out, frozen and boiled, then shrug'],anemone:['sea','looks like a flower and stings like a wasp','lets clownfish live in it rent-free'],pitcher:['weird','is a cup of soup that eats whoever falls in','has been caught digesting a rat'],rose:['weird','is a gift with knives','smells lovely while it stabs you'],kelp:['weird','grows 60 cm a day and is not even a plant','holds itself up with tiny gas balloons'],glowcap:['weird','glows green at night and will not say why','lights the forest floor one creepy patch at a time'],slimemold:['weird','has no brain and still solves mazes','redesigned a rail network better than engineers'],paraceratherium:['ancient','is the biggest land mammal that ever lived','eats the tops off trees like popcorn'],dunkleosteus:['ancient','has bone plates instead of teeth','bites harder than almost anything ever'],quetzalcoatlus:['ancient','is as tall as a giraffe and can fly','stalks prey on foot like a terrible stork'],woollyrhino:['ancient','grows a horn as long as your arm','sweeps snow aside with its face'],deinosuchus:['ancient','ate dinosaurs','is a crocodile the size of a bus'],arthropleura:['ancient','is a millipede longer than a car','has never once lost a race to a snail'],andrewsarchus:['ancient','has a skull nearly a metre long','is either a wolf, a pig or a hippo, depending who you ask'],meganeura:['ancient','is a dragonfly with the wingspan of a hawk','breathed air with far more oxygen in it'],scorpion:['pred','glows under ultraviolet light and is smug about it','carries its babies on its back to every fight'],mantis:['pred','eats its dates','prays before every meal, which is you'],crab:['prey','only walks sideways out of spite','pinches first and apologises never'],jellyfish:['weird','has no brain and still beats you at chess','is 95% water and 5% sting'],snail:['prey','carries its whole house everywhere','leaves a slime trail across your notes'],starfish:['weird','can regrow its arms and keeps showing off','eats by pushing its stomach out of its mouth'],flytrap:['pred','counts to two before it snaps','is technically a vegetarian\'s nightmare'],cactus:['prey','gives the worst hugs in the lab','has not needed a drink since March'],sunflower:['weird','turns to stare at the lab lamps','is relentlessly, suspiciously cheerful'],flyagaric:['weird','is extremely poisonous and very proud of its spots','looks like it belongs in a fairy tale, but the bad kind'],cordyceps:['weird','would like to borrow your brain for a while','turns ants into zombies as a hobby'],lion:['pred','demands to be called "Your Majesty"','naps 20 hours a day'],tiger:['pred','thinks stripes count as camouflage indoors','hates being called a big cat'],cat:['pred','knocks your test tubes off the bench on purpose','ignores every command on principle'],
@@ -2246,7 +2248,7 @@ const BW={rabbit:.7,hare:.74,goat:.78,sheep:.76,deer:.78};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
-  const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os,dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1);
+  const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os*(hasBM(c,'revenant')?.88:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1)*(hasBM(c,'revenant')?1.08:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
@@ -2525,6 +2527,7 @@ const POT=[
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
+  {id:'lazarus',n:'Lazarus serum',price:2000,col:'#9b7bff',d:'Graveyard: try to bring a creature back from the dead (75% chance). Only works if you recovered its body. Bosses sometimes drop one.'},
   {id:'roid',n:'Anabolic serum',price:140,col:'#9a3a6a',lab:1,d:'Lab: bulks it up for good. Each dose gives +7% attack and +5% health but −3% speed, and visibly more muscle and veins. Up to 3 doses; each risks Roid rage (the Unstable trait): 25%, 40%, 55%.'},
   {id:'muta',n:'Mutagen',price:250,col:'#39e6f5',lab:1,d:'Lab: permanently boosts a random stat by 10%. Up to 3 doses per creature; the risk of a scar and the Unstable trait grows each dose (30%, 50%, 70%).'}
 ];
@@ -2959,7 +2962,7 @@ function renderGrave(){
     <dl><dt>Record</dt><dd>Lv ${x.lvl} · ${x.wins||0}W ${x.losses||0}L${x.scars?` · ${x.scars} scars`:''}</dd>
     <dt>Killed by</dt><dd class="kb">${esc(x.by)}</dd><dt>Cause</dt><dd>${esc(x.move?x.move.charAt(0).toUpperCase()+x.move.slice(1):'Unknown')}</dd><dt>Where</dt><dd>${esc(x.terr)}${x.when?` · ${esc(x.when)}`:''}</dd>
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>
-    <span class="st ${st[0]}">${nem?'Nemesis still at large: body unrecovered':st[1]}${x.harvK?` (${esc(LKN[x.harvK].toLowerCase())})`:''}</span></div></article>`}).join(''):'<p class="cemp">No one has died yet. Keep it that way.</p>';
+    <span class="st ${st[0]}">${nem?'Nemesis still at large: body unrecovered':st[1]}${x.harvK?` (${esc(LKN[x.harvK].toLowerCase())})`:''}</span>${revHTML(x)}</div></article>`}).join(''):'<p class="cemp">No one has died yet. Keep it that way.</p>';
   fit($('grave'));
 }
 // ================= breeding =================
@@ -4313,7 +4316,7 @@ function expOver(won){
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
   if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7)GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-3)}
-    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(n===3&&bossW(3)>=TER.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
+    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
   else GS.noto=Math.max(0,(GS.noto||0)-1)}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
@@ -5005,7 +5008,7 @@ const HINTS=[
   {id:'shop',tab:'shop',sel:'#shop',t:'Shop',x:'Spend cash on food, healing and gear. Prices are shown on each button.'},
   {id:'journal',tab:'journal',sel:'#journal',t:'Journal',x:'The story so far, your current goal, Institute grants (finish them for cash and lab upgrades) and the Guide tab that explains every icon.'},
   {id:'pvp',tab:'pvp',sel:'#pvp',t:'PvP arena',x:'Fight a friend\'s creature. Copy your code and send it to them, or paste theirs to load their creature.'},
-  {id:'cem',tab:'cem',sel:'#cem',t:'Graveyard',x:'Creatures that died in battle rest here. Their stats and story are kept.'},
+  {id:'cem',tab:'cem',sel:'#cem',t:'Graveyard',x:'Creatures that died in battle rest here. If you recovered the body, a rare Lazarus serum can try to bring it back.'},
   {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
   {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
   {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
@@ -5116,6 +5119,27 @@ function sayPlace(v,d){const fr=v.getBoundingClientRect(),bw=d.offsetWidth,bh=d.
     x=r?cr.right-fr.left+pad:cr.left-fr.left-W2-pad;y=Math.max(pad,Math.min(cr.bottom-fr.top-H2,hy-fr.top-H2/2));tail=r?'lf':'rt';return true};
   if(!side(faceR)){if(cr.top-fr.top>=bh+pad*2){y=cr.top-fr.top-bh-pad;x=hx-fr.left-bw/2}else if(!side(!faceR)){d.style.maxWidth='';d.style.fontSize='11px';W2=d.offsetWidth;H2=d.offsetHeight;x=faceR?fr.width-W2-pad:pad;y=pad;tail='none'}}
   x=Math.max(pad,Math.min(fr.width-W2-pad,x));d.style.left=x+'px';d.style.top=y+'px';d.classList.add('t'+tail)}
+
+// ================= Lazarus protocol: bringing back the dead =================
+// Rare and expensive: needs the body (buried or harvested), a Lazarus serum (bosses drop them, or $2000 in the Shop) and a fee.
+// It works 3 times in 4; if it fails the body is gone for good. Survivors come back a level lower, injured, and marked Revenant.
+const LAZ={drop:.25,ok:.75,fee:150};
+let revArm=null;
+const canRevive=x=>x&&(x.status==='buried'||x.status==='harv')&&!x.dust;
+const revFee=x=>LAZ.fee*(x.lvl||1);
+function revHTML(x){if(x.dust)return '<p class="revn">The revival failed. Nothing is left to bring back.</p>';if(!canRevive(x))return x.status==='lost'||x.status==='gone'?'<p class="revn">No body, so it can\'t be revived. After a defeat, recover the body to keep that chance.</p>':'';
+  const have=GS.inv.lazarus||0,fee=revFee(x),ok=have>0&&GS.money>=fee;
+  return `<div class="rev"><button class="go revb" data-revive="${x.gid}" ${ok?'':'disabled'} data-tip="${esc(`Uses 1 Lazarus serum and $${fee}. ${Math.round(LAZ.ok*100)}% chance it works; if not, the body is lost for good. It comes back a level lower, injured and marked Revenant (−12% health, +8% attack).`)}">${revArm===x.gid?'Press again to revive':`⚡ Revive · $${fee}`}</button><small>${have?`Lazarus serum ×${have} · ${Math.round(LAZ.ok*100)}% chance`:'Needs a Lazarus serum (Shop $2000, or bosses drop one)'}</small></div>`}
+function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i];if(!x||!canRevive(x))return;const fee=revFee(x);if(!(GS.inv.lazarus>0)||GS.money<fee)return;
+  if(revArm!==gid){revArm=gid;renderGrave();setTimeout(()=>{if(revArm===gid){revArm=null;renderGrave()}},4000);return}revArm=null;
+  GS.inv.lazarus--;GS.money-=fee;
+  if(Math.random()>LAZ.ok){x.dust=1;x.status='gone';save();refresh();dishScene({a:x.a,b:x.b,ok:false,title:'The body crumbles',note:`${esc(x.name)} didn't come back. The serum and $${fee} are gone, and so is the body.`});return}
+  const c=mkC({a:x.a,b:x.b,p:x.p||{},sp:x.sp,name:x.name,fs:x.fs,lvl:Math.max(1,(x.lvl||1)-1),scars:x.scars||0},GS.nid++);
+  Object.assign(c,{c3:x.c3,flora:x.flora,abo:x.abo,up:{...(x.up||{})},cyb:{...(x.cyb||{})},cyw:{...(x.cyw||{})},graft:{...(x.graft||{})},fz:{...(x.fz||{})},muts:x.muts||0,cost:x.cost||0,bio:x.bio,wins:x.wins||0,losses:x.losses||0,injured:true,revived:(x.revived||0)+1});
+  c.bm=[...new Set([...(x.bm||[]),'revenant'])];c.lost=x.harvK?{[x.harvK]:3}:{};c.bio=c.bio||bioOf(c);
+  gr.splice(i,1);GS.roster.unshift(c);SEL=c.id;save();refresh();
+  dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is ALIVE!`,note:`It came back from the dead. Lv ${c.lvl}, injured, and marked <b>Revenant</b> (−12% health, +8% attack).${x.harvK?` Its ${esc(LKN[x.harvK].toLowerCase())} is still missing.`:''}`})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 }
 
 </script>

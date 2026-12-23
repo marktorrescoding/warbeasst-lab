@@ -360,3 +360,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Shadows** are the creature's own silhouette squashed onto the ground, so long tails, necks and wings cast matching shadows.
 - **Blood** pools are flat, irregular puddles, and splats land on the ground near the creature's feet instead of floating around the card.
 - **Textures**: removed the regular dotted-line grid from fur and feathers and softened the scale rows. Species sprites regenerated.
+
+## Lazarus protocol (reviving the dead)
+
+- **Lazarus serum**: rare. Bosses drop one 25% of the time, or buy it in the Shop for $2000.
+- In the **Graveyard**, a creature whose body you recovered (buried or harvested) shows **⚡ Revive** (press twice). It costs one serum plus $150 per level and works 3 times in 4. If it fails, the body crumbles and can never be revived.
+- A revived creature keeps its name, look, parts, cyberware and record, but comes back **one level lower, injured**, and marked **Revenant** (−12% health, +8% attack). A harvested limb is still missing.
+- Bodies lost in the field can't be revived, so recovering the body after a defeat now matters.
