@@ -375,3 +375,4 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Before the script finishes loading, only the Lab shows (with a "Loading the lab…" note), never the long scroll of every page.
 - Revive is offered on every grave: 75% if you recovered the body, 40% (and double the fee) if it has to be rebuilt from DNA.
 - Pop-ups: the creation dish never runs off the screen on short laptop screens, and tooltips always stay on screen.
+- Grant Rush (Earn cash) text was nearly invisible in dark mode: its panel shared a class name with the part-grade badges and picked up their dark text. It has its own class now, and answer buttons use the theme's text colour.
