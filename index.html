@@ -363,7 +363,7 @@ section[data-hide]{display:none!important}
       <div class="wsets" id="wsets"></div><div class="tiers" id="tiers"></div><div class="noto" id="noto"></div><div id="threat"></div>
       <details class="hazb" id="hazb"><summary>Hazard contracts <small id="hazp"></small></summary><div id="haz"></div></details>
       <div id="rescues"></div><p class="msg inj" id="amsg" hidden></p>
-      <button class="go big" id="exb">Expedition<small>4 fights, then the boss<span id="exup"></span></small></button>
+      <button class="go big" id="exb">Expedition<small>Choose your route, then the boss<span id="exup"></span></small></button>
       <div class="ptip" id="ptip" hidden></div>
       <button class="ghost" id="skb">Single fight<small id="skbs"></small></button>
       <details id="sparbox"><summary>Spar at home</summary><select id="s2" aria-label="Sparring partner"></select>
@@ -867,6 +867,24 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .rev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.rev .revb{min-height:36px;padding:0 14px;background:linear-gradient(160deg,#9b7bff,#6a4bd6);border-color:#c9b8ff}.rev small{color:var(--soft);font-size:13px}.revn{margin:8px 0 0;color:var(--soft);font-style:italic;font-size:13px}
 .booterr{position:fixed;left:12px;right:12px;top:12px;margin:0 auto;max-width:720px;z-index:9900;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#3a0f16;border:1px solid #e2304a;color:#ffe3e7;font-size:14px;line-height:1.4}.booterr code{font-size:12px;background:#0006;padding:2px 6px;border-radius:6px;word-break:break-word}.booterr button{margin-left:auto;min-height:30px;padding:0 10px}
 #ctl[data-wait]{opacity:.5;pointer-events:none;filter:saturate(.6);transition:opacity .2s}
+.wmapbox{display:block!important}.wmap{position:relative}.wmap svg{width:100%;height:auto;display:block;border-radius:14px}
+.wreg{cursor:pointer}.wreg path:first-child{transition:filter .15s}.wreg:hover path:first-child,.wreg:focus path:first-child{filter:brightness(1.2)}.wreg.on path:first-child{stroke:#ffd84a;stroke-width:5}.wreg:focus{outline:none}
+.wreg .wn{font:700 11px "Saira Condensed",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1014;stroke-width:3px}.wreg .wd{font:700 9px Barlow,sans-serif;fill:#ffd84a;paint-order:stroke;stroke:#0b1014;stroke-width:3px}
+.wrand{position:absolute;left:10px;bottom:10px;min-height:34px;padding:0 12px;border-radius:999px;font-weight:800}.wrand.on{background:var(--haz);color:#0b1014}.wrand span{font-weight:600;opacity:.8;margin-left:4px}
+.route{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:#04080bcc;overflow:auto}.route[hidden]{display:none}
+.rbox{width:min(760px,100%);background:linear-gradient(165deg,#18303f,#10212c);border:1px solid #ffffff22;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px #000a;display:grid;gap:10px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rhead h3{margin:0;font-size:22px}.rloot{color:var(--haz);font-weight:800}.rint{margin:0;color:var(--soft);font-size:14px}
+.rmap{background:radial-gradient(ellipse at 50% 120%,var(--rbg),#0b1014 75%);border-radius:14px;padding:6px;transition:opacity .2s}.rmap.dim{opacity:.45;pointer-events:none}.rsvg{width:100%;height:auto;display:block}
+.re{fill:none;stroke:#ffffff44;stroke-width:3;stroke-dasharray:6 6}.re.walked{stroke:#ffd84a;stroke-dasharray:none}
+.rn circle{fill:#1d2b33;stroke:#ffffff55;stroke-width:2}.rn .rl{font:700 11px Barlow,sans-serif;fill:#cfe3ea;paint-order:stroke;stroke:#0b1014;stroke-width:3px}
+.rn.reach{cursor:pointer}.rn.reach circle{fill:#24414f;stroke:#ffd84a;stroke-width:3;animation:rnp 1.6s ease-in-out infinite}.rn.reach:hover circle,.rn.reach:focus circle{fill:#2f5566}.rn:focus{outline:none}
+@keyframes rnp{50%{stroke-width:5}}.rn.done circle{fill:#3a4a20;stroke:#a6d96a}.rn.cur circle{stroke:#fff;stroke-width:4}.rn.lock{opacity:.6}.rn.secret circle{fill:#2a2346;stroke:#c9a7ff}.rn.boss circle{fill:#3a1a20;stroke:#e2304a}
+.rn:not(.reach):not(.done):not(.cur){opacity:.55}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft)}
+.rstop{background:#0b141a99;border:1px solid #ffffff1f;border-radius:12px;padding:12px 14px;display:grid;gap:8px}.rstop h4{margin:0;font-size:18px}.rstop p{margin:0;line-height:1.45}.rstop .go{justify-self:start}
+.rfoot{display:flex;justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.rn.reach circle{animation:none}}
+@media(max-width:640px){.rmap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rsvg{min-width:560px}.route{padding:8px;place-items:start center}.rbox{padding:12px}}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
 .tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
 .tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
@@ -3362,6 +3380,104 @@ function myTeam(){if(!PARTY()){const m=myPick();return m?[m]:[]}const ids=['s1',
 const teamLvl=t=>t.length?Math.round(t.reduce((a,c)=>a+c.lvl,0)/t.length):0;
 const tierOK=(T,L)=>L>=T.min&&L<=T.max;
 function curTier(){const L=teamLvl(myTeam());let t=TIERS[GS.tier||0];if(L&&!tierOK(t,L)){t=TIERS.find(x=>tierOK(x,L))||TIERS[2];GS.tier=TIERS.indexOf(t)}return t}
+// ================= world map & expedition routes =================
+// The Hunt tab's terrain picker is an illustrated map. Each expedition is a branching route: you pick the next stop,
+// and the stop decides what happens: a fight, an elite, a trail event, a camp, a cache, or the biome's hidden secret.
+const WREG={tundra:{e:'❄️',p:'M28 26L70 12L128 18L150 40L140 78L96 88L48 80L22 54Z',lx:86,ly:48},
+  cliffs:{e:'🦅',p:'M150 40L166 14L214 8L258 22L262 62L238 82L196 84L152 76Z',lx:206,ly:44},
+  volcano:{e:'🌋',p:'M262 62L258 22L300 14L352 24L378 56L362 92L314 98L276 86Z',lx:318,ly:54},
+  swamp:{e:'🐊',p:'M22 54L48 80L96 88L118 112L110 150L66 168L24 152L10 104Z',lx:62,ly:120},
+  caves:{e:'🦇',p:'M140 78L152 76L196 84L238 82L248 112L232 140L176 146L132 128L118 112L96 88Z',lx:186,ly:112},
+  jungle:{e:'🌴',p:'M238 82L276 86L314 98L362 92L386 128L370 168L320 176L272 158L248 112Z',lx:316,ly:132},
+  savanna:{e:'🦁',p:'M110 150L118 112L132 128L176 146L232 140L248 112L272 158L262 196L210 222L148 220L104 196Z',lx:186,ly:184},
+  reef:{e:'🐠',p:'M272 158L320 176L370 168L392 202L378 236L322 244L276 226L262 196Z',lx:326,ly:206}};
+function worldMap(sel){const reg=TER.map(T=>{const R=WREG[T.id];if(!R)return '';const S=SCN[T.id]||SCN.savanna,on=T.id===sel,beat=(()=>{try{return bossBeat(T.id)}catch(e){return false}})(),bn=(()=>{try{return BY[bossOf(T)].n}catch(e){return 'Boss'}})();
+    return `<g class="wreg${on?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}`)}">
+      <path d="${R.p}" fill="${S.mid}" stroke="#0b1014" stroke-width="3" stroke-linejoin="round"/><path d="${R.p}" fill="${S.far}" opacity=".35" transform="translate(0 -3)"/>
+      <text x="${R.lx}" y="${R.ly-6}" text-anchor="middle" font-size="20">${R.e}</text><text class="wn" x="${R.lx}" y="${R.ly+12}" text-anchor="middle">${esc(T.n)}</text>
+      <text class="wd" x="${R.lx}" y="${R.ly+24}" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}${beat?' 👑':''}</text></g>`}).join('');
+  return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><rect width="400" height="250" rx="14" fill="#123447"/>
+    ${[...Array(9)].map((_,i)=>`<path d="M${10+i*44} ${30+(i%3)*80}q8 -4 16 0t16 0" stroke="#2b5d78" stroke-width="2" fill="none"/>`).join('')}
+    <path d="M28 26L70 12L128 18L166 14L214 8L300 14L352 24L378 56L386 128L392 202L378 236L322 244L210 222L148 220L104 196L66 168L24 152L10 104L22 54Z" fill="#0b1014" transform="translate(0 6)" opacity=".5"/>${reg}</svg>
+    <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
+
+const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path.'},elite:{e:'💀',n:'Elite',d:'A tougher hybrid (+2 levels). Pays 75% more.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
+  camp:{e:'🔥',n:'Camp',d:'A safe spot: rest well (heal 50%, +30 control) or patch every limb.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'}};
+const SECRET={savanna:{n:'Elephant graveyard',need:null,d:'Bones as far as you can see, and something still glowing among them.'},
+  reef:{n:'Sunken submarine',need:'swim',d:'A wreck on the sea floor. Only a swimmer can reach the hatch.'},
+  cliffs:{n:'Thunderbird nest',need:'fly',d:'A nest on a ledge no climber could reach.'},
+  tundra:{n:'Frozen specimen',need:null,d:'Something huge, frozen in the ice for 10,000 years.'},
+  swamp:{n:'Witch\'s hut',need:'fungus',d:'A hut of mushrooms. It only lets in those with fungus in their blood.'},
+  volcano:{n:'Obsidian forge',need:'big',d:'A forge of black glass. Only a giant can move the door.'},
+  caves:{n:'Vex\'s hidden lab',need:null,d:'A steel door behind a waterfall. Dr. Vex worked here.'},
+  jungle:{n:'Lost temple',need:'pred',d:'Carvings of hunting beasts. The door opens for a predator.'}};
+const rnodeAt=(l,k)=>EXP&&EXP.rt&&EXP.rt.L[l]&&EXP.rt.L[l][k];
+function rollRNode(l){const r=Math.random();if(l===0)return r<.7?'fight':r<.82?'elite':'cache';return r<.38?'fight':r<.52?'elite':r<.74?'event':r<.86?'camp':'cache'}
+function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
+    if(!row.some(x=>x.t==='fight'||x.t==='elite'))row[rnd(n)].t='fight';L.push(row)}
+  L.push([{l:4,k:0,t:'boss',nx:[]}]);
+  for(let l=0;l<4;l++){const A=L[l],B=L[l+1];A.forEach((a,i)=>{const j=Math.round(i*(B.length-1)/Math.max(1,A.length-1));a.nx=[j];if(B.length>1&&Math.random()<.5){const j2=j+(Math.random()<.5?-1:1);if(j2>=0&&j2<B.length)a.nx.push(j2)}});
+    B.forEach((b,j)=>{if(!A.some(a=>a.nx.includes(j)))A[Math.min(A.length-1,Math.round(j*(A.length-1)/Math.max(1,B.length-1)))].nx.push(j)})}
+  // one hidden secret per map, off the beaten path
+  const sl=1+rnd(3),prev=L[sl-1],sk=L[sl].length,S=SECRET[TERR().id]||SECRET.savanna;L[sl].push({l:sl,k:sk,t:'secret',need:S.need,nx:[rnd(L[sl+1].length)]});pick(prev).nx.push(sk);
+  return{L,cur:null,path:[]}}
+const rtTeam=()=>(EXP?EXP.ids:[]).map(id=>GS.roster.find(c=>c.id===id)).filter(Boolean);
+const rtCan=need=>!need||rtTeam().some(c=>{try{return abil(c)[need]}catch(e){return false}});
+function rtReach(){const R=EXP.rt;if(!R)return[];const l=EXP.node;if(!R.cur)return(R.L[l]||[]).filter(n=>n.t!=='secret');const c=R.L[R.cur[0]][R.cur[1]];return c.nx.map(k=>R.L[l][k]).filter(Boolean)}
+// a secret shows up once you're next to it; one that needs an ability stays locked unless someone in your team has it
+const rtShown=n=>n.t!=='secret'||n.seen||rtReach().includes(n);
+function routeSVG(){const R=EXP.rt,W=560,H=340,cols=5,X=l=>44+l*(W-88)/(cols-1),Y=(l,k,n)=>H/2-8+(k-(n-1)/2)*(Math.min(84,(H-96)/Math.max(1,n-1)));
+  const reach=rtReach(),pos=n=>[X(n.l),Y(n.l,n.k,R.L[n.l].length)];let edges='',nodes='';
+  R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n);for(const k of n.nx){const m=R.L[n.l+1]&&R.L[n.l+1][k];if(!m||!rtShown(m))continue;const[x2,y2]=pos(m),walked=R.path.some(p=>p[0]===n.l&&p[1]===n.k)&&R.path.some(p=>p[0]===m.l&&p[1]===m.k);
+    edges+=`<path d="M${F(x)} ${F(y)}C${F(x+40)} ${F(y)} ${F(x2-40)} ${F(y2)} ${F(x2)} ${F(y2)}" class="re${walked?' walked':''}"/>`}}));
+  R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n),I=RNODE[n.t],can=n.t!=='secret'||rtCan(n.need),r=reach.includes(n)&&can,done=R.path.some(p=>p[0]===n.l&&p[1]===n.k),cur=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k;
+    const S=SECRET[TERR().id]||SECRET.savanna,lab=n.t==='secret'?(can?S.n:'Locked secret'):I.n,tip=n.t==='secret'?(can?`${S.n}: ${S.d}`:`${S.d} Needs ${NEED[n.need]||'a special ability'}.`):I.d;
+    nodes+=`<g class="rn ${n.t}${r?' reach':''}${done?' done':''}${cur?' cur':''}${!can?' lock':''}" ${r?`data-rn="${n.l}:${n.k}" role="button" tabindex="0"`:''} aria-label="${esc(lab)}" data-tip="${esc(tip)}"><circle cx="${F(x)}" cy="${F(y)}" r="${n.t==='boss'?24:18}"/><text x="${F(x)}" y="${F(y+6)}" text-anchor="middle" font-size="${n.t==='boss'?22:17}">${n.t==='secret'&&!can?'🔒':I.e}</text><text class="rl" x="${F(x)}" y="${F(y+(n.t==='boss'?40:34))}" text-anchor="middle">${esc(lab)}</text></g>`}));
+  return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Expedition route">${edges}${nodes}</svg>`}
+function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
+  const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
+  el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
+    <p class="rint">Pick where to go next. Lit stops are within reach. This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.</p>
+    <div class="rmap" style="--rbg:${(SCN[T.id]||SCN.savanna).sky[2]}">${routeSVG()}</div>
+    <div class="rleg">${['fight','elite','event','camp','cache','secret','boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
+    <div class="rstop" id="rstop" hidden></div>
+    ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
+  el.hidden=false;document.body.classList.add('routeon')}
+function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('routeon')}
+function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;
+  if(n.t==='fight'||n.t==='elite'||n.t==='boss'){routeClose();if(n.t==='elite'){EXP.elite=1;EXP.press=(EXP.press||1)*1.75}nextEncounter();return}
+  routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelector('#route .rfoot')?.remove();
+  if(n.t==='event'){EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l]){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));const e=pick(pool.length?pool:TRAIL);EXP.trail[l]=e.k;EXP.trSeen.push(e.k)}rtStopDraw();return}
+  if(n.t==='camp'){st.innerHTML=`<h4>🔥 Camp</h4><p>A sheltered spot with a view of the trail. Pick one:</p><div class="camp"><button data-rcamp="rest">${ico('heal','Rest')}<span>Rest well<small>Heal 50%, +30 control</small></span></button><button data-rcamp="patch">${ico('broken','Patch')}<span>Patch every limb<small>Fix all crippled limbs</small></span></button></div>`;return}
+  let msg='';
+  if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
+    else if(r<.85){const a=pick(POT.filter(x=>x.bat)),b=pick(POT.filter(x=>x.bat));GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
+    else{const s=pick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
+    st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p><button class="go" data-rcont="1">Continue</button>`}
+  if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
+  save();updFunds()}
+function rtStopDraw(){const st=$('rstop');if(!st)return;const done=EXP.trailDone&&EXP.trailDone[EXP.node];st.innerHTML=`<h4>❓ Event</h4>${trailEvent()||'<p>The trail is quiet.</p>'}${done||!trailEvent()?'<button class="go" data-rcont="1">Continue</button>':''}`}
+function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>BY[x]&&!has(x)));if(s){GS.dna[s]=1;EXP.dna.push(s);buildPickers();return `<b>${esc(BY[s].n)} DNA</b> (new species!)`}GS.money+=150;EXP.loot+=150;return '$150 of rare samples'};
+  const cash=m=>{GS.money+=m;EXP.loot+=m;return `$${m}`};let out='';
+  if(id==='savanna'){if(Math.random()<.5){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out='Among the bones: a vial of <b>Lazarus serum</b>.'}else out=`Ivory-white fossils worth ${cash(320)}.`}
+  else if(id==='reef'){const k=pick(Object.keys(CYB));GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;out=`Inside the wreck: a sealed <b>${esc(CYB[k].n)}</b> cybernetic kit, plus ${cash(120)}.`}
+  else if(id==='cliffs')out=`Eggshell fragments carrying ${dnaN(AN.filter(a=>a.ext).map(a=>a.id))}, plus ${cash(150)}.`;
+  else if(id==='tundra'){out=`You chip out ${dnaN(['mammoth','woollyrhino','smilodon','cavebear'])}. The cold air revives your team: everyone is healed.`;const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1));if(EXP.party){for(const id2 in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id2);if(m)EXP.carryMap[id2].hp=mx(m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)EXP.carry.hp=mx(m)}}
+  else if(id==='swamp'){GS.inv.muta=(GS.inv.muta||0)+1;GS.inv.regrow=(GS.inv.regrow||0)+1;out='The witch trades you a <b>Mutagen</b> and a <b>Regrowth serum</b> for a lock of fur.'}
+  else if(id==='volcano'){GS.inv.rage=(GS.inv.rage||0)+2;GS.inv.iron=(GS.inv.iron||0)+1;out=`Forge-tempered brews: 2 <b>Rage serums</b>, an <b>Ironhide elixir</b>, and ${cash(150)}.`}
+  else if(id==='caves'){out=`Vex's notes, and ${cash(450)} in equipment you can sell.`;if(Math.random()<.25){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out+=' Hidden in a drawer: a <b>Lazarus serum</b>.'}}
+  else if(id==='jungle')out=`Temple offerings: ${cash(300)} and ${dnaN(T.nat)}.`;
+  else out=cash(250);
+  alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);return out}
+function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
+  if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
+  const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
+document.addEventListener('click',e=>{if(!EXP)return;const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+  if(e.target.closest('[data-rcont]')){EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
+  const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
+  if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-rn],.wreg')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
 function fillArena(){
   const s1=$('s1'),s2=$('s2'),c1=s1.value,c2=s2.value;
   s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${plantOnly(c)?'🌱 ':''}${esc(c.name)}${c.nick?` the ${esc(c.sp)}`:''} (Lv ${c.lvl}${c.injured?', injured':''}${plantOnly(c)?', plant: can’t fight':''})</option>`).join(''):'<option value="">No creatures yet</option>';
@@ -3373,7 +3489,7 @@ function fillArena(){
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
   if(s2.value===s1.value){const o=[...s2.options].find(o=>o.value!==s1.value);if(o)s2.value=o.value}
   const sel=GS.tsel||'rand';
-  $('tg').innerHTML=`<button data-t="rand" class="rnd${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you are dropped somewhere random that matches your tier's danger (Tier I only goes to 1-dot terrains), revealed when you set out">Random<span>free</span></button>`+TER.map(T=>`<button data-t="${T.id}" class="${T.id===sel?'on':''}" style="background:${T.bg}" aria-pressed="${T.id===sel}" data-tip="${esc(`Choose the ${T.n.toLowerCase()} for $${TPRICE[T.tier]}. Danger ${T.tier} of 3`)}">${T.n}<span>${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</span></button>`).join('');
+  $('tg').className='wmapbox';$('tg').innerHTML=worldMap(sel);
   renderPreviews();
 }
 // how your beast measures up against the natives and the boss
@@ -3393,7 +3509,7 @@ function renderPreviews(){
   const sel=GS.tsel||'rand',rand=sel==='rand',me=myPick(),T=rand?TERR():TB[sel],team=myTeam(),TT=curTier(),L=teamLvl(team);
   $('tiers').innerHTML=TIERS.map((t,i)=>{const ok=!L||tierOK(t,L);return `<button data-tier="${i}" class="${t===TT?'on':''}" ${ok?'':'disabled'} data-tip="${esc(ok?t.t:L>t.max?`Too weak a challenge for level ${L}`:`Needs level ${t.min}`)}"><b>${t.n}</b><small>Lv ${t.min}${t.max>20?'+':'-'+t.max} · ×${t.pay} cash</small></button>`}).join('');
   // skull badge on every terrain: green tick once its boss is beaten in the chosen set
-  $('tg').querySelectorAll('[data-t]').forEach(b=>{b.querySelector('.bbt')?.remove();const Z=TB[b.dataset.t];if(!Z)return;const won=bossBeat(Z.id),tx=`${BY[bossOf(Z)].n}: ${won?'boss beaten':'boss not beaten yet'} in Set ${WSETS[curSet()-1].n}`;
+  $('tg').querySelectorAll('[data-t]').forEach(b=>{b.querySelector('.bbt')?.remove();const Z=TB[b.dataset.t];if(!Z||!b.querySelector('span'))return;const won=bossBeat(Z.id),tx=`${BY[bossOf(Z)].n}: ${won?'boss beaten':'boss not beaten yet'} in Set ${WSETS[curSet()-1].n}`;
     b.querySelector('span').insertAdjacentHTML('beforeend',`<i class="bbt${won?' won':''}" data-tip="${esc(tx)}">${ico('skull',tx)}${won?'<b>✓</b>':''}</i>`)});
   $('tpick').querySelectorAll('[data-sq]').forEach(b=>{const on=team.some(c=>c.id===+b.dataset.sq);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   if(me&&!PARTY()){const s=cStats(me),lost=Object.keys(me.lost);$('p1').innerHTML=`<div class="pbig">${cSvg(me,'pv1',1)}</div><b>${esc(me.name)}</b> <span class="tags" style="display:inline-flex">${sizeChip(resolveC(me))}${cyTag(me)}<i>Lv ${me.lvl}</i>${me.injured?'<i class="inj" data-tip="15% less health">Injured</i>':''}${lost.map(k=>`<i class="inj">No ${PSHORT[k]}</i>`).join('')}</span>${me.injured?careBtn(me,CARE[0],'ghost sm'):''}${lost.map(k=>`<button class="ghost sm carebtn" data-fitlimb="${k}:${me.id}">Fit a new ${esc(PSHORT[k])}</button>`).join('')}<div class="pst">${['hp','atk','def','spd'].map(k=>ico(k,SL[k],s[k])).join('')}</div>`}
@@ -3809,6 +3925,7 @@ function settleAbandoned(){const F=GS.fight;if(!F)return '';delete GS.fight;cons
 window.addEventListener('beforeunload',e=>{if(BT&&!BT.over&&BT.mode!=='spar'&&BT.mode!=='pvp'){fightLock();e.preventDefault();e.returnValue=''}});
 function startBattle(me,op,o){
   const T=TERR(),A=Array.isArray(me)?me:[me],B=Array.isArray(op)?op:[op],multi=A.length>1||B.length>1;
+  if(o.mode==='exp'&&EXP&&EXP.elite){EXP.elite=0;const tgt=B.filter(c=>c.wild&&!c.minion&&!c.nemesis);(tgt.length?tgt:B).slice(0,1).forEach(c=>{c.lvl=(c.lvl||1)+2;c.name='Elite '+String(c.name||'').replace(/^Wild /,'');c.elite=1})}
   const tA=A.map(c=>mkF(c,{mine:true,cpu:false,carry:o.carry||(o.carryMap&&o.carryMap[c.id])}));
   const tB=B.map(c=>mkF(c,{mine:!!o.spar,cpu:o.cpu2,boss:!!c.boss,pack:B.length>1}));
   if(EXP&&EXP.trailRage){tA.forEach(f=>f.am*=EXP.trailRage);EXP.trailRage=0}
@@ -4495,7 +4612,7 @@ function trailChoose(v){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.t
   const res=`<div class="tres ${good?'good':'bad'}"><p>${txt}</p>${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
   EXP.trailDone[EXP.node]=res;save();
   const el=$('trev');trBusy=1;if(el){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>🎲</span>${v==='skip'?'':'…'}</div>`}
-  setTimeout(()=>{trBusy=0;updFunds();campDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:750)}
+  setTimeout(()=>{trBusy=0;updFunds();campDraw();if($('route')&&!$('route').hidden)rtStopDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:750)}
 // ================= camp =================
 // Potions at camp are free actions: use as many as you like, then pick one camp action to move on.
 const campF=x=>mkF(x.c,{mine:true,carry:x.cc});
@@ -4504,9 +4621,9 @@ function campHTML(){const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.len
   const st=x=>{const br=x.cc.broken.map(k=>x.f.limbs[k]?x.f.limbs[k].n.toLowerCase():k);return `<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${br.length?` · ${ico('broken','Crippled')} ${esc(br.join(', '))}`:''} ${bl(x)}`};
   const have=POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0),pots=EXP.haz&&EXP.haz.nopot?'':`<div class="cpbox"><b>Potions</b> <small>Use as many as you like. Boosts last for the next fight and don't stack.</small>
     ${have.length?`<div class="cprow">${have.map(p=>{const no=campNo(cur,f,p.id);return `<button data-cpot="${p.id}" ${no?'disabled':''}>${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${no||CAMPD[p.id]}</small></span></button>`}).join('')}</div>`:'<p>None left. Buy more in the shop between hunts.</p>'}</div>`;
-  return `<h3 class="camph">Camp</h3><p>Next: ${EXP.node===4?`<b>the boss</b> ${ico('skull','Boss')}`:`encounter ${EXP.node+1} of 5`}.</p>${EXP.node===4&&!EXP.party?'<p class="ptipc"><b>You are alone, and the boss has a minion with it.</b> Heal up first, or head home and keep your winnings. Next time, bring a party of 3.</p>':''}
+  return `<h3 class="camph">Camp</h3><p>${EXP.node===4?`Next: <b>the boss</b> ${ico('skull','Boss')}.`:'Then pick your path on the map.'}</p>${EXP.node===4&&!EXP.party?'<p class="ptipc"><b>You are alone, and the boss has a minion with it.</b> Heal up first, or head home and keep your winnings. Next time, bring a party of 3.</p>':''}
       ${M.length>1?`<div class="cprow">${M.map(x=>`<button class="cptgt" data-cptgt="${x.c.id}" aria-pressed="${x===cur}"><span>${st(x)}</span></button>`).join('')}</div>`:`<p>${st(cur)}</p>`}
-      ${pots}${trailEvent()}<div class="camp">${iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${hurt&&!iron?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${M.length>1?esc(hurt.c.name)+"'s":'the'} ${esc(hurt.f.limbs[hurt.cc.broken[0]]?hurt.f.limbs[hurt.cc.broken[0]].n.toLowerCase():'limb')}</small></span></button>`:''}${campHasParts()?`<button data-camp="parts">${ico('graft','Parts')}<span>Swap parts<small>Graft spare parts, $40 each</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div><div class="cparts" id="campparts" hidden></div>`}
+      ${pots}<div class="camp">${iron?'':`<button data-camp="rest">${ico('heal','Rest')}<span>Rest<small>Heal 30%, +20 control</small></span></button>`}${hurt&&!iron?`<button data-camp="patch">${ico('broken','Patch')}<span>Patch a limb<small>Repair ${M.length>1?esc(hurt.c.name)+"'s":'the'} ${esc(hurt.f.limbs[hurt.cc.broken[0]]?hurt.f.limbs[hurt.cc.broken[0]].n.toLowerCase():'limb')}</small></span></button>`:''}${campHasParts()?`<button data-camp="parts">${ico('graft','Parts')}<span>Swap parts<small>Graft spare parts, $40 each</small></span></button>`:''}<button data-camp="forage">${ico('paw','Forage')}<span>Forage<small>Potion, money or DNA</small></span></button><button data-camp="press">${ico('atkUp','Press on')}<span>Press on<small>+25% prize next fight</small></span></button><button class="rt" data-camp="retreat">${ico('dodge','Retreat')}<span>Retreat home<small>Keep loot, end the run</small></span></button></div><div class="cparts" id="campparts" hidden></div>`}
 const CAMPD={tonic:'Heal 35%',splint:'Repair one crippled limb',rage:'Attack ×1.35 next fight',iron:'Defence ×1.4 next fight',adren:'+35 control',spray:'+40 control',salts:'No stuns next fight'};
 // why a potion would be wasted right now ('' = it can be used)
 const campNo=(x,f,id)=>id==='tonic'?(f.hp>=f.max?'Full health':''):id==='splint'?(x.cc.broken.length?'':'Nothing crippled'):id==='adren'||id==='spray'?(f.ctrl>=f.cap?'Control is full':''):(x.cc.boost||{})[id]?'Already active':id==='salts'&&f.nostun?"Can't be stunned already":'';
@@ -4535,7 +4652,7 @@ function camp(kind){
     else{const s=pick(TERR().nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find ${BY[s].n} hair, feathers or scales. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
   if(kind==='press'){EXP.press=1.25;note='You push deeper without resting.'}
   if(kind==='retreat'){const lines=[repLine(addRep(REP.home),'you went home early')].filter(Boolean);settleLimbs(me,c.broken,lines);lines.push(...cyReturn(me,true));save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}
-  save();nextEncounter();alog(note);
+  save();alog(note);if(EXP.rt)routeOpen();else nextEncounter();
 }
 function nextEncounter(){
   if(EXP.party){const team=EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean);if(!team.length){closeBT();return}
@@ -4566,7 +4683,7 @@ function eatForOuting(team){const m=$('amsg'),cp=team.filter(c=>c.capt);if(cp.le
   if(m)m.hidden=true;for(const c of team){c.meals=mealsOf(c)-1;delete c.food}save();return true}
 function startExp(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;
   if(!eatForOuting(team))return;const TT=curTier();
-  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1,cbAt:GS.counter&&GS.counter.armed&&team.includes(cbTarget())?1:-1,turnAt:(GS.turned||[]).length&&Math.random()<.5?3:-1};if(EXP.rivalAt===EXP.nem||EXP.rivalAt===EXP.cbAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.nem)EXP.cbAt=0;{const fr=[1,2,3].filter(n=>![EXP.nem,EXP.rivalAt,EXP.cbAt,EXP.turnAt].includes(n));EXP.looseAt=(GS.loose||[]).length&&fr.length&&Math.random()<ABO.meet?pick(fr):-1}nextEncounter()}
+  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1,cbAt:GS.counter&&GS.counter.armed&&team.includes(cbTarget())?1:-1,turnAt:(GS.turned||[]).length&&Math.random()<.5?3:-1};if(EXP.rivalAt===EXP.nem||EXP.rivalAt===EXP.cbAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.nem)EXP.cbAt=0;{const fr=[1,2,3].filter(n=>![EXP.nem,EXP.rivalAt,EXP.cbAt,EXP.turnAt].includes(n));EXP.looseAt=(GS.loose||[]).length&&fr.length&&Math.random()<ABO.meet?pick(fr):-1}EXP.rt=genRoute();routeOpen()}
 const wildLvl=(team,TT,bump)=>Math.max(teamLvl(team),TT.base)+bump+setLv()+Math.floor((GS.noto||0)/2);
 function pack(team,TT,n,boss){const L=Math.max(1,wildLvl(team,TT,0)-1),out=[];for(let k=0;k<n;k++)out.push(genWild(L+(k===n-1&&n>2?1:0),TERR(),false));if(boss)out.push(genWild(L,TERR(),true));return out}
 function startSkirmish(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;if(!eatForOuting(team))return;EXP=null;const TT=curTier();
@@ -5059,7 +5176,7 @@ const HINTS=[
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
   {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
   {id:'breed',tab:'breed',sel:'#brd,#breed',t:'Breeding',x:'Pair two of your creatures to get a baby that mixes both. Babies can pick up traits from their parents\' lives. Breeding close relatives is risky.'},
-  {id:'arena',tab:'arena',sel:'#exb',t:'Hunt',x:'Single fight: one quick battle for cash and DNA. Expedition: a run of fights across a terrain that ends with a boss. Pick your creature on the left first.'},
+  {id:'arena',tab:'arena',sel:'#exb',t:'Hunt',x:'Single fight: one quick battle for cash and DNA. Expedition: a route through the terrain that you choose stop by stop (fights, events, camps, caches and a hidden secret), ending with a boss. Pick your creature on the left first.'},
   {id:'shop',tab:'shop',sel:'#shop',t:'Shop',x:'Spend cash on food, healing and gear. Prices are shown on each button.'},
   {id:'journal',tab:'journal',sel:'#journal',t:'Journal',x:'The story so far, your current goal, Institute grants (finish them for cash and lab upgrades) and the Guide tab that explains every icon.'},
   {id:'pvp',tab:'pvp',sel:'#pvp',t:'PvP arena',x:'Fight a friend\'s creature. Copy your code and send it to them, or paste theirs to load their creature.'},
@@ -5089,6 +5206,7 @@ function hintTick(){if(tipOn){if(Date.now()>tipOn.until)tipClose();else tipPos()
 // Guide mode: a toggle in the header. When on, the next useful thing to click glows and a bar says why.
 function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[href="#${t}"]`,me=GS.roster.filter(c=>!c.capt);
   if(!$('stm').hidden)return{sel:'#stm button.go,#stm button',x:'Read the story card, then close it.'};
+  if($('route')&&!$('route').hidden)return $('rstop')&&!$('rstop').hidden?{sel:'#rstop button',x:'Deal with this stop, then press Continue.'}:{sel:'#route [data-rn]',x:'Pick where to go next. Fights earn cash and DNA, events and caches are gambles, camps heal.'};
   if(BT&&!BT.over){const f=BT.f&&BT.f[BT.turn];if(f&&f.cpu)return{x:'The other side is moving. Watch what it does.'};
     const hpf=f?f.hp/Math.max(1,f.max||f.hp):1,ton=document.querySelector('#ctl [data-p="tonic"]:not([disabled])');
     if(f&&hpf<.35&&ton)return{sel:'#ctl [data-p="tonic"]',x:'Health is low. Use a Healing tonic to heal 35%.'};

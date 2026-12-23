@@ -392,3 +392,15 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - Fight speech no longer floats over the art: it's a small pill in the empty right side of the card's stats strip (under the health bars). On narrow cards the quote briefly takes the stats strip's place instead.
 - Necks blend into bodies: the neck's colour fades from the body colour into the head colour, and its rim shading is softer so there's no seam where it joins. Species sprites regenerated.
+
+## World map and route maps
+
+- **World map**: the Hunt tab's terrain grid is now an illustrated map of the eight biomes. Click a region to pick it; each shows its danger, price and whether you've beaten its boss. 🎲 Random is in the corner.
+- **Route maps**: an expedition opens a branching path map for that biome: four steps of 2–3 stops, then the boss. Only stops connected to where you are can be picked, so every choice shapes the run:
+  - ⚔️ **Fight** – a wild hybrid. 💀 **Elite** – 2 levels higher, pays 75% more.
+  - ❓ **Event** – a trail encounter instead of a fight. 🔥 **Camp** – rest well (heal 50%, +30 control) or patch every limb.
+  - 💰 **Cache** – cash, two potions, or a DNA sample.
+  - ✦ **Secret** – each biome hides one, off the main path, revealed when you're next to it. Some need an ability in your team: the reef's Sunken submarine needs a swimmer, the cliffs' Thunderbird nest a flier, the swamp's Witch's hut fungus blood, the volcano's Obsidian forge a giant, the jungle's Lost temple a predator. The savanna, tundra and caves secrets are open to anyone. Rewards include Lazarus serums, cybernetic kits, extinct DNA, potions and cash.
+  - 👑 **Boss** – the last stop.
+- After each fight you camp as before, then return to the map. You can head home from the map at any point after the first fight.
+- Guide mode points at the map while it's open; on phones the map scrolls sideways so stops stay easy to tap.
