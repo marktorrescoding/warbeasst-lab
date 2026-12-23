@@ -351,3 +351,12 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Snouts**: cat-type muzzles and rabbit-type snouts are now their own shape jutting past the head, with an outline, jaw line and chin. Fangs grow from the mouth line. Sleepy eyelids are crescents instead of head-coloured squares. Species sprites regenerated.
 - **Breeding** always shows how the two candidates are related: former partners (with how many young), full/half siblings, parent and young, grandparent, aunt or uncle, cousins, or not related.
 - Journal › Guide has a section on potions and fleeing.
+
+## Fight banter, shadows, blood, reputation floor
+
+- **Speech bubbles only in fights**, and only about what just happened: hits, crits, misses, broken limbs, near-death and knockouts, with rude, silly lines. They're small, semi-transparent, and placed in empty space beside the speaker's head (or above it), never over the creature. Plants don't talk. The Lab no longer has a speech bubble.
+- **Reputation never goes below 0** (older saves are lifted to 0 on load).
+- **Focus** gets a one-time tip once you've had a couple of fights.
+- **Shadows** are the creature's own silhouette squashed onto the ground, so long tails, necks and wings cast matching shadows.
+- **Blood** pools are flat, irregular puddles, and splats land on the ground near the creature's feet instead of floating around the card.
+- **Textures**: removed the regular dotted-line grid from fur and feathers and softened the scale rows. Species sprites regenerated.
