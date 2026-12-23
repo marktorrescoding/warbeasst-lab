@@ -316,3 +316,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Gorilla:** redrawn as a knuckle-walking silverback, with massive arms and fists, short hind legs, a sloping back with a silver saddle, a crested head, a heavy brow and a dark leathery face.
 - **American pit bull terrier:** a stocky, broad-headed dog with a Lockjaw signature bite (+10 attack). Found in the savanna and jungle.
 - **American cockroach:** a flat, glossy, banded insect with long antennae and an Unkillable scuttle signature (+8 speed, +14 health). Found in swamps, caves and volcanoes.
+
+### Tutorial, icon guide, simpler story
+- **Guided tour:** new players get a short spotlight tour after the opening story card. It covers picking parents, reading the hybrid, creating it, then Beasts, Hunt and the Journal. A second short tour runs on your first fight: health and control, moves and charge, aiming at limbs, letting loose, and status icons. Replay it from Journal › Guide.
+- **Guide tab:** every icon, creature tag and screen explained in one place, plus fight basics.
+- **Story:** rewritten in plain, short beats with the same plot: Vex's creatures escaped, Helix is behind it, beat the bosses and the Chimera, and finish the species book.
