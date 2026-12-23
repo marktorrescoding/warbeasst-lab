@@ -382,3 +382,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Creatures have a single shadow: the old round shadow was baked into the pixel art under the new outline-shaped one. Species sprites regenerated.
 - Metal teeth upgrades and fusion teeth sit along each snout's actual mouth curve (muzzles, long snouts, rodent snouts, reptile and shark jaws, frog mouths) instead of a fixed straight row; beaks get a metal edge.
 - In fights your move cards stay on screen while attacks play out (dimmed and not clickable), instead of vanishing every turn.
+
+## Taunts and a tab icon
+
+- **Taunt** (🗯, next to Let loose): once per fight, spend your turn insulting the foe. It's enraged for its next 2 turns: +15% attack, but +15% miss chance and it takes 15% more damage; you get +8 control. Bosses ignore it half the time and plants can't be insulted. Wild creatures sometimes taunt you back, which riles your creature up (it loses some control and gets the same enraged effects). A one-time tip explains it after a few fights.
+- **Tab icon**: a bubbling flask with a fanged creature eye (`favicon.svg`, plus `favicon-32.png`, `apple-touch-icon.png` and `icon-512.png`).
