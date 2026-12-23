@@ -328,3 +328,13 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **First-time hints**: every feature explains itself once, the first time it appears: each tab (Beasts, Inventory, Breed, Hunt, Shop, Journal, PvP, Graveyard, Earn cash, Codex, Saves), gene edits, trail encounters, camp, field surgery, terrain events, hazards, captures and rescues, the family tree and rival creatures. Hints wait for story cards and tours to close and never stack back-to-back.
 - **Backgrounds**: battle scenes are now simple low-res pixel art per terrain (flat sky bands, stepped hills, a few chunky props). The dust storm, fog overlays and floating particles are gone; the dust storm still blinds plain-coated creatures as a rule.
 - **Birth dish**: the new creature now stands on the dish at full size and the whole scene scales to fit the screen.
+
+## Polish sweep (bugs, graphics, usability)
+
+- Phone: the guide bar now spans the screen above the bottom navigation instead of collapsing into a narrow column, and the page gets extra bottom padding so it never hides buttons.
+- Header: the Guide button shrinks to a round **?** on narrower screens so it no longer wraps or covers the title.
+- Battle backgrounds: removed the tall jungle trunks and swamp poles that showed through the fighter cards as dark bars.
+- Battle log shows two whole lines instead of cutting the second one in half.
+- Bigger tap targets on phones: help **?** buttons, Journal story entries and checkboxes.
+- Hybrid names in the Lab keep "(Parent × Parent)" together instead of breaking across lines.
+- Guide mode only touches the page when its suggestion changes, and pauses when the tab is in the background.
