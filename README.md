@@ -342,3 +342,12 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ## Graveyard records
 
 - A creature that dies in a fight now has that fatal fight counted as a loss on its graveyard record (it used to show the record from before the fight). Older saves are corrected once on load. Abominations that burn out at the end of their lifespan aren't counted as a loss.
+
+## Calmer tips, care shortcuts, snouts, relationships
+
+- **Tips instead of tours**: first-time explanations are small bubbles that point at the thing they explain, follow it while you scroll, and close by themselves or with any click. No dark overlay, nothing to click through, at most one every ~12 seconds. The Lab tour and first-fight tour no longer start on their own (replay them from Journal › Guide); their steps became tips that appear as you reach each thing, including potions and Flee.
+- **Guide mode** highlights with an outline only (no layout shift). In fights it points at a Healing tonic when health is low, and at Flee when health is very low with no tonic.
+- **Care shortcuts**: an injured creature shows a red bar in Beasts with one **Heal** button (uses a tonic, or buys one and uses it). A missing limb shows **Fit a new tail** (jumps to that slot on the Limbs tab, lit up) and **Regrow**. The Hunt tab and Guide mode offer the same.
+- **Snouts**: cat-type muzzles and rabbit-type snouts are now their own shape jutting past the head, with an outline, jaw line and chin. Fangs grow from the mouth line. Sleepy eyelids are crescents instead of head-coloured squares. Species sprites regenerated.
+- **Breeding** always shows how the two candidates are related: former partners (with how many young), full/half siblings, parent and young, grandparent, aunt or uncle, cousins, or not related.
+- Journal › Guide has a section on potions and fleeing.
