@@ -76,6 +76,7 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
+- **2026-12-23, agent guide:** this file, and the branch-then-merge workflow above. Known bugs at this point: adding `revenant` to `BMUT` shifted `CBM`, so share codes for `chromeborn`, `shed` and `aim` load the wrong mutation; and the deploy doesn't copy the icon files, so the live site has no tab icon.
 - **2026-12-23, world map and route maps:** the Hunt tab is a map, and an expedition is a branching path (fight, elite, event, camp, cache, secret) ending at the boss. Win rates measured before this used the old four-fights-then-boss format.
 - **2026-12-23, Taunt:** once per fight, enrages the foe for 2 turns (`TAUNT`). Wild animals can use it too.
 - **2026-12-23, Lazarus serum:** can revive the dead, who return with the `revenant` mutation.
