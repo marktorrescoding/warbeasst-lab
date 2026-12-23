@@ -338,3 +338,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Bigger tap targets on phones: help **?** buttons, Journal story entries and checkboxes.
 - Hybrid names in the Lab keep "(Parent × Parent)" together instead of breaking across lines.
 - Guide mode only touches the page when its suggestion changes, and pauses when the tab is in the background.
+
+## Graveyard records
+
+- A creature that dies in a fight now has that fatal fight counted as a loss on its graveyard record (it used to show the record from before the fight). Older saves are corrected once on load. Abominations that burn out at the end of their lifespan aren't counted as a loss.

@@ -2059,7 +2059,7 @@ function aboBad(c){const L=[...ABO_BM.filter(k=>!hasBM(c,k)),...ABO_TR.filter(k=
 function aboTick(c){const L=[],b=aboBill(c);c.abo={...c.abo,n:(c.abo.n||0)+1};
   if(GS.money>=b){GS.money-=b;L.push(`Containment: −$${b}`)}else{const w=aboBad(c);addDis(c,10);L.push(`You couldn't pay the $${b} containment. It trusts you less.`);if(w)L.push(w)}
   if(aboLeft(c)){const w=aboBad(c);if(w)L.push(w);L.push(`☣ ${aboLeft(c)} fight${aboLeft(c)===1?'':'s'} left before it dies or breaks out`)}return L}
-const aboTomb=(c,o)=>{GS.gid=(GS.gid||0)+1;GS.grave=[{gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,bySp:'',terr:TERR().n,when:new Date().toLocaleDateString(),status:'gone',...o},...(GS.grave||[])].slice(0,40)};
+const aboTomb=(c,o)=>{GS.gid=(GS.gid||0)+1;GS.grave=[{gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins||0,losses:c.losses||0,lf:1,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,bySp:'',terr:TERR().n,when:new Date().toLocaleDateString(),status:'gone',...o},...(GS.grave||[])].slice(0,40)};
 function aboEnd(c,lines){GS.roster=GS.roster.filter(x=>x!==c);if(SEL===c.id)SEL=null;
   if(Math.random()<ABO.escape){GS.loose=[...(GS.loose||[]),c];lines.push(`☣ ${c.name} tears through its restraints and is gone. You will meet it again on an expedition, bad traits and all.`)}
   else{aboTomb(c,{by:'its own body',move:'coming apart after '+ABO.life+' fights'});lines.push(`☣ ${c.name}'s body gives out. After ${ABO.life} fights there was nothing left to hold it together.`)}}
@@ -2577,6 +2577,8 @@ if(GS.inv&&GS.inv.spray==null)GS.inv.spray=1;
 if((GS.dnaV||0)<2){GS.dna={};GS.dnaV=2}
 GS.dna=GS.dna||{};STARTERS.forEach(s=>GS.dna[s]=1);
 if(!GS.ftFix){GS.ftFix=1;const uses=c=>c&&[c.a,c.b,c.c3,...Object.values(c.graft||{})].includes('flytrap');if(GS.dna.flytrap&&!(GS.roster||[]).some(uses)&&!(GS.grave||[]).some(uses))delete GS.dna.flytrap}
+// graves from before the fix were missing the fight that killed them (abomination burnouts weren't a loss)
+(GS.grave||[]).forEach(g=>{if(!g.lf){if(g.by!=='its own body'&&g.by!=='your own team')g.losses=(g.losses||0)+1;g.wins=g.wins||0;g.lf=1}});
 GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
@@ -3709,7 +3711,7 @@ function fightUnlock(){if(GS.fight){delete GS.fight;save()}}
 function settleAbandoned(){const F=GS.fight;if(!F)return '';delete GS.fight;const lines=[];
   for(const id in F.hp){const c=GS.roster.find(x=>x.id===+id);if(!c)continue;
     if(F.hp[id]<.5){GS.roster=GS.roster.filter(x=>x!==c);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
-      GS.grave.unshift({gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},cyb:{...(c.cyb||{})},cyw:{...(c.cyw||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,by:'its own scientist',bySp:'',move:'being abandoned mid-fight',terr:F.terr,when:new Date().toLocaleDateString(),status:'lost'});
+      GS.grave.unshift({gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},cyb:{...(c.cyb||{})},cyw:{...(c.cyw||{})},lvl:c.lvl,wins:c.wins||0,losses:(c.losses||0)+1,lf:1,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,by:'its own scientist',bySp:'',move:'being abandoned mid-fight',terr:F.terr,when:new Date().toLocaleDateString(),status:'lost'});
       lines.push(`${c.name} was left for dead`)}
     else{c.injured=true;c.losses=(c.losses||0)+1;lines.push(`${c.name} limped home injured`);if(c.abo){aboTick(c);if(!aboLeft(c))aboEnd(c,lines)}}}
   save();return lines.length?`You abandoned a fight by leaving the page: ${lines.join(', ')}.`:''}
@@ -4221,7 +4223,7 @@ function startRescue(cid){const c=GS.roster.find(x=>x.id===cid),sel=document.que
   if(!c||!c.capt||!me||me.capt||!atHome(me))return;if(!eatForOuting([me]))return;const g=c.capt.guard;const f=mkC({a:g.a,b:g.b,p:g.p,name:g.name,lvl:g.lvl,scars:4},0);f.wild=1;f.rival=c.capt.sci;
   EXP=null;showTab('arena');startBattle(me,f,{mode:'sk',cpu2:true,tier:curTier(),enc:'normal'});if(BT){BT.rescue=cid;alog(`You break into ${c.capt.sci}'s holding pens. ${c.name} is in a cage at the back.`)}}
 function recordDeath(f,w){const c=f.c;if(tryCapture(f,w))return;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
-  const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins,losses:c.losses,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
+  const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins||0,losses:(c.losses||0)+1,lf:1,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
     by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss&&w.c.looseId==null?'lost':'gone'};
   GS.grave.unshift(g);GS.grave=GS.grave.slice(0,40);if(SEL===c.id)SEL=null;alog(`${c.name} has died.`);f.dead=true;
   if(w.wild&&!w.boss&&w.c.looseId==null)GS.nemesis={gid:g.gid,killer:{a:w.c.a,b:w.c.b,p:w.c.p,sp:w.c.sp,name:w.c.name,lvl:w.c.lvl,scars:w.c.scars}}}
