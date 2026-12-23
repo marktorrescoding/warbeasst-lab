@@ -861,6 +861,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 @keyframes sayin{0%{opacity:0}12%,82%{opacity:.95}100%{opacity:0}}
 .rev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.rev .revb{min-height:36px;padding:0 14px;background:linear-gradient(160deg,#9b7bff,#6a4bd6);border-color:#c9b8ff}.rev small{color:var(--soft);font-size:13px}.revn{margin:8px 0 0;color:var(--soft);font-style:italic;font-size:13px}
 .booterr{position:fixed;left:12px;right:12px;top:12px;margin:0 auto;max-width:720px;z-index:9900;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#3a0f16;border:1px solid #e2304a;color:#ffe3e7;font-size:14px;line-height:1.4}.booterr code{font-size:12px;background:#0006;padding:2px 6px;border-radius:6px;word-break:break-word}.booterr button{margin-left:auto;min-height:30px;padding:0 10px}
+#ctl[data-wait]{opacity:.5;pointer-events:none;filter:saturate(.6);transition:opacity .2s}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
 .tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
 .tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
@@ -1358,7 +1359,7 @@ function draw(t,uid,x){t=harmonize(t);
   const wire=(list,d,w,col)=>list.push(`<path d="${d}" stroke="${col||GL}" stroke-width="${F(w)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`);
   const join2=(P,fill,list,e)=>{const f=form(P,fill,e);uInk.push(f.ink);list.push(f.fill)};
   const stripeCol=t.pattern==='stripes'?Ac:null;
-  o.push(`<ellipse cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/><defs><linearGradient id="ao${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a1e" stop-opacity=".42"/><stop offset="1" stop-color="#140a1e" stop-opacity="0"/></linearGradient></defs>`);
+  o.push(`<ellipse class="shd" cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/><defs><linearGradient id="ao${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a1e" stop-opacity=".42"/><stop offset="1" stop-color="#140a1e" stop-opacity="0"/></linearGradient></defs>`);
   // a fused special part is drawn as both of its halves; other fusions get their own touches below
   const fzD=k=>{const z=fzT(t,k);return z&&inFuse(FUSE[z.f].a,k,t.from?t.from[k]:t.id)&&!['stump','gone','mech','plasma','jet','tesla'].includes(k==='legs'?L.type:t[k])?z:null},GD=Object.values(t.fz||{}).some(isBlk)?'#ff4d6d':'#ffd75a',x2=fzD('extra')&&BY[fzD('extra').o].extra,xIs=v=>t.extra===v||x2===v;
   const W=t.wings,wx=cx+rx*.15,wy=cy-ry*.45;
@@ -1582,8 +1583,10 @@ function draw(t,uid,x){t=harmonize(t);
     if(FV.mouth==='grin')return `<path d="M${F(mx-z*1.1)} ${F(my)}q${F(z*1.1)} ${F(z*1.1)} ${F(z*2.2)} 0Z" fill="#fffaf0" stroke="${D}" stroke-width="${lw}" stroke-linejoin="round"/><path d="M${F(mx-z*.9)} ${F(my+z*.22)}H${F(mx+z*.9)}" stroke="${D}" stroke-width="1"/>`;
     if(FV.mouth==='buck')return `<path d="M${F(mx-z*.7)} ${F(my)}q${F(z*.7)} ${F(z*.4)} ${F(z*1.4)} 0" stroke="${D}" stroke-width="${lw}" fill="none" stroke-linecap="round"/><rect x="${F(mx-z*.42)}" y="${F(my+z*.12)}" width="${F(z*.84)}" height="${F(z*.9)}" rx="1.5" fill="#fffaf0" stroke="${D}" stroke-width=".9"/><path d="M${F(mx)} ${F(my+z*.12)}V${F(my+z*1.02)}" stroke="${D}" stroke-width=".7"/>`;
     return `<path d="M${F(mx-z*.8)} ${F(my)}q${F(z*.8)} ${F(z*.75)} ${F(z*1.6)} 0" stroke="${D}" stroke-width="${lw}" fill="none" stroke-linecap="round"/>`};
+  let mouthQ=null; // u in 0..1 -> point on this snout's mouth line, back to front
   // muzzles and rodent snouts are their own shape that juts past the round head, with an outline, a jaw line and a chin
   if(N==='nibble'){const P=at([[.48,-.02],[.92,-.08],[1.2,.1],[1.24,.38],[1.02,.6],[.62,.6],[.46,.42]],hx,hy,r);put(P,sh(H,.1),{w:3.4,in:`<path d="M${F(hx+r*.5)} ${F(hy+r*.36)}Q${F(hx+r*.9)} ${F(hy+r*.3)} ${F(hx+r*1.26)} ${F(hy+r*.34)}V${F(hy+r*.7)}H${F(hx+r*.5)}Z" fill="${Bl}"/>`});
+    mouthQ=u=>[hx+r*((1-u)*(1-u)*.92+2*u*(1-u)*1.04+u*u*1.12),hy+r*((1-u)*(1-u)*.42+2*u*(1-u)*.48+u*u*.36)];
     o.push(`${noseAt(hx+r*1.14,hy+r*.12,r*.12,1)}<path d="M${F(hx+r*1.12)} ${F(hy+r*.22)}V${F(hy+r*.36)}M${F(hx+r*.92)} ${F(hy+r*.42)}Q${F(hx+r*1.04)} ${F(hy+r*.48)} ${F(hx+r*1.12)} ${F(hy+r*.36)}Q${F(hx+r*1.18)} ${F(hy+r*.46)} ${F(hx+r*1.24)} ${F(hy+r*.4)}" stroke="${D}" stroke-width="${F(Math.max(1.6,r*.05))}" fill="none" stroke-linecap="round"/><rect x="${F(hx+r*1.02)}" y="${F(hy+r*.44)}" width="${F(r*.16)}" height="${F(r*.2)}" rx="${F(r*.03)}" fill="#fffaf0" stroke="${D}" stroke-width="1"/>`)}
   let mFang=null;
   if(N==='muzzle'||N==='sabre'){const big=t.head.sh==='bigcat'||N==='sabre',z=big?1:.86,X=v=>hx+r*v*z+r*(1-z)*.4,Y=v=>hy+r*v*z;
@@ -1591,14 +1594,14 @@ function draw(t,uid,x){t=harmonize(t);
     put([[.62,.6],[1.02,.6],[1.2,.66],[1.06,.84],[.72,.84]].map(([a,b])=>[X(a),Y(b)]),Bl,{w:3});
     o.push(`${noseAt(X(1.36),Y(.08),r*.16*z)}<path d="M${F(X(1.36))} ${F(Y(.2))}V${F(Y(.34))}Q${F(X(1.22))} ${F(Y(.5))} ${F(X(1.02))} ${F(Y(.42))}M${F(X(1.36))} ${F(Y(.34))}Q${F(X(1.44))} ${F(Y(.46))} ${F(X(1.4))} ${F(Y(.5))}" stroke="${D}" stroke-width="${F(Math.max(1.8,r*.06))}" fill="none" stroke-linecap="round"/>`);
     // points on that mouth curve (quadratic from 1.36,.34 via 1.22,.5 to 1.02,.42): fangs hang from here
-    const qp=t=>[X((1-t)*(1-t)*1.36+2*t*(1-t)*1.22+t*t*1.02),Y((1-t)*(1-t)*.34+2*t*(1-t)*.5+t*t*.42)];mFang=[qp(.3),qp(.72)]}
+    const qp=t=>[X((1-t)*(1-t)*1.36+2*t*(1-t)*1.22+t*t*1.02),Y((1-t)*(1-t)*.34+2*t*(1-t)*.5+t*t*.42)];mFang=[qp(.3),qp(.72)];mouthQ=u=>qp(1-u)}
   const LN={horse:[[[.4,-.45],[1.15,-.2],[1.85,.22],[2.02,.6],[1.72,.88],[1.1,.78],[.35,.7]],1.78,.42],bear:[[[.25,-.2],[.85,-.18],[1.42,.05],[1.5,.4],[1.05,.72],[.25,.75]],1.4,.08],rept:[[[.35,-.35],[1.1,-.28],[1.85,.02],[2,.32],[1.4,.55],[.35,.55]],1.75,.02],dog:[[[.35,-.15],[1,-.14],[1.7,.02],[1.88,.26],[1.6,.52],[1,.7],[.35,.68]],1.78,.06]},ln=LN[t.head.sh]||LN.dog;
   if(N==='long'){put(at(ln[0],hx,hy,r),t.head.sh==='bear'?sh(H,.18):H,{w:4.6,in:t.head.sh==='dog'?`<path d="M${F(hx+r*.3)} ${F(hy+r*.3)}L${F(hx+r*2)} ${F(hy+r*.26)}V${F(hy+r)}H${F(hx+r*.3)}Z" fill="${Bl}"/>`:t.head.sh==='horse'?`<ellipse cx="${F(hx+r*1.9)}" cy="${F(hy+r*.62)}" rx="${F(r*.42)}" ry="${F(r*.5)}" fill="${sh(H,-.35)}" opacity=".7"/>`:''});
     o.push(`<ellipse cx="${F(hx+r*ln[1])}" cy="${F(hy+r*ln[2])}" rx="${F(r*(t.head.sh==='horse'||t.head.sh==='rept'?.09:.17))}" ry="${F(r*.12)}" fill="${D}"/><path d="M${F(hx+r*.75)} ${F(hy+r*.52)}q${F(r*.4)} ${F(r*.08)} ${F(r*(ln[1]-1))} ${F(-r*.04)}" stroke="${D}" stroke-width="1.8" fill="none"/>`)}
   if(N==='beak'){put(at([[.7,-.2],[1.25,-.08],[1.75,.16],[1.2,.2],[.7,.18]],hx,hy,r),sh(Ac,-.3),{w:3.6});put(at([[.7,.12],[1.2,.18],[1.6,.2],[1.15,.36],[.7,.36]],hx,hy,r),Ac,{w:3.2})}
   if(N==='hook'){const z=t.head.mk==='dodo'?1.45:1;put(at([[.65,.2],[1.05,.24],[1.3,.32],[1.1,.44],[.65,.42]],hx,hy,r*Math.sqrt(z)),sh(Ac,-.25),{w:3});put(at([[.62,-.28],[1.05,-.32],[1.42,-.08],[1.5,.3],[1.36,.62],[1.24,.32],[1,.2],[.62,.22]],hx,hy,r*Math.sqrt(z)),Ac,{w:3.6});o.push(`<ellipse cx="${F(hx+r*.95)}" cy="${F(hy-r*.12)}" rx="${F(r*.07)}" ry="${F(r*.05)}" fill="${D}"/>`)}
   const teeth=(x0,x1,y,n,h,dn)=>{let z='';for(let i=0;i<n;i++){const a=x0+(x1-x0)*i/n,b2=x0+(x1-x0)*(i+1)/n;z+=`M${F(hx+r*a)} ${F(hy+r*y)}L${F(hx+r*(a+b2)/2)} ${F(hy+r*(y+(dn?h:-h)))}L${F(hx+r*b2)} ${F(hy+r*y)}Z`}return `<path d="${z}" fill="#fffaf0" stroke="${D}" stroke-width=".8"/>`};
-  if(N==='jaws'){
+  if(N==='jaws'){const sk=t.head.sh==='shark',rx2=t.head.sh==='rex';mouthQ=sk?(u=>[hx+r*(.25+u*.9),hy+r*(.5-.22*u)]):(u=>[hx+r*(.7+u*(rx2?.95:1.55)),hy+r*.3]);
     if(t.head.sh==='shark')o.push(`<path d="M${F(hx+r*1.2)} ${F(hy+r*.22)}Q${F(hx+r*.7)} ${F(hy+r*.62)} ${F(hx+r*.1)} ${F(hy+r*.5)}Q${F(hx+r*.6)} ${F(hy+r*.42)} ${F(hx+r*1.2)} ${F(hy+r*.22)}Z" fill="#7a1f2b" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>${teeth(.35,1.05,.38,6,.15,1)}<path d="M${F(hx-r*.55)} ${F(hy-r*.35)}q${F(-r*.18)} ${F(r*.35)} 0 ${F(r*.7)}M${F(hx-r*.8)} ${F(hy-r*.35)}q${F(-r*.18)} ${F(r*.35)} 0 ${F(r*.7)}M${F(hx-r*1.05)} ${F(hy-r*.3)}q${F(-r*.18)} ${F(r*.3)} 0 ${F(r*.6)}" stroke="${O}" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${F(hx+r*1.3)}" cy="${F(hy-r*.1)}" r="${F(r*.06)}" fill="${D}"/>`);
     else{const rex=t.head.sh==='rex',U=rex?[[.1,-.62],[.9,-.58],[1.6,-.36],[1.92,0],[1.8,.28],[1,.34],[.1,.34]]:[[.2,-.32],[1,-.16],[1.85,-.04],[2.3,-.16],[2.52,.12],[1.8,.28],[.2,.32]],B2=rex?[[.1,.36],[1,.46],[1.68,.36],[1.62,.74],[.9,.92],[.1,.82]]:[[.2,.32],[1.5,.36],[2.32,.28],[2.25,.5],[1,.68],[.2,.62]];
       put(at(B2,hx,hy,r),sh(H,-.14),{w:4.4,in:`<path d="M${F(hx)} ${F(hy+r*.62)}H${F(hx+r*2.6)}V${F(hy+r*1.1)}H${F(hx)}Z" fill="${Bl}"/>`});o.push(teeth(.7,rex?1.6:2.2,.42,rex?5:8,.15,0));put(at(U,hx,hy,r),H,{w:4.4});o.push(teeth(.6,rex?1.75:2.35,.26,rex?6:9,rex?.24:.17,1)+`<ellipse cx="${F(hx+r*(rex?1.66:2.28))}" cy="${F(hy-r*(rex?.14:.04))}" rx="${F(r*.08)}" ry="${F(r*.06)}" fill="${D}"/>`)}
@@ -1613,14 +1616,16 @@ function draw(t,uid,x){t=harmonize(t);
   if(N==='proboscis')o.push(`<path d="M${F(hx+r*.8)} ${F(hy+r*.3)}c${F(r*.8)} 0 ${F(r*.9)} ${F(r*1.1)} ${F(r*.3)} ${F(r*1.1)}c${F(-r*.4)} 0 ${F(-r*.4)} ${F(-r*.5)} 0 ${F(-r*.5)}" stroke="${D}" stroke-width="1.8" fill="none"/>`);
   if(N==='gone')o.push(`<path d="M${F(hx+r*.55)} ${F(hy+r*.05)}l${F(r*.4)} ${F(r*.35)}M${F(hx+r*.55)} ${F(hy+r*.4)}l${F(r*.4)} ${F(-r*.3)}" stroke="${BD}" stroke-width="${F(r*.14)}" stroke-linecap="round"/>`);
   const fang=(x0,y0,l)=>`<path d="M${F(x0)} ${F(y0)}l${F(r*.08)} ${F(r*l)}l${F(r*.08)} ${F(-r*l)}Z" fill="#fffaf0" stroke="${D}" stroke-width="${F(Math.max(1,r*.035))}" stroke-linejoin="round"/>`,
-    fangOn=([x0,y0],l)=>fang(x0-r*.08,y0-r*.025,l);
+    fangOn=([x0,y0],l)=>fang(x0-r*.08,y0-r*.025,l),
+    mq=u=>(mouthQ||(v=>[hx+r*(.55+v*.45),hy+r*(.36+.04*v)]))(Math.max(0,Math.min(1,u))),
+    toothOn=(u,w,l,fill,sw)=>{const a=mq(u-w),b=mq(u+w),m=mq(u),up=r*.03;return `<path d="M${F(a[0])} ${F(a[1]-up)}L${F(m[0]+r*.015)} ${F(m[1]+r*l)}L${F(b[0])} ${F(b[1]-up)}Z" fill="${fill}" stroke="${O}" stroke-width="${F(sw)}" stroke-linejoin="round"/>`};
   if(N==='muzzle'&&FV.fang&&mFang)o.push(fangOn(mFang[0],.2)+fangOn(mFang[1],.22));
   if(N==='sabre'&&mFang)o.push(fangOn(mFang[0],.7)+fangOn(mFang[1],.85));
-  if(N==='long'&&t.head.sh!=='horse'){const ex=ln[1]-.25,qp=t=>[hx+r*((1-t)*(1-t)*.75+2*t*(1-t)*1.15+t*t*ex),hy+r*((1-t)*(1-t)*.52+2*t*(1-t)*.6+t*t*.48)];o.push(fangOn(qp(.5),.22)+fangOn(qp(.82),.22))}
+  if(N==='long'){const ex=ln[1]-.25,qp=t=>[hx+r*((1-t)*(1-t)*.75+2*t*(1-t)*1.15+t*t*ex),hy+r*((1-t)*(1-t)*.52+2*t*(1-t)*.6+t*t*.48)];mouthQ=qp;if(t.head.sh!=='horse')o.push(fangOn(qp(.5),.22)+fangOn(qp(.82),.22))}
   {const z=fzD('snout'),f=z&&z.f,q={sabrejaw:.8,maneater:.6,ripper:.45,hyena:.5,siegetrunk:.55}[f],x0={sabrejaw:.75,maneater:.7,ripper:.7,hyena:.4,siegetrunk:.1}[f];
-    if(q)for(const[i,l] of[[0,1],[.32,.8]]){const X=hx+r*(x0+i),Y=hy+r*.4;o.push(`<path d="M${F(X-r*.1)} ${F(Y)}L${F(X+r*.03)} ${F(Y+r*q*l)}L${F(X+r*.13)} ${F(Y)}Z" fill="${GD}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`)}
+    if(q)for(const[u,l] of[[.35,.8],[.72,1]])o.push(toothOn(u,.07,q*l,GD,2));
     if(f==='vampire')o.push(`<circle cx="${F(hx+r*1.15)}" cy="${F(hy+r*1.4)}" r="${F(r*.22)}" fill="#b3122e" stroke="${O}" stroke-width="2"/>`)}
-  if(N==='wide')o.push(fang(hx+r*.75,hy+r*.42,.24));
+  if(N==='wide'){mouthQ=u=>[hx+r*(.2+u*.75),hy+r*(.38-.18*u)];o.push(fang(hx+r*.75,hy+r*.42,.24))}
   const noFace=plantOnlyT(t),Y=noFace?'none':t.head.eyes,ex=hx+r*.35,ey=hy-r*.2;
   const shine=(x0,y0,rr)=>`<circle cx="${F(x0-rr*.32)}" cy="${F(y0-rr*.38)}" r="${F(rr*.38)}" fill="#fff"/><circle cx="${F(x0+rr*.38)}" cy="${F(y0+rr*.36)}" r="${F(rr*.17)}" fill="#fff"/>`;
   const blush=!FV.blush?'':FV.bshape==='lines'?`<path d="M${F(hx+r*.08)} ${F(hy+r*.24)}l${F(r*.07)} ${F(r*.12)}M${F(hx+r*.2)} ${F(hy+r*.22)}l${F(r*.07)} ${F(r*.12)}M${F(hx+r*.32)} ${F(hy+r*.2)}l${F(r*.07)} ${F(r*.12)}" stroke="${FV.bc}" stroke-width="${F(Math.max(1.6,r*.05))}" stroke-linecap="round" opacity=".85"/>`:`<ellipse cx="${F(hx+r*.2)}" cy="${F(hy+r*.3)}" rx="${F(r*.2)}" ry="${F(r*.11)}" fill="${FV.bc}" opacity=".6"/>`;
@@ -1679,7 +1684,12 @@ function draw(t,uid,x){t=harmonize(t);
   if(fzD('extra')){const X=t.extra==='shell'?cx:hx-r*.3,Y=t.extra==='shell'?cy-ry*1.1:hy-r*1.05,q=Math.max(6,r*.28);if(x2==='spikes'&&t.extra==='shell')for(let i=-2;i<3;i++){const a=X+i*rx*.34,b=cy-ry*(1.12-.16*i*i);o.push(`<path d="M${F(a-6*k)} ${F(b+5*k)}L${F(a+i*3*k)} ${F(b-17*k)}L${F(a+6*k)} ${F(b+5*k)}Z" fill="${GD}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`)}
     else o.push(`<path d="M${F(X)} ${F(Y-q)}L${F(X+q*.7)} ${F(Y)}L${F(X)} ${F(Y+q)}L${F(X-q*.7)} ${F(Y)}Z" fill="${GD}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
   if(t.upg){const U=t.upg,met=v=>v===2?'#39e6f5':'#dfe6ee',glow=v=>v===2?' filter="drop-shadow(0 0 3px #39e6f5)"':'';
-    if(U.snout&&!['gone','plasma'].includes(t.snout)){const v=U.snout;o.push(`<g${glow(v)}>${[0,1,2].map(i=>`<path d="M${F(hx+r*(.55+i*.28))} ${F(hy+r*.32)}l${F(r*.12)} ${F(r*.34)}l${F(r*.12)} ${F(-r*.34)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`).join('')}</g>`)}
+    if(U.snout&&!['gone','plasma'].includes(t.snout)){const v=U.snout,N2=t.snout;let tt='';
+      if(N2==='beak')tt=`<path d="${curve(at([[1.25,-.06],[1.75,.16],[1.25,.22],[1.38,.08]],hx,hy,r))}" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`;
+      else if(N2==='hook')tt=`<path d="${curve(at([[1.3,-.2],[1.48,.1],[1.36,.6],[1.28,.3]],hx,hy,r))}" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`;
+      else if(N2==='trunk'||N2==='proboscis'||N2==='trap')tt=[0,1,2].map(i=>`<path d="M${F(hx+r*(.55+i*.28))} ${F(hy+r*.32)}l${F(r*.12)} ${F(r*.34)}l${F(r*.12)} ${F(-r*.34)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`).join('');
+      else{const n=N2==='jaws'?5:N2==='long'?4:3;for(let i=0;i<n;i++)tt+=toothOn(.18+i*(.66/(n-1)),.06,N2==='nibble'?.16:.2,met(v),1.4)}
+      o.push(`<g${glow(v)}>${tt}</g>`)}
     if(U.legs&&L.type!=='stump'&&L.type!=='mech'){const v=U.legs,y=G-Math.max(10,(G-cy-ry*.3)*.45),w=Math.max(7,Math.min(rx,ry)*.36);o.push(`<g${glow(v)}>${(L.type==='tentacles'||L.type==='none'?[cx-rx*.5,cx,cx+rx*.5]:[cx-rx*.45,cx+rx*.5]).map(x0=>`<rect x="${F(x0-w*.75)}" y="${F(y)}" width="${F(w*1.5)}" height="${F(Math.max(5,w*.55))}" rx="2" fill="${met(v)}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(x0)}" cy="${F(y+Math.max(5,w*.55)/2)}" r="1.6" fill="${O}"/>`).join('')}</g>`)}
     if(U.wings&&!['stump','none','jet'].includes(t.wings)){const v=U.wings;o.push(`<g${glow(v)}>${[-.3,-.1,.1,.3].map(a=>`<circle cx="${F(cx+rx*a)}" cy="${F(cy-ry*.92)}" r="${F(Math.max(2.2,r*.09))}" fill="${met(v)}" stroke="${O}" stroke-width="1.2"/>`).join('')}<path d="M${F(cx-rx*.38)} ${F(cy-ry*.92)}H${F(cx+rx*.38)}" stroke="${met(v)}" stroke-width="2.4" opacity=".8"/></g>`)}
     if(U.tail&&!['stump','none','tesla'].includes(t.tail)){const v=U.tail,X=tx-10*k,Y=ty;o.push(`<g${glow(v)}>${[0,1,2,3].map(i=>`<path d="M${F(X-i*7*k)} ${F(Y-2-i*4*k)}l${F(-4*k)} ${F(-9*k)}l${F(7*k)} ${F(5*k)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.3"/>`).join('')}</g>`)}
@@ -1773,7 +1783,7 @@ function drawArt(p,t,uid,x){
   // crippled or lost parts get a bandage, animals facing right
   const bd=[[t.legs.type==='stump',.6,.85],[t.legs.type==='stump',.35,.85],[t.tail==='stump',.12,.5],[t.wings==='stump',.42,.3],[t.snout==='gone',.86,.3],[t.extra==='gone',.7,.15]]
     .filter(b=>b[0]).map(([,u,v])=>`<g class="band" transform="translate(${F(X+w*u)} ${F(Y+h*v)}) rotate(-35)"><rect x="-17" y="-7" width="34" height="14" rx="5" fill="#f6f1e4" stroke="#241b19" stroke-width="1.5"/><path d="M-5-4 5 4M5-4-5 4" stroke="#b3122e" stroke-width="2.6" stroke-linecap="round"/></g>`).join('');
-  return `<g class="cr"><ellipse cx="180" cy="250" rx="${F(w*.42)}" ry="7" opacity=".15"/>${im}${m?`<mask id="m${uid}" style="mask-type:alpha">${im}</mask><g mask="url(#m${uid})">${m}</g>`:''}${bd}</g>`;
+  return `<g class="cr"><ellipse class="shd" cx="180" cy="250" rx="${F(w*.42)}" ry="7" opacity=".15"/>${im}${m?`<mask id="m${uid}" style="mask-type:alpha">${im}</mask><g mask="url(#m${uid})">${m}</g>`:''}${bd}</g>`;
 }
 // ================= pixel art =================
 // Base sprites live in a reusable folder: art/manifest.json lists every species with its palette, size
@@ -1804,7 +1814,7 @@ function quantize(d,P){
   // no pixel outline: the crisp ink layer draws the outlines
   return d;
 }
-function cropOf(svg){const b=svg.querySelector('.cr').getBBox(),p=Math.max(b.width,b.height)*.06;return{x:b.x-p,y:b.y-p,w:b.width+p*2,h:b.height+p*2}}
+function cropOf(svg){const sh=[...svg.querySelectorAll('.cr .shd')];sh.forEach(e=>e.setAttribute('display','none'));const b=svg.querySelector('.cr').getBBox();sh.forEach(e=>e.removeAttribute('display'));const p=Math.max(b.width,b.height)*.06;return{x:b.x-p,y:b.y-p,w:b.width+p*2,h:b.height+p*2}}
 // pixel-level surface detail: fuzzy edges for fur and feathers, scale rows for scaly hides, gloss on slimy skin
 function texFx(d,tex,wet){const w=d.width,h=d.height,a=d.data,op=i=>a[i*4+3]>0,isDetail=i=>{const r=a[i*4],g=a[i*4+1],b=a[i*4+2];return(r+g+b<90)||(r>235&&g>235&&b>235)};
   if(tex==='fur'||tex==='feathers'){const add=[];let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -1834,7 +1844,7 @@ async function rasterize(svg,P,R,gwide){
 const shadowOf=R=>{const cx=R.x+R.w/2,cy=R.y+R.h-R.w*.012,rx=R.w*.44,ry=Math.max(3,R.w*.055);return `<g class="shd" aria-hidden="true"><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*1.12)}" ry="${F(ry*1.35)}" fill="#000" opacity=".12"/><ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.86)}" ry="${F(ry)}" fill="#000" opacity=".2"/><ellipse cx="${F(cx+R.w*.02)}" cy="${F(cy)}" rx="${F(rx*.55)}" ry="${F(ry*.6)}" fill="#000" opacity=".22"/></g>`};
 let silN=0;
 const silShadow=(R,sm)=>{const G=R.y+R.h-R.w*.01,lay=(sy,op,dx)=>`<g transform="translate(${F(dx)} ${F(G)}) scale(1 ${sy}) translate(0 ${F(-G)})"><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="#05080a" opacity="${op}" mask="url(#${sm})"/></g>`;
-  return `<g class="shd" aria-hidden="true">${lay(.15,.3,R.w*.02)}<ellipse cx="${F(R.x+R.w/2)}" cy="${F(G)}" rx="${F(R.w*.26)}" ry="${F(Math.max(2,R.w*.018))}" fill="#000" opacity=".12"/></g>`};
+  return `<g class="shd" aria-hidden="true">${lay(.15,.32,R.w*.02)}</g>`};
 function pxImage(svg,url,R,lines,sil){const keepW=svg.querySelector(':scope>.wndg'),sm='sil'+(++silN),a0=svg.querySelector('.cr[data-anc]');if(a0)svg.dataset.anc=a0.dataset.anc;svg.innerHTML=`${sil?silShadow(R,sm):shadowOf(R)}<g class="cr">${sil?`<defs><mask id="${sm}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${sil}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask></defs>`:''}<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"${sil?` mask="url(#${sm})"`:''}/>${lines?`<image href="${lines}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`:''}</g>`;if(svg.dataset.wet==='1'){const id='wt'+Math.random().toString(36).slice(2,8);svg.insertAdjacentHTML('beforeend',`<g class="wetfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}"><image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/></mask><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${F(R.x)}" y1="${F(R.y)}" x2="${F(R.x+R.w*.5)}" y2="${F(R.y+R.h*.5)}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="${F(-R.w)} ${F(-R.h*.6)};${F(R.w)} ${F(R.h*.6)}" dur="3.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}g)" mask="url(#${id}m)"/></g>`)}if(svg.dataset.gen){const gc=GENC[svg.dataset.gen]||'#39e6f5',id='gn'+Math.random().toString(36).slice(2,8),im=`<image href="${url}" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" preserveAspectRatio="none"/>`,sw=Math.max(R.w,R.h)/18;
     svg.querySelector('.cr').insertAdjacentHTML('beforebegin',`<g class="genfx" aria-hidden="true"><defs><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="${gc}"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="${F(R.w/28)}"/></filter></defs><g filter="url(#${id}f)" class="aura">${im}${im}${im}</g></g>`);
     svg.insertAdjacentHTML('beforeend',`<g class="genfx" aria-hidden="true"><defs><mask id="${id}m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}">${im}</mask><pattern id="${id}p" patternUnits="userSpaceOnUse" width="${F(sw*2.2)}" height="${F(sw*2.2)}" patternTransform="rotate(32)"><path d="M0 ${F(sw*.5)}L${F(sw*1.1)} 0L${F(sw*2.2)} ${F(sw*.5)}" stroke="${gc}" stroke-width="${F(sw*.28)}" fill="none" stroke-linecap="round"/></pattern></defs><rect class="runes" x="${F(R.x)}" y="${F(R.y)}" width="${F(R.w)}" height="${F(R.h)}" fill="url(#${id}p)" mask="url(#${id}m)"/>${Array.from({length:4+2*(+svg.dataset.gen)},(_,i)=>{const cx=R.x+R.w*(.08+.84*q(i*7.3+R.w)),cy=R.y+R.h*(.15+.7*q(i*3.1+R.h)),r=Math.max(1.6,R.w/90);return `<circle class="spk" cx="${F(cx)}" cy="${F(cy)}" r="${F(r)}" fill="#fff" stroke="${gc}" stroke-width="${F(r*.8)}" style="animation-delay:${(i*.37%2.4).toFixed(2)}s"/>`}).join('')}</g>`)}
@@ -3911,7 +3921,7 @@ function beginTurn(){
   if(me.cpu){
     if(BT.team){roll(me);me.intent=pickDie(me,foe)}
     const p=validPlan(me,foe,me.intent)||pickDie(me,foe);
-    $('ctl').innerHTML=`<p class="wait cpuw" aria-hidden="true">&nbsp;</p>`;
+    {const C=$('ctl');if(C.querySelector('.dice'))C.dataset.wait='1';else C.innerHTML=`<p class="wait cpuw" aria-hidden="true">&nbsp;</p>`}
     const id=BT.id;setTimeout(()=>{if(BT&&BT.id===id)act(i,p,{})},1000);return;
   }
   roll(me);me.want=pickDie(me,foe);BT.rolled=true;BT.rr=false;
@@ -4006,7 +4016,7 @@ function overdrive(i,j){const me=BT.f[i],d=me.dice[j];if(!me.odr||!d||me.ch[d.k]
   alog(`${me.name}: OVERDRIVE! ${d.m.n} is fully charged.`);pop(i,'OVERDRIVE','limb');hitfx(i,'zap');fvOf(i).classList.add('od')}
 function act(i,plan,o){
   if(!BT||BT.over||BT.busy||BT.turn!==i)return;
-  const me=BT.f[i],foe=BT.f[1-i];BT.busy=true;$('ctl').innerHTML='';
+  const me=BT.f[i],foe=BT.f[1-i];BT.busy=true;$('ctl').dataset.wait='1';
   const bonus=o.bonus||1;let line='',landed=true,bk='';
   if(o.berserk&&me.hp>1){const r=Math.max(1,Math.round(me.max*.07));me.hp=Math.max(1,me.hp-r);setTimeout(()=>pop(i,r,'blood'),120);alog(`${me.name} tears into itself in the frenzy (−${r}).`)}
   if(o.pot){
@@ -4708,7 +4718,7 @@ $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
 $('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('[data-tourmain]')){GS.tut=GS.tut||{};tourStart(TOUR_MAIN,'main')}});document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust, −${-REP.flee} reputation)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
-$('bt').addEventListener('click',e=>{
+$('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest('#ctl'))return;
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;const fo=BT.f[1-BT.turn];if(fo)fo.myTg=BT.tgt;controls();return}
   if(e.target.closest('#again')){closeBT();return}
   const rc=e.target.closest('[data-rec]');if(rc){recover(rc.dataset.rec);return}
@@ -5017,6 +5027,7 @@ function start(d){
 }
 // keep the game running if one part trips over an odd save, and say what broke so it can be fixed
 function safeRun(f){try{f()}catch(e){bootErr(e)}}
+new MutationObserver(()=>{const C=$('ctl');if(C)delete C.dataset.wait}).observe($('ctl'),{childList:true});
 addEventListener('error',e=>{if(e.error)bootErr(e.error)});
 function bootErr(e){console.error(e);let el=$('booterr');if(!el){el=document.createElement('div');el.id='booterr';el.className='booterr';el.setAttribute('role','alert');document.body.appendChild(el)}
   const m=String(e&&e.message||e).slice(0,160),at=String(e&&e.stack||'').split('\n')[1]||'';el.innerHTML=`<b>Something in your save tripped an error.</b> The game kept going, but please send this to Claude: <code>${esc(m)} ${esc(at.trim().slice(0,90))}</code><button class="ghost" aria-label="Dismiss">×</button>`;el.querySelector('button').onclick=()=>el.remove()}

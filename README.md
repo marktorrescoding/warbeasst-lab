@@ -376,3 +376,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Revive is offered on every grave: 75% if you recovered the body, 40% (and double the fee) if it has to be rebuilt from DNA.
 - Pop-ups: the creation dish never runs off the screen on short laptop screens, and tooltips always stay on screen.
 - Grant Rush (Earn cash) text was nearly invisible in dark mode: its panel shared a class name with the part-grade badges and picked up their dark text. It has its own class now, and answer buttons use the theme's text colour.
+
+## One shadow, curved teeth, steady move cards
+
+- Creatures have a single shadow: the old round shadow was baked into the pixel art under the new outline-shaped one. Species sprites regenerated.
+- Metal teeth upgrades and fusion teeth sit along each snout's actual mouth curve (muzzles, long snouts, rodent snouts, reptile and shark jaws, frog mouths) instead of a fixed straight row; beaks get a metal edge.
+- In fights your move cards stay on screen while attacks play out (dimmed and not clickable), instead of vanishing every turn.
