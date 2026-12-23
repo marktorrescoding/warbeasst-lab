@@ -367,3 +367,11 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - In the **Graveyard**, a creature whose body you recovered (buried or harvested) shows **⚡ Revive** (press twice). It costs one serum plus $150 per level and works 3 times in 4. If it fails, the body crumbles and can never be revived.
 - A revived creature keeps its name, look, parts, cyberware and record, but comes back **one level lower, injured**, and marked **Revenant** (−12% health, +8% attack). A harvested limb is still missing.
 - Bodies lost in the field can't be revived, so recovering the body after a defeat now matters.
+
+## Hotfix: page not loading with graves in the save
+
+- The revive code ran after the game had already drawn the Graveyard at startup, so any save with a grave crashed during startup: the tabs never switched on and every page showed in one long scroll with dead menus. The code now loads before startup.
+- Startup and page refreshes run each part separately, so one broken panel can't stop the rest. If something ever does trip, a small red banner shows the error message instead of the game silently breaking.
+- Before the script finishes loading, only the Lab shows (with a "Loading the lab…" note), never the long scroll of every page.
+- Revive is offered on every grave: 75% if you recovered the body, 40% (and double the fee) if it has to be rebuilt from DNA.
+- Pop-ups: the creation dish never runs off the screen on short laptop screens, and tooltips always stay on screen.

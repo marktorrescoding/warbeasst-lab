@@ -12,6 +12,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+/* before the script has run, show only the lab (no long scroll of every page) and a loading note */
+body:not([data-tab]) :is(#roster,#inv,#breed,#arena,#pvp,#shop,#journal,#cem,#quiz,#notes,#art,#saves){display:none!important}
+body:not([data-tab])::after{content:'Loading the lab…';position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#0b141ae6;color:#e8f2f4;font:600 14px Barlow,sans-serif;z-index:999}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Saira Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,4.4vw,46px);font-weight:800}
@@ -857,6 +860,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .sayb::after{content:'';position:absolute;border:5px solid transparent}.sayb.tdn::after{left:calc(50% - 5px);bottom:-10px;border-top-color:#0b141ad9}.sayb.tlf::after{left:-10px;top:calc(50% - 5px);border-right-color:#0b141ad9}.sayb.trt::after{right:-10px;top:calc(50% - 5px);border-left-color:#0b141ad9}
 @keyframes sayin{0%{opacity:0}12%,82%{opacity:.95}100%{opacity:0}}
 .rev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.rev .revb{min-height:36px;padding:0 14px;background:linear-gradient(160deg,#9b7bff,#6a4bd6);border-color:#c9b8ff}.rev small{color:var(--soft);font-size:13px}.revn{margin:8px 0 0;color:var(--soft);font-style:italic;font-size:13px}
+.booterr{position:fixed;left:12px;right:12px;top:12px;margin:0 auto;max-width:720px;z-index:9900;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#3a0f16;border:1px solid #e2304a;color:#ffe3e7;font-size:14px;line-height:1.4}.booterr code{font-size:12px;background:#0006;padding:2px 6px;border-radius:6px;word-break:break-word}.booterr button{margin-left:auto;min-height:30px;padding:0 10px}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
 .tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
 .tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
@@ -910,7 +914,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 @media(min-width:1001px){.labg{grid-template-columns:186px minmax(0,1fr) 186px}.strip button{padding:6px 2px 4px}.strip button>span{font-size:11.5px;letter-spacing:-.01em}}
 @media(max-width:700px){#stg{height:min(170px,22vh)!important;padding-top:0!important}#tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gene{grid-template-columns:minmax(0,1fr);gap:2px;padding:3px 5px}.gene>small{font-size:11px}.gp{padding:1px 4px;min-height:36px}.gp b{font-size:13px}.gpills.n3{grid-template-columns:1fr 1fr 1fr}.gene:has(.n3){grid-column:1/-1}.gp .szl{font-size:9px;padding:0 3px}}
 /* petri dish scene */
-.dish .dsw{position:relative;width:min(600px,94vw,calc((100vh - 250px)/1.02));display:flex;flex-direction:column}.dish .dsv{order:1;width:100%;display:block;overflow:visible}.dish .dcr{order:0;position:relative;z-index:1;width:94%;aspect-ratio:1.3;margin:0 auto -56%;opacity:0}.dish .dcr svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.dish .dsw{position:relative;width:min(600px,94vw,calc((100vh - 330px)/1.02));display:flex;flex-direction:column}.dish{overflow-y:auto;justify-content:safe center}.dish .dsv{order:1;width:100%;display:block;overflow:visible}.dish .dcr{order:0;position:relative;z-index:1;width:94%;aspect-ratio:1.3;margin:0 auto -56%;opacity:0}.dish .dcr svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .drp.d1{animation:dpin .95s both}.drp.d2{animation:dpin .95s .45s both}@keyframes dpin{0%{transform:translateY(-190px)}35%,72%{transform:translateY(60px)}100%{transform:translateY(-230px)}}
 .bead{opacity:0}.d1 .bead{animation:bead .4s .35s ease-in}.d2 .bead{animation:bead .4s .8s ease-in}@keyframes bead{0%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateY(96px)}}
 .liq{animation:liq .4s .4s both}.d2 .liq{animation-delay:.85s}@keyframes liq{to{opacity:.15}}
@@ -2527,10 +2531,32 @@ const POT=[
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
-  {id:'lazarus',n:'Lazarus serum',price:2000,col:'#9b7bff',d:'Graveyard: try to bring a creature back from the dead (75% chance). Only works if you recovered its body. Bosses sometimes drop one.'},
+  {id:'lazarus',n:'Lazarus serum',price:2000,col:'#9b7bff',d:'Graveyard: try to bring a creature back from the dead. 75% chance if you recovered its body, 40% if not. Bosses sometimes drop one.'},
   {id:'roid',n:'Anabolic serum',price:140,col:'#9a3a6a',lab:1,d:'Lab: bulks it up for good. Each dose gives +7% attack and +5% health but −3% speed, and visibly more muscle and veins. Up to 3 doses; each risks Roid rage (the Unstable trait): 25%, 40%, 55%.'},
   {id:'muta',n:'Mutagen',price:250,col:'#39e6f5',lab:1,d:'Lab: permanently boosts a random stat by 10%. Up to 3 doses per creature; the risk of a scar and the Unstable trait grows each dose (30%, 50%, 70%).'}
 ];
+// ================= Lazarus protocol: bringing back the dead =================
+// Rare and expensive: needs the body (buried or harvested), a Lazarus serum (bosses drop them, or $2000 in the Shop) and a fee.
+// It works 3 times in 4; if it fails the body is gone for good. Survivors come back a level lower, injured, and marked Revenant.
+const LAZ={drop:.25,ok:.75,okNoBody:.4,fee:150};
+let revArm=null;
+const hasBody=x=>x.status==='buried'||x.status==='harv';
+const canRevive=x=>x&&!x.dust;
+const revFee=x=>LAZ.fee*(x.lvl||1)*(hasBody(x)?1:2);
+const revOdds=x=>hasBody(x)?LAZ.ok:LAZ.okNoBody;
+function revHTML(x){if(x.dust)return '<p class="revn">The revival failed. Nothing is left to bring back.</p>';if(!canRevive(x))return '';const pc=Math.round(revOdds(x)*100),nb=!hasBody(x);
+  const have=GS.inv.lazarus||0,fee=revFee(x),ok=have>0&&GS.money>=fee;
+  return `<div class="rev"><button class="go revb" data-revive="${x.gid}" ${ok?'':'disabled'} data-tip="${esc(`Uses 1 Lazarus serum and $${fee}. ${pc}% chance it works${nb?' (no body: it has to be rebuilt from stored DNA, so it costs double and is riskier)':''}. If it fails, it can never be revived. It comes back a level lower, injured and marked Revenant (−12% health, +8% attack).`)}">${revArm===x.gid?'Press again to revive':`⚡ Revive · $${fee}`}</button><small>${pc}% chance${nb?' · no body, rebuilt from DNA':''} · ${have?`Lazarus serum ×${have}`:'needs a Lazarus serum (Shop $2000, or bosses drop one)'}</small></div>`}
+function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i];if(!x||!canRevive(x))return;const fee=revFee(x);if(!(GS.inv.lazarus>0)||GS.money<fee)return;
+  if(revArm!==gid){revArm=gid;renderGrave();setTimeout(()=>{if(revArm===gid){revArm=null;renderGrave()}},4000);return}revArm=null;
+  GS.inv.lazarus--;GS.money-=fee;
+  if(Math.random()>revOdds(x)){const nb=!hasBody(x);x.dust=1;x.status='gone';save();refresh();dishScene({a:x.a,b:x.b,ok:false,title:nb?'The rebuild fails':'The body crumbles',note:`${esc(x.name)} didn't come back. The serum and $${fee} are gone${nb?', and the DNA samples are spoiled':', and so is the body'}. It can't be revived again.`});return}
+  const c=mkC({a:x.a,b:x.b,p:x.p||{},sp:x.sp,name:x.name,fs:x.fs,lvl:Math.max(1,(x.lvl||1)-1),scars:x.scars||0},GS.nid++);
+  Object.assign(c,{c3:x.c3,flora:x.flora,abo:x.abo,up:{...(x.up||{})},cyb:{...(x.cyb||{})},cyw:{...(x.cyw||{})},graft:{...(x.graft||{})},fz:{...(x.fz||{})},muts:x.muts||0,cost:x.cost||0,bio:x.bio,wins:x.wins||0,losses:x.losses||0,injured:true,revived:(x.revived||0)+1});
+  c.bm=[...new Set([...(x.bm||[]),'revenant'])];c.lost=x.harvK?{[x.harvK]:3}:{};c.bio=c.bio||bioOf(c);
+  gr.splice(i,1);GS.roster.unshift(c);SEL=c.id;save();refresh();
+  dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is ALIVE!`,note:`It came back from the dead. Lv ${c.lvl}, injured, and marked <b>Revenant</b> (−12% health, +8% attack).${x.harvK?` Its ${esc(LKN[x.harvK].toLowerCase())} is still missing.`:''}`})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
 // what a creature needs before its next outing, and a one-press fix: use the item if you have it, otherwise buy and use it
 const CARE=[{k:'tonic',ok:c=>c.injured,ic:'🩹',t:'Injured',x:'It fights with 15% less health until healed.',v:'Heal'},
@@ -4626,7 +4652,7 @@ $('pvp').addEventListener('click',e=>{
 ['pv1','pv2s','pv2','pvt'].forEach(id=>$(id).addEventListener('change',renderPvp));
 function refresh(msg){
   if(checkGrant())msg=(msg?msg+' ':'')+'The funding board sent an emergency grant of $200.';
-  updFunds();renderCost();renderRoster();if(msg)renderDossier(msg);renderShop();fillArena();renderInv();{const rq=$('rescues');if(rq){rq.innerHTML=looseCard()+rescueCard();fit(rq)}}try{progTick()}catch(e){console.error(e)}
+  for(const f of [updFunds,renderCost,renderRoster,()=>{if(msg)renderDossier(msg)},renderShop,fillArena,renderInv,()=>{const rq=$('rescues');if(rq){rq.innerHTML=looseCard()+rescueCard();fit(rq)}}])safeRun(f);try{progTick()}catch(e){console.error(e)}
 }
 function setParent(side,id){if(!has(id))return;S[side]=id;S.p={...rollOf().p};labMsg='';renderLab()}
 $('lab').addEventListener('click',e=>{
@@ -4711,7 +4737,7 @@ const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('rol
 let tipT=0;
 function showTip(el){const t=el.dataset.tip;if(!t)return;const host=document.fullscreenElement||document.body;if(tipEl.parentNode!==host)host.append(tipEl);
   tipEl.textContent=t;tipEl.hidden=false;const r=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight;
-  tipEl.style.left=Math.min(innerWidth-tw-8,Math.max(8,r.left+r.width/2-tw/2))+'px';let top=r.top-th-8;if(top<8)top=r.bottom+8;tipEl.style.top=top+'px'}
+  tipEl.style.left=Math.min(innerWidth-tw-8,Math.max(8,r.left+r.width/2-tw/2))+'px';let top=r.top-th-8;if(top<8)top=r.bottom+8;tipEl.style.top=Math.max(8,Math.min(innerHeight-th-8,top))+'px'}
 document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el)showTip(el);else tipEl.hidden=true});
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-tip]');if(e.pointerType==='touch'&&el){showTip(el);clearTimeout(tipT);tipT=setTimeout(()=>tipEl.hidden=true,2600)}});
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el);else tipEl.hidden=true});
@@ -4984,9 +5010,16 @@ function start(d){
   if(d&&BY[d.a]&&BY[d.b]&&has(d.a)&&has(d.b)&&d.p)S={...S,...d};
   if(!(has(S.a)&&has(S.b))||isFlo(S.a)||isFlo(S.b)){const u=AN.filter(x=>has(x.id)&&!isFlo(x.id));S.p={};S.name='';S.a=u[0].id;S.b=u[1].id}
   {GS.lr=GS.lr||{};const k=pairK();if(!GS.lr[k])GS.lr[k]={p:{...(S.p&&Object.keys(S.p).length?S.p:randPicks())},rr:0};if(!S.p||!Object.keys(S.p).length||editsUsed()>GENE_EDITS)S.p={...GS.lr[k].p}}
-  const ab=settleAbandoned();if(ab)labMsg=`<span class="mbad">${esc(ab)}</span>`;
-  progInit();buildPickers();renderLab();grIntro();refresh();showTab((location.hash||'#lab').slice(1),true);renderArt();loadArt();
+  safeRun(()=>{const ab=settleAbandoned();if(ab)labMsg=`<span class="mbad">${esc(ab)}</span>`});
+  for(const f of [progInit,buildPickers,renderLab,grIntro,refresh])safeRun(f);
+  try{showTab((location.hash||'#lab').slice(1),true)}catch(e){bootErr(e);document.body.dataset.tab='lab';TABS.forEach(t=>{const el=$(t);if(el){if(t==='lab')el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}})}
+  safeRun(renderArt);safeRun(loadArt);
 }
+// keep the game running if one part trips over an odd save, and say what broke so it can be fixed
+function safeRun(f){try{f()}catch(e){bootErr(e)}}
+addEventListener('error',e=>{if(e.error)bootErr(e.error)});
+function bootErr(e){console.error(e);let el=$('booterr');if(!el){el=document.createElement('div');el.id='booterr';el.className='booterr';el.setAttribute('role','alert');document.body.appendChild(el)}
+  const m=String(e&&e.message||e).slice(0,160),at=String(e&&e.stack||'').split('\n')[1]||'';el.innerHTML=`<b>Something in your save tripped an error.</b> The game kept going, but please send this to Claude: <code>${esc(m)} ${esc(at.trim().slice(0,90))}</code><button class="ghost" aria-label="Dismiss">×</button>`;el.querySelector('button').onclick=()=>el.remove()}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 // ================= first-time hints & guide mode =================
 // Each feature explains itself once, the first time it shows up on screen. Seen hints are kept in GS.tut as h_<id>.
@@ -5008,7 +5041,7 @@ const HINTS=[
   {id:'shop',tab:'shop',sel:'#shop',t:'Shop',x:'Spend cash on food, healing and gear. Prices are shown on each button.'},
   {id:'journal',tab:'journal',sel:'#journal',t:'Journal',x:'The story so far, your current goal, Institute grants (finish them for cash and lab upgrades) and the Guide tab that explains every icon.'},
   {id:'pvp',tab:'pvp',sel:'#pvp',t:'PvP arena',x:'Fight a friend\'s creature. Copy your code and send it to them, or paste theirs to load their creature.'},
-  {id:'cem',tab:'cem',sel:'#cem',t:'Graveyard',x:'Creatures that died in battle rest here. If you recovered the body, a rare Lazarus serum can try to bring it back.'},
+  {id:'cem',tab:'cem',sel:'#cem',t:'Graveyard',x:'Creatures that died in battle rest here. A rare Lazarus serum can try to bring one back: much better odds if you recovered the body.'},
   {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
   {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
   {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
@@ -5120,26 +5153,6 @@ function sayPlace(v,d){const fr=v.getBoundingClientRect(),bw=d.offsetWidth,bh=d.
   if(!side(faceR)){if(cr.top-fr.top>=bh+pad*2){y=cr.top-fr.top-bh-pad;x=hx-fr.left-bw/2}else if(!side(!faceR)){d.style.maxWidth='';d.style.fontSize='11px';W2=d.offsetWidth;H2=d.offsetHeight;x=faceR?fr.width-W2-pad:pad;y=pad;tail='none'}}
   x=Math.max(pad,Math.min(fr.width-W2-pad,x));d.style.left=x+'px';d.style.top=y+'px';d.classList.add('t'+tail)}
 
-// ================= Lazarus protocol: bringing back the dead =================
-// Rare and expensive: needs the body (buried or harvested), a Lazarus serum (bosses drop them, or $2000 in the Shop) and a fee.
-// It works 3 times in 4; if it fails the body is gone for good. Survivors come back a level lower, injured, and marked Revenant.
-const LAZ={drop:.25,ok:.75,fee:150};
-let revArm=null;
-const canRevive=x=>x&&(x.status==='buried'||x.status==='harv')&&!x.dust;
-const revFee=x=>LAZ.fee*(x.lvl||1);
-function revHTML(x){if(x.dust)return '<p class="revn">The revival failed. Nothing is left to bring back.</p>';if(!canRevive(x))return x.status==='lost'||x.status==='gone'?'<p class="revn">No body, so it can\'t be revived. After a defeat, recover the body to keep that chance.</p>':'';
-  const have=GS.inv.lazarus||0,fee=revFee(x),ok=have>0&&GS.money>=fee;
-  return `<div class="rev"><button class="go revb" data-revive="${x.gid}" ${ok?'':'disabled'} data-tip="${esc(`Uses 1 Lazarus serum and $${fee}. ${Math.round(LAZ.ok*100)}% chance it works; if not, the body is lost for good. It comes back a level lower, injured and marked Revenant (−12% health, +8% attack).`)}">${revArm===x.gid?'Press again to revive':`⚡ Revive · $${fee}`}</button><small>${have?`Lazarus serum ×${have} · ${Math.round(LAZ.ok*100)}% chance`:'Needs a Lazarus serum (Shop $2000, or bosses drop one)'}</small></div>`}
-function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i];if(!x||!canRevive(x))return;const fee=revFee(x);if(!(GS.inv.lazarus>0)||GS.money<fee)return;
-  if(revArm!==gid){revArm=gid;renderGrave();setTimeout(()=>{if(revArm===gid){revArm=null;renderGrave()}},4000);return}revArm=null;
-  GS.inv.lazarus--;GS.money-=fee;
-  if(Math.random()>LAZ.ok){x.dust=1;x.status='gone';save();refresh();dishScene({a:x.a,b:x.b,ok:false,title:'The body crumbles',note:`${esc(x.name)} didn't come back. The serum and $${fee} are gone, and so is the body.`});return}
-  const c=mkC({a:x.a,b:x.b,p:x.p||{},sp:x.sp,name:x.name,fs:x.fs,lvl:Math.max(1,(x.lvl||1)-1),scars:x.scars||0},GS.nid++);
-  Object.assign(c,{c3:x.c3,flora:x.flora,abo:x.abo,up:{...(x.up||{})},cyb:{...(x.cyb||{})},cyw:{...(x.cyw||{})},graft:{...(x.graft||{})},fz:{...(x.fz||{})},muts:x.muts||0,cost:x.cost||0,bio:x.bio,wins:x.wins||0,losses:x.losses||0,injured:true,revived:(x.revived||0)+1});
-  c.bm=[...new Set([...(x.bm||[]),'revenant'])];c.lost=x.harvK?{[x.harvK]:3}:{};c.bio=c.bio||bioOf(c);
-  gr.splice(i,1);GS.roster.unshift(c);SEL=c.id;save();refresh();
-  dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is ALIVE!`,note:`It came back from the dead. Lv ${c.lvl}, injured, and marked <b>Revenant</b> (−12% health, +8% attack).${x.harvK?` Its ${esc(LKN[x.harvK].toLowerCase())} is still missing.`:''}`})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 }
 
 </script>
