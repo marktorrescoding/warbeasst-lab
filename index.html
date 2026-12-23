@@ -860,8 +860,9 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .care .cbtns{display:flex;gap:6px;flex-wrap:wrap}.care>.carebtn,.care .cbtns{grid-column:1/-1}.care>.carebtn{justify-self:start}.lim.flash{outline:3px solid var(--haz);outline-offset:2px;transition:outline-color .4s}
 .carebtn.sm{min-height:30px;padding:0 10px;font-size:13px;margin:6px 6px 0 0}
 .relb{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border-radius:10px;background:#5fd3e81a;border:1px solid #5fd3e855;font-size:14px}.relb b{color:#bfefff}
-.sayb{position:absolute;z-index:6;max-width:min(200px,42%);padding:4px 9px;border-radius:9px;background:#0b141ad9;color:#e8f2f4;font:600 12px/1.3 Barlow,sans-serif;font-style:italic;border:1px solid #ffffff33;pointer-events:none;animation:sayin 2.6s ease-out forwards}
-.sayb::after{content:'';position:absolute;border:5px solid transparent}.sayb.tdn::after{left:calc(50% - 5px);bottom:-10px;border-top-color:#0b141ad9}.sayb.tlf::after{left:-10px;top:calc(50% - 5px);border-right-color:#0b141ad9}.sayb.trt::after{right:-10px;top:calc(50% - 5px);border-left-color:#0b141ad9}
+.stl .sayb{position:absolute!important;right:0;top:50%;margin-top:-11px;z-index:6;padding:2px 10px 3px;border-radius:999px;background:#0b141ab3;color:#e8f2f4;font:600 12px/1.35 Barlow,sans-serif;font-style:italic;border:1px solid #ffffff26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;animation:sayin 2.7s ease-out forwards}
+.stl{position:relative}.stl>*{transition:opacity .2s}.stl.saying>:not(.sayq){opacity:0}
+.stl .sayq{position:absolute;inset:0;display:flex;align-items:center;font:600 12px/1.2 Barlow,sans-serif;font-style:italic;color:#e8f2f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s;pointer-events:none}.stl.saying .sayq{opacity:.95}
 @keyframes sayin{0%{opacity:0}12%,82%{opacity:.95}100%{opacity:0}}
 .rev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.rev .revb{min-height:36px;padding:0 14px;background:linear-gradient(160deg,#9b7bff,#6a4bd6);border-color:#c9b8ff}.rev small{color:var(--soft);font-size:13px}.revn{margin:8px 0 0;color:var(--soft);font-style:italic;font-size:13px}
 .booterr{position:fixed;left:12px;right:12px;top:12px;margin:0 auto;max-width:720px;z-index:9900;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#3a0f16;border:1px solid #e2304a;color:#ffe3e7;font-size:14px;line-height:1.4}.booterr code{font-size:12px;background:#0006;padding:2px 6px;border-radius:6px;word-break:break-word}.booterr button{margin-left:auto;min-height:30px;padding:0 10px}
@@ -1289,7 +1290,7 @@ function draw(t,uid,x){t=harmonize(t);
   const form=(P,fill,e)=>{e=e||{};const d=e.hard?'M'+P.map(v=>F(v[0])+' '+F(v[1])).join('L')+'Z':curve(P),id=`p${uid}_${pc++}`,X=P.map(v=>v[0]),Y=P.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=e.z||Math.max(1.6,Math.min(x1-x0,y1-y0)*.13),m=z+3;
     const off=(dx,dy,col,op)=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(x0-m)} ${F(y0-m)}H${F(x1+m)}V${F(y1+m)}H${F(x0-m)}Z${d}" fill="${col}" opacity="${op}"/>`;
     return{ink:`<path d="${d}" fill="${O}" stroke="${O}" stroke-width="${e.w||5.6}" stroke-linejoin="round"/>`,
-      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12)}${off(-z*.7,-z*1.5,'#140a1e',.2)}${off(-z*.35,-z*.7,'#140a1e',.24)}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
+      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12*(e.soft||1))}${off(-z*.7,-z*1.5,'#140a1e',.2*(e.soft||1))}${off(-z*.35,-z*.7,'#140a1e',.24*(e.soft||1))}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
   const put=(P,fill,e)=>{const f=form(P,fill,e);o.push(f.ink+f.fill)};
   const at=(P,X,Y,sx,sy)=>P.map(v=>[X+v[0]*sx,Y+v[1]*(sy||sx)]);
   // ---- plants, algae and fungi on their own are drawn as real plants: the body gene picks the growth form, the head gene what grows on top ----
@@ -1542,7 +1543,8 @@ function draw(t,uid,x){t=harmonize(t);
       else for(const v of [-.62,0,.62]){const z=r*.42;pn2+=`<rect x="${F(X+nx*r*v-z/2)}" y="${F(Y+ny*r*v-z/2+(v?0:z*.5))}" width="${F(z)}" height="${F(z)}" rx="${F(z*.28)}" fill="${Ac}"/>`}}
     if(long&&!up&&t.head.sh==='horse'&&(t.head.mk==='horse'||t.head.mk==='zebra'||t.head.mk==='giraffe')){const Q=[],n=7;for(let i=0;i<=n;i++){const f=i/n,w=w0+(w1-w0)*f,X=A[0]+(Z[0]-A[0])*f+Math.sin(ang)*w*.5,Y=A[1]+(Z[1]-A[1])*f-Math.cos(ang)*w*.5;Q.push([X-(i%2?r*.42:r*.2),Y+(i%2?r*.12:0)])}
       put([...Q,[hx+r*.1,hy-r*1.05],Z,[A[0]+r*.2,A[1]]],Ac,{w:4.4})}
-    join2(tube([A,m2,Z],[w0,(w0+w1)*.47,w1]),M,uTop,{in:pn2});
+    const ngi=`ng${uid}_${pc}`,ng=`<defs><linearGradient id="${ngi}" gradientUnits="userSpaceOnUse" x1="${F(A[0])}" y1="${F(A[1])}" x2="${F(Z[0])}" y2="${F(Z[1])}"><stop offset="0" stop-color="${M}"/><stop offset=".3" stop-color="${M}"/><stop offset=".95" stop-color="${H}"/></linearGradient></defs>`;
+    join2(tube([A,m2,Z],[w0,(w0+w1)*.47,w1]),M===H?M:`url(#${ngi})`,uTop,{in:ng+pn2,soft:.45});
   }
   if(fused)join2(HO,H,uTop,{in:`<path d="M${F(hx-r*1.4)} ${F(hy+r*.42)}Q${F(hx)} ${F(hy+r*.2)} ${F(hx+r*1.7)} ${F(hy+r*.12)}V${F(hy+r)}H${F(hx-r*1.4)}Z" fill="${Bl}"/>`});
   o.push(uInk.join('')+uLeg.join('')+uTop.join(''));
@@ -5157,22 +5159,15 @@ function banter(meF,foeF,k){if(!BT||matchMedia('(prefers-reduced-motion:reduce)'
   const always=k==='crit'||k==='limb'||k==='ko'||k==='low'||k==='taunt';if(!always&&Math.random()>.4)return;if(Date.now()-(BT.sayT||0)<1800&&!always)return;
   const B=BANTER[k];if(!B)return;let who=B.me&&B.foe?(Math.random()<.5?'me':'foe'):B.me?'me':'foe';const f=who==='me'?meF:foeF;if(!f||(f.hp<=0&&k!=='ko'))return;
   if(plantOnlyT&&f.c&&f.t&&plantOnlyT(f.t))return;const v=fvOf(f);if(!v)return;BT.sayT=Date.now();
-  v.querySelectorAll('.sayb').forEach(e=>e.remove());const d=document.createElement('div');d.className='sayb';d.textContent=pick(B[who]);v.append(d);sayPlace(v,d);setTimeout(()=>d.remove(),2600)}
-// put the bubble in empty space next to the speaker's head: above the creature if there's room, otherwise beside it, never over it
-function sayPlace(v,d){const fr=v.getBoundingClientRect(),bw=d.offsetWidth,bh=d.offsetHeight,pad=8;
-  // the creature's full drawn extent: every layer of its art, not just one group
-  let cr=null;for(const e of v.querySelectorAll('.art svg .cr, .art svg image')){const r=e.getBoundingClientRect();if(!r.width)continue;cr=cr?{left:Math.min(cr.left,r.left),top:Math.min(cr.top,r.top),right:Math.max(cr.right,r.right),bottom:Math.max(cr.bottom,r.bottom)}:{left:r.left,top:r.top,right:r.right,bottom:r.bottom}}
-  if(!cr){const r=(v.querySelector('.art')||v).getBoundingClientRect();cr={left:r.left,top:r.top,right:r.right,bottom:r.bottom}}cr.width=cr.right-cr.left;cr.height=cr.bottom-cr.top;
-  const svg=v.querySelector('.art svg'),a=svg&&svg.dataset.anc?JSON.parse(svg.dataset.anc).h:null;let hx=cr.left+cr.width*.75,hy=cr.top+cr.height*.25;
-  if(a&&svg.getScreenCTM()){const m=svg.getScreenCTM(),pt=new DOMPoint(a[0],a[1]).matrixTransform(m);hx=pt.x;hy=pt.y}
-  let x=0,y=0,tail='dn';
-  // beside the head first (on the side it faces, wrapping narrower to fit), then above the creature, then the other side
-  const right=fr.right-cr.right,left=cr.left-fr.left,faceR=hx>cr.left+cr.width/2;let W2=bw,H2=bh;
-  const side=r=>{const sp=r?right:left;if(sp<84+pad)return false;d.style.maxWidth=Math.min(200,sp-pad*2)+'px';W2=d.offsetWidth;H2=d.offsetHeight;
-    x=r?cr.right-fr.left+pad:cr.left-fr.left-W2-pad;y=Math.max(pad,Math.min(cr.bottom-fr.top-H2,hy-fr.top-H2/2));tail=r?'lf':'rt';return true};
-  if(!side(faceR)){if(cr.top-fr.top>=bh+pad*2){y=cr.top-fr.top-bh-pad;x=hx-fr.left-bw/2}else if(!side(!faceR)){d.style.maxWidth='';d.style.fontSize='11px';W2=d.offsetWidth;H2=d.offsetHeight;x=faceR?fr.width-W2-pad:pad;y=pad;tail='none'}}
-  x=Math.max(pad,Math.min(fr.width-W2-pad,x));d.style.left=x+'px';d.style.top=y+'px';d.classList.add('t'+tail)}
-
+  sayShow(v.parentElement,pick(B[who]))}
+// Speech lives in the card's stats strip under the health bars, never over the art: a small bubble in the empty
+// right side of that strip if there's room, otherwise the quote briefly takes the strip's place.
+function sayShow(card,txt){if(!card)return;const stl=card.querySelector(':scope>.stl');if(!stl)return;
+  stl.querySelectorAll('.sayb').forEach(e=>e.remove());clearTimeout(stl._sayT);stl.classList.remove('saying');stl.querySelector('.sayq')?.remove();
+  const cr=card.getBoundingClientRect(),sr=stl.getBoundingClientRect();let used=sr.left;for(const k of stl.children){const r=k.getBoundingClientRect();if(r.width)used=Math.max(used,r.right)}
+  const free=sr.right-used-14;
+  if(free>=150){const d=document.createElement('span');d.className='sayb';d.textContent=txt;d.style.maxWidth=Math.min(320,free)+'px';stl.append(d);setTimeout(()=>d.remove(),2700)}
+  else{const q=document.createElement('span');q.className='sayq';q.textContent='“'+txt+'”';stl.append(q);stl.classList.add('saying');stl._sayT=setTimeout(()=>{stl.classList.remove('saying');setTimeout(()=>q.remove(),250)},2700)}}
 
 // ================= taunting =================
 // Trash talk with teeth: costs a turn, once per fight. The target is enraged for its next 2 turns:

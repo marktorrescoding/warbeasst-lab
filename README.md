@@ -387,3 +387,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **Taunt** (🗯, next to Let loose): once per fight, spend your turn insulting the foe. It's enraged for its next 2 turns: +15% attack, but +15% miss chance and it takes 15% more damage; you get +8 control. Bosses ignore it half the time and plants can't be insulted. Wild creatures sometimes taunt you back, which riles your creature up (it loses some control and gets the same enraged effects). A one-time tip explains it after a few fights.
 - **Tab icon**: a bubbling flask with a fanged creature eye (`favicon.svg`, plus `favicon-32.png`, `apple-touch-icon.png` and `icon-512.png`).
+
+## Speech in the stats strip, blended necks
+
+- Fight speech no longer floats over the art: it's a small pill in the empty right side of the card's stats strip (under the health bars). On narrow cards the quote briefly takes the stats strip's place instead.
+- Necks blend into bodies: the neck's colour fades from the body colour into the head colour, and its rim shading is softer so there's no seam where it joins. Species sprites regenerated.
