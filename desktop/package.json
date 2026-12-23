@@ -1,0 +1,22 @@
+{
+  "name": "warbeast-lab",
+  "productName": "Warbeast Lab",
+  "version": "0.1.0",
+  "description": "Splice real organisms into hybrids, learn taxonomy, and fight.",
+  "main": "main.js",
+  "author": "Mark Torres",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare-game": "node build-game.mjs",
+    "start": "node build-game.mjs && electron .",
+    "pack:win": "node build-game.mjs && electron-packager . \"Warbeast Lab\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --prune=true --ignore=^/dist",
+    "pack:linux": "node build-game.mjs && electron-packager . \"Warbeast Lab\" --platform=linux --arch=x64 --out=dist --overwrite --asar --prune=true --ignore=^/dist"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/saira-condensed": "^5.1.0",
+    "electron": "^33.2.1"
+  }
+}
