@@ -835,6 +835,10 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .stc .stch{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--haz)}.stc .ste,.jvex .ste,.jup .ste{font-size:48px;line-height:1.1;margin:6px 0}.stc h3{font-size:28px;margin:2px 0 10px}.stc p{text-align:left;line-height:1.5;font-size:16px;margin:0 0 16px}
 .jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.jtabs button{background:var(--panel);border:1px solid var(--line);font-weight:700;min-height:40px;padding:0 14px;border-radius:10px}.jtabs button.on{background:var(--haz);color:#1b1517;border-color:var(--haz)}
 .gask .gab{display:flex;gap:10px;justify-content:center}.gask p{text-align:center}
+.gdb{font:800 14px "Saira Condensed",sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:2px solid var(--haz);background:transparent;color:var(--haz);cursor:pointer;min-height:34px}.gdb.on{background:var(--haz);color:#0b1014}
+.gdhl{outline:3px solid var(--haz)!important;outline-offset:3px;border-radius:10px;animation:gdp 1.4s ease-in-out infinite!important;position:relative;z-index:5}@keyframes gdp{0%,100%{box-shadow:0 0 0 0 #ffd84a00}50%{box-shadow:0 0 0 8px #ffd84a55}}
+.gdbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.35}.gdbar[hidden]{display:none}.gdbar b{color:var(--haz);text-transform:uppercase;letter-spacing:.08em;font-size:12px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
+@media(prefers-reduced-motion:reduce){.gdhl{animation:none!important}}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
 .tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
 .tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
@@ -888,7 +892,7 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 @media(min-width:1001px){.labg{grid-template-columns:186px minmax(0,1fr) 186px}.strip button{padding:6px 2px 4px}.strip button>span{font-size:11.5px;letter-spacing:-.01em}}
 @media(max-width:700px){#stg{height:min(170px,22vh)!important;padding-top:0!important}#tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gene{grid-template-columns:minmax(0,1fr);gap:2px;padding:3px 5px}.gene>small{font-size:11px}.gp{padding:1px 4px;min-height:36px}.gp b{font-size:13px}.gpills.n3{grid-template-columns:1fr 1fr 1fr}.gene:has(.n3){grid-column:1/-1}.gp .szl{font-size:9px;padding:0 3px}}
 /* petri dish scene */
-.dish .dsw{position:relative;width:min(520px,92vw)}.dish .dsv{width:100%;display:block;overflow:visible}.dish .dcr{position:absolute;left:14%;right:14%;top:-6%;height:76%;opacity:0}.dish .dcr svg{width:100%;height:100%}
+.dish .dsw{position:relative;width:min(600px,94vw,calc((100vh - 250px)/1.02));display:flex;flex-direction:column}.dish .dsv{order:1;width:100%;display:block;overflow:visible}.dish .dcr{order:0;position:relative;z-index:1;width:94%;aspect-ratio:1.3;margin:0 auto -56%;opacity:0}.dish .dcr svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .drp.d1{animation:dpin .95s both}.drp.d2{animation:dpin .95s .45s both}@keyframes dpin{0%{transform:translateY(-190px)}35%,72%{transform:translateY(60px)}100%{transform:translateY(-230px)}}
 .bead{opacity:0}.d1 .bead{animation:bead .4s .35s ease-in}.d2 .bead{animation:bead .4s .8s ease-in}@keyframes bead{0%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateY(96px)}}
 .liq{animation:liq .4s .4s both}.d2 .liq{animation-delay:.85s}@keyframes liq{to{opacity:.15}}
@@ -3332,29 +3336,34 @@ const SCN={
  volcano:{sky:['#2a0a08','#6b1a0e','#ff7a2f'],far:'#3a120c',mid:'#24100c',gnd:'#2e1410',pt:'ember',n:40,props:'volcano',lava:1},
  caves:{sky:['#2a2440','#141022','#05040a'],far:'#1c1830',mid:'#120f1f',gnd:'#1a1626',pt:'drip',n:16,props:'stalactites',eyes:1,fog:1,mist:'#4a4470'},
  jungle:{sky:['#9ed98a','#4f9a52','#1c4420'],far:'#3f7f44',mid:'#2a5f2f',gnd:'#2f5a25',pt:'leaf',n:24,props:'canopy'}};
-function scenery(T){const S=SCN[T.id]||SCN.savanna,W=1600,H=900,g=Math.round(H*.8);let o='';
-  const hills=(y,amp,col,seed,op)=>{let d=`M0 ${H}L0 ${y}`;for(let x=0;x<=W;x+=80){const v=Math.sin(x/170+seed)*amp+Math.sin(x/61+seed*2)*amp*.35;d+=`L${x} ${Math.round(y+v)}`}return `<path d="${d}L${W} ${H}Z" fill="${col}" opacity="${op||1}"/>`};
-  o+=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.sky[0]}"/><stop offset=".6" stop-color="${S.sky[1]}"/><stop offset="1" stop-color="${S.sky[2]}"/></linearGradient>
-    <radialGradient id="vg" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
-  if(S.sun)o+=`<circle cx="1220" cy="190" r="110" fill="${S.sun}" opacity=".9"/><circle cx="1220" cy="190" r="170" fill="${S.sun}" opacity=".18"/>`;
-  if(S.rays)for(let i=0;i<7;i++)o+=`<path class="ray" style="animation-delay:${-i*1.3}s" d="M${180+i*210} 0L${260+i*210} 0L${120+i*230} ${H}L${20+i*230} ${H}Z" fill="#e8fbff" opacity=".08"/>`;
-  if(S.clouds)for(let i=0;i<5;i++)o+=`<g class="cloud" style="animation-duration:${60+i*17}s;animation-delay:${-i*14}s"><ellipse cx="${100+i*320}" cy="${120+(i%3)*70}" rx="${110+i%2*40}" ry="34" fill="#fff" opacity=".85"/><ellipse cx="${160+i*320}" cy="${100+(i%3)*70}" rx="70" ry="40" fill="#fff" opacity=".85"/></g>`;
-  if(S.props==='peaks')o+=`<path d="M0 ${g-120}L180 ${g-420}L330 ${g-210}L520 ${g-520}L760 ${g-180}L980 ${g-460}L1180 ${g-230}L1400 ${g-500}L1600 ${g-260}L1600 ${H}L0 ${H}Z" fill="${S.mid}"/><path d="M180 ${g-420}L230 ${g-340}L150 ${g-360}ZM520 ${g-520}L585 ${g-420}L470 ${g-445}ZM980 ${g-460}L1040 ${g-370}L930 ${g-385}ZM1400 ${g-500}L1460 ${g-405}L1350 ${g-420}Z" fill="#fff"/>`;
-  if(S.props==='volcano')o+=`<path d="M380 ${g}L720 ${g-470}L880 ${g-470}L1220 ${g}Z" fill="${S.far}"/><path class="lavaglow" d="M720 ${g-470}L880 ${g-470}L840 ${g-380}L800 ${g-430}L760 ${g-360}Z" fill="#ff8a2a"/><ellipse class="lavaglow" cx="800" cy="${g-480}" rx="110" ry="26" fill="#ffb347" opacity=".6"/><g class="smoke2"><circle cx="800" cy="${g-560}" r="60" fill="#3a2a28" opacity=".55"/><circle cx="760" cy="${g-640}" r="80" fill="#3a2a28" opacity=".4"/><circle cx="840" cy="${g-730}" r="100" fill="#3a2a28" opacity=".3"/></g>`;
-  o+=hills(g-150,40,S.far,1.3,.95)+hills(g-60,30,S.mid,2.7);
-  if(S.props==='acacia')for(const[x,z] of[[230,1],[640,.7],[1080,1.15],[1420,.8]])o+=`<g transform="translate(${x} ${g-60}) scale(${z})" fill="#4a2c12"><path d="M-8 0L-4 -120L4 -120L8 0Z"/><path d="M-4 -110L-60 -150L-50 -158L0 -125L50 -160L62 -152L4 -112Z"/><ellipse cx="0" cy="-165" rx="130" ry="26" fill="#3d5a1e"/><ellipse cx="-40" cy="-178" rx="70" ry="18" fill="#4a6a24"/></g>`;
-  if(S.props==='coral')for(let i=0;i<9;i++){const x=80+i*185,c=['#ff7aa8','#ffb35a','#c96bff','#ff5f6d'][i%4],h=70+(i*37)%90;o+=`<g fill="${c}" opacity=".9"><rect x="${x-8}" y="${g-h}" width="16" height="${h}" rx="8"/><rect x="${x-34}" y="${g-h*.7}" width="14" height="${h*.55}" rx="7" transform="rotate(-18 ${x-27} ${g})"/><rect x="${x+20}" y="${g-h*.8}" width="14" height="${h*.6}" rx="7" transform="rotate(16 ${x+27} ${g})"/></g><path class="weed" style="animation-delay:${-i*.7}s;transform-origin:${x+90}px ${g}px" d="M${x+90} ${g}q-26 -60 0 -120t0 -110" stroke="#2f9a64" stroke-width="10" fill="none" stroke-linecap="round"/>`}
-  if(S.props==='rocks')o+=`<path d="M0 0L0 ${H}L170 ${H}L210 ${g-200}L150 ${g-420}L230 ${g-640}L120 0Z" fill="#4a5361"/><path d="M${W} 0L${W} ${H}L${W-160} ${H}L${W-220} ${g-260}L${W-140} ${g-480}L${W-240} ${g-700}L${W-120} 0Z" fill="#4a5361"/><path d="M150 ${g-420}L230 ${g-640}" stroke="#6d7787" stroke-width="10"/><path d="M${W-140} ${g-480}L${W-240} ${g-700}" stroke="#6d7787" stroke-width="10"/>`;
-  if(S.props==='deadtrees')for(const[x,z] of[[160,1.1],[520,.75],[1180,.9],[1480,1.2]])o+=`<g transform="translate(${x} ${g-20}) scale(${z})" stroke="#1a2010" stroke-width="16" stroke-linecap="round" fill="none"><path d="M0 0V-260M0 -150L-70 -220M0 -200L60 -280M-70 -220L-100 -260M60 -280L90 -300"/><path d="M-20 -230q-10 40 -4 80M40 -260q8 50 0 90" stroke="#4f6a3a" stroke-width="5"/></g>`;
-  if(S.props==='stalactites'){let d='';for(let x=0;x<=W;x+=70){const h=60+((x*7)%170);d+=`M${x} 0L${x+35} ${h}L${x+70} 0`}o+=`<path d="${d}Z" fill="#0c0a16"/>`;for(let i=0;i<8;i++){const x=90+i*200,h=40+(i*53)%110;o+=`<path d="M${x-30} ${g+40}L${x} ${g+40-h}L${x+30} ${g+40}Z" fill="#0c0a16"/>`}
-    for(const[x,y,c] of[[300,g-30,'#7df9ff'],[1250,g-10,'#c38bff'],[860,g+10,'#7dffb4']])o+=`<path class="crys" d="M${x} ${y}l18 -60l18 60l-18 20Z" fill="${c}" opacity=".85"/><circle cx="${x+18}" cy="${y-25}" r="60" fill="${c}" opacity=".12"/>`}
-  if(S.props==='canopy'){for(let i=0;i<12;i++)o+=`<ellipse cx="${i*150}" cy="${-20+(i%3)*30}" rx="190" ry="110" fill="${['#2f6f33','#3e8a3f','#25592a'][i%3]}"/>`;for(let i=0;i<9;i++)o+=`<path class="vine" style="animation-delay:${-i*.9}s;transform-origin:${100+i*180}px 0" d="M${100+i*180} 40q30 120 -10 220t20 ${120+(i%3)*60}" stroke="#3f8f45" stroke-width="9" fill="none" stroke-linecap="round"/>`}
-  o+=`<rect y="${g}" width="${W}" height="${H-g}" fill="${S.gnd}"/><rect y="${g}" width="${W}" height="14" fill="#000" opacity=".15"/>`;
-  if(S.lava)for(let i=0;i<6;i++)o+=`<path class="lavaglow" d="M${i*290+40} ${g+30+(i%2)*60}l60 12l50 -18l70 26" stroke="#ff7a1a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-  if(T.id==='reef')o+=`<rect class="tidewater" y="${g-200}" width="${W}" height="${H}" fill="#1aa3c9" opacity="0"/>`;
-  if(S.eyes)for(const[x,y] of[[260,g-260],[1340,g-320],[760,g-420]])o+=`<g class="eyes2" style="animation-delay:${-x/300}s"><circle cx="${x}" cy="${y}" r="7" fill="#ffd84a"/><circle cx="${x+26}" cy="${y}" r="7" fill="#ffd84a"/></g>`;
-  o+=`<rect width="${W}" height="${H}" fill="url(#vg)"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">${o}</svg>`}
+function scenery(T){const S=SCN[T.id]||SCN.savanna,W=320,H=180,g=140;let o='';
+  // low-res pixel scene: flat colour bands, stepped hills, a few chunky props. No animation, no overlays.
+  const R=(x,y,w,h,c,op)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${op?` opacity="${op}"`:''}/>`;
+  const mix=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+  const bands=[S.sky[0],mix(S.sky[0],S.sky[1],.5),S.sky[1],mix(S.sky[1],S.sky[2],.5),S.sky[2]];bands.forEach((c,i)=>o+=R(0,i*28,W,i===4?H:28,c));
+  const hill=(base,amp,col,seed,step)=>{for(let x=0;x<W;x+=step){const y=Math.round((base+Math.sin(x/37+seed)*amp+Math.sin(x/13+seed*2)*amp*.3)/4)*4;o+=R(x,y,step,H-y,col)}};
+  const tri=(cx,base,h,col,cap)=>{for(let r=0;r<h;r+=4){const w=Math.round((h-r)*1.1/4)*4;o+=R(cx-w,base-r-4,w*2,4,r>h*.7&&cap?cap:col)}};
+  const sun=(cx,cy,r,c)=>{for(let y=-r;y<=r;y+=4){const w=Math.round(Math.sqrt(r*r-y*y)/4)*4;o+=R(cx-w,cy+y,w*2,4,c)}};
+  if(S.sun)sun(244,38,20,S.sun);
+  if(S.clouds)for(const[x,y] of[[30,24],[150,40],[250,18]])o+=R(x,y,40,8,'#fff')+R(x+8,y-6,20,6,'#fff');
+  if(S.props==='peaks')for(const[x,h] of[[50,84],[120,108],[200,92],[280,116]])tri(x,g-8,h,S.mid,'#ffffff');
+  if(S.props==='volcano'){tri(160,g-8,96,S.far);o+=R(146,g-104,28,6,'#ff7a2f')+R(152,g-98,8,30,'#ff9a3a')}
+  hill(g-34,8,S.far,1.3,8);hill(g-14,5,S.mid,2.7,4);
+  if(S.props==='stalactites'){for(let x=0;x<W;x+=16){const h=8+((x*7)%28);for(let r=0;r<h;r+=4)o+=R(x+Math.round(r/h*6),r,16-Math.round(r/h*12),4,'#0c0a16')}}
+  if(S.props==='canopy'){for(let x=-8;x<W;x+=24)o+=R(x,0,28,14+(x%3)*4,['#2f6f33','#3e8a3f','#25592a'][Math.abs(x/8|0)%3]);for(const x of[40,130,230,290])o+=R(x,10,6,g-10,'#3a2a14')}
+  if(S.props==='rocks')o+=R(0,0,24,H,'#4a5361')+R(24,60,12,H,'#4a5361')+R(W-24,0,24,H,'#4a5361')+R(W-36,80,12,H,'#4a5361');
+  o+=R(0,g,W,H-g,S.gnd)+R(0,g,W,4,mix(S.gnd,'#ffffff',.18))+R(0,g+4,W,2,mix(S.gnd,'#000000',.25));
+  for(let i=0;i<14;i++){const x=(i*53+17)%W,y=g+10+(i*29)%26;o+=R(x,y,4+(i%3)*4,4,mix(S.gnd,'#000000',.15))}
+  if(S.props==='acacia')for(const[x,z] of[[50,1],[150,.7],[230,1.1],[300,.8]]){const h=Math.round(28*z/4)*4;o+=R(x-2,g-h,4,h,'#4a2c12')+R(x-16,g-h-6,32,6,'#5d7a2a')+R(x-10,g-h-10,20,4,'#6f8f33')}
+  if(S.props==='coral')for(let i=0;i<8;i++){const x=12+i*40,c=['#ff7aa8','#ffb35a','#c96bff','#ff5f6d'][i%4],h=12+(i*7)%16;o+=R(x,g-h,6,h,c)+R(x-6,g-h+4,4,h-4,c)+R(x+8,g-h+8,4,h-8,c)}
+  if(S.props==='rocks')for(const x of[70,180,260])o+=R(x,g-8,16,8,'#5e6f82')+R(x+4,g-12,8,4,'#6f7f92');
+  if(S.props==='deadtrees')for(const[x,h] of[[40,48],[120,32],[220,40],[296,52]])o+=R(x,g-h,4,h,'#1a2010')+R(x-10,g-h+8,10,3,'#1a2010')+R(x+4,g-h+14,8,3,'#1a2010');
+  if(S.props==='deadtrees')o+=R(0,g+16,W,6,'#2c3a1c');
+  if(S.props==='stalactites')for(const[x,c] of[[70,'#7df9ff'],[250,'#c38bff'],[170,'#7dffb4']])o+=R(x,g-12,4,12,c)+R(x+4,g-8,4,8,c);
+  if(S.props==='peaks')o+=R(0,g,W,3,'#ffffff');
+  if(S.lava)for(let i=0;i<5;i++)o+=R(i*66+12,g+12+(i%2)*14,24,3,'#ff7a1a');
+  if(S.eyes)for(const[x,y] of[[60,g-50],[260,g-64]])o+=R(x,y,3,3,'#ffd84a')+R(x+7,y,3,3,'#ffd84a');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${o}</svg>`}
 // ================= weather =================
 // Fog and dust are painted once per colour from tileable, domain-warped noise that is lit from above, so the banks have
 // folds and shadows. Dust also gets a layer of blown sand streaks. CSS only slides the finished tiles along.
@@ -3379,13 +3388,13 @@ const WXL={fog:[[1500,620,95,.75,0],[900,430,52,.8,180],[620,250,34,.55,60]],dus
 const WXF={fog:[[1000,300,30,.8,90]],dust:[[1000,560,6,.7,120],[640,320,1.7,.6,10,'g']]};
 const wxHTML=(kind,L)=>{const X=wxTex(kind);return L.map(([w,h,t,o,y,k],i)=>`<i style="--tw:${w}px;--th:${h}px;--sp:${t}s;opacity:${o};background-image:${k?X.g:X.a};background-position:0 ${y}px;animation-delay:${-i*t*.37}s"></i>`).join('')};
 // keep the weather in the backdrop and inside every fighter's card in step with the fight
-function wxSync(){if(!BT)return;const k=BT.dust?'dust':BT.fog?'fog':'',S=$('scene');
+function wxSync(){document.querySelectorAll('.wx').forEach(w=>w.remove());return;if(!BT)return;const k=BT.dust?'dust':BT.fog?'fog':'',S=$('scene');
   const put=(el,front)=>{const cls=front?'fr':'bk';let w=el.querySelector(`:scope>.wx.${cls}`);if(!w){if(!k)return;w=document.createElement('div');w.className='wx '+cls;w.setAttribute('aria-hidden','true');const fv=el.querySelector(':scope>.fv');if(front&&fv)fv.after(w);else if(front)return;else if(el===S)el.append(w);else el.prepend(w)}
     if(k&&w.dataset.k!==k){w.innerHTML=wxHTML(k,front?WXF[k]:WXL[k]);w.dataset.k=k;void w.offsetWidth}w.classList.toggle('on',!!k)};
   put(S,0);document.querySelectorAll(BT.team?'#bt .fm':'#bt .fc').forEach(el=>{put(el,0);put(el,1)})}
 function buildScene(T){const S=SCN[T.id]||SCN.savanna,el=$('scene');let pts='';
   for(let i=0;i<S.n;i++)pts+=`<i class="ptc ${S.pt}" style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*100).toFixed(1)}%;--d:${(S.pt==='snow'?6:S.pt==='wind'?2.2:S.pt==='drip'?2.6:8)+Math.random()*6}s;--dl:${(-Math.random()*12).toFixed(2)}s;--s:${(.5+Math.random()).toFixed(2)}"></i>`;
-  el.className='scene sc-'+T.id;el.innerHTML=scenery(T)+`<div class="pts">${pts}</div><div class="evfx"></div>`+(S.fog?`<div class="wx on">${wxHTML(T.id,WXL.mist)}</div>`:'');if(T.id==='savanna')setTimeout(()=>wxTex('dust'),60);wxSync()}
+  el.className='scene sc-'+T.id;el.innerHTML=scenery(T)+`<div class="evfx"></div>`;wxSync()}
 // big animated effect when a terrain event fires
 function sceneEvent(id){return;const el=$('scene');if(!el)return;const fx=el.querySelector('.evfx');let h='';
   const n=(k,c)=>Array.from({length:k},(_,i)=>c(i)).join('');
@@ -4880,7 +4889,7 @@ function tourShow(){const T=tourOn;if(!T)return;const S=T.steps[T.i];if(S.tab&&d
     if(r&&(r.bottom<0||r.top>innerHeight)){tg.scrollIntoView({block:'center'});return setTimeout(tourShow,250)}
     const pad=6,last=T.i===T.steps.length-1;
     const hole=r?`<div class="hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>`:'<div class="hole none"></div>';
-    el.innerHTML=`${hole}<div class="ttip" role="dialog" aria-live="polite" aria-labelledby="tourt"><small>${T.i+1} / ${T.steps.length}</small><h4 id="tourt">${esc(S.t)}</h4><p>${esc(S.x)}</p><div class="tbtn"><button class="ghost" data-tour="skip">${last?'Close':'Skip tour'}</button>${T.i?'<button class="ghost" data-tour="back">Back</button>':''}<button class="go" data-tour="next">${last?'Done':'Next'}</button></div></div>`;
+    el.innerHTML=`${hole}<div class="ttip" role="dialog" aria-live="polite" aria-labelledby="tourt"><small>${S.one?'New':`${T.i+1} / ${T.steps.length}`}</small><h4 id="tourt">${esc(S.t)}</h4><p>${esc(S.x)}</p><div class="tbtn">${S.one?'':`<button class="ghost" data-tour="skip">${last?'Close':'Skip tour'}</button>`}${T.i?'<button class="ghost" data-tour="back">Back</button>':''}<button class="go" data-tour="next">${S.one?'Got it':last?'Done':'Next'}</button></div></div>`;
     const tip=el.querySelector('.ttip'),tw=Math.min(360,innerWidth-24),th=tip.offsetHeight;let x,y;
     if(!r){x=(innerWidth-tw)/2;y=(innerHeight-th)/2}else{x=Math.max(12,Math.min(innerWidth-tw-12,r.left+r.width/2-tw/2));y=r.bottom+pad+12;
       if(y+th>innerHeight-12){y=r.top-pad-12-th;if(y<12){y=Math.max(12,Math.min(innerHeight-th-12,r.top));x=r.right+16+tw<innerWidth?r.right+16:Math.max(12,r.left-16-tw)}}}
@@ -4920,6 +4929,65 @@ function start(d){
   progInit();buildPickers();renderLab();grIntro();refresh();showTab((location.hash||'#lab').slice(1),true);renderArt();loadArt();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
+// ================= first-time hints & guide mode =================
+// Each feature explains itself once, the first time it shows up on screen. Seen hints are kept in GS.tut as h_<id>.
+const HINTS=[
+  {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
+  {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
+  {id:'breed',tab:'breed',sel:'#brd,#breed',t:'Breeding',x:'Pair two of your creatures to get a baby that mixes both. Babies can pick up traits from their parents\' lives. Breeding close relatives is risky.'},
+  {id:'arena',tab:'arena',sel:'#exb',t:'Hunt',x:'Single fight: one quick battle for cash and DNA. Expedition: a run of fights across a terrain that ends with a boss. Pick your creature on the left first.'},
+  {id:'shop',tab:'shop',sel:'#shop',t:'Shop',x:'Spend cash on food, healing and gear. Prices are shown on each button.'},
+  {id:'journal',tab:'journal',sel:'#journal',t:'Journal',x:'The story so far, your current goal, Institute grants (finish them for cash and lab upgrades) and the Guide tab that explains every icon.'},
+  {id:'pvp',tab:'pvp',sel:'#pvp',t:'PvP arena',x:'Fight a friend\'s creature. Copy your code and send it to them, or paste theirs to load their creature.'},
+  {id:'cem',tab:'cem',sel:'#cem',t:'Graveyard',x:'Creatures that died in battle rest here. Their stats and story are kept.'},
+  {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
+  {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
+  {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
+  {id:'genes',sel:'.gene',t:'Gene edits',x:'Each gene shows which parent gives that trait. Tap one to swap it to the other parent before you create.'},
+  {id:'trail',sel:'#trev .trb',t:'Trail encounter',x:'Something on the path. Pick what to do: each choice says what it costs and what it might give. You can always leave it.'},
+  {id:'camp',sel:'[data-camp="rest"]',t:'Camp',x:'A break between fights. Rest to heal, patch a broken limb, swap parts in field surgery, or keep going to the next fight. Going home keeps your loot.'},
+  {id:'surgery',sel:'#campparts:not([hidden])',t:'Field surgery',x:'Fit parts you found on this run onto your creature right now. The swap stays after the expedition.'},
+  {id:'event',sel:'#evb',t:'Terrain events',x:'Every few rounds the terrain does something (a storm, a flood, fog). This bar counts down to it. Creatures suited to the terrain are safe.'},
+  {id:'hazard',sel:'#hazb:not(:empty)',t:'Hazards',x:'Optional rules that make a run harder for a bigger payout. Turn them on only if your creature is strong.'},
+  {id:'captured',sel:'.capt,.captc',t:'Captured!',x:'A rival scientist dragged your creature away. Go to Hunt and start the rescue fight before the deadline, or it gets turned into a cyborg.'},
+  {id:'rescue',sel:'#rescues .rescue',t:'Rescue mission',x:'Beat the captor to bring your creature home. It comes back worn out, so heal it after.'},
+  {id:'family',sel:'.fam',t:'Family tree',x:'Every hybrid\'s parents and grandparents. A high inbreeding number means more birth defects.'},
+  {id:'counter',when:()=>BT&&BT.counterFight&&!BT.over,sel:'#f1',t:'Rival creature',x:'A rival scientist built this one to beat your strongest beast. It resists what you do best, so try different moves.'}];
+const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+const quiet=()=>tourOn||stQ||($('stm')&&!$('stm').hidden)||($('dish')&&!$('dish').hidden);
+let hintLast=0;
+function hintTick(){if(tourOn){hintLast=Date.now();return}if(Date.now()-hintLast<4000)return;if(!GS.tut||!GS.tut.main||quiet()||(BT&&!BT.over&&!GS.tut.battle))return;
+  for(const H of HINTS){if(GS.tut['h_'+H.id])continue;if(H.tab&&document.body.dataset.tab!==H.tab)continue;if(H.when&&!H.when())continue;
+    const el=[...document.querySelectorAll(H.sel)].find(vis);if(!el)continue;
+    tourStart([{sel:H.tab?null:H.sel,t:H.t,x:H.x,one:1}],'h_'+H.id);return}}
+// Guide mode: a toggle in the header. When on, the next useful thing to click glows and a bar says why.
+function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[href="#${t}"]`,me=GS.roster.filter(c=>!c.capt);
+  if(!$('stm').hidden)return{sel:'#stm button.go,#stm button',x:'Read the story card, then close it.'};
+  if(BT&&!BT.over){const f=BT.f&&BT.f[BT.turn];if(f&&f.cpu)return{x:'The other side is moving. Watch what it does.'};
+    return{sel:'#ctl .dice button:not([disabled]),#ctl .dice',x:'Your turn. Pick one of the move cards: higher numbers hit harder. Not sure? Press Let it loose.'}}
+  if(BT&&BT.over){if(vis(document.querySelector('[data-camp="rest"]')))return{sel:'[data-camp]',x:'Camp: rest to heal, or press the button to go to the next fight.'};
+    return{sel:'#ctl .result button.go,#again,#ctl button.go',x:'The fight is over. Continue.'}}
+  if(vis($('trev'))&&$('trev').querySelector('.trb'))return{sel:'#trev .trb button',x:'Choose how to handle the trail encounter.'};
+  if(!me.length){if(tab!=='lab')return{sel:nav('lab'),x:'You have no creatures yet. Go to the Lab to make one.'};
+    if($('mk')&&$('mk').disabled)return{sel:'header .more summary',x:'Not enough cash to create. Earn some under More › Earn cash.'};
+    return{sel:'#mk',x:'Pick two parents, then press Create to bring your hybrid to life.'}}
+  if(GS.roster.some(c=>c.capt))return tab==='arena'?{sel:'#rescues .rescue button,#rescues',x:'Rescue your captured creature before the deadline.'}:{sel:nav('arena'),x:'One of your creatures was captured. Go to Hunt to rescue it.'};
+  if(!me.some(c=>mealsOf(c)>0))return tab==='roster'?{sel:'#fall',x:'Your creatures are hungry. Feed them so they can go out.'}:{sel:nav('roster'),x:'Your creatures are hungry. Go to Beasts and feed them.'};
+  if(vis($('jdot'))&&tab!=='journal')return{sel:nav('journal'),x:'The Journal has news (the dot). Open it.'};
+  if(tab!=='arena')return{sel:nav('arena'),x:'Go hunting: fights earn cash and DNA to unlock new species.'};
+  return{sel:'#skb',x:'Press Single fight for a quick battle, or Expedition for a longer run that ends with a boss.'}}
+let gdLast=null;
+function guideTick(){const bar=$('gdbar');if(!bar)return;document.querySelectorAll('.gdhl').forEach(e=>e.classList.remove('gdhl'));
+  if(!GS.guide||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){bar.hidden=true;return}
+  const G=guideNext();let el=null;if(G.sel)el=[...document.querySelectorAll(G.sel)].find(vis);if(el)el.classList.add('gdhl');
+  bar.hidden=false;if(gdLast!==G.x){bar.querySelector('span').textContent=G.x;gdLast=G.x}}
+function guideSet(on){GS.guide=!!on;save();const b=$('gdb');if(b){b.classList.toggle('on',GS.guide);b.setAttribute('aria-pressed',GS.guide)}gdLast=null;guideTick()}
+(()=>{const w=document.querySelector('header .wallet');if(w&&!$('gdb')){w.insertAdjacentHTML('beforebegin',`<button class="gdb" id="gdb" aria-pressed="false" data-tip="Guide mode: shows what to click next">${'?'} Guide</button>`)}
+  document.body.insertAdjacentHTML('beforeend',`<div class="gdbar" id="gdbar" hidden role="status"><b>Next</b><span></span><button class="ghost" id="gdx" aria-label="Turn off guide mode">Turn off</button></div>`);
+  $('gdb').onclick=()=>guideSet(!GS.guide);$('gdx').onclick=()=>guideSet(false);
+  if(GS.guide===undefined&&!GS.roster.length&&!(GS.grave||[]).length)GS.guide=true;guideSet(GS.guide);
+  setInterval(()=>{try{hintTick()}catch(e){}try{guideTick()}catch(e){}},700)})();
+
 }
 
 </script>

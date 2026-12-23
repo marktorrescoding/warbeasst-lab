@@ -321,3 +321,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Guided tour:** new players get a short spotlight tour after the opening story card. It covers picking parents, reading the hybrid, creating it, then Beasts, Hunt and the Journal. A second short tour runs on your first fight: health and control, moves and charge, aiming at limbs, letting loose, and status icons. Replay it from Journal › Guide.
 - **Guide tab:** every icon, creature tag and screen explained in one place, plus fight basics.
 - **Story:** rewritten in plain, short beats with the same plot: Vex's creatures escaped, Helix is behind it, beat the bosses and the Chimera, and finish the species book.
+
+## Guide mode, first-time hints, simpler backgrounds
+
+- **Guide mode**: a `? Guide` toggle in the header (on by default for brand-new players). The next useful thing to click glows, and a bar at the bottom says why: create your first creature, close the story card, feed hungry beasts, open the Journal when it has news, rescue a captured creature, pick a move in battle, continue at camp, and so on.
+- **First-time hints**: every feature explains itself once, the first time it appears: each tab (Beasts, Inventory, Breed, Hunt, Shop, Journal, PvP, Graveyard, Earn cash, Codex, Saves), gene edits, trail encounters, camp, field surgery, terrain events, hazards, captures and rescues, the family tree and rival creatures. Hints wait for story cards and tours to close and never stack back-to-back.
+- **Backgrounds**: battle scenes are now simple low-res pixel art per terrain (flat sky bands, stepped hills, a few chunky props). The dust storm, fog overlays and floating particles are gone; the dust storm still blinds plain-coated creatures as a rule.
+- **Birth dish**: the new creature now stands on the dish at full size and the whole scene scales to fit the screen.
