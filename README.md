@@ -1,5 +1,7 @@
 # Warbeast Lab
 
+**Contributing, or working here with an agent?** Start with [CLAUDE.md](CLAUDE.md): a short guide to the code, the branch-then-merge workflow and recent changes.
+
 A mad-scientist creature breeding and battle game that also teaches biological classification.
 
 - **Lab:** splice two real animals trait by trait. Crosses between distant relatives cost more but come out stronger. Power, stats and moves update live as you swap genes.
