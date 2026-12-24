@@ -244,12 +244,13 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - The No potions contract also blocks potions at camp.
 
 ### Story: Dr. Vex
-- You were Dr. Vex's lab assistant until she published your splicing research as her own. A letter on your bench opens the story, and chapters unlock as you beat her creations:
-  - Prologue
-  - Chapter 1: Stolen notes
-  - Chapter 2: The Primordial
-  - Chapter 3: The Chimera
-- Beats pop up as short story cards and can be reread in the Journal. After the Primordial world is cleared you can face her Chimera (tyrannosaur, megalodon and quetzalcoatlus in one body) from the Journal for the ending.
+- **Setup:** eighteen months ago every cage in Dr. Vex's lab opened in one night (the Bloom). The door log blames your keycard. Build hybrids, stop the wild ones, and find out who opened the doors.
+- **Chapter 1, The Bloom:** Vex let them out herself, the night before Helix Dynamics was due to ship them to weapons buyers, and used your card.
+- **Chapter 2, Lazarus:** her plan backfired. The hybrids are replacing real wildlife, and she is building something from the best part of each Primordial boss.
+- **Chapter 3, The Chimera:** built to destroy Helix, it stopped obeying her. Beat it from the Journal, then **choose**: hide Vex in your lab or hand her over.
+- **Chapter 4, The Endless (Deep earth):** Helix's last site is run by a recording. Everyone left, and the machines were never told to stop. Clear it to shut it off.
+- **Ending:** with every species found you hold the Root Sequence, and **choose**: end the Bloom, or let the hybrids live.
+- Cards use your own creatures' names. Choices change the text only (after the first, Vex comments on the Endless by radio or through her notebook), never stats. A radio line plays the first time each of the 24 bosses falls, and is kept in its case file. In the code: `STORY` (`x`, `nm`, `pick`, `nw`), `BOSSLORE`, `RADIO`, `CRANE`, `DEEP`, `storyTick`, `stPick`. State: `GS.stc` choices, `GS.stn` names, `GS.rad` radio lines heard, `GS.story2`.
 
 ### Field journal (new tab)
 - **Grants:** 17 Institute goals with progress bars, such as winning fights, cataloguing mammal orders, collecting 8 classes, crossing kingdoms, breeding generation 2 and clearing worlds. Claim them for cash or lab upgrades. A red badge on Journal shows how many are ready to claim.
@@ -279,13 +280,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Fixes
 - Your chosen target on a foe now stays selected across turns until that limb breaks, instead of jumping back to the body.
-
-### Story, expanded
-- **The Bloom:** a containment breach at Dr. Vex's lab released hundreds of spliced creatures that breed in the wild. Vex blamed you. The Institute gives you probation and bounty work: contain the hybrids, catalogue their DNA, clear your name.
-- **Helix Dynamics and Project WARBEAST:** the defence contractor behind Vex. Cyborg wild foes are escaped units, shop cyberware is Helix surplus, and implant upkeep is Helix's firmware subscription. The rival scientists are a Helix consortium.
-- **Project Lazarus:** each boss is a de-extinct Apex unit with a case file in the Journal. Lazarus II deep-time clones overran the Primordial. The Endless is Helix's abandoned breeding complex.
-- **The goal:** beat Vex's Chimera superbeast, then finish the species book to rebuild the Root Sequence and release a stabilizer that ends the Bloom (the true ending).
-- 20 story beats across a prologue, three chapters and an epilogue, a current-objective banner, and case files for all 16 bosses (also shown in the battle log at the start of boss fights).
 
 ### Family trees and inbreeding
 - **Family tab:** a pedigree going back to great-grandparents, with sprites, generations, inbreeding levels, fallen ancestors and offspring.
