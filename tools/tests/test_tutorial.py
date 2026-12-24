@@ -29,9 +29,14 @@ async def play(browser, url, w, h, bad, errs, lose=False):
             i += 1; await shot(f"{name}-{i}"); await ev("document.querySelector('[data-tour=next]').click()"); await pg.wait_for_timeout(300)
     myturn = "for(let k=0;k<80&&!(BT&&!BT.busy&&!BT.f[BT.turn].cpu&&document.querySelector('#ctl .dice'));k++)await new Promise(r=>setTimeout(r,150))"
     click = lambda q: ev("q=>{const e=[...document.querySelectorAll(q)].find(vis);if(!e)return false;e.click();return true}", q)
-    want = lambda q: ok(f"(()=>{{guideTick();return gdEl&&gdEl.matches({q!r})}})()", f"the marker should be on {q}")
+    want = lambda q: ok(f"(()=>{{guideTick();return gdAim&&gdAim.matches({q!r})&&gdEl===($('gdn').hidden||$('gdbar').classList.contains('gdaway')?gdAim:$('gdn'))}})()", f"the pink ring should be on what to press for {q}")
+    seen = lambda q: f"[...document.querySelectorAll({q!r})].filter(vis).every(e=>{{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=0&&r.bottom<=innerHeight&&h&&e.contains(h)}})&&vis(document.querySelector({q!r}))"
     await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded"); await pg.wait_for_timeout(1500)
-    await closecards()
+    # the first letter: whichever way it's shown, its button is on the screen, even on a short phone
+    await pg.set_viewport_size({"width": w, "height": min(h, 600)})
+    await ok(seen("#stm .go"), "the letter's Open button should be on screen"); await click("#stm .go"); await pg.wait_for_timeout(2200)
+    await ok("!!$('stok')&&" + seen("#stok") + "&&gdEl===$('stok')", "Continue should be on screen, with the ring"); await shot("letter")
+    await pg.set_viewport_size({"width": w, "height": h}); await closecards()
     await ok("GS.tt===0&&NVX()===0&&TUT()", "a new save should start the tutorial"); await want("#mk"); await shot("lab")
     await ev("doCreate()" if await ev("typeof doCreate==='function'") else "$('mk').click()")
     await pg.wait_for_timeout(800)
@@ -44,17 +49,22 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ok("document.querySelector('a[href=\"#arena\"]').classList.contains('nvg')", "Hunt should be grey before the Corral")
     await click('header nav a[href="#arena"]'); await ok("document.body.dataset.tab==='lab'", "a grey tab should not open"); await shot("grey")
     await click('header nav a[href="#roster"]'); await want('a[href="#arena"]'); await shot("corral")
-    await click('header nav a[href="#arena"]'); await want("#exb"); await shot("hunt")
+    await click('header nav a[href="#arena"]'); await lesson("hunt1", "hunt"); await want("#exb"); await shot("hunt")
     await ev("document.querySelector('.wreg[data-t=reef]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
     await ok("GS.tsel==='savanna'&&!vis(document.querySelector('.wyard'))", "the first trip should be locked to the savanna")
     await click("#exb"); await pg.wait_for_timeout(400)
-    await ok("GS.terr==='savanna'&&EXP&&EXP.rt.L[0].every(n=>n.t==='fight')&&!EXP.rt.L.flat().some(n=>n.t==='secret'||n.t==='event')", "first route should be plain"); await shot("route")
-    await ev("document.querySelector('#route [data-rn]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await pg.wait_for_timeout(300)
+    await ok("GS.terr==='savanna'&&EXP&&EXP.rt.L[0].every(n=>n.t==='fight')&&!EXP.rt.L.flat().some(n=>n.t==='secret'||n.t==='event')", "first route should be plain"); await lesson("rt1", "route"); await want("#route [data-rn]"); await ok("gdEl===$('gdn')", "Next should pick the first stop"); await shot("route")
+    await click("#gdn"); await pg.wait_for_timeout(300)
     await ok("BT&&BT.f[1].c.tutb&&BT.f[1].c.a==='rabbit'&&BT.f[1].c.b==='rabbit'", "fight 1 should be the rabbit")
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt1", "fight1")
     hid = lambda q: f"![...document.querySelectorAll({q!r})].some(vis)"
     await ok(hid("#bt .ctl2") + "&&" + hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "fight 1 should only have moves")
-    await ev(FIGHT, True)
+    await ok("!vis($('logw'))", "the fight log should start closed"); await click("#logb"); await pg.wait_for_timeout(300)
+    await ok("vis($('logw'))&&$('log').children.length>0&&$('logw').getBoundingClientRect().bottom<=$('ctl').getBoundingClientRect().top&&$('logw').getBoundingClientRect().left>=0", "the open log should not cover the moves"); await shot("log")
+    await click("#logx"); await ok("!vis($('logw'))", "the log should close")
+    await ev(FIGHT, True); await pg.wait_for_timeout(400)
+    await ok(seen("#campbox .cbar.hp") + "&&!document.querySelector('#campbox .cbar.ctrl')&&!$('campbox').textContent.includes('control')", "camp should show health, but not control yet")
+    await ok(seen('[data-camp]') + "&&document.querySelectorAll('[data-camp]').length>=4", "every camp choice should be on screen"); await shot("camp")
     await ok("!(GS.scr||[]).length&&!tourOn", "no note before the end of the trip")
     await click('#ctl [data-camp="press"]'); await pg.wait_for_timeout(300)
     await ev("EXP.rt.L[1].forEach(n=>n.t='fight');routeOpen();document.querySelector('#route [data-rn]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await pg.wait_for_timeout(300)
@@ -63,6 +73,10 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt2", "fight2")
     await ok("vis(document.querySelector('#bt .ctl2'))&&vis(document.querySelector('#ctl .ls'))", "fight 2 should show control")
     await ok(hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "no aiming or potions before they are needed")
+    # the easy trips only hold C and D animals, whatever gives the DNA, and no parts without the freezer
+    await ok("(()=>{for(let k=0;k<150;k++)for(const T of [TB.savanna,YARD]){const c=yardFoe(1,GS.roster[0],T);if(!LOWG.has(c.a)||!LOWG.has(c.b)||c.flora)return false}return natE(TB.savanna).length>3&&!natE(TB.savanna).some(x=>['lion','elephant','cactus'].includes(x))})()", "tutorial animals should be grade C or lower")
+    await ok("(()=>{const D={...GS.dna},m=GS.money;delete GS.dna.pitbull;const l=[];dropDNA({a:'pitbull',b:'lion'},l);const ok=!GS.dna.pitbull&&!GS.dna.lion&&!l.length;GS.dna=D;GS.money=m;return ok})()", "the tutorial should never give better DNA")
+    await ok("(()=>{const f=BT.f[1],n=(GS.ice||[]).length,i=JSON.stringify([GS.augInv,GS.cyInv]),E=EXP,l=[];if(hasUp('ice'))return false;const b=f.c.boss;f.c.boss=1;EXP=null;for(let k=0;k<60;k++)dropPart(f,l);const none=(GS.ice||[]).length===n&&i===JSON.stringify([GS.augInv,GS.cyInv])&&l.length===3&&l[0].includes('Cryo freezer');GS.labUp.ice=1;for(let k=0;k<60;k++)dropPart(f,l);const some=GS.ice.length>n;delete GS.labUp.ice;GS.ice.length=n;GS.icn=0;GS.augInv={};GS.cyInv={};f.c.boss=b;EXP=E;return none&&some})()", "parts should need the Cryo freezer")
     # every attack goes for the body, whoever makes it
     await ok("(()=>{for(let k=0;k<60;k++)if(pickDie(BT.f[0],BT.f[1]).tgt!=='body'||pickDie(BT.f[1],BT.f[0]).tgt!=='body')return false;return true})()", "attacks should only go for the body")
     # potions: healing at half health, calming spray when control runs out, and only then the word about fleeing
@@ -78,6 +92,7 @@ async def play(browser, url, w, h, bad, errs, lose=False):
         except Exception: bad.append(f"{w}px: the bar should fade")
     await ev(FIGHT, not lose)
     if not lose:
+        await pg.wait_for_timeout(400); await ok(seen("#campbox .cbar.ctrl"), "camp should show control now"); await shot("camp2")
         await ok("!(GS.scr||[]).length", "still no note after fight 2")
         await ev("EXP.node=4;EXP.rt.cur=[3,0];EXP.rt.L[3][0].nx=[0];routeOpen()"); await shot("route-end")
         await ok("EXP.rt.L[4][0].t==='chief'&&$('route').textContent.includes('Something is living in it')", "the trip should end at the barn")
@@ -110,13 +125,13 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await click('header nav a[href="#roster"]'); await pg.wait_for_timeout(200); await shot("heal")
     await ev("guideTick();gdEl.click()"); await pg.wait_for_timeout(300); await ev("GS.roster[0].injured=false;refresh()")
     await want('a[href="#arena"]'); await click('header nav a[href="#arena"]'); await ev("guideTick()")
-    await ok("GS.tt===9&&!document.querySelector('.nvg')", "the tutorial should end with every tab open"); await shot("done")
+    await ok("GS.tt===9&&!document.querySelector('.nvg')", "the tutorial should end with every tab open"); await lesson("hunt2", "done")
     await ok("document.documentElement.scrollWidth<=innerWidth", "sideways scroll")
     await ok("!inYard()&&!document.querySelector('.wyard')", "the farm is won, so the Savanna is next")
     await ok("!GS.pty&&!vis($('pm'))&&!vis($('ptip'))&&!benchDue()", "parties and the workbench should wait"); await shot("hunt2")
     # the first real expedition: the boss brings in parties
     await ev("GS.tsel='savanna';GS.guide=true;GS.rep=5;GS.nemesis=null;GS.roster[0].meals=3;GS.money=500;fillArena();startExp()")
-    await ok("EXP&&!EXP.tut&&EXP.rt.L[4][0].t==='boss'", "the next trip should be a real one")
+    await ok("EXP&&!EXP.tut&&EXP.rt.L[4][0].t==='boss'", "the next trip should be a real one"); await lesson("rt2", "route2")
     await ev("const m=GS.roster[0];EXP.carry={hp:cStats(m).hp,ctrl:80,broken:[]};EXP.node=4;EXP.rt.cur=[3,0];EXP.rt.L[3][0].nx=[0];EXP.rt.L[3][0].ev={};EXP.rt.L[4][0].ev={};routeOpen();routeGo(4,0)"); await pg.wait_for_timeout(300)
     for _ in range(4):   # an encounter on the way may come first
         if await ev("!!document.querySelector('[data-scout]')"): break
