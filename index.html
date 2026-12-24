@@ -1564,7 +1564,8 @@ function draw(t,uid,x){t=harmonize(t);
   const cel=BP?[[-bz*1.1,-bz*2.6,'#140a1e',.13],[-bz*.5,-bz*1.5,'#140a1e',.2],[-bz*.25,-bz*.75,'#140a1e',.24],[bz*.3,bz*.7,'#fff6dc',.42],[bz*.12,bz*.28,'#ffffff',.22],[0,-bz*.34,'#bfe3ff',.2]].map(([dx,dy,c2,op])=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(cx-rx*1.3)} ${F(cy-ry*1.5)}H${F(cx+rx*1.25)}V${F(cy+ry*1.35)}H${F(cx-rx*1.3)}Z${curve(BP)}" fill="${c2}" opacity="${op}"/>`).join(''):'';
   uInk.push(rot(`<g fill="${O}" stroke="${O}" stroke-width="6" stroke-linejoin="round">${S}</g>`));
   if(b.o==='mammoth'){let z='';for(let i=0;i<12;i++){const X=cx-rx*.85+i*rx*.155;z+=`L${F(X)} ${F(cy+ry*(1.18+q(i+5)*.22))}L${F(X+rx*.07)} ${F(cy+ry*.98)}`}const d=`M${F(cx-rx*.95)} ${F(cy+ry*.7)}${z}L${F(cx+rx*.95)} ${F(cy+ry*.7)}Z`;uLeg.push(`<path d="${d}" fill="${sh(M,-.2)}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`)}
-  uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs><g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${scar}</g>`));
+  const bIn=`<g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${scar}</g>`;
+  uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs>${bIn}`));
   if(L.type==='frog'){
     const X=cx-rx*.5,f=(P,c2,e)=>join2(P,c2,uTop,e);
     f([[X-rx*.35,G-7],[X+rx*.3,G-9],[X+rx*.85,G-5],[X+rx*.9,G],[X-rx*.35,G]],sh(M,-.08),{w:4.4});
@@ -1583,6 +1584,9 @@ function draw(t,uid,x){t=harmonize(t);
       put([...Q,[hx+r*.1,hy-r*1.05],Z,[A[0]+r*.2,A[1]]],Ac,{w:4.4})}
     const ngi=`ng${uid}_${pc}`,ng=`<defs><linearGradient id="${ngi}" gradientUnits="userSpaceOnUse" x1="${F(A[0])}" y1="${F(A[1])}" x2="${F(Z[0])}" y2="${F(Z[1])}"><stop offset="0" stop-color="${M}"/><stop offset=".3" stop-color="${M}"/><stop offset=".95" stop-color="${H}"/></linearGradient></defs>`;
     join2(tube([A,m2,Z],[w0,(w0+w1)*.47,w1]),M===H?M:`url(#${ngi})`,uTop,{in:ng+pn2,soft:.45});
+    // seamless base: paint the body back over the neck root, fading out along the neck, so its shading flows into the body with no edge
+    const nmi=`nm${uid}_${pc}`,FR=Math.max(w0*1.05,Math.hypot(Z[0]-A[0],Z[1]-A[1])*.42),Cx=A[0]+(Z[0]-A[0])*.05,Cy=A[1]+(Z[1]-A[1])*.05;
+    uTop.push(`<defs><radialGradient id="${nmi}g" gradientUnits="userSpaceOnUse" cx="${F(Cx)}" cy="${F(Cy)}" r="${F(FR)}"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${nmi}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${nmi}g)"/></mask></defs><g mask="url(#${nmi})">${rot(`<g clip-path="url(#c${uid})">${bIn}</g>`)}</g>`);
   }
   if(fused)join2(HO,H,uTop,{in:`<path d="M${F(hx-r*1.4)} ${F(hy+r*.42)}Q${F(hx)} ${F(hy+r*.2)} ${F(hx+r*1.7)} ${F(hy+r*.12)}V${F(hy+r)}H${F(hx-r*1.4)}Z" fill="${Bl}"/>`});
   o.push(uInk.join('')+uLeg.join('')+uTop.join(''));

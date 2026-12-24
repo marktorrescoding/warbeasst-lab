@@ -434,3 +434,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Clearer stat icons
 Attack is now a sword, Speed a fast-forward arrow, Dodge a sidestep (ghost and solid ball with a curved arrow) and Defence an outlined shield. Attack up/down show the sword with a green or red arrow. All have dark outlines so they stand out in light and dark mode.
+
+### Seamless necks
+Necks now melt into the body: the body's shading and pattern are blended over the base of the neck, so there's no crease or colour edge at the shoulder. The species sprites were regenerated.
