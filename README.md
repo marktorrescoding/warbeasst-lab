@@ -488,7 +488,7 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 - The newest are pinned up in the Lab, and all of them are in Journal → Scraps. In the code: `findScrap`, `scrapPick`, `scrapHTML`, `SCR_CH`.
 
 ### Every animal has a good part
-The weakest species (snail, earthworm, jellyfish, squid and others) each have one part that is better than you'd expect, so every ordinary animal has at least one B-grade part. It goes wherever the part goes. See `LIFT`.
+The weakest species (snail, earthworm, jellyfish, squid and others) each have one part with a strong attack of its own (the jellyfish has Stinging tentacles, the snail a Shell slam), so every ordinary animal has at least one part of B grade or better. It goes wherever the part goes. See `LIFT`.
 
 ### Fusions are discovered, not handed out
 - The Journal's Fusions list now starts mostly locked. You learn recipes from research notes, which are rare and never turn up until you have beaten your first expedition boss. After that they sometimes appear in route caches, map secrets and boss lairs, or come from the lost field biologist when you answer his question (chances in `NOTE_CH`). A fusion that forms by luck in the lab is added too.

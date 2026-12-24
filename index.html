@@ -1382,7 +1382,7 @@ const GX={
  shield:'<path d="M20 3l14 6v9c0 9-6 16-14 19C12 34 6 27 6 18V9Z" fill="#1fb8cc" stroke="#e6fbff" stroke-width="2"/>',
  dodge:'<g transform="scale(2)"><circle cx="5.5" cy="13" r="4" fill="#7fe0ec" fill-opacity=".25" stroke="#7fe0ec" stroke-width="1.6" stroke-dasharray="2 1.7"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#0b1014" stroke-width="4.2" stroke-linecap="round"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#7fe0ec" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 1.6 18.4 5.4 12.4 8Z" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.1" stroke-linejoin="round"/><circle cx="14.6" cy="13.5" r="4.3" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.3"/><circle cx="13.4" cy="12.3" r="1.3" fill="#fff" opacity=".8"/></g>'
 };
-const GXM={'Steady stance':'aim','Lock on':'aim','Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Spore burst':'cloud','Glow burst':'cloud','Slime wave':'wave','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
+const GXM={'Shell slam':'impact','Iron shell slam':'impact','Spiral slam':'impact','Soil grinder':'bite','Rasping bite':'bite','Scalding bite':'bite','Vent blast':'blast','Web smother':'cloud','Stinging tentacles':'whip','Harpoon sting':'pierce','Five-arm crush':'impact','Hooked tentacles':'claw','Barbed cloak':'whip','Eight-arm squeeze':'whip','Steady stance':'aim','Lock on':'aim','Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Spore burst':'cloud','Glow burst':'cloud','Slime wave':'wave','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
 const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'};
 const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
@@ -2626,15 +2626,18 @@ const BW={rabbit:.82,hare:.84,goat:.8,sheep:.8,deer:.8,
  piranha:.9,elephant:.92,croc:.95,owl:.96,
  snail:1.16,jellyfish:1.16,anemone:1.16,starfish:1.16,earthworm:1.14,squid:1.12,tardigrade:1.12,octopus:1.12,axolotl:1.08,ostrich:1.08,butterfly:1.08,porcupine:1.06,cockroach:1.06};
 // The weakest species each have one better-than-expected part (it goes wherever the part goes), so every ordinary animal has something of at least B grade.
-const LIFT={snail:{k:'extra',st:{def:14,hp:6}},scalysnail:{k:'extra',st:{def:16,hp:6}},ammonite:{k:'extra',st:{def:14,hp:6}},
- earthworm:{k:'snout',st:{hp:18,atk:4}},hagfish:{k:'snout',st:{atk:10}},pompeiiworm:{k:'snout',st:{hp:16,def:5}},tubeworm:{k:'snout',st:{hp:20,def:4}},
- dumbo:{k:'legs',st:{def:8,ev:3,spd:6}},jellyfish:{k:'legs',st:{atk:12,ev:2}},anemone:{k:'legs',st:{atk:14,def:4}},starfish:{k:'legs',st:{hp:24,def:12}},squid:{k:'legs',st:{atk:14,def:5}},vampiresquid:{k:'legs',st:{ev:5,atk:6}}};
+// st adds stats; mv is the part's own attack, because these shapes otherwise only get a feeble one.
+const LIFT={snail:{k:'extra',st:{def:14,hp:6,atk:8},mv:['Shell slam',1.15,'stun','defUp']},scalysnail:{k:'extra',st:{def:16,hp:6,atk:8},mv:['Iron shell slam',1.15,'stun','defUp']},ammonite:{k:'extra',st:{def:14,hp:6,atk:8},mv:['Spiral slam',1.15,'stun','defUp']},
+ earthworm:{k:'snout',st:{hp:18,atk:10},mv:['Soil grinder',1.2,'bleed']},hagfish:{k:'snout',st:{atk:12},mv:['Rasping bite',1.2,'bleed']},pompeiiworm:{k:'snout',st:{hp:16,def:5,atk:6},mv:['Scalding bite',1.15,'burn']},tubeworm:{k:'snout',st:{hp:20,def:4,atk:6},mv:['Vent blast',1.15,'burn']},
+ dumbo:{k:'legs',st:{def:8,ev:3,spd:6,atk:8},mv:['Web smother',1.1,'snare','blind']},jellyfish:{k:'legs',st:{atk:12,ev:2},mv:['Stinging tentacles',1.2,'poison']},anemone:{k:'legs',st:{atk:14,def:4},mv:['Harpoon sting',1.2,'poison']},starfish:{k:'legs',st:{hp:24,def:8,atk:8},mv:['Five-arm crush',1.15,'snare']},
+ squid:{k:'legs',st:{atk:14,def:5},mv:['Hooked tentacles',1.2,'bleed','blind']},vampiresquid:{k:'legs',st:{ev:5,atk:8},mv:['Barbed cloak',1.15,'bleed','blind']},octopus:{k:'legs',st:{atk:6},mv:['Eight-arm squeeze',1.15,'snare','blind']}};
+let liftOff=false;   // on while working out grade cut-offs, so lifted parts don't push others down a grade
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
   const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os*(hasBM(c,'revenant')?.88:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1)*(hasBM(c,'revenant')?1.08:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
-  for(const k of LIMB_KEYS){const F=LIFT[srcSp(c,k)];if(F&&F.k===k&&!(c.lost||{})[k]&&!fzOf(c,k))for(const x in F.st)u[x]+=F.st[x]}
+  for(const k of LIMB_KEYS){const F=!liftOff&&LIFT[srcSp(c,k)];if(F&&F.k===k&&!(c.lost||{})[k]&&!fzOf(c,k))for(const x in F.st)u[x]+=F.st[x]}
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
@@ -2786,7 +2789,7 @@ function strikeBack(foe,me,dmg){let o='';
     if(P.chance&&Math.random()<P.chance*x.en)o+=` ${P.n}:${inflict(me,P.fx)}`}
   return o}
 function bodyMove(k,t){const m=shapeMove(k,t);if(!m)return m;const sp=t.from?t.from[k]:t.id,z=fzT(t,k);if(z)return fuseMove(k,sp,z);
-  let r=m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
+  let r=!liftOff&&LIFT[sp]&&LIFT[sp].k===k?LIFT[sp].mv:m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
 function shapeMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
 function limbMove(k,t){const m=bodyMove(k,t);if(!isCy(k,t))return m;const C=CYB[k];if(!m)return[C.mv[0],C.mv[1]*CYBARE,C.mv[2]];
@@ -4840,18 +4843,17 @@ const GRADES=['S','A','B','C','D'],GCOL={S:'#ffd75a',A:'#c39bff',B:'#8fb0ff',C:'
 const GSELL={S:80,A:45,B:25,C:12,D:6},FZ_SELL=200;   // S here is the best of the A grade
 let PSC=null;
 function partBase(k,sp,z){
-  PSC=PSC||{};const key=k+':'+sp+':'+fzKey(z);if(PSC[key])return PSC[key];
+  PSC=PSC||{};const key=(liftOff?'-':'')+k+':'+sp+':'+fzKey(z);if(PSC[key])return PSC[key];
   let d={},sc=0;
   if(k==='ears'){const g=SIG[sp];if(g&&g.k==='ears'){d={...g.st};sc=(d.ev||0)*2.5+(d.spd||0)*.6+(d.atk||0)}}
   else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);if(z)c.fz={[k]:z};d=limbContrib(c,k)||{};const m=bodyMove(k,z?resolveC(c):BY[sp]);
     sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0)+(!m[1]&&m[2]==='accUp'?18:0):0)}
   return PSC[key]={d,sc};
 }
-const liftSc=(k,sp)=>{const F=LIFT[sp],d=F&&F.k===k?F.st:{};return (d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5};
 let GCUT=null;
 function gradeCuts(k){
   GCUT=GCUT||{};if(GCUT[k])return GCUT[k];
-  const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc-liftSc(k,a.id)).sort((x,y)=>y-x);   // lifted parts don't push others down a grade
+  liftOff=true;const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc).sort((x,y)=>y-x);liftOff=false;
   const at=f=>v[Math.min(v.length-1,Math.floor(v.length*f))]??0;
   return GCUT[k]=[at(.12),at(.35),at(.65),at(.87)];
 }
