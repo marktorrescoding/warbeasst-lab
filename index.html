@@ -939,6 +939,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .trev .trroll{margin-top:10px;font-size:22px;font-weight:800}.trev .trroll span{display:inline-block;animation:trspin .7s ease-in-out}
 .trev .tres{margin-top:10px;padding:10px 12px;border-radius:10px;animation:trin .35s ease-out}.trev .tres.good{background:#1f6b4a55;border:1px solid #3ccf8e66}.trev .tres.bad{background:#7a2a2a55;border:1px solid #ff6b6b66}
 .trev .tres p{font-weight:600}.trev .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.trev .tchips i{font-style:normal;font-weight:700;font-size:13px;padding:2px 9px;border-radius:99px}.trev .tchips i.ok{background:#3ccf8e33;color:#9df0c0}.trev .tchips i.bad{background:#ff6b6b33;color:#ffb3a8}
+.trev .tres .trodd{display:block;font:700 12px/1.3 Barlow,sans-serif;opacity:.8;margin-bottom:4px}.trev .tres .tnote{font-weight:500;font-size:14px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#0b10144d;border-left:3px solid var(--haz)}.trev .tres .tnote b{color:var(--haz)}
 @keyframes trin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes trspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.4)}100%{transform:rotate(360deg) scale(1)}}
 .cband{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:1px 8px;margin-left:2px}.cband.rampage{background:#e2304a;color:#fff;animation:cbp 1s ease-in-out infinite}.cband.restless{background:#ff9a3a;color:#1b1517}.cband.steady{background:#ffffff22;color:#dfe9ec}.cband.locked{background:#39e6f5;color:#06181c;box-shadow:0 0 8px #39e6f588}@keyframes cbp{50%{opacity:.6}}
 .bar.ct[data-band="rampage"] u{background:#e2304a}.bar.ct[data-band="restless"] u{background:#ff9a3a}.bar.ct[data-band="locked"] u{background:#39e6f5;box-shadow:0 0 6px #39e6f5}
@@ -3605,7 +3606,7 @@ function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1
   let you='';{const c=R.cur?R.L[R.cur[0]][R.cur[1]]:null;const[x,y]=c?pos(c):[44,H/2-6];you=`<g class="ryou" aria-hidden="true"><path d="M${F(x)} ${F(y-30)}l-7 -12h14z" fill="#fff"/><rect x="${F(x-18)}" y="${F(y-56)}" width="36" height="15" rx="7.5" fill="#fff"/><text x="${F(x)}" y="${F(y-45)}" text-anchor="middle" class="ryt">YOU</text></g>`}
   return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Expedition route"><g class="rbg" opacity=".38">${scenery(TERR()).replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="${W}" height="${H}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">`)}</g><rect width="${W}" height="${H}" fill="url(#rvig)"/><defs><radialGradient id="rvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>${edges}${startPt}${pips}${nodes}${you}</svg>`}
 
-const rtFog=()=>!rtCan('fly');
+const rtFog=()=>!rtCan('fly')&&!(EXP&&EXP.rt&&EXP.rt.scout);
 function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
@@ -3620,8 +3621,8 @@ function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}
 function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;
   if(isRF(n)&&!leg){rtFight(n);return}
   routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove()); // finish this stop first
-  if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)),ev=leg===MYST?pick(pool.length?pool:TRAIL).k:leg.k;EXP.trail[l]=ev;EXP.trSeen.push(ev);EXP.trQ=null;rtStopDraw();save();return}
-  if(n.t==='event'){EXP.trQ=null;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l]){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));const e=pick(pool.length?pool:TRAIL);EXP.trail[l]=e.k;EXP.trSeen.push(e.k)}rtStopDraw();return}
+  if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const ev=leg===MYST?trPick():leg.k;if(leg!==MYST)EXP.trSeen.push(ev);EXP.trail[l]=ev;EXP.trQ=null;rtStopDraw();save();return}
+  if(n.t==='event'){EXP.trQ=null;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l])EXP.trail[l]=trPick();rtStopDraw();return}
   if(n.t==='camp'){st.innerHTML=`<h4>🔥 Camp</h4><p>A sheltered spot with a view of the trail. Pick one:</p><div class="camp"><button data-rcamp="rest">${ico('heal','Rest')}<span>Rest well<small>Heal 50%, +30 control</small></span></button><button data-rcamp="patch">${ico('broken','Patch')}<span>Patch every limb<small>Fix all crippled limbs</small></span></button></div>`;return}
   let msg='';
   if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
@@ -4109,6 +4110,8 @@ function startBattle(me,op,o){
   const tA=A.map(c=>mkF(c,{mine:true,cpu:false,carry:o.carry||(o.carryMap&&o.carryMap[c.id])}));
   const tB=B.map(c=>mkF(c,{mine:!!o.spar,cpu:o.cpu2,boss:!!c.boss,pack:B.length>1}));
   if(EXP&&EXP.trailRage){tA.forEach(f=>f.am*=EXP.trailRage);EXP.trailRage=0}
+  if(EXP&&o.mode==='exp'){const bs=tB.some(f=>f.boss);if(bs&&EXP.bossHurt){tB.filter(f=>f.boss).forEach(f=>f.hp=Math.max(1,Math.round(f.max*EXP.bossHurt)));EXP.bossHurt=0}
+    else if(EXP.trailFoe){const f=tB.find(f=>!f.minion)||tB[0];if(f)f.hp=Math.max(1,Math.round(f.max*EXP.trailFoe));EXP.trailFoe=0}}
   if(o.carryMap)for(const x of tA)if(x.hp<=0)x.dead=true;
   tA.forEach((x,j)=>{x.side=0;x.uid='a'+j});tB.forEach((x,j)=>{x.side=1;x.uid='b'+j});
   const enc=o.enc&&ENC[o.enc]?o.enc:'normal';
@@ -4717,54 +4720,110 @@ const abil=c=>{let t;try{t=resolveC(c)}catch(e){t=resolve(c)}const K=kinds(c),tx
   return{fly:['feather','bat','butterfly'].includes(t.wings),swim:t.tail==='fin'||t.wings==='flipper'||(t.legs.type==='tentacles'&&!t.legs.roots),
     plant:!!(BOTA[c.flora]&&BOTA[c.flora].pas),fungus:!!(BOTA[c.flora]&&BOTA[c.flora].mv),pred:P.includes('pred'),big:Math.max(...K.map(k=>BY[k].sz||.6))>=1.2||P.includes('giant'),
     ram:['horns','tusks','antlers'].includes(t.extra),jaws:['jaws','sabre','trap','hook'].includes(t.snout),ext:K.some(k=>BY[k].ext),sting:t.tail==='stinger'}};
+// Trail events. Each choice is one of three kinds:
+//  - safe: a sure, modest outcome
+//  - trait (need): only shown if someone in the team has that trait, and it always works
+//  - a test (st): the odds come from your best beast's stat against this biome's natives, and are shown on the button
+// Some outcomes carry forward: scout the route, weaken the next foe, or soften the boss. Biome events teach a real field note.
 const TRAIL=[
- {k:'pond',e:'💧',n:'A still pond',d:'{n} sniffs the water. Something glints at the bottom.',opts:[
-   {l:'Drink',risk:1,out:[[.5,'Clean and ice cold. {n} drinks until its belly sloshes.',{heal:.25}],[.25,'A tadpole goes down the wrong way. Worth it for the rush.',{ctrl:20}],[.25,'Stagnant. {n} makes a face you will never forget.',{hurt:.12}]]},
-   {l:'Dive for the glint',need:'swim',out:[[1,'{n} slides under like it was born there and surfaces with treasure in its mouth.',{money:[90,180],heal:.1}]]}]},
- {k:'berries',e:'🫐',n:'Glowing berries',d:'A bush heavy with berries that glow faintly. A fat bird is gorging on them.',opts:[
-   {l:'Eat the berries',risk:1,out:[[.45,'Sweet, fizzy and filling.',{heal:.2}],[.3,'{n}\'s pupils go huge. It wants to fight something. Now.',{rage:1}],[.25,'They were not food. {n} spends ten minutes behind a rock.',{hurt:.1}]]},
-   {l:'Eat the bird',need:'pred',out:[[.8,'One pounce. The bird was full of berries, so technically {n} ate both.',{heal:.25,rage:1}],[.2,'The bird escapes and poops on {n} from a branch. Morale drops.',{ctrl:-10}]]}]},
- {k:'crate',e:'📦',n:'An abandoned lab crate',d:'Stamped with Dr. Vex\'s logo. The lock is rusted. It is ticking. Probably fine.',opts:[
-   {l:'Pry it open',risk:1,out:[[.45,'Inside: {potion}!',{potion:1}],[.35,'Inside: a stack of grant money.',{money:[50,110]}],[.2,'Booby-trapped. Of course it was.',{hurt:.14}]]},
-   {l:'Smash it from a distance',need:'ram',out:[[1,'{n} charges. Splinters everywhere. The trap goes off harmlessly and the loot rolls out.',{potion:1,money:[30,70]}]]}]},
- {k:'spring',e:'♨️',n:'A steaming hot spring',d:'Bubbling, mineral-rich and very warm. A family of monkeys glares at you.',opts:[
-   {l:'Cannonball in',risk:1,out:[[.6,'Bliss. The monkeys leave in disgust. More room for {n}.',{heal:.35,ctrl:10}],[.4,'TOO HOT. {n} exits the spring faster than it entered.',{hurt:.08}]]},
-   {l:'Dip a toe',out:[[1,'A cautious soak. Nice, if a little boring.',{heal:.12}]]}]},
- {k:'mushroom',e:'🍄',n:'A strange mushroom',d:'Spotted, pulsing slightly. It smells like burnt sugar and bad decisions.',opts:[
-   {l:'Take a bite',risk:1,out:[[.35,'{n} glows briefly. Its muscles twitch and grow.',{mut:2}],[.4,'{n} sees colours that do not exist and tries to fight a cloud.',{ctrl:-20}],[.25,'Surprisingly nutritious, like a forest steak.',{heal:.15}]]},
-   {l:'Talk to it',need:'fungus',out:[[1,'Its fungal blood recognises a cousin. They share secrets through the soil.',{ctrl:25,mut:1}]]}]},
+ {k:'pond',e:'💧',n:'A still pond',d:'Warm, green and perfectly still. Something glints at the bottom.',note:'Still, warm water is where parasites and bacteria thrive. Animals in the wild prefer running water when they can find it.',opts:[
+   {l:'Drink deep',st:'hp',p:.6,win:['{n} drinks its fill and nothing bad happens. Tough gut.',{heal:.3}],lose:['A belly full of parasites. {n} spends the next mile regretting it.',{hurt:.1,ctrl:-10}]},
+   {l:'Just wet its mouth',out:[[1,'A few careful sips. Not much, but safe.',{heal:.08}]]},
+   {l:'Dive for the glint',need:'swim',out:[[1,'{n} slides under like it was born there and surfaces with a lost field camera. Someone will pay for that.',{money:[90,170]}]]}]},
+ {k:'berries',e:'🫐',n:'Glowing berries',d:'A bush heavy with faintly glowing berries. A fat bird is picking at some and pointedly ignoring others.',note:'Birds and monkeys often show which fruit is safe: many animals learn what to eat by watching others, and it saves them from poisoning.',opts:[
+   {l:'Eat what the bird eats',out:[[1,'{n} copies the bird, berry for berry. Sweet and filling.',{heal:.18}]]},
+   {l:'Eat the ones it avoids',st:'hp',p:.4,win:['They burn going down. {n}\'s pupils go huge and it wants to fight something. Now.',{rage:1}],lose:['The bird knew. {n} spends ten minutes behind a rock.',{hurt:.12}]},
+   {l:'Eat the bird',need:'pred',out:[[1,'One pounce. The bird was full of berries, so technically {n} ate both.',{heal:.25}]]}]},
+ {k:'crate',e:'📦',n:'An abandoned lab crate',d:'Stamped with Dr. Vex\'s logo. The lock is rusted. It is ticking.',opts:[
+   {l:'Pry it open',st:'def',p:.55,win:['The trap pops and bounces off {n}\'s hide. Inside: {potion}, and a little cash.',{potion:1,money:[30,60]}],lose:['Booby-trapped, of course. It singes {n} badly.',{hurt:.16}]},
+   {l:'Smash it from a distance',need:'ram',out:[[1,'{n} charges. Splinters everywhere, the trap goes off harmlessly and the loot rolls out.',{potion:1,money:[30,70]}]]},
+   {l:'Read the shipping label',out:[[1,'It lists where Vex has been dropping specimens. You now know roughly what\'s ahead.',{scout:1}]]}]},
+ {k:'spring',e:'♨️',n:'A steaming hot spring',d:'Bubbling and mineral-rich. A family of monkeys is soaking in it and glares at you.',note:'Japanese macaques soak in hot springs in winter. Studies found it lowers their stress hormones, not just keeps them warm.',opts:[
+   {l:'Long soak',out:[[1,'Bliss. {n} comes out loose, warm and a bit too relaxed to focus.',{heal:.35,ctrl:-15}]]},
+   {l:'Quick dip',out:[[1,'In, out, on with the job.',{heal:.12}]]},
+   {l:'Chase the monkeys out first',st:'atk',p:.55,win:['The monkeys leave in disgust. {n} gets the whole spring and feels very smug.',{heal:.35,ctrl:10}],lose:['Monkeys fight dirty. {n} retreats, bitten and humiliated.',{hurt:.1,ctrl:-10}]}]},
+ {k:'mushroom',e:'🍄',n:'A strange mushroom',d:'Bright orange, pulsing slightly, sprouting out of a dead beetle.',note:'Cordyceps fungi grow inside insects and burst out of their bodies. Bright colours in fungi often mean poison.',opts:[
+   {l:'Take a bite',st:'hp',p:.35,win:['{n} shudders, then its muscles twitch and thicken. Something took.',{mut:2}],lose:['{n} sees colours that do not exist and tries to fight a cloud.',{ctrl:-25,hurt:.06}]},
+   {l:'Talk to it',need:'fungus',out:[[1,'Its fungal blood recognises a cousin. They share secrets through the soil.',{ctrl:25,mut:1}]]},
+   {l:'Sketch it for the lab',out:[[1,'{n} sits patiently while you draw it. The lab will want this.',{ctrl:5,money:[20,40]}]]}]},
  {k:'giant',e:'💤',n:'A sleeping giant',d:'A huge beast snores beside a pile of bones and shiny scraps.',opts:[
-   {l:'Tiptoe and loot',risk:1,out:[[.55,'Not a single snore missed. {n} is a natural thief.',{money:[80,170]}],[.45,'A twig snaps. One lazy swat sends {n} tumbling.',{hurt:.15}]]},
-   {l:'Swoop in from above',need:'fly',out:[[1,'A silent dive, a grab, gone. The giant dreams on.',{money:[110,200]}]]},
-   {l:'Wake it up and fight',need:'big',risk:2,out:[[.5,'Two titans collide. The giant limps off and leaves its hoard. {n} is unbearable about it.',{money:[180,300],rage:1}],[.5,'It was a bigger giant than it looked.',{hurt:.25}]]}]},
- {k:'vex',e:'🥼',n:'Dr. Vex blocks the path',d:'Your rival scientist, clipboard in hand. "Nice specimen. Shame if it wandered off with me."',opts:[
-   {l:'Pay her off ($40)',cost:40,out:[[1,'She pockets the cash and sneers, "Same time next week."',{}]]},
-   {l:'Stare her down',risk:1,out:[[.5,'{n} just looks at her. She drops her clipboard and runs. It had notes in it.',{money:[60,120],ctrl:10}],[.5,'She zaps {n} with a stun prod and cackles away.',{hurt:.1,ctrl:-15}]]},
-   {l:'ROAR',need:'pred',out:[[1,'She leaves faster than physics should allow, and so does her wallet.',{money:[90,160],ctrl:15}]]}]},
- {k:'snare',e:'🪤',n:'A trapped animal',d:'A small creature is caught in a poacher\'s snare. {n} looks at you.',opts:[
-   {l:'Free it',out:[[.75,'It scampers off. {n} seems to trust you a little more after that.',{trust:12,ctrl:10}],[.25,'It bites {n} on the way out. Ungrateful, but the right thing to do.',{trust:12,hurt:.05}]]},
-   {l:'Walk past',out:[[1,'{n} keeps looking back at it. Then at you.',{trust:-6}]]}]},
+   {l:'Tiptoe and loot',st:'spd',p:.5,win:['In and out without a single missed snore.',{money:[90,170]}],lose:['A twig snaps. One lazy swat sends {n} tumbling.',{hurt:.15}]},
+   {l:'Swoop in from above',need:'fly',out:[[1,'A silent dive, a grab, gone. The giant dreams on.',{money:[110,190]}]]},
+   {l:'Wake it and fight',need:'big',st:'atk',p:.5,win:['Two titans collide. The giant limps off and leaves its hoard.',{money:[180,300],rage:1}],lose:['It was a bigger giant than it looked.',{hurt:.25}]}]},
+ {k:'vex',e:'🥼',n:'Dr. Vex blocks the path',d:'Your rival, clipboard in hand. "Nice specimen. I could tell you a secret about the boss here... for a price."',opts:[
+   {l:'Pay for the secret ($60)',cost:60,out:[[1,'She whispers the boss\'s weak spot. You\'ll start that fight with it already hurt.',{boss:.85}]]},
+   {l:'Stare her down',st:'atk',p:.5,win:['{n} just looks at her. She drops her clipboard and runs. Her notes are worth something.',{money:[60,110],ctrl:10}],lose:['She zaps {n} with a stun prod and cackles away.',{hurt:.1,ctrl:-15}]}]},
+ {k:'snare',e:'🪤',n:'A trapped animal',d:'A small creature is caught in a poacher\'s wire snare. It\'s exhausted. {n} looks at you.',note:'Wire snares kill huge numbers of animals every year, often not the ones they were set for. Rangers in many parks spend their days finding and removing them.',opts:[
+   {l:'Free it',out:[[1,'It limps off, then follows at a distance. When the next fight starts, it darts in and distracts your foe.',{trust:12,foe:.85}]]},
+   {l:'Walk past',out:[[1,'{n} keeps looking back at it. Then at you.',{trust:-8}]]}]},
  {k:'meteor',e:'☄️',n:'A smoking meteorite',d:'Still warm, faintly humming, definitely not from around here.',opts:[
-   {l:'Lick it',risk:2,out:[[.4,'Space minerals! {n} feels different. Stronger.',{mut:3}],[.6,'Space minerals! {n} feels different. Worse.',{hurt:.18}]]},
+   {l:'Lick it',st:'hp',p:.4,win:['Space minerals! {n} feels different. Stronger.',{mut:3}],lose:['Space minerals! {n} feels different. Worse.',{hurt:.18}]},
    {l:'Pocket a chunk to sell',out:[[1,'A collector will pay good money for this.',{money:[50,90]}]]}]},
- {k:'bones',e:'🦴',n:'Ancient bones',d:'Half-buried bones of something enormous and long extinct.',opts:[
-   {l:'Dig them out',risk:1,out:[[.6,'A perfect fossil. Museums pay well.',{money:[70,150]}],[.4,'The ground gives way. {n} digs itself out, embarrassed.',{hurt:.08}]]},
+ {k:'bones',e:'🦴',n:'Ancient bones',d:'Half-buried bones of something enormous and long extinct.',note:'Most fossils are found because erosion exposes them, not because anyone digs blind. Rain and wind do most of the work.',opts:[
+   {l:'Dig them out',st:'def',p:.6,win:['A perfect fossil. Museums pay well.',{money:[70,150]}],lose:['The bank collapses. {n} digs itself out, sore and embarrassed.',{hurt:.1}]},
    {l:'Sniff them',need:'ext',out:[[1,'{n} goes very still. It knows these bones. Something old wakes up inside it.',{rage:1,ctrl:20}]]}]},
+ {k:'ridge',e:'⛰️',n:'A high lookout',d:'A crumbling rock spire. From the top you\'d see the whole route.',opts:[
+   {l:'Climb it',st:'spd',p:.6,win:['{n} scrambles up and takes in everything ahead.',{scout:1}],lose:['Halfway up the rock gives way. {n} lands hard.',{hurt:.1}]},
+   {l:'Fly up',need:'fly',out:[[1,'Two wingbeats and a long look. Every path is mapped.',{scout:1,ctrl:5}]]}]},
+ {k:'tracks',e:'🐾',n:'Fresh tracks',d:'Deep prints in soft ground, heading the same way you are. Something big, and close.',note:'Trackers read prints for age: sharp edges and damp soil mean fresh, crumbled or dusty edges mean old.',opts:[
+   {l:'Stalk it and strike first',st:'spd',p:.55,win:['{n} finds it resting and gets the first bite in. Your next foe starts the fight hurt.',{foe:.75}],lose:['It was waiting for you. An ambush, and {n} pays for it.',{hurt:.14}]},
+   {l:'Give it a wide berth',out:[[1,'You take the long way round.',{ctrl:-5}]]}]},
+ // biome events
+ {k:'vultures',bio:'savanna',e:'🦅',n:'Vultures circling',d:'A dozen vultures wheel over one spot in the grass. Something is dead there, or nearly.',note:'Old World vultures find food by sight, often by watching other vultures drop. Lions and hyenas watch the vultures too.',opts:[
+   {l:'Follow them in',st:'atk',p:.55,win:['A fresh carcass, and only jackals guarding it. {n} drives them off and eats well.',{heal:.25,rage:1}],lose:['The lions that made the kill are still there.',{hurt:.18}]},
+   {l:'Wait and watch',out:[[1,'The vultures land without fuss, so the killers have gone. {n} gets the scraps.',{heal:.1}]]}]},
+ {k:'ice',bio:'tundra',e:'🧊',n:'Thin ice',d:'A frozen river cuts across the trail. The shortcut is straight across. The ice creaks.',note:'Polar bears cross thin ice by spreading out flat and sliding on their bellies, which spreads their weight over more ice.',opts:[
+   {l:'Cross fast',st:'ev',p:.5,win:['Light and quick, {n} is across before the ice notices. From the far bank you can see the route ahead.',{scout:1}],lose:['Crack. Freezing water. {n} hauls itself out shivering.',{hurt:.15,ctrl:-10}]},
+   {l:'Swim under it',need:'swim',out:[[1,'{n} goes through a crack and comes up on the far side, smug and frosty.',{scout:1}]]},
+   {l:'Walk the long way',out:[[1,'An hour round the bend. Safe, cold and boring.',{ctrl:-5}]]}]},
+ {k:'leeches',bio:'swamp',e:'🪱',n:'A leech pool',d:'The trail runs through knee-deep black water. It\'s wriggling.',note:'Leech saliva holds hirudin, which stops blood clotting. Hospitals still use medical leeches after reattaching fingers and ears.',opts:[
+   {l:'Wade straight through',st:'def',p:.6,win:['Thick hide, nothing gets a grip.',{}],lose:['{n} comes out covered in them. It takes a while, and a lot of blood.',{hurt:.12}]},
+   {l:'Collect some to sell',st:'def',p:.5,win:['A jar of fat leeches. A hospital supplier pays well.',{money:[70,130]}],lose:['They collect {n} instead.',{hurt:.12}]},
+   {l:'Go round through the reeds',out:[[1,'Slow going, but clean.',{ctrl:-5}]]}]},
+ {k:'draft',bio:'caves',e:'🕯️',n:'Pitch black fork',d:'The tunnel splits in total darkness. A faint cool breeze comes from one side.',note:'Caves "breathe": air flows in and out as the outside temperature and pressure change. Cavers follow drafts to find new passages.',opts:[
+   {l:'Follow the breeze',out:[[1,'The draft leads to a high gallery with a view of the tunnels ahead.',{scout:1}]]},
+   {l:'Feel along the dark side',st:'ev',p:.45,win:['Fingers find crystal. A whole seam of it.',{money:[90,170]}],lose:['A drop {n} didn\'t see.',{hurt:.14}]}]},
+ {k:'frog',bio:'jungle',e:'🐸',n:'A tiny, brilliant frog',d:'Electric blue with black spots, sitting in the open like it owns the place.',note:'Bright colours that warn predators away are called aposematism. Poison dart frogs get their toxin from the ants and mites they eat; ones raised in captivity aren\'t poisonous.',opts:[
+   {l:'Snack on it',st:'hp',p:.15,win:['Somehow {n} keeps it down. It feels invincible, briefly.',{heal:.1,rage:1}],lose:['It was a warning, not a snack. {n} is very sick.',{hurt:.22}]},
+   {l:'Wipe its slime on your claws',st:'def',p:.7,win:['Toxin-tipped claws. The next foe is in for a nasty surprise.',{rage:1}],lose:['It soaks through the skin. {n} feels awful.',{hurt:.08}]},
+   {l:'Admire it from a distance',out:[[1,'Bright colours mean "don\'t". {n} listens, and feels clever about it.',{ctrl:10}]]}]},
+ {k:'wrasse',bio:'reef',e:'🐠',n:'A cleaning station',d:'Big fish hang still beside a coral head while tiny striped fish swim in and out of their mouths.',note:'Cleaner wrasse eat parasites off bigger fish, even from inside their mouths. Predators that visit a cleaning station don\'t eat the cleaners: it\'s a truce that benefits both.',opts:[
+   {l:'Hold still and get cleaned',out:[[1,'The wrasse pick {n} clean of parasites. It comes away feeling brand new.',{heal:.25,ctrl:5}]]},
+   {l:'Snap up a cleaner',need:'pred',out:[[1,'One gulp. Every fish on the reef saw that, and none will come near {n} now.',{heal:.05,ctrl:-15}]]}]},
+ {k:'gas',bio:'volcano',e:'🌫️',n:'A quiet hollow',d:'A shortcut through a still, low hollow. Obsidian glitters on the ground. So do several dead birds.',note:'Carbon dioxide from volcanic vents is heavier than air and collects in low ground, where it suffocates animals. In 1986 a CO2 cloud from Lake Nyos in Cameroon killed about 1,700 people.',opts:[
+   {l:'Hold your breath and dash',st:'hp',p:.35,win:['{n} grabs an armful of obsidian and bursts out, gasping.',{money:[100,180]}],lose:['Halfway in, {n}\'s legs go. It just about crawls out.',{hurt:.2}]},
+   {l:'Fly over and dive for it',need:'fly',out:[[1,'Up in the clean air, one quick dive, gone.',{money:[100,180]}]]},
+   {l:'Take the high ridge',out:[[1,'The ridge is longer, but the air up here is clean.',{ctrl:-5}]]}]},
+ {k:'goat',bio:'cliffs',e:'🐐',n:'A narrow ledge',d:'A ledge a foot wide over a long drop. A mountain goat is coming the other way and is not going to move.',note:'Mountain goats aren\'t true goats. Their hooves have a hard rim and a soft, grippy pad, which lets them stand on ledges barely wider than a hoof.',opts:[
+   {l:'Barge past',st:'atk',p:.45,win:['The goat blinks first and backs off. Past its spot, a nest of shiny things.',{money:[60,110]}],lose:['The goat does not blink. {n} slides down the scree.',{hurt:.18}]},
+   {l:'Butt heads',need:'ram',out:[[1,'Horn to horn on a cliff edge. The goat respects that and steps aside.',{ctrl:15,money:[40,80]}]]},
+   {l:'Wait for it to pass',out:[[1,'You back up twenty feet and let it by. It doesn\'t even look at you.',{}]]}]},
  {k:'quiz',e:'🧑‍🔬',n:'A lost field biologist',d:'Muddy, map upside down. "Quick! Settle a bet. What class is the {sp}?"',quiz:1}];
 const NEED={swim:'🐟 Swimmer',pred:'🍖 Predator',ram:'🦏 Horns',fungus:'🍄 Fungus blood',fly:'🦅 Flier',big:'🐘 Giant',ext:'🦖 Extinct blood'};
+const TST={hp:['❤️','toughness'],atk:['⚔️','strength'],def:['🛡️','hide'],spd:['💨','speed'],ev:['🌀','agility']};
+// pick an event for this run: this biome's own event first if unseen, otherwise any unseen general one
+function trPick(){EXP.trSeen=EXP.trSeen||[];const T=TERR(),un=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)),mine=un.filter(x=>x.bio===T.id),gen=un.filter(x=>!x.bio);
+  const e=mine.length&&Math.random()<.65?pick(mine):gen.length?pick(gen):pick(TRAIL.filter(x=>!x.bio||x.bio===T.id));EXP.trSeen.push(e.k);return e.k}
+// natives' average stats, the bar a test is measured against
+const natAvgC={};function natAvg(){const T=TERR();if(natAvgC[T.id])return natAvgC[T.id];const v=T.nat.map(k=>{try{return cStats(mkC({a:k,b:k,p:randPicks()},-1))}catch(e){return null}}).filter(Boolean),o={};
+  for(const s of ['hp','atk','def','spd','ev'])o[s]=Math.max(1,v.reduce((a,x)=>a+(x[s]||0),0)/(v.length||1));return natAvgC[T.id]=o}
+function trOdds(o){const M=trailMembers();let best=null,bv=-1;for(const{c} of M){const v=cStats(c)[o.st]||0;if(v>bv){bv=v;best=c}}
+  const r=bv/natAvg()[o.st],p=Math.max(.08,Math.min(.9,o.p+Math.max(-.2,Math.min(.2,.3*(r-1)))));return{p,who:best}}
 function trailMembers(){const L=EXP.party?Object.keys(EXP.carryMap).map(id=>({c:GS.roster.find(x=>x.id===+id),cc:EXP.carryMap[id]})):[{c:GS.roster.find(x=>x.id===EXP.cid),cc:EXP.carry}];return L.filter(x=>x.c&&x.cc)}
 const trLead=()=>(trailMembers()[0]||{}).c;
 function trQuiz(){if(EXP.trQ)return EXP.trQ;const ks=Object.keys(BY).filter(k=>BY[k].tax[0]==='Animalia'),k=pick(ks),cl=BY[k].tax[2];
   const others=[...new Set(ks.map(x=>BY[x].tax[2]))].filter(x=>x!==cl).sort(()=>Math.random()-.5).slice(0,2);
   return EXP.trQ={sp:BY[k].n,k,cl,opts:[cl,...others].sort(()=>Math.random()-.5)}}
 function trailEvent(){if(!EXP||EXP.node>4)return '';EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];
-  if(!(EXP.node in EXP.trail)){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));EXP.trail[EXP.node]=Math.random()<.6&&pool.length?pick(pool).k:'';if(EXP.trail[EXP.node])EXP.trSeen.push(EXP.trail[EXP.node]);EXP.trQ=null}
-  const k=EXP.trail[EXP.node];if(!k)return '';const E=TRAIL.find(x=>x.k===k),done=EXP.trailDone&&EXP.trailDone[EXP.node],L=trLead();if(!L)return '';
+  if(!(EXP.node in EXP.trail)){EXP.trail[EXP.node]=Math.random()<.6?trPick():'';EXP.trQ=null}
+  const k=EXP.trail[EXP.node];if(!k)return '';const E=TRAIL.find(x=>x.k===k);if(!E)return '';const done=EXP.trailDone&&EXP.trailDone[EXP.node],L=trLead();if(!L)return '';
   const nm=esc(L.name),q=E.quiz?trQuiz():null,fill=s=>esc(s).replace(/\{n\}/g,nm).replace(/\{sp\}/g,q?esc(q.sp):'');
   let btns='';
   if(E.quiz)btns=q.opts.map(o=>`<button class="tgo" data-trail="q:${esc(o)}">${esc(o)}</button>`).join('');
-  else{const A=abil(L);btns=E.opts.map((o,i)=>{if(o.need&&!A[o.need])return '';const poor=o.cost&&GS.money<o.cost;
-    return `<button class="${o.need?'tsp':'tgo'}" data-trail="${i}" ${poor?'disabled':''}>${o.need?`<small>${NEED[o.need]}</small>`:''}${esc(o.l)}${o.risk?`<em class="rk${o.risk}">${o.risk>1?'big gamble':'gamble'}</em>`:o.need?'':'<em class="rk0">safe</em>'}</button>`}).join('')}
+  else{const M=trailMembers(),has=n=>M.some(x=>{try{return abil(x.c)[n]}catch(e){return false}});btns=E.opts.map((o,i)=>{if(o.need&&!has(o.need))return '';const poor=o.cost&&GS.money<o.cost;
+    let tag;if(o.st){const{p,who}=trOdds(o),pc=Math.round(p*100),[ic,wd]=TST[o.st];tag=`<em class="rk${pc>=65?0:pc>=40?1:2}" data-tip="${esc(`${who?who.name:'Your beast'}'s ${wd} against the local wildlife`)}">${ic} ${pc}%</em>`}
+    else tag=o.need?'<em class="rk0">sure thing</em>':o.cost?`<em class="rk1">$${o.cost}</em>`:'<em class="rk0">safe</em>';
+    return `<button class="${o.need?'tsp':'tgo'}" data-trail="${i}" ${poor?'disabled':''}>${o.need?`<small>${NEED[o.need]}</small>`:''}${esc(o.l)}${tag}</button>`}).join('')}
   return `<div class="trev" id="trev"><div class="tvh"><span class="tvem">${E.e}</span><div><b>${esc(E.n)}</b><p>${fill(E.d)}</p></div></div>${done?done:`<div class="trb">${btns}<button class="ghost" data-trail="skip">Leave it</button></div>`}</div>`}
 function trailApply(fx){const chips=[];const L=trailMembers();
   for(const{c,cc} of L){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));
@@ -4775,21 +4834,26 @@ function trailApply(fx){const chips=[];const L=trailMembers();
   if(fx.ctrl)chips.push([fx.ctrl>0?'ok':'bad',`🎮 ${fx.ctrl>0?'+':'−'}${Math.abs(fx.ctrl)} control`]);if(fx.mut)chips.push(['ok',`💪 +${fx.mut} attack for good`]);
   if(fx.trust)chips.push([fx.trust>0?'ok':'bad',fx.trust>0?'💞 more trust':'💔 less trust']);
   if(fx.rage){EXP.trailRage=1.25;chips.push(['ok','🔥 +25% attack next fight'])}
+  if(fx.scout&&EXP.rt){EXP.rt.scout=1;chips.push(['ok','🔭 Whole route revealed'])}
+  if(fx.foe){EXP.trailFoe=Math.min(EXP.trailFoe||1,fx.foe);chips.push(['ok',`🎯 Next foe starts at ${Math.round(fx.foe*100)}% health`])}
+  if(fx.boss){EXP.bossHurt=Math.min(EXP.bossHurt||1,fx.boss);chips.push(['ok',`👑 Boss starts at ${Math.round(fx.boss*100)}% health`])}
   let pn='';if(fx.potion){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
   if(fx.money){const m=fx.money[0]+rnd(fx.money[1]-fx.money[0]);GS.money+=m;EXP.loot+=m;chips.push(['ok',`💰 +$${m}`])}
   if(fx.cost){GS.money-=fx.cost;chips.push(['bad',`💰 −$${fx.cost}`])}
   return{chips,pn}}
 let trBusy=0;
 function trailChoose(v){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;EXP.trailDone=EXP.trailDone||{};const L=trLead(),nm=L?L.name:'Your beast';
-  let txt,fx={},good=1;
+  let txt,fx={},good=1,txt0='',note='';
   if(v==='skip'){txt=`${nm} gives it one last look and moves on.`}
   else if(E.quiz){const q=trQuiz(),ans=v.slice(2);good=ans===q.cl;
     txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and points you to a shortcut.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
     fx=good?{money:[60,120],ctrl:10}:{}}
-  else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let r=Math.random(),pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}
-    txt=pick_[1];fx={...pick_[2]};if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0)}
+  else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let pick_;
+    if(o.st){const{p,who}=trOdds(o),ok=Math.random()<p;pick_=ok?o.win:o.lose;if(who)txt0=`${TST[o.st][0]} ${who.name}'s ${TST[o.st][1]}: ${Math.round(p*100)}%, ${ok?'and it worked':'and it didn\'t'}.`}
+    else{let r=Math.random();pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}}
+    txt=pick_[0]!=null&&typeof pick_[0]==='string'?pick_[0]:pick_[1];fx={...(typeof pick_[0]==='string'?pick_[1]:pick_[2])};if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0);if(E.note)note=E.note}
   const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`${/^[aeiou]/i.test(R.pn)?'an':'a'} ${R.pn}`:'a potion'));
-  const res=`<div class="tres ${good?'good':'bad'}"><p>${txt}</p>${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
+  const res=`<div class="tres ${good?'good':'bad'}">${txt0?`<small class="trodd">${esc(txt0)}</small>`:''}<p>${txt}</p>${note?`<p class="tnote">🔬 <b>Field note:</b> ${esc(note)}</p>`:''}${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
   EXP.trailDone[EXP.node]=res;save();
   const el=$('trev');trBusy=1;if(el){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>🎲</span>${v==='skip'?'':'…'}</div>`}
   setTimeout(()=>{trBusy=0;updFunds();campDraw();if($('route')&&!$('route').hidden)rtStopDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:750)}

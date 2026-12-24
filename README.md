@@ -448,3 +448,9 @@ The Stalker no longer hunts you on route maps. Steps 1 and 3 are still always fi
 
 ### Guide mode Next button
 The guide bar's Next button now works: it opens the tab you need, or scrolls to the thing to press and flashes it.
+
+### More thoughtful events
+- **Real odds instead of coin flips:** risky choices show their chance of working, set by your best beast's relevant stat (toughness, strength, hide, speed or agility) against the local wildlife.
+- **Every event has a real trade-off:** a safe choice, a gamble, and often a sure-fire choice that only appears if someone on the team has the right trait (flier, swimmer, horns, predator…).
+- **Choices carry forward:** scouting from a lookout reveals the whole route, freeing a snared animal or stalking fresh tracks weakens your next foe, and paying Dr. Vex for the boss's weak spot starts the boss fight with it hurt.
+- **A biome event for every biome**, built on real animal behaviour: vultures over the savanna, thin ice in the tundra, leeches in the swamp, cave drafts, a poison dart frog, a reef cleaning station, a CO₂ hollow by the volcano and a mountain goat on a ledge. Afterwards a short Field note explains the real science.

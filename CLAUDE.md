@@ -119,6 +119,7 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
+- **Thoughtful events** (claude/thoughtful-events): `TRAIL` rewritten. Options are safe (`out`), trait (`need`, any team member) or a stat test (`st`+`p`, `win`/`lose`); `trOdds` sets the chance from the team's best stat vs the biome natives' average (`natAvg`), shown on the button. New carry-forward effects: `scout` (clears fog via `EXP.rt.scout`), `foe` (`EXP.trailFoe`, next foe starts hurt), `boss` (`EXP.bossHurt`); both applied in `startBattle`. One event per biome (`bio`), preferred by `trPick()`; events with `note` show a Field note after the choice.
 - **Guide Next button** (claude/guide-next): the guide bar's "NEXT" was a label that looked like a button. It's now `#gdn`, calling `guideGo()`: menu/tab links are opened, anything else is scrolled into view and flashed (`.gdflash`), never pressed for you.
 - **Stalker removed** (claude/no-stalker): `STALK`, `stalkFight`, the route marker and the caught/turn-and-fight banners are gone; `genRoute` no longer sets `hd`. Steps 1 and 3 are still fights only, so fights can't all be dodged. `test_route` now checks no Stalker shows and the forced-fight rule holds.
 - **No Single fight** (claude/no-single-fight): removed the `#skb` button from the Hunt tab; expeditions are the only way out. `startSkirmish()` is kept (the sweep test still calls it). Guide/tour text updated.
