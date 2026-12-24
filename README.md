@@ -469,3 +469,7 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 - Next to your creature there's a small Lab shop: one click buys and gives a dose of Anabolic serum or Mutagen (or uses one you already have), showing doses taken out of 3.
 - Generations are labelled G1, G2, G3… everywhere (no more F). In the family tree, creatures made from scratch are marked 🧪 Lab-made.
 - Black market part tags now use a drawn sunglasses icon that shows on every device.
+
+### Fixes: missing stats in boss fights, long Beasts list
+- In fights with several foes, a creature's attack/defence/speed line no longer goes blank after it says something.
+- With lots of creatures, each card in the Beasts list keeps its full size instead of being squashed and overlapping the next one.
