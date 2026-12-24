@@ -949,6 +949,22 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .trev .trroll{margin-top:10px;font-size:22px;font-weight:800}.trev .trroll span{display:inline-block;animation:trspin .7s ease-in-out}
 .trev .tres{margin-top:10px;padding:10px 12px;border-radius:10px;animation:trin .35s ease-out}.trev .tres.good{background:#1f6b4a55;border:1px solid #3ccf8e66}.trev .tres.bad{background:#7a2a2a55;border:1px solid #ff6b6b66}
 .trev .tres p{font-weight:600}.trev .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.trev .tchips i{font-style:normal;font-weight:700;font-size:13px;padding:2px 9px;border-radius:99px}.trev .tchips i.ok{background:#3ccf8e33;color:#9df0c0}.trev .tchips i.bad{background:#ff6b6b33;color:#ffb3a8}
+.tvsc{position:relative;height:118px;border-radius:12px;overflow:hidden;margin:-2px 0 10px;background:#0b1014}.tvbg{position:absolute;inset:0;opacity:.75}.tvbg svg{width:100%;height:100%;display:block}
+.tvsc:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b1014aa)}
+.tvme{position:absolute;left:6%;bottom:2px;width:150px;height:110px;z-index:1}.tvme svg{width:100%;height:100%;display:block}
+.tvob{position:absolute;right:10%;bottom:14px;font-size:58px;line-height:1;z-index:1;filter:drop-shadow(0 4px 4px #0008);animation:tvbob 2.4s ease-in-out infinite}@keyframes tvbob{50%{transform:translateY(-5px)}}
+.tvsc.fresh.won .tvme{animation:tvhop .7s ease-out 2}.tvsc.fresh.lost .tvme{animation:tvshake .5s ease-in-out 2}.tvsc.fresh.lost:before{content:'';position:absolute;inset:0;z-index:2;background:#e2304a;animation:tvflash .6s ease-out forwards;pointer-events:none}
+.tvsc.won .tvob{opacity:.55;transform:scale(.85)}.tvsc.lost .tvob{animation:tvlaugh .5s ease-in-out 3}
+.tvfx{position:absolute;left:18%;top:8px;font-size:30px;z-index:2;animation:tvsp 1.2s ease-out forwards}
+@keyframes tvhop{30%{transform:translateY(-18px)}60%{transform:translateY(0)}75%{transform:translateY(-6px)}}@keyframes tvshake{20%,60%{transform:translateX(-7px) rotate(-3deg)}40%,80%{transform:translateX(7px) rotate(3deg)}}
+@keyframes tvflash{0%{opacity:.45}100%{opacity:0}}@keyframes tvlaugh{50%{transform:scale(1.12) rotate(6deg)}}@keyframes tvsp{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-20px) scale(1)}}
+.tqte{margin-top:10px}.tqte p{margin:0 0 8px;font-size:14px}.tqbar{position:relative;height:34px;border-radius:10px;background:#0b1014;border:2px solid #ffffff2a;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.tqz{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#3ccf8e,#1f8f5f)}.tqp{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#ffe066,#f5b700);box-shadow:0 0 10px #ffd84a}
+.tqm{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #0b1014,0 0 12px #fff}
+.tqbar.hit{border-color:#3ccf8e;box-shadow:0 0 14px #3ccf8e88}.tqbar.perfect{border-color:#ffd84a;box-shadow:0 0 18px #ffd84aaa}.tqbar.miss{border-color:#e2304a;box-shadow:0 0 14px #e2304a88;animation:tvshake .4s}
+.tqgo{margin-top:8px;width:100%;min-height:48px;font-size:18px;font-weight:800}
+@media(max-width:600px){.tvsc{height:96px}.tvme{width:120px;height:90px}.tvob{font-size:46px}}
+.trev .tvh{margin-bottom:4px}
 .trev .tres .trodd{display:block;font:700 12px/1.3 Barlow,sans-serif;opacity:.8;margin-bottom:4px}.trev .tres .tnote{font-weight:500;font-size:14px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#0b10144d;border-left:3px solid var(--haz)}.trev .tres .tnote b{color:var(--haz)}
 @keyframes trin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes trspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.4)}100%{transform:rotate(360deg) scale(1)}}
 .cband{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:1px 8px;margin-left:2px}.cband.rampage{background:#e2304a;color:#fff;animation:cbp 1s ease-in-out infinite}.cband.restless{background:#ff9a3a;color:#1b1517}.cband.steady{background:#ffffff22;color:#dfe9ec}.cband.locked{background:#39e6f5;color:#06181c;box-shadow:0 0 8px #39e6f588}@keyframes cbp{50%{opacity:.6}}
@@ -3708,7 +3724,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
-document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtStopDraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){if(e.target.closest('[data-tqgo]')){trStop();return}const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtStopDraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
   if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtFight(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
   const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
   if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
@@ -4882,10 +4898,26 @@ function trailEvent(){if(!EXP||EXP.node>4)return '';EXP.trail=EXP.trail||{};EXP.
   let btns='';
   if(E.quiz)btns=q.opts.map(o=>`<button class="tgo" data-trail="q:${esc(o)}">${esc(o)}</button>`).join('');
   else{const M=trailMembers(),has=n=>M.some(x=>{try{return abil(x.c)[n]}catch(e){return false}});btns=E.opts.map((o,i)=>{if(o.need&&!has(o.need))return '';const poor=o.cost&&GS.money<o.cost;
-    let tag;if(o.st){const{p,who}=trOdds(o),pc=Math.round(p*100),[ic,wd]=TST[o.st];tag=`<em class="rk${pc>=65?0:pc>=40?1:2}" data-tip="${esc(`${who?who.name:'Your beast'}'s ${wd} against the local wildlife`)}">${ic} ${pc}%</em>`}
+    let tag;if(o.st){const{p,who}=trOdds(o),pc=Math.round(p*100),[ic,wd]=TST[o.st];tag=`<em class="rk${pc>=65?0:pc>=40?1:2}" data-tip="${esc(`Timing challenge. ${who?who.name:'Your beast'}'s ${wd} against the local wildlife sets the size of the target zone (${pc}% chance if you just tap at random, better if your timing is good)`)}">${ic} ${pc}%</em>`}
     else tag=o.need?'<em class="rk0">sure thing</em>':o.cost?`<em class="rk1">$${o.cost}</em>`:'<em class="rk0">safe</em>';
     return `<button class="${o.need?'tsp':'tgo'}" data-trail="${i}" ${poor?'disabled':''}>${o.need?`<small>${NEED[o.need]}</small>`:''}${esc(o.l)}${tag}</button>`}).join('')}
-  return `<div class="trev" id="trev"><div class="tvh"><span class="tvem">${E.e}</span><div><b>${esc(E.n)}</b><p>${fill(E.d)}</p></div></div>${done?done:`<div class="trb">${btns}<button class="ghost" data-trail="skip">Leave it</button></div>`}</div>`}
+  const res=(EXP.trailRes||{})[EXP.node],fresh=EXP.trFresh===EXP.node;if(fresh)EXP.trFresh=null;
+  const bg=(()=>{try{return scenery(TERR())}catch(e){return ''}})(),me=(()=>{try{return cSvg(L,'tvme'+EXP.node)}catch(e){return ''}})();
+  const scene=`<div class="tvsc${done&&res?' '+res:''}${fresh?' fresh':''}"><div class="tvbg">${bg}</div><div class="tvme">${me}</div><div class="tvob">${E.e}</div>${fresh&&res==='won'?'<div class="tvfx">✨</div>':''}</div>`;
+  return `<div class="trev" id="trev">${scene}<div class="tvh"><div><b>${esc(E.n)}</b><p>${fill(E.d)}</p></div></div>${done?done:`<div class="trb">${btns}<button class="ghost" data-trail="skip">Leave it</button></div>`}</div>`}
+// 2) a timing challenge for stat tests: stop the sweeping marker inside the green zone. Better stats = bigger zone; the gold bullseye pays a bonus.
+let TQ=null;
+function trQTE(v,o){const{p,who}=trOdds(o),w=Math.max(8,Math.min(62,p*62)),z0=4+Math.random()*(92-w),pw2=Math.max(3,w*.22),pz=z0+(w-pw2)/2,el=$('trev');if(!el)return;
+  const b=el.querySelector('.trb');if(!b)return;const[ic,wd]=TST[o.st];
+  b.outerHTML=`<div class="tqte" role="group" aria-label="Timing challenge"><p><b>${esc(o.l)}</b> · ${ic} ${esc(who?who.name:'Your beast')}'s ${wd} sets the green zone. Tap <b>Now!</b> (or press Space) when the marker is in it. Hit the gold bullseye for a bonus.</p>
+    <div class="tqbar" data-tqgo="1"><i class="tqz" style="left:${z0}%;width:${w}%"></i><i class="tqp" style="left:${pz}%;width:${pw2}%"></i><b class="tqm"></b></div><button class="go tqgo" data-tqgo="1">Now!</button></div>`;
+  TQ={v,z0,w,pz,pw2,t0:performance.now(),per:1500-Math.min(300,(EXP.node||0)*60),stopped:0};trBusy=1;
+  const m=el.querySelector('.tqm'),step=t=>{if(!TQ||TQ.stopped)return;const ph=((t-TQ.t0)/TQ.per)%2,x=ph<1?ph:2-ph;TQ.x=x*100;m.style.left=TQ.x+'%';if(t-TQ.t0>7000)return trStop();requestAnimationFrame(step)};requestAnimationFrame(step);
+  el.querySelector('.tqgo').focus()}
+function trStop(){if(!TQ||TQ.stopped)return;TQ.stopped=1;const x=TQ.x||0,ok=x>=TQ.z0&&x<=TQ.z0+TQ.w,perfect=ok&&x>=TQ.pz&&x<=TQ.pz+TQ.pw2,bar=document.querySelector('#trev .tqbar');
+  if(bar)bar.classList.add(perfect?'perfect':ok?'hit':'miss');const btn=document.querySelector('#trev .tqgo');if(btn){btn.disabled=true;btn.textContent=perfect?'🎯 Bullseye!':ok?'✓ Got it!':'✗ Missed'}
+  const v=TQ.v;setTimeout(()=>{TQ=null;trBusy=0;trailChoose(v,{ok,perfect})},650)}
+addEventListener('keydown',e=>{if(TQ&&!TQ.stopped&&(e.key===' '||e.key==='Enter')){e.preventDefault();trStop()}});
 function trailApply(fx){const chips=[];const L=trailMembers();
   for(const{c,cc} of L){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));
     if(fx.heal)cc.hp=Math.min(mx,cc.hp+Math.round(mx*fx.heal));if(fx.hurt)cc.hp=Math.max(1,cc.hp-Math.round(mx*fx.hurt));
@@ -4903,21 +4935,22 @@ function trailApply(fx){const chips=[];const L=trailMembers();
   if(fx.cost){GS.money-=fx.cost;chips.push(['bad',`💰 −$${fx.cost}`])}
   return{chips,pn}}
 let trBusy=0;
-function trailChoose(v){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;EXP.trailDone=EXP.trailDone||{};const L=trLead(),nm=L?L.name:'Your beast';
-  let txt,fx={},good=1,txt0='',note='';
+function trailChoose(v,forced){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;if(!forced&&!E.quiz&&v!=='skip'){const o=E.opts[+v];if(o&&o.st&&!(o.cost&&GS.money<o.cost))return trQTE(v,o)}EXP.trailDone=EXP.trailDone||{};const L=trLead(),nm=L?L.name:'Your beast';
+  let txt,fx={},good=1,txt0='',note='',bonus=0;
   if(v==='skip'){txt=`${nm} gives it one last look and moves on.`}
   else if(E.quiz){const q=trQuiz(),ans=v.slice(2);good=ans===q.cl;
     txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and points you to a shortcut.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
     fx=good?{money:[60,120],ctrl:10}:{}}
   else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let pick_;
-    if(o.st){const{p,who}=trOdds(o),ok=Math.random()<p;pick_=ok?o.win:o.lose;if(who)txt0=`${TST[o.st][0]} ${who.name}'s ${TST[o.st][1]}: ${Math.round(p*100)}%, ${ok?'and it worked':'and it didn\'t'}.`}
+    if(o.st){const{p,who}=trOdds(o),ok=forced?forced.ok:Math.random()<p;pick_=ok?o.win:o.lose;txt0=forced?(forced.perfect?'🎯 Bullseye! Perfect timing.':ok?'✓ Good timing.':'✗ Missed the zone.'):(who?`${TST[o.st][0]} ${who.name}'s ${TST[o.st][1]}: ${Math.round(p*100)}%, ${ok?'and it worked':'and it didn\'t'}.`:'');
+      if(ok&&forced&&forced.perfect)bonus=1}
     else{let r=Math.random();pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}}
-    txt=pick_[0]!=null&&typeof pick_[0]==='string'?pick_[0]:pick_[1];fx={...(typeof pick_[0]==='string'?pick_[1]:pick_[2])};if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0);if(E.note)note=E.note}
+    txt=pick_[0]!=null&&typeof pick_[0]==='string'?pick_[0]:pick_[1];fx={...(typeof pick_[0]==='string'?pick_[1]:pick_[2])};if(bonus){if(fx.money)fx.money=fx.money.map(m=>Math.round(m*1.5));fx.heal=(fx.heal||0)+.1}if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0);if(E.note)note=E.note}
   const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`${/^[aeiou]/i.test(R.pn)?'an':'a'} ${R.pn}`:'a potion'));
   const res=`<div class="tres ${good?'good':'bad'}">${txt0?`<small class="trodd">${esc(txt0)}</small>`:''}<p>${txt}</p>${note?`<p class="tnote">🔬 <b>Field note:</b> ${esc(note)}</p>`:''}${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
-  EXP.trailDone[EXP.node]=res;save();
-  const el=$('trev');trBusy=1;if(el){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>🎲</span>${v==='skip'?'':'…'}</div>`}
-  setTimeout(()=>{trBusy=0;updFunds();campDraw();if($('route')&&!$('route').hidden)rtStopDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:750)}
+  EXP.trailDone[EXP.node]=res;EXP.trailRes=EXP.trailRes||{};EXP.trailRes[EXP.node]=v==='skip'?'':good?'won':'lost';EXP.trFresh=EXP.node;save();
+  const el=$('trev');trBusy=1;if(el&&!forced){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>${v==='skip'?'👣':'🎲'}</span></div>`}
+  setTimeout(()=>{trBusy=0;updFunds();campDraw();if($('route')&&!$('route').hidden)rtStopDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:forced?100:600)}
 // ================= camp =================
 // Potions at camp are free actions: use as many as you like, then pick one camp action to move on.
 const campF=x=>mkF(x.c,{mine:true,carry:x.cc});
