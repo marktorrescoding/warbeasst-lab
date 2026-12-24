@@ -93,6 +93,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Reputation runs from −50 to 100 and is shown at the top of the shop. Beating a boss gives +12 the first time and +6 after, Dr. Vex's Chimera +15. Fleeing costs 6 and going home early from camp costs 4. Retreating after a Lizard tail drop is free. Older saves start with 6 per boss already beaten, up to 60.
 - Every point changes prices by 0.25%: potions, limb upgrades, implants, gear, lab upgrades and the black market get cheaper, and spare parts sell for more. Below 0 it works against you. Tune it in `REP`.
 - The black market opens at 30 reputation, with more parts at 50 and 75. It sells six A-grade designs that never drop (`BMKT`, with `blk:1` in `FUSE`).
+- Stock is limited to 1 or 2 of each design. A delivery refills it after every 3 expedition bosses beaten (`BMSTOCK`).
 
 ### Fusion parts
 - When a creature is created in the lab (6%) or bred (10%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. They never form from splicing spare limbs, drops or combining.
