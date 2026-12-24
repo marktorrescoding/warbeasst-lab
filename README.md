@@ -492,7 +492,7 @@ Ears are a real part, but you could only ever find signature ones. Now any foe w
 ### Potions before every fight, and fixes
 - When you pick a fight on the route and you're carrying potions, a "Before the fight" panel lets you heal up or drink a Rage brew or Ironhide elixir first.
 - Picking a spare part in one slot no longer clears the part you'd picked in another slot.
-- The gorilla stands upright: a barrel chest, a silver back, and long jointed arms ending in fists. On a hybrid with another body, the same arms walk on their knuckles.
+- The gorilla stands upright: a barrel chest, a silver back, and long jointed arms ending in fists, and a round head with a big pale muzzle and a toothy grin. On a hybrid with another body, the same arms walk on their knuckles.
 - Status icons in fights (bleeding, poison, attack up…) no longer overlap their numbers.
 - The "ears" slot is named for what it is: antennae, gills, a hood, a lure or ear tufts.
 
@@ -508,3 +508,6 @@ Each world set is now its own world with its own map, biomes and animals:
 - **Set II, Primordial:** an ice-age steppe, pterosaur peaks, Permian ash fields, a Carboniferous coal swamp, tar pits, a Jurassic fern forest, Cretaceous dino plains and an inland sea. New animals include the dire wolf, Irish elk, glyptodon, cave lion, Pteranodon, Argentavis, Archaeopteryx, Dimetrodon, Gorgonops, Eryops, Diplocaulus, Megatherium, Stegosaurus, Velociraptor, Brachiosaurus, Allosaurus, Triceratops, Ankylosaurus, Mosasaurus, ammonites, trilobites and plesiosaurs.
 - **Set III, Deep earth:** ice caverns, a crystal chasm, a magma sea, brine pools, a hollow earth, a glow grotto, hydrothermal vents and an abyssal trench, home to real deep-earth and deep-sea animals: blind cave fish, olm, glacier ice worm, ghost bat, jewel beetle, giant huntsman spider, Pompeii worm, scaly-foot snail, fire salamander, yeti crab, hagfish, giant isopod, naked mole-rat, whip spider, Titanoboa, firefly, vampire squid, giant tube worm, dumbo octopus, frilled shark, goblin shark, barreleye, gulper eel and colossal squid.
 Every biome has its own scenery, boss, secret and home parts, and each set has its own map picture.
+
+### Legendary looks legendary
+The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a sweeping shine. Also: the Hunt map now switches when you pick a different world set.
