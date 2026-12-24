@@ -477,7 +477,7 @@ section[data-hide]{display:none!important}
 .lb.br{opacity:.65;background:#e2304a40}
 button.lb{cursor:pointer}
 button.lb.sel{border-color:var(--red);background:#e2304a55}
-.sts{display:flex;flex-wrap:wrap;gap:8px;min-height:22px}
+.sts{display:flex;flex-wrap:wrap;gap:6px 10px;min-height:22px;align-items:center}.sts .ic{width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;flex:none}.sts .ic svg{flex:none}.sts .ic b{position:static!important;font-size:12px;line-height:1}
 .sts .none{font-size:13px;opacity:.6}
 .edice{background:#e2304a26;border-radius:10px;padding:5px 8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .eh{font-size:14px}
@@ -543,6 +543,7 @@ button.die{min-height:0}
 .hmt{font:700 11px/1.3 Barlow,sans-serif;background:#1f4d3a;color:#c9f5dc;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .cpbox{background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:6px 0}.cpbox p{margin:4px 0 0}.cpbox>small{opacity:.8}.cprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .cprow button{display:flex;align-items:center;gap:7px;background:#ffffff18;color:#fff;font-weight:700;text-align:left;padding:5px 10px;line-height:1.2;min-height:40px}.cprow button svg{height:24px;width:auto;flex:none}.cprow small{display:block;font-weight:600;font-size:12px;opacity:.85}.cprow button:disabled{opacity:.45}.cprow .fxw{white-space:nowrap;display:inline-block}@media(max-width:760px){.cpbox .cprow{display:grid;grid-template-columns:1fr 1fr}.cprow button{padding:5px 7px}}.cptgt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--haz)}
+.prepd{margin:4px 0 6px;font-size:14px;opacity:.9}
 .evpot{margin:10px 0 4px;background:#ffffff0d;border-radius:12px;padding:6px 10px}.evpot summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}.evpot summary::-webkit-details-marker{display:none}.evpot summary::after{content:"▸";margin-left:auto;opacity:.7}.evpot[open] summary::after{content:"▾"}.evpot summary small{font-weight:600;opacity:.75}.evpot p{margin:4px 0}
 .camp button.rt{background:#ffffff18}
 .result .go{justify-self:start;margin-top:6px}
@@ -802,7 +803,7 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .bt.multi .bfield>.fc{background:none;padding:0;border:0;box-shadow:none;display:grid;gap:6px;grid-auto-rows:minmax(0,1fr);min-height:0;overflow:hidden}
 .fm{position:relative;background:#000a;border-radius:12px;padding:6px 8px;display:grid;grid-template-columns:minmax(70px,34%) minmax(0,1fr);gap:1px 8px;align-content:start;min-height:0;overflow:hidden;outline:2px solid transparent;transition:outline-color .2s,opacity .3s}
 .fm>.fv{grid-column:1;grid-row:1/span 7;min-height:60px!important;height:100%}.fm>*:not(.fv){grid-column:2;min-width:0}
-.fm .fh{font-size:clamp(15px,1.6vw,20px)}.fm .fh .spn{display:none}.fm .hpl{font-size:12px}.fm .stl{font-size:12px;gap:6px}.fm .etags{display:none}.fm .lb{min-width:0;font-size:11px;padding:2px 5px}.fm .lb small{display:none}.fm .sts .ic{width:20px;height:20px}
+.fm .fh{font-size:clamp(15px,1.6vw,20px)}.fm .fh .spn{display:none}.fm .hpl{font-size:12px}.fm .stl{font-size:12px;gap:6px}.fm .etags{display:none}.fm .lb{min-width:0;font-size:11px;padding:2px 5px}.fm .lb small{display:none}.fm .sts .ic svg{width:20px;height:20px}
 .fm.actv{outline-color:var(--haz);box-shadow:0 0 18px #ffb00055}.fm.tgtd{outline-color:#ff4d5e;box-shadow:0 0 18px #e2304a66}.fm.down{opacity:.4;filter:grayscale(1)}.fm.down::after{content:"DOWN";position:absolute;right:10px;top:8px;font:800 16px "Saira Condensed",sans-serif;color:#ff6b7f}
 .fm.pick{cursor:crosshair}.fm.pick:hover{outline-color:#ff9aa6}
 .ord{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#cfe0e4;flex-wrap:wrap}.ord i{font-style:normal;padding:1px 6px;border-radius:5px;background:#1fb8cc33}.ord i.en{background:#e2304a44}
@@ -1006,7 +1007,7 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
  .fm .fh .szc{display:none}.fm .fh .aff,.fm .fh .adc{font-size:9px;padding:0 4px;line-height:14px}.fm .fh small{font-size:11px;white-space:nowrap}
  .fm .hpl{gap:3px;font-size:11px}.fm .hpl .ic svg{width:13px;height:13px}.fm .hpl .bar{min-width:20px;height:7px}
  .fm .stl{flex-wrap:nowrap;gap:5px;font-size:11px;white-space:nowrap;overflow:hidden;line-height:17px;min-height:17px;height:17px;margin:1px 0 3px;align-items:center}.fm .limbs{margin-top:1px}.fm .stl .ic{display:inline-flex;align-items:center;gap:1px}.fm .stl .ic svg{width:13px;height:13px}
- .fm .limbs{display:flex;flex-wrap:wrap;gap:3px}.fm .lb{font-size:10px!important;padding:1px 4px!important}.fm .sts .ic{width:16px!important;height:16px!important}}
+ .fm .limbs{display:flex;flex-wrap:wrap;gap:3px}.fm .lb{font-size:10px!important;padding:1px 4px!important}.fm .sts .ic svg{width:16px!important;height:16px!important}}
 .tags i.dis{background:#6b2140;color:#ffd9e6}.bar.ct{background:linear-gradient(90deg,#4a4f55 var(--cap,100%),#0000 0),repeating-linear-gradient(45deg,#e2304a 0 4px,#5a1420 4px 8px)}
 .fxw.pasv{background:#2f6b3a!important;color:#d8ffd9!important;font-style:normal}.sts .pasv{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}.dmg.toxin{color:#a6f06a}.dmg.charm{color:#ff9ad0;font-size:24px}
 #tg .bbt{margin-left:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:1px;font-style:normal;letter-spacing:0;border-radius:999px;padding:1px 3px;background:#0009;opacity:.55}#tg .bbt .ic{display:inline-flex}#tg .bbt svg{width:12px;height:12px;display:block}@media(max-width:700px){#tg button span{letter-spacing:0}}#tg .bbt b{font:800 12px/1 system-ui,sans-serif;color:#0b1014}#tg .bbt.won{opacity:1;background:#5fe08f;box-shadow:0 0 0 1.5px #0b1014}.wild .bs.won{outline:2px solid #5fe08f;color:#5fe08f}
@@ -1140,6 +1141,7 @@ const AN=[
 // Every species has its own body and head outline: points around the shape, x from tail (-1) to
 // chest (1), y from back (-1) to belly (1), in units of the body's half width and height (or head radius).
 const BOUT={
+ gorilla:[[-1.0,.12],[-.92,-.42],[-.6,-.66],[-.15,-.86],[.3,-1.12],[.75,-1.16],[1.06,-.78],[1.14,-.12],[.98,.5],[.6,.86],[.05,.92],[-.48,.86],[-.88,.62]],
  lion:[[-1.05,-.35],[-.75,-.88],[-.15,-.82],[.35,-1],[.8,-1.1],[1.08,-.4],[1.05,.45],[.65,1.02],[.1,.85],[-.4,.6],[-.8,.75],[-1.08,.3]],
  tiger:[[-1.07,-.3],[-.8,-.88],[-.3,-.78],[.15,-.76],[.6,-1.05],[1,-.75],[1.08,.1],[.85,.85],[.4,.92],[-.1,.7],[-.5,.6],[-.85,.8],[-1.08,.3]],
  cat:[[-1.05,-.35],[-.8,-.9],[-.35,-1],[.1,-.85],[.55,-.9],[.95,-.6],[1.05,.05],[.85,.65],[.5,.8],[0,.58],[-.4,.5],[-.75,.75],[-1.05,.35]],
@@ -1205,7 +1207,7 @@ const HKIND={lion:'bigcat',tiger:'bigcat',smilodon:'bigcat',cat:'cat',bat:'cat',
  Y('hare','European hare','Ha','are',[...M,'Lagomorpha','Leporidae','Lepus','europaeus'],{main:'#a07a52',belly:'#e8dcc6',acc:'#3e2c1c'},{body:{shape:'oval',w:44,h:26},neck:4,head:{r:21,eyes:'dot'},ears:'long',snout:'nibble',legs:{type:'quad',len:36,hop:1},tail:'puff',tex:'fur'});
  Y('sheep','Sheep','She','eep',[...M,'Artiodactyla','Bovidae','Ovis','aries'],{main:'#ece6d8',belly:'#f7f2e8',acc:'#3a3029'},{body:{shape:'oval',w:58,h:36},neck:14,head:{r:21,eyes:'dot'},ears:'flap',snout:'long',legs:{type:'quad',len:44,hoof:1},tail:'puff',extra:'horns',tex:'fur'});
  Y('hippo','Hippopotamus','Hippo','potamus',[...M,'Artiodactyla','Hippopotamidae','Hippopotamus','amphibius'],{main:'#7c6a7a',belly:'#c99a9a',acc:'#3a2e3a'},{body:{shape:'oval',w:84,h:44},neck:4,head:{r:30,eyes:'dot'},ears:'round',snout:'wide',legs:{type:'quad',len:30,thick:1.5},tail:'thin',tex:'skin',slick:1});
- Y('gorilla','Mountain gorilla','Goril','illa',[...M,'Primates','Hominidae','Gorilla','beringei'],{main:'#2c2827',belly:'#46403e',acc:'#a7a6a3'},{body:{shape:'oval',w:56,h:44,tilt:-26},head:{r:23,eyes:'dot',sh:'ape',mk:'ape'},ears:'round',snout:'muzzle',legs:{type:'quad',len:44,thick:1.3,knuckle:1},pattern:'saddle',tex:'fur'});
+ Y('gorilla','Mountain gorilla','Goril','illa',[...M,'Primates','Hominidae','Gorilla','beringei'],{main:'#2c2827',belly:'#46403e',acc:'#a7a6a3'},{body:{shape:'oval',w:56,h:44,tilt:-8},head:{r:23,eyes:'dot',sh:'ape',mk:'ape'},ears:'round',snout:'muzzle',legs:{type:'quad',len:44,thick:1.3,knuckle:1},pattern:'saddle',tex:'fur'});
  Y('porcupine','North American porcupine','Porcu','pine',[...M,'Rodentia','Erethizontidae','Erethizon','dorsatum'],{main:'#5a4636',belly:'#8a7560',acc:'#e8dcc0'},{body:{shape:'oval',w:46,h:28},head:{r:18,eyes:'dot'},ears:'round',snout:'nibble',legs:{type:'quad',len:16},tail:'thin',extra:'spikes',tex:'fur'});
  Y('armadillo','Nine-banded armadillo','Arma','dillo',[...M,'Cingulata','Dasypodidae','Dasypus','novemcinctus'],{main:'#9a8a72',belly:'#d8c8b0',acc:'#5a4a38'},{pattern:'stripes',body:{shape:'oval',w:48,h:24},head:{r:14,eyes:'dot'},ears:'tall',snout:'long',legs:{type:'quad',len:14},tail:'thin',extra:'shell',tex:'scales'});
  Y('platypus','Platypus','Platy','pus',[...M,'Monotremata','Ornithorhynchidae','Ornithorhynchus','anatinus'],{main:'#6a4a32',belly:'#a07a5a',acc:'#2a2a2a'},{body:{shape:'torpedo',w:56,h:20},head:{r:16,eyes:'dot'},snout:'beak',legs:{type:'quad',len:12},tail:'long',extra:'spikes',tex:'fur'});
@@ -1584,7 +1586,9 @@ function draw(t,uid,x){t=harmonize(t);
       if(L.knuckle){const aw=lw*(hind?.78:1.65),y1=hind?cy+ry*.4:cy-ry*.42,hh=G-y1,Q=hind?[[x0,y1],[x0+aw*.6,y1+hh*.5],[x0-aw*.2,G-3]]:[[x0,y1],[x0+aw*.25,y1+hh*.45],[x0+aw*.1,G-aw*.55]];
         const Zk=(hind?[1.9,1.3,.95]:[2.05,1.3,1.0]).map(v=>v*aw*(1+.3*bulk));const g=form(tube(Q,Zk),f),dst=!far&&!hind?late:o;dst.push(g.ink+g.fill);
         if(hind){const g2=form([[x0-aw*.5,G-aw*.5],[x0+aw*.7,G-aw*.55],[x0+aw*1.05,G-1],[x0-aw*.5,G]],f,{w:4.4});o.push(g2.ink+g2.fill)}
-        else{const dst=!far?late:o,fx=x0+aw*.1,g2=form([[fx-aw*.62,G-aw*.9],[fx+aw*.5,G-aw*1.0],[fx+aw*.75,G-aw*.3],[fx+aw*.35,G],[fx-aw*.55,G],[fx-aw*.78,G-aw*.4]],sh(f,-.08),{w:4.4,in:[0,1,2].map(j=>`<path d="M${F(fx-aw*.35+j*aw*.33)} ${F(G-aw*.75)}v${F(aw*.3)}" stroke="${sh(f,-.35)}" stroke-width="1.6"/>`).join('')});dst.push(g2.ink+g2.fill)}
+        else{// a knuckle-walking fist: curled fingers resting on the ground, three rounded knuckles along the front
+          const dst=!far?late:o,fx=x0+aw*.1,P=[[fx-aw*.55,G-aw*1.05],[fx+aw*.25,G-aw*1.12],[fx+aw*.68,G-aw*.82],[fx+aw*.86,G-aw*.42],[fx+aw*.72,G-aw*.08],[fx+aw*.42,G+1],[fx+aw*.12,G-aw*.06],[fx-aw*.2,G+1],[fx-aw*.5,G-aw*.06],[fx-aw*.72,G-aw*.45]];
+          const g2=form(P,sh(f,-.06),{w:4.4,in:`<path d="M${F(fx+aw*.27)} ${F(G-aw*.12)}q${F(-aw*.02)} ${F(-aw*.3)} ${F(aw*.18)} ${F(-aw*.5)}M${F(fx-aw*.04)} ${F(G-aw*.12)}q${F(-aw*.02)} ${F(-aw*.3)} ${F(aw*.18)} ${F(-aw*.52)}" stroke="${sh(f,-.4)}" stroke-width="${F(Math.max(1.4,aw*.08))}" fill="none" stroke-linecap="round"/><path d="M${F(fx-aw*.3)} ${F(G-aw*.86)}q${F(aw*.45)} ${F(-aw*.12)} ${F(aw*.8)} ${F(aw*.1)}" stroke="#fff" stroke-opacity=".18" stroke-width="${F(Math.max(1.4,aw*.1))}" fill="none" stroke-linecap="round"/>`});dst.push(g2.ink+g2.fill)}
         continue}
       const P=pil?[[x0,yt],[x0,yt+h*.5],[x0,G-3]]:low?[[x0,yt],[x0+(hind?-1:1)*lw*.75,yt+h*.45],[x0+lw*.1,G-3]]:hind?[[x0,yt],[x0+lw*.45,yt+h*.42],[x0-lw*.55,yt+h*.7],[x0,G-3]]:[[x0,yt],[x0-lw*.12,yt+h*.45],[x0+lw*.08,yt+h*.72],[x0,G-3]];
       const Z=(pil?[1.3,1.05,1.12]:low?[1.5,1.2,.85]:hind?[2.3,1.45,fw,fw*.95]:[1.7,1.05,fw*1.05,fw*.95]).map((v,j)=>v*lw*(j<2?1+.35*bulk:1));
@@ -1651,7 +1655,7 @@ function draw(t,uid,x){t=harmonize(t);
   let pt='';
   // tapered stripes, long and short, some forked
   if(t.pattern==='stripes')for(let i=-6;i<=6;i++){const x0=cx+i*rx*.17,l=ry*(i%2?1.5:2),w=Math.max(2.6,rx*.055),y=cy-ry*1.12;pt+=`<path d="M${F(x0-w)} ${F(y)}Q${F(x0+9)} ${F(y+l*.45)} ${F(x0-3)} ${F(y+l)}Q${F(x0+w+7)} ${F(y+l*.5)} ${F(x0+w)} ${F(y)}Z${i%3?'':`M${F(x0+5)} ${F(y+l*.5)}q${F(w*2)} ${F(l*.12)} ${F(w*1.6)} ${F(l*.32)}q${F(w)} ${F(-l*.2)} ${F(-w*.6)} ${F(-l*.4)}Z`}" fill="${Ac}"/>`}
-  if(t.pattern==='saddle')pt+=`<path d="M${F(cx-rx*.95)} ${F(cy-ry*.25)}Q${F(cx-rx*.2)} ${F(cy-ry*1.25)} ${F(cx+rx*.55)} ${F(cy-ry*.75)}Q${F(cx+rx*.2)} ${F(cy-ry*.05)} ${F(cx-rx*.3)} ${F(cy+ry*.05)}Q${F(cx-rx*.75)} ${F(cy+ry*.1)} ${F(cx-rx*.95)} ${F(cy-ry*.25)}Z" fill="${Ac}" opacity=".9"/>${[...Array(7)].map((_,i)=>`<path d="M${F(cx-rx*(.8-i*.2))} ${F(cy-ry*(.55+Math.sin(i*.6)*.25))}l${F(rx*.06)} ${F(ry*.14)}" stroke="${sh(Ac,-.25)}" stroke-width="1.6"/>`).join('')}`;
+  if(t.pattern==='saddle'){const sg=`sb${uid}`;pt+=`<defs><linearGradient id="${sg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${Ac}" stop-opacity=".95"/><stop offset=".55" stop-color="${Ac}" stop-opacity=".75"/><stop offset="1" stop-color="${Ac}" stop-opacity="0"/></linearGradient></defs><path d="M${F(cx-rx*1.05)} ${F(cy-ry*.2)}C${F(cx-rx*.85)} ${F(cy-ry*1.05)} ${F(cx+rx*.05)} ${F(cy-ry*1.15)} ${F(cx+rx*.45)} ${F(cy-ry*.95)}C${F(cx+rx*.3)} ${F(cy-ry*.25)} ${F(cx-rx*.2)} ${F(cy+ry*.25)} ${F(cx-rx*1.05)} ${F(cy+ry*.2)}Z" fill="url(#${sg})"/>${[...Array(12)].map((_,i)=>{const X=cx-rx*(.9-i*.11),Y=cy-ry*(.72-Math.abs(i-5)*.04)+(i%2)*ry*.12;return `<path d="M${F(X)} ${F(Y)}l${F(rx*.05)} ${F(ry*.16)}" stroke="#e9e9e6" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`}).join('')}`}
   if(t.pattern==='spots')for(let i=0;i<16;i++)pt+=`<ellipse cx="${F(cx+(q(i+1)-.5)*1.9*rx)}" cy="${F(cy-ry*.2+(q(i+50)-.5)*1.5*ry)}" rx="${F(ry*(.1+q(i+99)*.13))}" ry="${F(ry*(.08+q(i+77)*.09))}" fill="${Ac}" opacity=".8"/>`;
   if(t.pattern==='patches'){const z=ry*.42;let n=0;for(let x0=cx-rx;x0<cx+rx;x0+=z*1.22)for(let y=cy-ry;y<cy+ry;y+=z*1.22){n++;pt+=`<rect x="${F(x0+(q(n)-.5)*3)}" y="${F(y+(q(n+40)-.5)*3)}" width="${F(z)}" height="${F(z)}" rx="${F(z*.3)}" fill="${Ac}"/>`}}
   let tz='';const tc=sh(M,-.45);
@@ -3404,9 +3408,11 @@ function limbCard(c,k,t,s){
   if(!m)return `<div class="lim none" data-lk="${k}"><h4><small>No ${PSHORT[k]}</small></h4><div class="val"></div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
   return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${gradeTag(wornPart(c,k))} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k),fz:fzOf(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
 }
+// what the 'ears' slot actually is on a species: antennae, ear tufts, gills, a hood or a lure are all worn in the same place
+const earWord=sp=>{const b=BY[sp];if(!b)return 'ears';const e=b.ears;return sp==='axolotl'?'gills':sp==='anglerfish'?'lure':sp==='cobra'?'hood':sp==='cordyceps'?'spore stalks':e==='antennae'?'antennae':e==='tufts'?'ear tufts':e==='ossicones'?'ossicones':'ears'};
 function earsCard(c,t,s){
   const g=sigsOf(c).find(x=>x.k==='ears'),btn=g?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<sigFee(g)?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${sigFee(g)}`}</button></div>`:'';
-  return `<div class="lim${g?'':' none'}"><h4>👂 ${fitsPart('ears',srcSp(c,'ears'))?gradeTag(wornPart(c,'ears'))+' ':''}Ears ${g?sigChip(g):''}<small>${esc(BY[srcSp(c,'ears')].n.toLowerCase())} ears</small></h4><div class="val">${g?chips(g.st):''}</div>${btn}${partPick(c,'ears',s)}</div>`;
+  return `<div class="lim${g?'':' none'}"><h4>👂 ${fitsPart('ears',srcSp(c,'ears'))?gradeTag(wornPart(c,'ears'))+' ':''}Ears ${g?sigChip(g):''}<small>${esc(BY[srcSp(c,'ears')].n.toLowerCase())} ${earWord(srcSp(c,'ears'))}</small></h4><div class="val">${g?chips(g.st):''}</div>${btn}${partPick(c,'ears',s)}</div>`;
 }
 // The dropdown of spare parts that fit this slot, best tier first, each with what it would change
 let SPK={};
@@ -3711,8 +3717,8 @@ function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
 function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('routeon')}
-function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;EXP.potOpen=0;
-  if(isRF(n)&&!leg){rtFight(n);return}
+function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;EXP.potOpen=0;EXP.prep=0;
+  if(isRF(n)&&!leg){rtPrep(n);return}
   routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove()); // finish this stop first
   if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const ev=leg===MYST?trPick():leg.k;if(leg!==MYST)EXP.trSeen.push(ev);EXP.trail[l]=ev;EXP.trQ=null;rtStopDraw();save();return}
   if(n.t==='event'){EXP.trQ=null;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l])EXP.trail[l]=trPick();rtStopDraw();return}
@@ -3725,7 +3731,13 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
   save();updFunds()}
 // the fight at a stop; mutant and rival stops tell nextEncounter which foe to send
-function rtFight(n){EXP.rt.leg=0;routeClose();EXP.foe=n.t==='mutant'||n.t==='rival'?n.t:'';if(n.t==='mutant')EXP.press=(EXP.press||1)*1.75;nextEncounter()}
+// before every route fight: a moment to drink potions (heal, control, Rage, Ironhide…) if you carry any
+const potsUsable=()=>!(EXP.haz&&EXP.haz.nopot)&&POT.some(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0);
+function rtPrep(n){if(!potsUsable())return rtFight(n);EXP.prep=1;routeOpen();const st=$('rstop');if(!st)return rtFight(n);st.hidden=false;document.querySelector('#route .rmap')?.classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove());EXP.potOpen=1;rtPrepDraw()}
+function rtPrepDraw(){const st=$('rstop'),n=EXP&&EXP.rt&&EXP.rt.cur&&rnodeAt(...EXP.rt.cur);if(!st||!n)return;const I=RNODE[n.t]||RNODE.fight;
+  st.innerHTML=`<h4>${I.e} Before the fight: ${esc(I.n)}</h4><p class="prepd">${esc(I.d)} Drink anything you need now: boosts last for this fight.</p>${evPots()}<button class="go" data-rfight="1">⚔️ Fight!</button>`}
+const rtRedraw=()=>EXP&&EXP.prep?rtPrepDraw():rtStopDraw();
+function rtFight(n){EXP.prep=0;EXP.rt.leg=0;routeClose();EXP.foe=n.t==='mutant'||n.t==='rival'?n.t:'';if(n.t==='mutant')EXP.press=(EXP.press||1)*1.75;nextEncounter()}
 // potions can be used during an event too: heal up before a risky choice, or drink a Rage/Iron brew to improve the odds of a strength/hide test (and it still lasts into the next fight)
 function evPots(){if(!EXP||EXP.haz&&EXP.haz.nopot)return '';const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';const cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f;
   const have=POT.filter(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0),st=x=>`<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${x.cc.broken.length?` · ${ico('broken','Crippled')}`:''}`;
@@ -3749,8 +3761,8 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
-document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){if(e.target.closest('[data-tqgo]')){trStop();return}const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtStopDraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
-  if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtFight(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
+document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){if(e.target.closest('[data-tqgo]')){trStop();return}const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtRedraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+  if(e.target.closest('[data-rfight]')){rtFight(rnodeAt(...EXP.rt.cur));return}if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtPrep(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
   const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
   if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-rn],.wreg')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
@@ -4600,7 +4612,7 @@ const FZK=['snout','legs','wings','tail','extra','ears'],FZN={snout:'Jaws',legs:
 // Inventory: matching parts (same slot, species, upgrade level and robotics) pile up into stacks, best first
 let IVF=matchMedia('(max-width:760px)').matches?'snout':'all',ivArm=null,ivMsg='';
 const partKey=x=>[x.k,x.bare?'':x.sp,upLv(x.up),x.cyb&&!x.bare?1:0,x.bare?1:0,x.bare?'':fzKey(x.fz)].join('|');
-const partNm=x=>x.fz?`${isBlk(x.fz)?'🕶️':'⚛'} ${FUSE[x.fz.f].n}`:BY[x.sp].n;
+const partNm=x=>x.k==='ears'&&!x.fz?`${BY[x.sp].n} ${earWord(x.sp)}`:x.fz?`${isBlk(x.fz)?'🕶️':'⚛'} ${FUSE[x.fz.f].n}`:BY[x.sp].n;
 function partStacks(){const M={};
   (GS.ice||[]).forEach((x,i)=>{const key=partKey(x);(M[key]=M[key]||{key,k:x.k,x,i,n:0,all:[]}).all.push({x,i})});
   for(const q of Object.values(M)){q.all.sort((a,b)=>(a.x.cw||0)-(b.x.cw||0));q.n=q.all.length;q.x=q.all[0].x;q.i=q.all[0].i;q.g=partGrade(q.x);q.sc=q.x.bare?0:partBase(q.k,q.x.sp,q.x.fz).sc}
@@ -4653,7 +4665,7 @@ function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k])
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
 function dropPart(f,lines){if(!f||!f.limbs)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}
     // ordinary ears: ears aren't a limb, so they never came up in the roll below. Any foe with ears can now drop them.
-    else{const es=srcSp(f.c,'ears');if(BY[es]&&fitsPart('ears',es)&&Math.random()<(f.c.boss?.3:.1)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:es,from:'',fr:EXP&&EXP.t0});const px={k:'ears',sp:es};lines.push(`Salvaged a ${partGrade(px)}-grade pair of ${BY[es].n} ears for your inventory`)}}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
+    else{const es=srcSp(f.c,'ears');if(BY[es]&&fitsPart('ears',es)&&Math.random()<(f.c.boss?.3:.1)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:es,from:'',fr:EXP&&EXP.t0});const px={k:'ears',sp:es};lines.push(`Salvaged ${partGrade(px)}-grade ${BY[es].n} ${earWord(es)} for your inventory`)}}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
   let k=null;if(br.length&&Math.random()<.6)k=pick(br);else if(c.boss||Math.random()<.22)k=pick(all);if(!k)return;
   const sp=partSp(c,k);GS.ice=GS.ice||[];GS.ice.push({k,sp,from:'',fr:EXP&&EXP.t0});const px={k,sp};lines.push(`Salvaged a ${partGrade(px)}-grade ${BY[sp].n} ${LKN[k].toLowerCase()}${partSig(px)?` (signature: ${partSig(px).n})`:''} for your inventory`)}
 function dropDNA(wildC,lines){
@@ -5002,7 +5014,7 @@ function campPotion(id){
   else if(id==='adren')cc.ctrl=Math.min(f.cap,f.ctrl+35);
   else if(id==='spray')cc.ctrl=Math.min(f.cap,f.ctrl+ZERK.spray);
   else cc.boost={...cc.boost,[id]:1};
-  save();alog(`${x.c.name} is given a ${PB[id].n.toLowerCase()}.`);campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtStopDraw()}renderShop();const b=document.querySelector(`[data-cpot="${id}"]`);if(b&&!b.disabled)b.focus()}
+  save();alog(`${x.c.name} is given a ${PB[id].n.toLowerCase()}.`);campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtRedraw()}renderShop();const b=document.querySelector(`[data-cpot="${id}"]`);if(b&&!b.disabled)b.focus()}
 function camp(kind){
   if(!EXP)return;if(kind==='parts'){const el=$('campparts');if(!el)return;campPartsMsg='';el.hidden=!el.hidden;if(!el.hidden){el.innerHTML=campParts();el.scrollIntoView({block:'nearest',behavior:'smooth'})}return}if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
@@ -5199,7 +5211,7 @@ $('inv').addEventListener('click',e=>{const f=e.target.closest('[data-ivf]');if(
   if(e.target.closest('[data-ivall]')){combineAll();return}
   const b=e.target.closest('[data-ivbelow]');if(b){sellBelow(b.dataset.ivbelow);return}
   const o=e.target.closest('[data-ivs]');if(o)sellOne(o.dataset.ivs)});
-$('dos').addEventListener('change',e=>{const q=e.target.closest('[data-pick]');if(!q)return;const k=q.dataset.pick;SPK={id:SEL,[k]:q.value};renderDossier();$('dos').querySelector(`[data-pick="${k}"]`)?.focus()});
+$('dos').addEventListener('change',e=>{const q=e.target.closest('[data-pick]');if(!q)return;const k=q.dataset.pick;SPK=SPK.id===SEL?{...SPK,[k]:q.value}:{id:SEL,[k]:q.value};/* each slot keeps its own pick */renderDossier();$('dos').querySelector(`[data-pick="${k}"]`)?.focus()});
 $('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
 $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
 $('s2').addEventListener('change',renderPreviews);
@@ -5221,7 +5233,7 @@ $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest(
     if(x&&!me.cpu&&sd!==BT.turn&&up2(x)&&x!==BT.f[1-BT.turn]){BT.selT=x;BT.f[1-BT.turn]=x;BT.tgt='body';me.want=pickDie(me,x);controls();return}}
   const tgb=e.target.closest('[data-tag]');if(tgb&&BT&&!BT.over&&!BT.busy&&!BT.f[BT.turn].cpu){act(BT.turn,null,{tag:+tgb.dataset.tag});return}
   const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}
-  const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtStopDraw()}return}
+  const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtRedraw()}return}
   const cp=e.target.closest('[data-camp]');if(cp){camp(cp.dataset.camp);return}
   if(!BT||BT.over||BT.busy)return;const i=BT.turn,me=BT.f[i];if(me.cpu)return;
   const rr=e.target.closest('[data-rr]');if(rr){BT.rr=rr.dataset.rr==='1';controls();return}

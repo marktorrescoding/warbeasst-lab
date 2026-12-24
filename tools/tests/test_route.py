@@ -29,7 +29,7 @@ async def trails(pg):
               routeGo(a.l+1,0);const ev=document.querySelector('#rstop .trev');return{pip,ev:ev&&ev.textContent.includes('A still pond'),fight:!!BT&&!BT.over}}""", kind)
             if not r["pip"] or not r["ev"] or r["fight"]: fails.append(f"trail event before the {kind} didn't show: {r}")
             await pg.evaluate("()=>document.querySelector('#rstop [data-trail=\"skip\"]').click()"); await pg.wait_for_timeout(400)
-            await pg.evaluate("()=>document.querySelector('#rstop [data-rcont]').click()"); await pg.wait_for_timeout(300)
+            await pg.evaluate("()=>document.querySelector('#rstop [data-rcont]').click()"); await pg.wait_for_timeout(300); await pg.evaluate("()=>{const f=document.querySelector('#rstop [data-rfight]');if(f)f.click()}"); await pg.wait_for_timeout(300)
             foe = await pg.evaluate("""()=>{const L=BT.team?BT.team[1]:[BT.f[1]];return{name:L.map(x=>x.name).join(', '),mutant:L.filter(x=>x.c.mutant&&x.c.bm.length>=2&&x.graft.some(m=>String(m.id).startsWith('mut_'))).length,rival:L.filter(x=>x.c.rival).length,boss:L.filter(x=>x.c.boss).length,press:BT.pressBonus||1}}""")
             want = {"mutant": kind == "mutant", "rival": kind == "rival", "boss": kind == "boss"}
             if any(foe[k] != int(v) for k, v in want.items()) or (foe["press"] > 1) != (kind == "mutant"): fails.append(f"wrong foe at a {kind} stop (party={party}): {foe}")
@@ -56,7 +56,7 @@ async def run(b, url):
         st = await pg.evaluate("""()=>({exp:!!EXP,route:!!$('route')&&!$('route').hidden,bt:!!BT&&!BT.over,over:!!BT&&BT.over})""")
         if not st["exp"]: break
         if st["route"]:
-            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rn]');
+            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rfight]')||r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rn]');
               if(!c)return null;c.dispatchEvent(new MouseEvent('click',{bubbles:true}));return c.dataset.rn?'pick '+c.getAttribute('class'):Object.keys(c.dataset)[0]}""")
             steps.append(a); await pg.wait_for_timeout(900); continue
         if st["bt"]: await pg.evaluate(WIN); await pg.wait_for_timeout(1300); continue

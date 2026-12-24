@@ -488,3 +488,10 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 
 ### Spare ears
 Ears are a real part, but you could only ever find signature ones. Now any foe with ears can drop them after a fight (about 1 win in 10, more often from bosses), and you can splice them on from the creature's Ears card.
+
+### Potions before every fight, and fixes
+- When you pick a fight on the route and you're carrying potions, a "Before the fight" panel lets you heal up or drink a Rage brew or Ironhide elixir first.
+- Picking a spare part in one slot no longer clears the part you'd picked in another slot.
+- The gorilla has a proper hunched ape shape: heavy shoulders, a silver saddle and knuckle fists.
+- Status icons in fights (bleeding, poison, attack up…) no longer overlap their numbers.
+- The "ears" slot is named for what it is: antennae, gills, a hood, a lure or ear tufts.
