@@ -1306,6 +1306,84 @@ function harmonize(t){if(!t.pal||t.pal.length<2)return t;const b=t.body,S=Math.s
   if(t.legs.type==='quad')t.legs={...t.legs,len:cl(t.legs.len,S*(b.shape==='torpedo'?.35:.5),S*(b.up?1.5:b.shape==='torpedo'?1.05:2))};
   if(t.legs.type==='biped')t.legs={...t.legs,len:cl(t.legs.len,S*.3,S*1.8),thick:Math.max(t.legs.thick||0,S>48?1.2+Math.min(.6,(S-48)/40):0)||undefined};
   t.neck=Math.min(t.neck||0,S*2.3);return t}
+// ---- abominations: a failed experiment, not a cross. Five blob bodies (c.abo.v), handed out in turn. They only change the drawing:
+// the limbs, moves and genes underneath are still those of its parents. put/form come from draw().
+const ABOF=[{n:'The Maw',m:'#b4596a',s:'#7d3350',g:'#e8909a'},{n:'The Cluster',m:'#7d5a96',s:'#4d3568',g:'#b78fd0'},{n:'The Weeper',m:'#b3a867',s:'#776b3c',g:'#ddd49a'},{n:'The Stitched',m:'#6f9468',s:'#a8525a',g:'#a9cf98'},{n:'The Crawler',m:'#6a7f98',s:'#41536e',g:'#a3bccf'}];
+// older abominations have no version saved: theirs comes from their face seed
+function aboV(c){const v=c.abo&&c.abo.v;return Number.isInteger(v)&&v>=0&&v<ABOF.length?v:(c.fs|0)%ABOF.length}
+function drawAbo(t,o,put,gm,O){const v=t.abv||0,A=ABOF[v],n=t.abo-1,G=250,M=t.abd||A.m,S=t.abd?sh(M,-.35):A.s,L2=t.abd?sh(M,.35):A.g,Q=i=>q(v*17.3+i*3.7),z=gm;
+  const X=x=>170+(x-170)*z,Y=y=>G-(G-y)*z,TH='#efe2b8',GUM='#c23a55',IN='#1a0510';
+  const line=(d,w,col)=>o.push(`<path d="${d}" stroke="${col}" stroke-width="${F(w*z)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  // a lumpy mass: an uneven oval that sags flat where it meets the ground
+  const lump=(x,y,rx,ry,sd,amt,fill,e)=>put(Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,k=1+(Q(sd+i)-.5)*(amt||.2);return[X(x+Math.cos(a)*rx*k),Math.min(G,Y(y+Math.sin(a)*ry*k))]}),fill||M,e);
+  // bulging, bloodshot, each one looking somewhere else
+  const eye=(x,y,r,dx,dy,ir,lid)=>{const x0=X(x),y0=Y(y),R=r*z,px=x0+dx*R*.36,py=y0+dy*R*.36;
+    o.push(`<g class="eye"><circle cx="${F(x0)}" cy="${F(y0)}" r="${F(R*1.22)}" fill="${S}"/><circle cx="${F(x0)}" cy="${F(y0)}" r="${F(R)}" fill="#f6ecc9" stroke="${O}" stroke-width="${F(Math.max(1.6,R*.16))}"/>${R>5?`<path d="${[.5,2.2,3.6,5.2].map(a=>`M${F(x0+Math.cos(a)*R*.88)} ${F(y0+Math.sin(a)*R*.88)}L${F(x0+Math.cos(a+.25)*R*.5)} ${F(y0+Math.sin(a+.25)*R*.5)}`).join('')}" stroke="#d2384a" stroke-width="${F(R*.09)}" stroke-linecap="round"/>`:''}<circle cx="${F(px)}" cy="${F(py)}" r="${F(R*.5)}" fill="${ir||'#e0a81e'}"/><ellipse cx="${F(px)}" cy="${F(py)}" rx="${F(R*.17)}" ry="${F(R*.4)}" fill="${IN}"/><circle cx="${F(px-R*.18)}" cy="${F(py-R*.2)}" r="${F(R*.13)}" fill="#fff"/>${lid?`<path d="M${F(x0-R*1.1)} ${F(y0-R*.05)}A${F(R*1.1)} ${F(R*1.1)} 0 0 1 ${F(x0+R*1.1)} ${F(y0+R*.12*lid)}Q${F(x0)} ${F(y0-R*.5+R*.4*lid)} ${F(x0-R*1.1)} ${F(y0-R*.05)}Z" fill="${S}" stroke="${O}" stroke-width="${F(R*.14)}" stroke-linejoin="round"/>`:''}</g>`)};
+  // a torn mouth crowded with crooked teeth, turned by rot degrees
+  const maw=(x,y,w,h,rot,nt,sd,tongue)=>{const W=w*z,H=h*z,up=u=>-H*Math.pow(Math.sin(Math.PI*u),.6)*(.85+Q(sd+Math.round(u*6))*.3),dn=u=>H*Math.pow(Math.sin(Math.PI*u),.6)*(.85+Q(sd+9+Math.round(u*6))*.3),us=Array.from({length:13},(_,i)=>i/12),px=u=>(u-.5)*2*W;
+    const lip='M'+[...us.map(u=>`${F(px(u))} ${F(up(u))}`),...us.slice(1,-1).reverse().map(u=>`${F(px(u))} ${F(dn(u))}`)].join('L')+'Z';let tt='';
+    for(const s of[1,0])for(let i=0;i<nt;i++){const u=(i+.6+(s?0:.35))/(nt+.6),e=s?up:dn,b=W/nt*(.72+Q(sd+i*2+s)*.4),l=H*(.55+Q(sd+30+i+s*11)*.75)*(s?1:-1),c0=px(u),y0=e(Math.min(1,u)),tw=(Q(sd+50+i)-.5)*b*1.2;if(u>.95)continue;
+      tt+=`<path d="M${F(c0-b)} ${F(y0-(s?2:-2)*z)}L${F(c0+b)} ${F(y0-(s?2:-2)*z)}L${F(c0+tw)} ${F(y0+l)}Z" fill="${i%3===1?'#d9c288':TH}" stroke="${O}" stroke-width="${F(1.7*z)}" stroke-linejoin="round"/>`}
+    o.push(`<g transform="translate(${F(X(x))} ${F(Y(y))}) rotate(${rot||0})"><path d="${lip}" fill="${GUM}" stroke="${O}" stroke-width="${F(8*z)}" stroke-linejoin="round"/><path d="${lip}" fill="${GUM}" stroke="${GUM}" stroke-width="${F(3.6*z)}" stroke-linejoin="round"/><path d="${lip}" fill="${IN}"/>${tongue?`<path d="M${F(-W*.35)} ${F(H*.75)}Q${F(W*.05)} ${F(-H*.15)} ${F(W*.45)} ${F(H*.7)}Z" fill="#d8627a"/>`:''}${tt}</g>`)};
+  const boil=(x,y,r)=>o.push(`<circle cx="${F(X(x))}" cy="${F(Y(y))}" r="${F(r*z)}" fill="${L2}" stroke="${O}" stroke-width="${F(1.8*z)}"/><circle cx="${F(X(x)-r*z*.25)}" cy="${F(Y(y)-r*z*.3)}" r="${F(r*z*.4)}" fill="#fff3c8"/>`);
+  const vein=P=>{const d=P.map(([a,b,c,d2,e,f])=>`M${F(X(a))} ${F(Y(b))}Q${F(X(c))} ${F(Y(d2))} ${F(X(e))} ${F(Y(f))}`).join('');line(d,3.4,S);line(d,1.3,L2)};
+  const drip=(x,y,l,w)=>put([[X(x-w),Y(y)],[X(x-w*.6),Y(y+l*.6)],[X(x-w*.75),Y(y+l*.88)],[X(x),Math.min(G+2,Y(y+l))],[X(x+w*.75),Y(y+l*.88)],[X(x+w*.6),Y(y+l*.6)],[X(x+w),Y(y)]],M,{w:4});
+  // a useless little limb: P is its centre line, three claws at the end
+  const nub=(P,w,fill)=>{const Z=P.map(p=>[X(p[0]),Y(p[1])]),e=Z[Z.length-1],b=Z[Z.length-2],a=Math.atan2(e[1]-b[1],e[0]-b[0]);
+    for(const d of[-.6,0,.6])o.push(`<path d="M${F(e[0]+Math.cos(a+d-1.2)*w*z*.3)} ${F(e[1]+Math.sin(a+d-1.2)*w*z*.3)}L${F(e[0]+Math.cos(a+d)*w*z*1.15)} ${F(e[1]+Math.sin(a+d)*w*z*1.15)}L${F(e[0]+Math.cos(a+d+1.2)*w*z*.3)} ${F(e[1]+Math.sin(a+d+1.2)*w*z*.3)}Z" fill="${TH}" stroke="${O}" stroke-width="${F(2*z)}" stroke-linejoin="round"/>`);
+    put(tube(Z,Z.map((_,i)=>w*z*(1.25-.35*i/(Z.length-1)))),fill||M,{w:4.4})};
+  const seam=P=>{const Z=P.map(p=>[X(p[0]),Y(p[1])]);line('M'+Z.map(p=>F(p[0])+' '+F(p[1])).join('L'),3,O);let d='';for(let i=0;i<Z.length-1;i++)for(const u of[.25,.75]){const x=Z[i][0]+(Z[i+1][0]-Z[i][0])*u,y=Z[i][1]+(Z[i+1][1]-Z[i][1])*u,a=Math.atan2(Z[i+1][1]-Z[i][1],Z[i+1][0]-Z[i][0])+1.35;d+=`M${F(x-Math.cos(a)*7*z)} ${F(y-Math.sin(a)*7*z)}L${F(x+Math.cos(a)*7*z)} ${F(y+Math.sin(a)*7*z)}`}line(d,4.6,O);line(d,2.2,'#e9dcc0')};
+  o.push(`<ellipse class="shd" cx="170" cy="${G+2}" rx="${F(100*z)}" ry="8" fill="#000" opacity=".15"/>`);
+  let H,B,spots;   // head anchor for the bite animation, body, and where boils spread as it falls apart
+  if(v===0){ // The Maw: mostly mouth
+    nub([[88,205],[62,196],[50,216]],15,S);nub([[232,218],[262,222],[270,240]],14,S);
+    lump(170,186,92,72,1,.2);lump(112,142,32,28,20,.25);lump(214,128,26,24,30,.2);
+    vein([[96,170,84,196,100,222],[240,160,256,186,244,220],[150,118,170,112,186,124]]);
+    maw(178,204,68,30,-5,8,3,1);
+    eye(112,138,16,.6,.4);eye(214,126,13,-.5,.7,'#c8432e');eye(163,144,21,.4,.5);eye(194,156,8,-.8,-.2,'#7fae3a');eye(136,166,7,.9,.1);eye(234,158,6,0,-.8,'#c8432e');
+    H=[186,200,46];B=[170,186,92,66];spots=[[92,196],[246,196],[182,122],[136,120],[84,222],[250,226],[200,238],[128,236]]}
+  else if(v===1){ // The Cluster: a heap of lumps, an eye in every one
+    lump(120,214,52,42,1,.16,S);lump(226,218,46,38,20,.16,S);lump(168,204,64,54,40,.14);lump(122,166,38,36,60,.16);lump(212,164,40,38,80,.16);lump(166,132,44,40,100,.16);lump(138,96,24,22,120,.2);lump(196,98,18,17,140,.2);
+    vein([[150,170,170,184,192,172],[104,196,120,206,140,198],[200,206,222,204,238,214]]);
+    maw(174,216,30,14,6,5,3);maw(228,186,15,8,-24,4,11);maw(106,190,14,7,20,4,21);
+    eye(166,132,23,.5,.3,'#8fd03a');eye(120,160,17,-.4,.6);eye(212,156,18,.7,-.2,'#e0561e');eye(138,95,12,-.6,-.4);eye(196,97,9,.3,-.8,'#8fd03a');eye(150,182,8,.2,.9);eye(192,190,6,-.8,0,'#e0561e');eye(98,220,10,-.7,.3,'#8fd03a');eye(244,220,9,.8,.3);eye(136,216,6,0,.5);
+    H=[170,140,42];B=[170,196,76,54];spots=[[184,114],[146,146],[234,170],[82,206],[206,232],[120,238],[250,206],[166,240]]}
+  else if(v===2){ // The Weeper: tall, melting, its face sliding off
+    put([[96,250],[104,228],[122,200],[126,160],[130,118],[146,84],[172,72],[198,82],[212,112],[214,152],[222,196],[240,226],[254,250]].map(p=>[X(p[0]),Y(p[1])]),M);
+    lump(112,240,30,14,20,.2);lump(236,241,28,13,30,.2);
+    nub([[126,150],[100,166],[92,196],[98,214]],13);nub([[212,140],[236,150],[246,136]],11);
+    drip(140,166,46,8);drip(200,158,58,9);drip(170,204,36,7);
+    vein([[142,100,134,128,144,150],[196,96,206,122,200,146],[150,216,166,226,184,216]]);
+    maw(172,182,24,32,8,5,3,1);
+    eye(150,116,20,.1,.8,'#7fb8c9',1.6);eye(192,138,16,-.2,.9,'#7fb8c9',1.4);eye(172,88,9,.6,-.5,'#c8432e');eye(142,150,6,-.6,.7);eye(204,108,7,.8,.3);eye(204,214,8,.3,.9,'#7fb8c9',1);
+    for(const[a,b,l]of[[146,134,20],[156,133,34],[190,153,22]]){line(`M${F(X(a))} ${F(Y(b))}v${F(l*z)}`,4.6,'#2f5f78');line(`M${F(X(a))} ${F(Y(b))}v${F(l*z)}`,2.6,'#a9e0ee')}
+    H=[176,176,44];B=[172,178,46,72];spots=[[128,192],[218,206],[184,232],[146,232],[160,78],[214,176],[132,130],[236,236]]}
+  else if(v===3){ // The Stitched: two failures sewn into one
+    nub([[104,220],[84,236],[70,240]],14);nub([[176,112],[186,80],[206,66]],12,S);
+    lump(126,196,62,56,1,.18);lump(118,142,36,32,20,.2);
+    lump(214,192,60,60,40,.2,S);lump(228,134,30,28,60,.2,S);
+    seam([[164,136],[172,160],[166,186],[176,212],[170,244]]);seam([[92,172],[112,166],[134,172]]);
+    vein([[84,206,96,222,116,226],[240,170,258,184,254,208]]);
+    maw(128,212,34,17,-10,6,3);maw(222,190,34,21,16,6,15,1);
+    eye(116,138,20,.5,.3,'#e0a81e');eye(230,130,17,-.5,.2,'#8fd03a');eye(146,170,9,.6,-.4,'#c8432e');eye(94,184,7,-.7,.2);eye(198,154,8,0,-.8);eye(252,162,6,.8,.2,'#c8432e');eye(208,232,7,-.3,.6);
+    // staples of bone poking out of the join
+    for(const[a,b,d]of[[156,126,-14],[168,118,4],[182,128,16]])o.push(`<path d="M${F(X(a)-4*z)} ${F(Y(b)+8*z)}L${F(X(a)+d*.4*z)} ${F(Y(b)-16*z)}L${F(X(a)+5*z)} ${F(Y(b)+8*z)}Z" fill="${TH}" stroke="${O}" stroke-width="${F(2*z)}" stroke-linejoin="round"/>`);
+    H=[222,186,44];B=[170,192,100,56];spots=[[106,114],[250,218],[76,200],[212,112],[144,240],[186,232],[242,148],[98,232]]}
+  else{ // The Crawler: a long slug of flesh dragging itself along on stubs, its throat standing open
+    for(const[a,d]of[[92,-6],[132,4],[176,-4]])nub([[a,216],[a+d,236],[a+d*2+8,246]],15,S);
+    put([[36,250],[44,234],[70,216],[96,192],[136,178],[172,166],[198,134],[232,120],[264,134],[276,168],[270,206],[250,236],[214,250]].map(p=>[X(p[0]),Y(p[1])]),M);
+    lump(118,188,26,22,20,.2);lump(160,170,22,20,30,.2);lump(76,222,20,16,40,.2);
+    nub([[214,226],[232,240],[254,242]],16);
+    vein([[92,222,116,232,142,220],[160,206,180,220,206,210],[206,150,196,172,204,190]]);
+    maw(246,182,40,22,82,7,3,1);
+    eye(216,146,15,.7,.2,'#c8432e');eye(238,128,10,.4,-.7);eye(194,170,9,.2,.7,'#8fd03a');eye(118,186,15,-.4,-.5);eye(160,168,12,.3,-.7,'#c8432e');eye(76,220,9,-.8,0,'#8fd03a');eye(142,210,7,.4,.6);eye(212,204,7,.8,.2);
+    H=[242,178,44];B=[160,206,104,42];spots=[[100,208],[178,190],[138,192],[56,238],[228,232],[186,238],[202,128],[116,238]]}
+  for(let i=0;i<Math.min(spots.length,2+n);i++)boil(spots[i][0],spots[i][1],4+Q(i+70)*4);
+  // what was done to it still shows: bolted plates for cybernetics, crossed stitches where a limb came off
+  Object.keys(t.cy||{}).forEach((k,i)=>{const s=spots[(i*3+1)%spots.length],x=X(s[0]),y=Y(s[1]);o.push(`<path d="M${F(x-13*z)} ${F(y-9*z)}L${F(x+11*z)} ${F(y-11*z)}L${F(x+14*z)} ${F(y+8*z)}L${F(x-10*z)} ${F(y+11*z)}Z" fill="#a9b6c6" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="${F(x)}" cy="${F(y)}" r="${F(4*z)}" fill="#39e6f5" stroke="${O}" stroke-width="1.6"/>`)});
+  [t.legs.type==='stump',t.wings==='stump',t.tail==='stump',t.extra==='gone',t.snout==='gone'].forEach((off,i)=>{if(!off)return;const s=spots[(i*3+2)%spots.length],x=X(s[0]),y=Y(s[1]);o.push(`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(12*z)}" ry="${F(9*z)}" fill="#a02338" stroke="${O}" stroke-width="2.4"/><path d="M${F(x-8*z)} ${F(y-6*z)}l${F(16*z)} ${F(12*z)}M${F(x+8*z)} ${F(y-6*z)}l${F(-16*z)} ${F(12*z)}" stroke="#e9dcc0" stroke-width="${F(2.4*z)}"/>`)});
+  const isE=s=>s.startsWith('<g class="eye"'),anc={h:[X(H[0]),Y(H[1]),H[2]*z],b:[X(B[0]),Y(B[1]),B[2]*z,B[3]*z],G,up:0,lt:'none'};
+  return `<g class="cr" data-anc='${JSON.stringify(anc)}'>${o.filter(s=>!isE(s)).join('')}${o.filter(isE).join('')}</g>`}
 function draw(t,uid,x){t=harmonize(t);
   if(t.cy){const cy=t.cy;t={...t};for(const k in cy)CYB[k].look(t)}
   x=x||{};const FV=plantOnlyT(t)?{...faceOf(x.fseed!=null?x.fseed:seedOfT(t)),mouth:'none',blush:0}:faceOf(x.fseed!=null?x.fseed:seedOfT(t));
@@ -1332,6 +1410,7 @@ function draw(t,uid,x){t=harmonize(t);
       fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12*(e.soft||1))}${off(-z*.7,-z*1.5,'#140a1e',.2*(e.soft||1))}${off(-z*.35,-z*.7,'#140a1e',.24*(e.soft||1))}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
   const put=(P,fill,e)=>{const f=form(P,fill,e);o.push(f.ink+f.fill)};
   const at=(P,X,Y,sx,sy)=>P.map(v=>[X+v[0]*sx,Y+v[1]*(sy||sx)]);
+  if(t.abo)return drawAbo(t,o,put,gm,O);
   // ---- plants, algae and fungi on their own are drawn as real plants: the body gene picks the growth form, the head gene what grows on top ----
   if(floraOnlyT(t)){
     const sp=k=>(t.from&&t.from[k])||(t.pal||[t.id])[0],FK=FLORA[sp('body')]||FLORA.sunflower,CR=(FLORA[sp('head')]||FK).crown,LV=(FLORA[sp('legs')]||FK);
@@ -1761,11 +1840,6 @@ function draw(t,uid,x){t=harmonize(t);
     if(z==='cordyceps')for(const[u,l,a]of[[-.7,1.2,-16],[-.48,1.7,-8],[-.22,1.35,4],[.04,1.8,-4],[.3,1.4,8],[.5,1.1,16]]){const[X,Y]=top(u),H=q*l;g.push(`<g transform="translate(${F(X)} ${F(Y+3)}) rotate(${a})"><path d="M0 0V${F(-H)}" stroke="${O}" stroke-width="${F(q*.2+2.4)}" stroke-linecap="round"/><path d="M0 0V${F(-H)}" stroke="#e08a2a" stroke-width="${F(q*.2)}" stroke-linecap="round"/><ellipse cy="${F(-H)}" rx="${F(q*.2)}" ry="${F(q*.34)}" fill="#ffb04a" stroke="${O}" stroke-width="1.5"/></g>`)}
     if(z==='slimemold'){const N2=[[-.72,-.2],[-.45,-.6],[-.35,.2],[-.02,-.25],[.22,-.68],[.32,.18],[.62,-.3]].map(v=>at(...v)),ln=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6]].map(([a,b2])=>`M${F(N2[a][0])} ${F(N2[a][1])}L${F(N2[b2][0])} ${F(N2[b2][1])}`).join('');g.push(`<path d="${ln}" stroke="#8a6a0a" stroke-width="5" stroke-linecap="round"/><path d="${ln}" stroke="#f0d02a" stroke-width="3" stroke-linecap="round"/>${N2.map(([X,Y],i)=>`<circle cx="${F(X)}" cy="${F(Y)}" r="${F(q*(i%2?.3:.4))}" fill="#f6dc45" stroke="#8a6a0a" stroke-width="1.6"/>`).join('')}`)}
     o.push(`<g class="flg">${g.join('')}</g>`)}
-  // abominations: veins and extra eyes that spread as it falls apart
-  if(t.abo){const n=t.abo-1,R=Math.max(5,Math.sqrt(rx*ry)*.2),at=(u,v)=>[F(cx+rx*u),F(cy+ry*v)],mx=t.extra==='mane'?-.25:0;
-    const V=[[-.8,-.1,-.5,-.5,-.2,-.35],[-.6,.45,-.25,.15,.05,.4],[.1,-.7,.25,-.2,.6,-.35],[.1,.6,.4,.2,.75,.25]].map(v=>`M${at(v[0]+mx,v[1]).join(' ')}Q${at(v[2]+mx,v[3]).join(' ')} ${at(v[4]+mx,v[5]).join(' ')}`).join('');
-    const E=[[-.42,-.3,1.25],[.06,.12,1],[-.12,-.62,.8],[-.62,.22,.85],[.34,-.42,.75],[-.24,.5,.65]].slice(0,3+Math.floor(n/3));
-    o.push(`<g class="abg"><path d="${V}" fill="none" stroke="#3a0a4a" stroke-width="${F(R*.55)}" stroke-linecap="round"/><path d="${V}" fill="none" stroke="#c23bf0" stroke-width="${F(R*.24)}" stroke-linecap="round"/>${E.map(([u,v,z])=>{const[X,Y]=at(u+mx,v),r=R*z;return `<circle cx="${X}" cy="${Y}" r="${F(r)}" fill="#ffe14a" stroke="${O}" stroke-width="2.6"/><ellipse cx="${X}" cy="${Y}" rx="${F(r*.24)}" ry="${F(r*.74)}" fill="#1a0510"/>`}).join('')}</g>`)}
   // surgical implants
   if(t.aug){const A=t.aug;
     if(A.includes('plates'))for(let i=0;i<4;i++){const X=cx-rx*.6+i*rx*.38,Y=cy-ry*.35;o.push(`<path d="M${F(X-rx*.17)} ${F(Y-ry*.35)}L${F(X+rx*.17)} ${F(Y-ry*.45)}L${F(X+rx*.2)} ${F(Y+ry*.2)}L${F(X-rx*.15)} ${F(Y+ry*.3)}Z" fill="#8a96a8" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${F(X)}" cy="${F(Y-ry*.08)}" r="1.8" fill="${O}"/>`)}
@@ -1851,9 +1925,8 @@ const pxCache=new Map(),pxQ=[];let pxBusy=false;
 const hashStr=v=>{let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const METAL=['#dfe7f0','#bcc8d6','#97a5b6','#77859a','#596679','#3f4a5a','#2c3440','#39e6f5','#a9f6ff','#1593a5','#ff3b4d','#ff9aa3','#ffb02e','#ff7a1a'];
-const ABOPAL=['#3a0a4a','#c23bf0','#ffe14a','#1a0510','#6a4a86','#4a2f66'];
 const FLOPAL=['#ff6fa8','#e0405a','#d62a1f','#f7c21b','#6b3e1a','#6fb544','#3a7a3a','#9ab84a','#7a8a2a','#e08a2a','#b8ffb0','#f0d02a'];
-function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette);else if(id==='cyber')P=P.concat(METAL);else if(id==='flora')P=P.concat(FLOPAL);else if(id==='abo')P=P.concat(ABOPAL)}return P.length?P.map(hex2).concat(DETAIL):null}
+function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette);else if(id==='cyber')P=P.concat(METAL);else if(id==='flora')P=P.concat(FLOPAL);}return P.length?P.map(hex2).concat(DETAIL):null}
 function quantize(d,P){
   const a=d.data,w=d.width,h=d.height,op=new Uint8Array(w*h);
   for(let i=0;i<w*h;i++){const j=i*4;if(a[j+3]<110){a[j+3]=0;continue}op[i]=1;a[j+3]=255;let r=a[j],g=a[j+1],b=a[j+2];
@@ -1990,7 +2063,7 @@ function resolveC(c){
   const cy=cybOn(c);if(cy.length){t.cyb=cy.length;t.cy=Object.fromEntries(cy.map(k=>[k,1]));t.pal=[...t.pal,'cyber'];delete t.art}
   {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;delete t.art}}
   if(c.flora&&BOTA[c.flora]){const q=BY[c.flora].colors,w=FTINT[c.flora]||q.main;t.flora=c.flora;t.colors={...t.colors,main:tint(t.colors.main,w,.34),belly:tint(t.colors.belly,w,.2),head:tint(t.colors.head||t.colors.main,w,.28)};delete t.art;t.pal=[...(t.pal||[]),c.flora,'flora']}
-  if(c.abo){t.abo=1+(c.abo.n||0);t.colors={...t.colors,main:tint(t.colors.main,'#4a2f66',.42),belly:tint(t.colors.belly,'#6a4a86',.35),head:tint(t.colors.head||t.colors.main,'#4a2f66',.36)};delete t.art;t.pal=[...(t.pal||[]),'abo']}
+  if(c.abo){t.abo=1+(c.abo.n||0);t.abv=aboV(c);t.abd=c.dye&&DYE[c.dye]&&DYE[c.dye].c||'';delete t.art;t.pal=[]}
   if(augOn(c).length){t.aug=augOn(c);delete t.art;t.pal=[...(t.pal||[]),'aug']}
   if(t.aug&&(t.aug.includes('eye')||t.aug.includes('glow'))){t.ad={...(t.ad||{}),night:1}}
   if(c.dye&&DYE[c.dye]&&DYE[c.dye].c){t.colors={...t.colors,main:DYE[c.dye].c,head:t.colors.head?DYE[c.dye].c:t.colors.head};delete t.art;t.pal=[...(t.pal||[]),'dye']}
@@ -2037,7 +2110,7 @@ const floraOnlyT=plantOnlyT;
 // growth form (from the body gene) and what grows on top (from the head gene) for each plant, alga and fungus
 const FLORA={cactus:{form:'column',crown:'cflower'},sunflower:{form:'stem',crown:'sunflower'},flytrap:{form:'rosette',crown:'trap'},pitcher:{form:'rosette',crown:'pitcher'},
   rose:{form:'stem',crown:'rose',thorns:1},kelp:{form:'frond',crown:'bladder'},flyagaric:{form:'stipe',crown:'amanita'},glowcap:{form:'cluster',crown:'glow'},cordyceps:{form:'clubs',crown:'club'}};
-const mixN=c=>kinds(c).map(x=>BY[x].n).join(' × ')+(c.flora&&BY[c.flora]?` + ${BY[c.flora].n}`:'');
+const mixN=c=>c.abo?`☣ ${ABOF[aboV(c)].n}`:kinds(c).map(x=>BY[x].n).join(' × ')+(c.flora&&BY[c.flora]?` + ${BY[c.flora].n}`:'');
 // the breakdown shown next to a species name; pure animals need none
 const brk=c=>kinds(c).length>1||c.flora?` <span class="brk">(${esc(mixN(c))})</span>`:'';
 // Rarity comes from how cool the combo is, not from distance on the tree of life:
@@ -2139,16 +2212,16 @@ const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptati
 function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>!['inherit','base'].includes(BMUT[k].kind)&&(BMUT[k].kind==='bad')===bad))}
 const hasBM=(c,k)=>!!(c&&c.bm&&c.bm.includes(k));
 // ================= abominations =================
-// Very rarely a mix is born an abomination (c.abo={n: fights}): huge stats, a bill and a new bad trait after every real fight,
+// Very rarely a mix is born an abomination (c.abo={n: fights, v: which of the ABOF bodies}): huge stats, a deformed blob for a body, a bill and a new bad trait after every real fight,
 // and after ABO.life fights it dies or breaks out. Escaped ones wait in GS.loose and turn up on expeditions, bad traits and all.
-const ABO={lab:.01,breed:.05,kin:.15,life:11,st:{hp:1.6,atk:1.5,def:1.4,spd:1.2},rot:.03,bill:60,step:15,food:3,escape:.5,meet:.6,bounty:600,rep:5};
+const ABO={lab:.004,breed:.02,kin:.06,life:8,st:{hp:2.6,atk:2.2,def:2,spd:1.4},rot:.07,bill:60,step:15,food:3,escape:.5,meet:.6,bounty:600,rep:5};
 const ABO_BM=['brittle','twitchy','sickly','clumsy','sluggish','feeble','thinskin'],ABO_TR=['skittish','broken','unstable'];// append-only: share codes store their order
 const aboBill=c=>ABO.bill+ABO.step*((c.abo.n||0)+1),aboLeft=c=>Math.max(0,ABO.life-(c.abo.n||0));
 const aboD=c=>`Far stronger than any normal creature. After every fight it costs $${aboBill(c)} (rising) to contain, gains a bad trait and loses ${Math.round(ABO.rot*100)}% of its strength. After ${ABO.life} fights it dies or breaks out. Meals cost ${ABO.food} times as much`;
 const aboTag=(c,sm)=>c.abo?`<i class="abc" data-tip="${esc(aboD(c))}">☣ ${sm?'':'Abomination · '}${aboLeft(c)} fight${aboLeft(c)===1?'':'s'} left</i>`:'';
-const aboHint=p=>`<span class="mut" data-tip="${esc(`Chance of an abomination: extremely strong, expensive, and gone after ${ABO.life} fights`)}">☣ ${Math.round(p*100)}%</span>`;
-const aboBox=c=>c.abo?`<div class="abx"><b>☣ Abomination</b><span class="abl" role="img" aria-label="${c.abo.n||0} of ${ABO.life} fights used">${Array.from({length:ABO.life},(_,i)=>`<i class="${i<(c.abo.n||0)?'u':''}"></i>`).join('')}</span><small>${esc(aboD(c))}.</small></div>`:'';
-const rollAbo=(c,p)=>{if(kinds(c).length<2||Math.random()>=p)return false;c.abo={n:0};return true};
+const aboHint=p=>`<span class="mut" data-tip="${esc(`Chance of an abomination: extremely strong, expensive, and gone after ${ABO.life} fights`)}">☣ ${+(p*100).toFixed(1)}%</span>`;
+const aboBox=c=>c.abo?`<div class="abx"><b>☣ ${ABOF[aboV(c)].n}</b><span class="abl" role="img" aria-label="${c.abo.n||0} of ${ABO.life} fights used">${Array.from({length:ABO.life},(_,i)=>`<i class="${i<(c.abo.n||0)?'u':''}"></i>`).join('')}</span><small>An abomination grown from ${esc(kinds(c).map(x=>BY[x].n.toLowerCase()).join(' and '))}. ${esc(aboD(c))}.</small></div>`:'';
+const rollAbo=(c,p)=>{if(kinds(c).length<2||Math.random()>=p)return false;c.abo={n:0,v:(GS.aboN|0)%ABOF.length};GS.aboN=(GS.aboN|0)+1;return true};
 function aboBad(c){const L=[...ABO_BM.filter(k=>!hasBM(c,k)),...ABO_TR.filter(k=>!(c.traits||[]).includes(k))];if(!L.length)return '';const k=pick(L);
   if(TR[k]){c.traits=[...(c.traits||[]),k];return `☣ It got worse: ${TR[k].n}. ${TR[k].d}`}c.bm=[...(c.bm||[]),k];return `☣ It got worse: ${BMUT[k].n}. ${BMUT[k].d}`}
 // one real fight older
@@ -2999,7 +3072,7 @@ function renderSold(){const el=$('soldbox');if(!el)return;const L=GS.sold||[];
 function buyBackC(i){const x=(GS.sold||[])[i];if(!x)return;const pr=buyBack(x);if(GS.money<pr)return;GS.money-=pr;GS.sold.splice(i,1);GS.roster.unshift(x.c);SEL=x.c.id;save();refresh(`${esc(x.c.name)} is back in your lab.`)}
 // ================= PvP =================
 let PV2=null,PVSRC='slot';
-const normC=c=>{if(c.abo)c.abo={n:Math.max(0,Math.min(ABO.life-1,c.abo.n|0))};if(c.flora&&!BOTA[c.flora])delete c.flora;deflora(c);c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=(c.traits||[]).filter(k=>TR[k]);c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};c.up=c.up||{};c.aug=(c.aug||[]).filter(k=>AUG[k]);c.bm=(c.bm||[]).filter(k=>BMUT[k]);if(c.fz)c.fz=Object.fromEntries(LIMB_KEYS.filter(k=>fzOf(c,k)).map(k=>[k,{f:c.fz[k].f,o:c.fz[k].o}]));c.scars=Math.min(12,+c.scars||0);c.lvl=Math.max(1,Math.min(20,+c.lvl||1));c.xp=+c.xp||0;c.wins=+c.wins||0;c.losses=+c.losses||0;c.muts=Math.min(3,+c.muts||0);return c};
+const normC=c=>{if(c.abo)c.abo={n:Math.max(0,Math.min(ABO.life-1,c.abo.n|0)),v:aboV(c)};if(c.flora&&!BOTA[c.flora])delete c.flora;deflora(c);c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=(c.traits||[]).filter(k=>TR[k]);c.mut=c.mut||{hp:0,atk:0,def:0,spd:0};c.up=c.up||{};c.aug=(c.aug||[]).filter(k=>AUG[k]);c.bm=(c.bm||[]).filter(k=>BMUT[k]);if(c.fz)c.fz=Object.fromEntries(LIMB_KEYS.filter(k=>fzOf(c,k)).map(k=>[k,{f:c.fz[k].f,o:c.fz[k].o}]));c.scars=Math.min(12,+c.scars||0);c.lvl=Math.max(1,Math.min(20,+c.lvl||1));c.xp=+c.xp||0;c.wins=+c.wins||0;c.losses=+c.losses||0;c.muts=Math.min(3,+c.muts||0);return c};
 const slim=c=>{const K=['a','b','c3','flora','abo','p','sp','nick','name','lvl','scars','traits','bm','up','cyb','graft','fz','aug','gear','temp','dye','mut','muts','bio','pvp'];const o={};for(const k of K)if(c[k]!=null)o[k]=c[k];return o};
 // Compact creature codes (WB2-…): the creature is bit-packed into ~30 bytes with a checksum, so codes are short,
 // survive being wrapped or spaced out by chat apps, and catch typos. Lists below are append-only so old codes keep working.
@@ -3022,7 +3095,7 @@ function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v
   // every other mutation goes in a tail at the very end: a count, then 8 bits each. Codes without one read as 0
   const tail=(c.bm||[]).filter((k,i)=>CBM.includes(k)&&!(i===0&&b0ok)&&!(k==='shed'&&i>0)&&!(c.abo&&ABO_BM.includes(k))).slice(0,15);
   // fusion parts and Lizard tail, only when there are any, so other codes stay short
-  const fzl=LIMB_KEYS.map(k=>fzOf(c,k)),sh2=(c.bm||[]).indexOf('shed')>0;const fi=FLO_IDS.indexOf(c.flora)+1;if(c.abo||fi||sh2||tail.length||fzl.some(Boolean)){for(const z of fzl){w(z?Object.keys(FUSE).indexOf(z.f)+1:0,6);w(z?CSP.indexOf(z.o)+1:0,7)}w(sh2?1:0,1);w(fi,4);if(c.abo){w(1,1);w(c.abo.n||0,4);w(ABO_BM.reduce((m,k,i)=>m|((c.bm||[]).includes(k)?1<<i:0),0),7)}else if(tail.length)w(0,1);if(tail.length){w(tail.length,4);for(const k of tail)w(CBM.indexOf(k),8)}}
+  const fzl=LIMB_KEYS.map(k=>fzOf(c,k)),sh2=(c.bm||[]).indexOf('shed')>0;const fi=FLO_IDS.indexOf(c.flora)+1;if(c.abo||fi||sh2||tail.length||fzl.some(Boolean)){for(const z of fzl){w(z?Object.keys(FUSE).indexOf(z.f)+1:0,6);w(z?CSP.indexOf(z.o)+1:0,7)}w(sh2?1:0,1);w(fi,4);if(c.abo){w(1,1);w(c.abo.n||0,4);w(ABO_BM.reduce((m,k,i)=>m|((c.bm||[]).includes(k)?1<<i:0),0),7)}else if(tail.length)w(0,1);if(c.abo||tail.length){w(tail.length,4);for(const k of tail)w(CBM.indexOf(k),8)}if(c.abo)w(aboV(c)+1,3)}// the abomination's body comes last: 0 in older codes
   while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
   by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
   return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -3037,7 +3110,7 @@ function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.
   o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
   const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();
   const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}const rd=r(2);if(rd)o.roid=rd;const fz=r(11);if(fz)o.fs=fz-1;
-  for(const k of LIMB_KEYS){const f=Object.keys(FUSE)[r(6)-1],z=sp(r(7)-1);if(f&&z)o.fz={...o.fz,[k]:{f,o:z}}}if(r(1))o.bm.push('shed');const fi=r(4);if(fi&&FLO_IDS[fi-1])o.flora=FLO_IDS[fi-1];if(r(1)){o.abo={n:r(4)};const am=r(7);ABO_BM.forEach((k,i)=>{if(am&1<<i&&!o.bm.includes(k))o.bm.push(k)})}for(let n=r(4);n>0;n--){const k=CBM[r(8)];if(k&&!o.bm.includes(k))o.bm.push(k)}return o}
+  for(const k of LIMB_KEYS){const f=Object.keys(FUSE)[r(6)-1],z=sp(r(7)-1);if(f&&z)o.fz={...o.fz,[k]:{f,o:z}}}if(r(1))o.bm.push('shed');const fi=r(4);if(fi&&FLO_IDS[fi-1])o.flora=FLO_IDS[fi-1];if(r(1)){o.abo={n:r(4)};const am=r(7);ABO_BM.forEach((k,i)=>{if(am&1<<i&&!o.bm.includes(k))o.bm.push(k)})}for(let n=r(4);n>0;n--){const k=CBM[r(8)];if(k&&!o.bm.includes(k))o.bm.push(k)}const av=r(3);if(av&&o.abo)o.abo.v=av-1;return o}
 const codeOf=c=>'WB2-'+packC(c);
 function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
   const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
@@ -3078,7 +3151,7 @@ function pvpEnd(wi){
 function renderGrave(){
   const gr=GS.grave||[];
   $('grave').innerHTML=gr.length?gr.map((x,i)=>{const st=GST[x.status]||GST.gone,nem=GS.nemesis&&GS.nemesis.gid===x.gid;
-    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,flora:x.flora,abo:x.abo,p:x.p||{},graft:x.graft||{},fz:x.fz||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{fseed:fsOf(x),lvl:x.lvl,mus:musOf(x),roid:x.roid||0,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
+    return `<article class="tomb"><div class="tv">${svgOf(resolveC({a:x.a,b:x.b,c3:x.c3,fs:x.fs,flora:x.flora,abo:x.abo,p:x.p||{},graft:x.graft||{},fz:x.fz||{},cyb:x.cyb||{},lost:x.lost||{}}),'gv'+i,{fseed:fsOf(x),lvl:x.lvl,mus:musOf(x),roid:x.roid||0,sc:x.scars||0,mut:(x.muts||0)>0})}</div><div><h3>${esc(x.name)}</h3><p class="ep">${x.sp&&x.sp!==x.name?esc(x.sp):''}${brk(x)}</p>
     <dl><dt>Record</dt><dd>Lv ${x.lvl} · ${x.wins||0}W ${x.losses||0}L${x.scars?` · ${x.scars} scars`:''}</dd>
     <dt>Killed by</dt><dd class="kb">${esc(x.by)}</dd><dt>Cause</dt><dd>${esc(x.move?x.move.charAt(0).toUpperCase()+x.move.slice(1):'Unknown')}</dd><dt>Where</dt><dd>${esc(x.terr)}${x.when?` · ${esc(x.when)}`:''}</dd>
     ${(x.bm||[]).length?`<dt>Mutation</dt><dd>${x.bm.map(mutChip).join('')}</dd>`:''}</dl>

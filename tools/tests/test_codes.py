@@ -22,5 +22,11 @@ async def run(b, url, update=False):
         if(o.bm[0]!==k||o.lvl!==7||o.nick!=='Test')bad.push(k+' '+JSON.stringify(extra))}return bad}""")
     print(f"  {await pg.evaluate('CBM.length')} mutations round-trip through share codes: {'ok' if not rt else str(len(rt))+' failed'}")
     fails += [f"share code round-trip failed: {x}" for x in rt]
+    ab = await pg.evaluate("""()=>{const bad=[],mk=(abo,fs)=>Object.assign(mkC({a:'lion',b:'eagle',p:randPicks()},1),{abo,fs});
+      for(let v=0;v<ABOF.length;v++)for(const bm of [[],['venom','hide','regen']]){const c=mk({n:3,v},0);c.bm=bm;const o=unpackC(codeOf(c).slice(4));if(!o.abo||o.abo.v!==v||o.abo.n!==3||o.bm.length!==bm.length)bad.push('body '+v+' lost in the code')}
+      if(aboV(mk({n:1},7))!==7%ABOF.length)bad.push('an old abomination without a body gets a wrong one');
+      const r=Math.random,got=[];Math.random=()=>0;GS.aboN=0;for(let i=0;i<6;i++){const c=mk(undefined,0);rollAbo(c,1);got.push(c.abo.v)}Math.random=r;if(got.join()!=='0,1,2,3,4,0')bad.push('bodies do not take turns: '+got);
+      if(new Set(ABOF.map((_,v)=>svgOf(resolveC(mk({n:0,v},0)),'t'+v,{fseed:1,lvl:3}))).size!==ABOF.length)bad.push('bodies look alike');return bad}""")
+    print(f"  abominations: bodies cycle and survive share codes: {'ok' if not ab else ab}"); fails += ab
     await pg.close()
     return fails
