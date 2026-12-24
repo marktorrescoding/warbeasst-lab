@@ -2237,7 +2237,9 @@ const FUSE={
  bm_ember:{blk:1,k:'wings',n:'Ember wings',a:['feather'],b:['feather'],mv:['Firestorm dive',1.4,'burn'],st:{spd:6,atk:6},gx:'blast',d:'Feathers that shed live sparks'},
  bm_shell:{blk:1,k:'extra',n:'Reaper pincers',a:['pincers'],b:['pincers'],mv:['Reaper crush',1.5,'poison'],st:{atk:6,def:8},gx:'claw',d:'Hollow claws that inject as they close'}};
 const isBlk=z=>!!(z&&FUSE[z.f]&&FUSE[z.f].blk);
-const FUSE_CH={lab:.06,breed:.1};
+// Every birth that could have fused but didn't adds FUSE_CH.miss to the next chance, up to FUSE_CH.most; a fusion resets it (GS.fzm counts the misses).
+const FUSE_CH={lab:.1,breed:.16,miss:.01,most:.15};
+const fuseCh=k=>FUSE_CH[k]+Math.min(FUSE_CH.most,(GS.fzm||0)*FUSE_CH.miss);
 const legClass=L=>L.roots?(L.myc?'myc':'roots'):L.type==='quad'?(L.thick?'heavy':L.hoof?'hoof':L.hop?'hop':'claw'):L.type==='biped'?(L.thick?'stomp':'talon'):L.type;
 const slotVal=(k,t)=>k==='legs'?legClass(t.legs):t[k];
 // can this species supply ingredient list L of slot k?
@@ -2267,8 +2269,8 @@ const labFusions=()=>fusionsFor(()=>[S.a],()=>[S.b]);
 const genesFor=z=>k=>[...new Set([...kinds(z),...(z.graft&&z.graft[k]&&!(z.lost||{})[k]?[z.graft[k]]:[])])];
 // puts a species' part in a slot through the gene pick if the creature has that animal, as a graft if not
 function setPart(c,k,sp){const p=c.a===sp?'A':c.b===sp?'B':c.c3===sp?'C':'';if(p){c.p[k]=p;c.graft=without(c.graft||{},k)}else c.graft={...c.graft,[k]:sp}}
-function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length||Math.random()>=ch)return null;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
-const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
+function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=ch){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
+const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
 const BOSSUP=.12;let BSP=null;
 const bossSp=sp=>(BSP=BSP||new Set(TER.flatMap(T=>[T.boss,T.boss2]))).has(sp);
@@ -2822,7 +2824,7 @@ function renderCost(){
   const{n}=htax(BY[S.a],BY[S.b]);
   if(n===7){$('cost').innerHTML='<p class="msg"><b>Same animal twice.</b> Pick a different parent.</p>';updFunds();return}
   const C=costOf(S),cost=C.total,short=GS.money<cost,c=labC(S.p),st=cStats(c),t=resolveC(c),rn=nOf(c);
-  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),FUSE_CH.lab)}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
+  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),fuseCh('lab'))}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
   <p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
@@ -2922,7 +2924,7 @@ function create(){
   GS.money-=cost;
   const nick=($('nk')?.value||'').trim()||S.nick||randName();
   const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick,fs:rollOf().fs},GS.nid++);c.cost=cost;c.temp=$('tmp')?.value||'aggressive';S.temp=c.temp;
-  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),FUSE_CH.lab);rollShed(c);const ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
+  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),fuseCh('lab'));rollShed(c);const ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
   S.nick=randName([S.a,S.b]);if(GS.lr)delete GS.lr[pairK()];S.p={...rollOf().p};
   GS.roster.unshift(c);SEL=c.id;save();
   labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}${ab?` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`:''}`;
@@ -3145,7 +3147,7 @@ function breed(){
   if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
   // a plain cross has an even chance to keep each fusion part a parent carries
   if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
-  const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed);
+  const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'));
   c.par=[x.name,y.name];c.ped=[pedSnap(x,2),pedSnap(y,2)];c.cost=Q.total;c.temp=x.temp||c.temp;
   const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=[inbreedOutcome(c,Q.F),inheritLife(c,x,y)].filter(Boolean).join(' '),ab=rollAbo(c,x.abo||y.abo?ABO.kin:ABO.breed);c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
@@ -3167,7 +3169,7 @@ function renderBreed(){
     const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div>${relLine(x,y)}${inbW}<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
-    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed)}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
+    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'))}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
@@ -5107,7 +5109,7 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
     return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(L,k)=>{const A=AN.filter(a=>inFuse(L,k,a.id)),K=A.filter(a=>has(a.id));return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
-    h+=`<p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length} of ${ks.length}</b> made. When the two parents have one part from each side, the young has a ${Math.round(FUSE_CH.lab*100)}% chance to grow it in the lab and ${Math.round(FUSE_CH.breed*100)}% when breeding.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${ks.filter(f=>FUSE[f].k===k).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:''}</div></div>`}).join('')}</div></div>`).join('')}
+    h+=`<p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length} of ${ks.length}</b> made. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${ks.filter(f=>FUSE[f].k===k).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:''}</div></div>`}).join('')}</div></div>`).join('')}
   if(JTAB==='guide')h+=guideHTML();
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
     const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
