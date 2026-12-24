@@ -454,3 +454,9 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 - **Every event has a real trade-off:** a safe choice, a gamble, and often a sure-fire choice that only appears if someone on the team has the right trait (flier, swimmer, horns, predator…).
 - **Choices carry forward:** scouting from a lookout reveals the whole route, freeing a snared animal or stalking fresh tracks weakens your next foe, and paying Dr. Vex for the boss's weak spot starts the boss fight with it hurt.
 - **A biome event for every biome**, built on real animal behaviour: vultures over the savanna, thin ice in the tundra, leeches in the swamp, cave drafts, a poison dart frog, a reef cleaning station, a CO₂ hollow by the volcano and a mountain goat on a ledge. Afterwards a short Field note explains the real science.
+
+### Fixes: enemy health, fewer events, family tree, best swap
+- Enemies no longer sometimes start fights at 65% health (the old "wounded beast" encounter is gone).
+- Events between fights are much rarer: most trails go straight from fight to fight, and the ones you meet belong to that biome.
+- The family tree is rebuilt: proper connecting lines, each ancestor's power and stats, a bloodline summary (how this creature compares to its parents and the strongest in the line), and a stacked layout on phones.
+- When swapping a part, any spare that beats your current part in every stat it changes is marked ⭐ Best swap (hover the badge for why).

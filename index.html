@@ -927,9 +927,17 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .rescue{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#4a1420,#1c0d14);border:1px solid #ff6b6b88;border-radius:12px;padding:8px 10px;margin:8px 0}.rescue .rsv{flex:none;width:84px}.rescue .rsv svg{width:100%;height:70px;display:block;filter:grayscale(.4)}.rescue p{margin:2px 0 6px;font-size:14px}.rescue select{min-height:36px}
 .inbc{font-style:normal;font-weight:800;font-size:12px;background:#5a2a3a;color:#ffc9d6;border-radius:99px;padding:1px 8px}.inbc.pure{background:#2a4a6a;color:#cfe8ff}
 .inbw{background:#5a2a1a66;border:1px solid #ff9f4388;border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.4}
-.fam .famh{margin:0 0 8px}.ftree{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.fcol{display:flex;flex-direction:column;gap:6px;min-width:128px}.fnodes{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}.fcol h5{margin:0 0 2px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;text-align:center}
-.fn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 6px;text-align:center;position:relative}.fn .fsv svg{width:100%;height:58px;display:block}.fn b{display:block;font-size:13px;line-height:1.2}.fn small{display:block;font-size:11px;color:var(--soft);line-height:1.2}.fn span{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:2px}.fn span i{font-size:10px}
-.fn.gone{opacity:.6;filter:grayscale(.6)}.fn.none{opacity:.35;min-height:40px;display:grid;place-items:center}.fcol:not(:first-child) .fnodes .fn:before{content:'';position:absolute;left:-11px;top:50%;width:10px;border-top:2px solid var(--line)}.alv{font-style:normal;background:#1f6b4a;color:#c9ffe4;border-radius:99px;padding:0 6px}
+.fam .famh{margin:0 0 8px}
+.ftree{display:grid;grid-template-columns:repeat(var(--gens),minmax(0,1fr));gap:0 18px;padding-bottom:6px}.fcol{display:flex;flex-direction:column;min-width:0}.fcol h5{margin:0 0 6px;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.fnodes{flex:1;display:flex;flex-direction:column}.fslot,.fpair{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px;position:relative;padding:4px 0}
+.fpair:before{content:'';position:absolute;left:-10px;top:25%;bottom:25%;width:8px;border:2px solid var(--haz);border-right:0;border-radius:8px 0 0 8px;opacity:.7}.fpair:after{content:'';position:absolute;left:-19px;top:50%;width:9px;border-top:2px solid var(--haz);opacity:.7}
+.fpair .fn:before{content:'';position:absolute;left:-10px;top:50%;width:10px;border-top:2px solid var(--haz);opacity:.7}
+.fn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 6px;text-align:center;position:relative;min-width:0}.fn.me{border-color:var(--haz);box-shadow:0 0 0 1px var(--haz) inset}.fn .fsv svg{width:100%;height:54px;display:block}.fn b{display:block;font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fn small{display:block;font-size:11px;color:var(--soft);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn .fpow{display:inline-block;font:800 13px/1.2 Barlow,sans-serif;font-style:normal;color:#ffd84a;margin-top:2px}.fn .fst{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;font-size:11px;font-weight:700}.fn .fst i{font-style:normal;white-space:nowrap}
+.fn .ftg{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:2px}.fn .ftg i{font-size:10px}.fn .ftr{font-style:normal;color:#c9a7ff}
+.fsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.fsum div{text-align:center}.fsum div b{display:block;font:800 20px/1.1 'Saira Condensed',sans-serif;color:#ffd84a}.fsum div small{font-size:12px;color:var(--soft)}.fsum p{grid-column:1/-1;margin:2px 0 0;font-size:14px;text-align:center}.fsum .up{color:#5fd06a}.fsum .dn{color:#ff6b7d}
+@media(max-width:700px){.ftree{display:flex;flex-direction:column;gap:12px}.fcol h5{text-align:left}.fnodes{flex-direction:row;flex-wrap:wrap;gap:8px}.fslot{flex:0 0 100%}.fslot .fn{max-width:220px;margin:0 auto}.fpair{flex:1 1 100%;flex-direction:row;gap:6px;padding:6px;border:1px dashed var(--line);border-radius:12px}.fpair .fn{flex:1}.fpair:before,.fpair:after,.fpair .fn:before{display:none}.fcol:nth-child(4) .fn .fsv svg{height:36px}}
+.fn.gone{opacity:.6;filter:grayscale(.6)}.fn.none{opacity:.35;min-height:40px;display:grid;place-items:center}.alv{font-style:normal;background:#1f6b4a;color:#c9ffe4;border-radius:99px;padding:0 6px}
 .fkh{margin:12px 0 4px}.fkids{display:flex;flex-wrap:wrap;gap:6px}.fk{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
 .trev{border:1px solid #3a6a8a;background:linear-gradient(160deg,#173247,#0f2231);border-radius:14px;padding:12px 14px;margin:6px 0 12px;animation:trin .35s ease-out}
 .trev .tvh{display:flex;gap:12px;align-items:center}.trev .tvem{font-size:40px;line-height:1;flex:none}.trev b{font-size:19px}.trev p{margin:3px 0;line-height:1.35}
@@ -985,6 +993,7 @@ i.gr{margin:0}.pc2{align-items:center}
 .ivl{display:grid;gap:5px;align-content:start;min-height:0;overflow:auto;scrollbar-width:thin}.ivg.one .ivl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.ive{color:var(--soft);font-size:13px;margin:4px 0}
 .ivrow{background:#ffffff0a;border-radius:9px;padding:5px 7px;display:grid;gap:3px}.pn{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.15}.pn b{font-size:14px}.pn i{font-style:normal}.mklv{font:800 11px Barlow,sans-serif;background:#ffab6b;color:#231600;border-radius:5px;padding:1px 5px}.pxn{font:800 14px Barlow,sans-serif;color:var(--haz)}.pc2{display:flex;gap:3px;flex-wrap:wrap}.pc2 .dc{font-size:11px;padding:1px 5px;white-space:normal}.pc2 small{color:var(--soft);font-size:11px}.pc2 .sig{font-size:11px}.ph{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}.ph button{flex:none}.ivcomb{display:grid}.ivcomb button,.ph button{min-height:28px;padding:0 9px;font-size:12px;font-weight:700;border-radius:8px}.ivcomb .feed{background:#1fb8c9;color:#06181c}
 .ptpick{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ptpick select{flex:1 1 140px;min-width:0;width:auto;min-height:34px;font-size:13px;font-weight:600;padding:0 8px;background:#13283a;border-color:#2b4a66;color:#d4ecff}.ptpick select:disabled{opacity:.5}.ptpick .ice{margin:0;padding:3px 12px;min-height:34px;font-size:13px;font-weight:800;background:#1fb8c9;color:#06181c;border:0}.pkd{display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%}.pkd small{color:var(--soft)}
+.pstar{font-style:normal;font:800 12px/1 Barlow,sans-serif;color:#ffd84a;background:#2a2108;border:1.5px solid #ffd84a;border-radius:99px;padding:5px 9px;white-space:nowrap;cursor:help;box-shadow:0 0 0 0 #ffd84a88;animation:pst 2.4s ease-in-out infinite}.pkd .pstar{padding:3px 7px;margin-right:4px;animation:none}@keyframes pst{50%{box-shadow:0 0 0 4px #ffd84a33}}
 .limg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.limg .lim{margin:0;align-content:start}.soldbox summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--soft);padding:6px 2px}.rcol{min-width:0}
 /* desktop: Beasts and Inventory each fit the window; only a long list scrolls, inside its own box */
 @media(min-width:1001px){#roster,#inv{padding:10px 0 0!important}#roster .wrap,#inv .wrap{max-width:1640px}#roster .rosg{grid-template-columns:200px minmax(0,1fr);height:calc(100dvh - 82px);align-items:stretch;gap:12px}
@@ -2645,7 +2654,7 @@ function rollAff(c,tier){const ch=[.25,.45,.7][(tier||1)-1],out=[];const pool=Ob
 const ENC={normal:{n:'Wild encounter',d:'',ic:'fight'},ambush:{n:'Ambush!',d:'The enemy strikes first and its first attack hits 30% harder',ic:'enrage'},
  wounded:{n:'Wounded beast',d:'The enemy starts at 65% health but enraged (+30% attack)',ic:'bleed'},den:{n:'Den defence',d:'Defending its den: +15% defence, but pays 40% more',ic:'defUp'},
  stampede:{n:'Stampede',d:'Party: an extra animal joins the pack. Solo: the enemy is 20% faster',ic:'spd'},fog:{n:'Thick fog',d:'Everyone is 10% less accurate',ic:'blind'}};
-const rollEnc=()=>Math.random()<.45?'normal':pick(['ambush','wounded','den','stampede','fog']);
+const rollEnc=()=>Math.random()<.45?'normal':pick(['ambush','den','stampede','fog']);
 const upgName=(k,t,mk2)=>{const u=UPG[k];const key=k==='snout'?t.snout:k==='legs'?t.legs.type:k==='wings'?t.wings:k==='extra'?t.extra:k==='tail'?t.tail:'';return ((u.alt&&u.alt[key])||u.n)+(mk2?' Mk II':'')};
 // How much each limb adds to the stats: compare with the limb removed
 function limbContrib(c,k){if(!limbMove(k,resolveC(c)))return null;return statDiff(cStats(c),cStats({...c,lost:{...c.lost,[k]:1}}))}
@@ -3178,7 +3187,7 @@ const closeN=(x,y)=>Math.max(...kinds(x).flatMap(k=>kinds(y).map(j=>k===j?7:htax
 const allN=(x,y)=>{const K=[...new Set([...kinds(x),...kinds(y)])];let n=7;for(const k of K)for(const j of K)if(k!==j)n=Math.min(n,htax(BY[k],BY[j]).n);return n};
 // ================= pedigree & inbreeding =================
 // Each bred creature keeps snapshots of its parents, grandparents and great-grandparents (as they were at the birth).
-const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,
+const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,lvl:z.lvl||1,wins:z.wins||undefined,bm:z.bm&&z.bm.length?z.bm:undefined,
   par:d>0&&z.ped?z.ped.map(q=>pedTrim(q,d-1)):undefined,pn:!z.ped&&z.par?z.par:undefined});
 const pedTrim=(q,d)=>q?{...q,par:d>0&&q.par?q.par.map(r=>pedTrim(r,d-1)):undefined}:q;
 // every path back to an ancestor: [id, generations back, that ancestor's own inbreeding]
@@ -3215,15 +3224,32 @@ function inbreedOutcome(c,F){if(F<=0)return '';c.inb=Math.round(F*1000)/1000;c.b
   if(Math.random()<Math.min(.4,F*1.3)){const k=pick(INB_GOOD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);c.pure=1;notes.push(`<b class="prize">Pure line: ${esc(BMUT[k].n)}</b>`)}}
   return notes.join(' ')}
 const inbChip=c=>c.inb?`<i class="inbc${c.pure?' pure':''}" data-tip="Inbreeding ${Math.round(c.inb*100)}%: −${Math.round(c.inb*60)}% hybrid vigour${c.pure?'. Pure line: the close breeding concentrated a strength':''}">${c.pure?'💎 Pure line':'🧬 Inbred'} ${Math.round(c.inb*100)}%</i>`:'';
+// power: one number for how strong a creature is, from its stats
+const powOf=s=>Math.round(s.hp*.25+s.atk*1.2+s.def+s.spd*.8+(s.ev||0)*.5);
+// the real creature if it's still in the lab or the graveyard, otherwise its snapshot from when its young was born
+function ancStats(q){const real=[...GS.roster,...(GS.grave||[])].find(z=>z.id===q.id);try{const z=real||{...q,name:q.n,lvl:q.lvl||1};return{s:cStats(z),lvl:z.lvl||1,wins:z.wins||0,real:!!real}}catch(e){return null}}
 function famPanel(c){const dead=id=>(GS.grave||[]).some(g=>g.id===id),alive=id=>GS.roster.some(g=>g.id===id);
-  const node=(q,lv)=>{if(!q)return `<div class="fn none"><small>Unknown</small></div>`;
-    const sv=(()=>{try{return cSvg({...q,lvl:1,name:q.n},'fm'+(q.id||0)+'_'+lv).replace(' data-pk="1"','')}catch(e){return ''}})();
-    return `<div class="fn${dead(q.id)?' gone':''}"><div class="fsv">${sv}</div><b>${esc(q.n||'?')}${dead(q.id)?' 🪦':''}</b><small>${esc(q.sp||'')}</small><span>${q.gen>=2?`<i class="genm g${genKey(q.gen)}">G${q.gen}</i>`:''}${q.inb?`<i class="inbc">${Math.round(q.inb*100)}%</i>`:''}${alive(q.id)&&q.id!==c.id?'<i class="alv">in your lab</i>':''}</span></div>`};
   const me={...pedSnap(c,3)};const cols=[[me]];for(let d=0;d<3;d++){const prev=cols[d];const nx=[];for(const q of prev){const P=q&&q.par;nx.push(P?P[0]:null,P?P[1]:null)}if(nx.every(v=>!v))break;cols.push(nx)}
+  const mine=cStats(c),myP=powOf(mine),info=new Map();
+  for(const col of cols.slice(1))for(const q of col)if(q&&!info.has(q.id)){const A=ancStats(q);if(A)info.set(q.id,{...A,p:powOf(A.s)})}
+  const node=(q,lv,sm)=>{if(!q)return `<div class="fn none"><small>Unknown</small></div>`;
+    const sv=(()=>{try{return cSvg({...q,lvl:1,name:q.n},'fm'+(q.id||0)+'_'+lv).replace(' data-pk="1"','')}catch(e){return ''}})();
+    const I=lv?info.get(q.id):{s:mine,lvl:c.lvl||1,p:myP},st=I&&I.s;
+    const pw=I?`<em class="fpow" data-tip="${esc(`Power ${I.p}: health ${Math.round(st.hp)}, attack ${Math.round(st.atk)}, defence ${Math.round(st.def)}, speed ${Math.round(st.spd)}${lv&&!I.real?'. As it was when its young was born':''}`)}">⚡ ${I.p}</em><span class="fst"><i>⚔️${Math.round(st.atk)}</i><i>🛡️${Math.round(st.def)}</i><i>❤️${Math.round(st.hp)}</i>${sm?'':`<i>💨${Math.round(st.spd)}</i>`}</span>`:'';
+    const tr=(q.bm||[]).filter(k=>BMUT[k]&&BMUT[k].kind!=='bad').slice(0,2).map(k=>`<i class="ftr">✦ ${esc(BMUT[k].n)}</i>`).join('');
+    return `<div class="fn${dead(q.id)?' gone':''}${lv===0?' me':''}"><div class="fsv">${sv}</div><b>${esc(q.n||'?')}${dead(q.id)?' 🪦':''}</b><small>${esc(q.sp||'')} · Lv ${I?I.lvl:q.lvl||1}</small>${pw}<span class="ftg">${q.gen>=2?`<i class="genm g${genKey(q.gen)}">G${q.gen}</i>`:''}${q.inb?`<i class="inbc">${Math.round(q.inb*100)}%</i>`:''}${alive(q.id)&&q.id!==c.id?'<i class="alv">in your lab</i>':''}${tr}</span></div>`};
+  // bloodline summary: how this creature compares to the ones it came from
+  let sum='';if(info.size){const all=[...info.values()],avg=Math.round(all.reduce((a,x)=>a+x.p,0)/all.length),top=[...info.entries()].sort((x,y)=>y[1].p-x[1].p)[0],tq=cols.flat().find(q=>q&&q.id===top[0]);
+    const pr=cols[1].filter(Boolean).map(q=>info.get(q.id)).filter(Boolean),pa=pr.length?Math.round(pr.reduce((a,x)=>a+x.p,0)/pr.length):0,d=pa?Math.round((myP/pa-1)*100):0;
+    sum=`<div class="fsum"><div><b>⚡ ${myP}</b><small>${esc(c.name)}</small></div><div><b>⚡ ${pa||'?'}</b><small>Parents' average</small></div><div><b>⚡ ${avg}</b><small>All ancestors</small></div>
+      <p>${pa?(d>=0?`${esc(c.name)} is <b class="up">${d}% stronger</b> than its parents`:`${esc(c.name)} is <b class="dn">${-d}% weaker</b> than its parents`)+'. ':''}Strongest in the line: <b>${esc(tq?tq.n:'?')}</b> (⚡ ${top[1].p}).</p></div>`}
   const kids=[...GS.roster,...(GS.grave||[])].filter(k=>(k.ped||[]).some(q=>q&&q.id===c.id));
   const names=!c.ped&&c.par?`<p class="jint">Parents: <b>${c.par.map(esc).join('</b> and <b>')}</b> (born before family trees were kept).</p>`:'';
-  return `<div class="fam">${c.inb?`<p class="famh">${inbChip(c)} ${c.pure?'The close breeding concentrated a strength.':'The close breeding weakened its hybrid vigour.'}</p>`:''}${names}
-    ${cols.length>1?`<div class="ftree">${cols.map((col,i)=>`<div class="fcol"><h5>${['This creature','Parents','Grandparents','Great-grandparents'][i]}</h5><div class="fnodes">${col.map(q=>node(q,i)).join('')}</div></div>`).join('')}</div>`:(!names?'<p class="jint">Made in the Lab from scratch: the founder of its line. Breed it to start a family tree.</p>':'')}
+  const GN=['This creature','Parents','Grandparents','Great-grandparents'];
+  // the tree: each column holds pairs of parents, bracketed to the child they belong to
+  const tree=cols.length>1?`<div class="ftree" style="--gens:${cols.length}">${cols.map((col,i)=>`<div class="fcol"><h5>${GN[i]}</h5><div class="fnodes">${i===0?`<div class="fslot">${node(col[0],0)}</div>`:Array.from({length:col.length/2},(_,j)=>`<div class="fpair">${node(col[2*j],i,i>2)}${node(col[2*j+1],i,i>2)}</div>`).join('')}</div></div>`).join('')}</div>`:'';
+  return `<div class="fam">${c.inb?`<p class="famh">${inbChip(c)} ${c.pure?'The close breeding concentrated a strength.':'The close breeding weakened its hybrid vigour.'}</p>`:''}${names}${sum}
+    ${tree||(!names?'<p class="jint">Made in the Lab from scratch: the founder of its line. Breed it to start a family tree.</p>':'')}
     ${kids.length?`<h5 class="fkh">Offspring</h5><div class="fkids">${kids.map(k=>`<span class="fk">${esc(k.name)}${(GS.grave||[]).includes(k)?' 🪦':''}</span>`).join('')}</div>`:''}</div>`}
 function breedQuote(x,y,lvl){
   const n=allN(x,y),base=(n===7?60:RC[n]*.45)*(1+.5*((x.kids||0)+(y.kids||0))),fee=Math.round(base/10)*10,sv=Math.round(fee*SERUM[lvl][2]/10)*10;
@@ -3338,8 +3364,13 @@ function partPick(c,k,s){
   const L=partStacks().filter(q=>q.k===k&&q.i!=null&&partFits(c,q.x)),nm=(FZN[k]||'').toLowerCase();
   if(!L.length)return `<div class="ptpick"><select disabled aria-label="Spare ${nm}"><option>No spare ${nm}</option></select></div>`;
   const val=SPK.id===c.id&&SPK[k],sel=L.find(q=>q.key===val);
-  const diff=q=>{const n=cloneC(c);applyPart(n,q.x);return statDiff(cStats(n),s)},need=q=>roboP(q.x)&&!(c.cyb[k]&&!c.lost[k])&&!cyOK(c);
-  return `<div class="ptpick"><select data-pick="${k}" aria-label="Spare ${nm}"><option value="">Swap for… ${L.reduce((a,q)=>a+q.n,0)} spare, best ${L[0].g}</option>${GRADES.map(g=>{const G=L.filter(q=>q.g===g);return G.length?`<optgroup label="${g} tier">${G.map(q=>`<option value="${esc(q.key)}" ${q===sel?'selected':''} ${need(q)?'disabled':''}>${g} · ${stackName(q)}${q.n>1?' ×'+q.n:''}${homeBiomes(q.x).map(T=>' '+HOMEI[T.id]).join('')} (${need(q)?'needs Lv '+cyNeed(c):diffTx(diff(q))})</option>`).join('')}</optgroup>`:''}).join('')}</select>${sel?`<button class="ice" data-spl="${sel.i}" ${GS.money<40?'disabled':''} data-tip="Splice it on. The old part goes back to your inventory">Splice $40</button><span class="pkd">${chips(diff(sel))||'<small>No stat change</small>'}</span>`:''}</div>`}
+  const DC=new Map(),diff=q=>{if(!DC.has(q.key)){const n=cloneC(c);applyPart(n,q.x);DC.set(q.key,statDiff(cStats(n),s))}return DC.get(q.key)},need=q=>roboP(q.x)&&!(c.cyb[k]&&!c.lost[k])&&!cyOK(c);
+  // a pure upgrade: no stat goes down and at least one goes up
+  // ⭐ best swap: better than the current part in every stat it changes (nothing gets worse), and no other spare beats it in every stat
+  const SK=['hp','atk','def','spd','ev'],dv=q=>SK.map(x=>diff(q)[x]||0),beats=(a,b)=>{const A=dv(a),B=dv(b);return A.every((v,i)=>v>=B[i])&&A.some((v,i)=>v>B[i])};
+  const up0=L.filter(q=>{if(need(q))return false;const v=Object.values(diff(q));return v.length>0&&v.every(x=>x>0)}),ups=up0.filter(q=>!up0.some(o=>o!==q&&beats(o,q))),UK=new Set(ups.map(q=>q.key)),pure=q=>UK.has(q.key);
+  const stTip=ups.length?`⭐ Best swap: ${ups.length===1?`${stackName(ups[0])} beats`:`these ${ups.length} spares beat`} your current ${nm} in every stat ${ups.length===1?'it changes':'they change'}, so nothing gets worse, and no other spare beats ${ups.length===1?'it':'them'} across the board. Marked ⭐ in the list`:'';
+  return `<div class="ptpick">${ups.length?`<i class="pstar" tabindex="0" data-tip="${esc(stTip)}" aria-label="${esc(stTip)}">⭐ Best swap</i>`:''}<select data-pick="${k}" aria-label="Spare ${nm}"><option value="">Swap for… ${L.reduce((a,q)=>a+q.n,0)} spare, best ${L[0].g}${ups.length?` · ⭐ ${ups.length} best`:''}</option>${GRADES.map(g=>{const G=L.filter(q=>q.g===g);return G.length?`<optgroup label="${g} tier">${G.map(q=>`<option value="${esc(q.key)}" ${q===sel?'selected':''} ${need(q)?'disabled':''}>${pure(q)?'⭐ ':''}${g} · ${stackName(q)}${q.n>1?' ×'+q.n:''}${homeBiomes(q.x).map(T=>' '+HOMEI[T.id]).join('')} (${need(q)?'needs Lv '+cyNeed(c):diffTx(diff(q))})</option>`).join('')}</optgroup>`:''}).join('')}</select>${sel?`<button class="ice" data-spl="${sel.i}" ${GS.money<40?'disabled':''} data-tip="Splice it on. The old part goes back to your inventory">Splice $40</button><span class="pkd">${pure(sel)?`<i class="pstar" tabindex="0" data-tip="⭐ Best swap: better than your current part in every stat it changes, so nothing gets worse">⭐</i>`:''}${chips(diff(sel))||'<small>No stat change</small>'}</span>`:''}</div>`}
 function synLine(c,t){const on=synOf(c,t);const hint=Object.keys(SYN).filter(k=>!on.includes(k)).slice(0,0);
   return `<div class="synl"><b>Synergies</b> ${on.length?on.map(synChip).join(''):'<small>None yet. Combine limbs that work together: killer jaws with claws, horns with hooves, wings with a beak, three upgrades, parts from three species…</small>'}</div>`}
 function surgPanel(c){const inv=GS.augInv||{},on=augOn(c),free=AUG_SLOTS-on.length;
@@ -3565,7 +3596,7 @@ const SECRET={savanna:{n:'Elephant graveyard',need:null,d:'Bones as far as you c
 const rnodeAt=(l,k)=>EXP&&EXP.rt&&EXP.rt.L[l]&&EXP.rt.L[l][k];
 // steps 1 and 3 (layers 0 and 2) are combat steps: you can't route around every fight
 const RFIGHT=['fight','mutant','rival','boss'],isRF=n=>RFIGHT.includes(n.t),rollTough=()=>Math.random()<.55?'mutant':'rival';
-function rollRNode(l){const r=Math.random();if(l===0||l===2)return r<.7?'fight':rollTough();return r<.3?'fight':r<.42?rollTough():r<.68?'event':r<.84?'camp':'cache'}
+function rollRNode(l){const r=Math.random();if(l===0||l===2)return r<.7?'fight':rollTough();return r<.32?'fight':r<.46?rollTough():r<.62?'event':r<.82?'camp':'cache'}
 const MYST={k:'?',e:'❓',n:'something unknown',share:1/3};
 function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
     if(!row.some(isRF))row[rnd(n)].t='fight';L.push(row)}
@@ -3574,10 +3605,11 @@ function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(
     B.forEach((b,j)=>{if(!A.some(a=>a.nx.includes(j)))A[Math.min(A.length-1,Math.round(j*(A.length-1)/Math.max(1,B.length-1)))].nx.push(j)})}
   // one hidden secret per map, off the beaten path
   const sl=pick([1,3]),prev=L[sl-1],sk=L[sl].length,S=SECRET[TERR().id]||SECRET.savanna;L[sl].push({l:sl,k:sk,t:'secret',need:S.need,nx:[rnd(L[sl+1].length)]});pick(prev).nx.push(sk);
-  // deal a trail event to every line that leads to a fight; no event repeats until all have been used.
-  // Then a third of those lines become mysteries ('?'): their event is rolled when you take them (routeGo)
-  let deck=[];const legs=[];for(let l=0;l<4;l++)for(const a of L[l]){a.ev={};for(const k of a.nx)if(isRF(L[l+1][k])){if(!deck.length)deck=shuffle(TRAIL.map(x=>x.k));const i=Math.max(0,deck.findIndex(e=>!Object.values(a.ev).includes(e)));a.ev[k]=deck.splice(i,1)[0];legs.push([a,k])}}
-  for(const[a,k] of shuffle(legs).slice(0,Math.round(legs.length*MYST.share)))a.ev[k]=MYST.k;
+  // trail events sit on only some of the lines that lead to a fight (about a quarter, so most trips are fight to fight),
+  // drawn from this biome's own events plus the general ones; one of them may be a mystery ('?'), rolled when you take it (routeGo)
+  const TID=TERR().id,okEv=TRAIL.filter(x=>!x.bio||x.bio===TID).map(x=>x.k);
+  let deck=[];const legs=[];for(let l=0;l<4;l++)for(const a of L[l]){a.ev={};for(const k of a.nx)if(isRF(L[l+1][k])&&Math.random()<.25){if(!deck.length)deck=shuffle(okEv);const i=Math.max(0,deck.findIndex(e=>!Object.values(a.ev).includes(e)));a.ev[k]=deck.splice(i,1)[0];legs.push([a,k])}}
+  if(legs.length>=3){const[a,k]=pick(legs);a.ev[k]=MYST.k}
   return{L,cur:null,path:[]}}
 // the trail event on the line from stop a to stop b, or null
 const rtLeg=(a,b)=>a&&b&&isRF(b)&&a.ev&&(a.ev[b.k]===MYST.k?MYST:TRAIL.find(x=>x.k===a.ev[b.k]))||null;
@@ -4115,7 +4147,7 @@ function startBattle(me,op,o){
   if(o.carryMap)for(const x of tA)if(x.hp<=0)x.dead=true;
   tA.forEach((x,j)=>{x.side=0;x.uid='a'+j});tB.forEach((x,j)=>{x.side=1;x.uid='b'+j});
   const enc=o.enc&&ENC[o.enc]?o.enc:'normal';
-  for(const x of tB){if(enc==='ambush')x.ambush=true;if(enc==='wounded'){x.hp=Math.round(x.max*.65);x.am*=1.3}if(enc==='den'){x.mu.def*=1.15;x.st.def*=1.15}if(enc==='stampede'&&tB.length===1){x.mu.spd*=1.2;x.st.spd*=1.2}}
+  for(const x of tB){if(enc==='ambush')x.ambush=true;if(enc==='den'){x.mu.def*=1.15;x.st.def*=1.15}if(enc==='stampede'&&tB.length===1){x.mu.spd*=1.2;x.st.spd*=1.2}}
   const syA=multi?applyTeamSyn(tA.filter(x=>!x.dead)):[],syB=multi?applyTeamSyn(tB):[];
   const f=[tA.find(x=>x.hp>0&&!x.dead)||tA[0],tB[0]];op=f[1].c;
   const first=spdOf(f[1])>spdOf(f[0])?1:spdOf(f[1])<spdOf(f[0])?0:rnd(2);
