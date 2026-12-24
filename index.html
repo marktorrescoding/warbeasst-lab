@@ -1495,14 +1495,41 @@ function drawAbo(t,o,put,gm,O){const v=t.abv||0,A=ABOF[v],n=t.abo-1,G=250,M=t.ab
   [t.legs.type==='stump',t.wings==='stump',t.tail==='stump',t.extra==='gone',t.snout==='gone'].forEach((off,i)=>{if(!off)return;const s=spots[(i*3+2)%spots.length],x=X(s[0]),y=Y(s[1]);o.push(`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(12*z)}" ry="${F(9*z)}" fill="#a02338" stroke="${O}" stroke-width="2.4"/><path d="M${F(x-8*z)} ${F(y-6*z)}l${F(16*z)} ${F(12*z)}M${F(x+8*z)} ${F(y-6*z)}l${F(-16*z)} ${F(12*z)}" stroke="#e9dcc0" stroke-width="${F(2.4*z)}"/>`)});
   const isE=s=>s.startsWith('<g class="eye"'),anc={h:[X(H[0]),Y(H[1]),H[2]*z],b:[X(B[0]),Y(B[1]),B[2]*z,B[3]*z],G,up:0,lt:'none'};
   return `<g class="cr" data-anc='${JSON.stringify(anc)}'>${o.filter(s=>!isE(s)).join('')}${o.filter(isE).join('')}</g>`}
+// ---- sculpted muscle: a limb is a set of 3D muscle bellies melted into one form, lit from the upper left, then traced as smooth tone shapes.
+// A belly is [x,y,z, half length,half width,half depth, angle,k]: k is how softly it melts into the ones before it. Units are the caller's own.
+const RLF=new Map();
+function relief(key,Q,g){let R=RLF.get(key);if(R)return R;
+  Q=Q.map(e=>[...e,Math.cos(e[6]),Math.sin(e[6])]);const mg=.35,x0=Math.min(...Q.map(e=>e[0]-Math.max(e[3],e[4])))-mg,x1=Math.max(...Q.map(e=>e[0]+Math.max(e[3],e[4])))+mg,y0=Math.min(...Q.map(e=>e[1]-Math.max(e[3],e[4])))-mg,y1=Math.max(...Q.map(e=>e[1]+Math.max(e[3],e[4])))+mg,W=Math.ceil((x1-x0)/g)+1,H=Math.ceil((y1-y0)/g)+1;
+  // distance to the melted form; with flat set, to its outline as seen from the front
+  const D=(x,y,z,flat)=>{let d=9;for(const e of Q){const X=x-e[0],Y=y-e[1],u=(X*e[8]+Y*e[9])/e[3],v=(-X*e[9]+Y*e[8])/e[4],w=flat?0:(z-e[2])/e[5],p=Math.sqrt(u*u+v*v+w*w),n=Math.sqrt(u*u/(e[3]*e[3])+v*v/(e[4]*e[4])+w*w/(e[5]*e[5]))||1e-6,b=p<1e-4?-Math.min(e[3],e[4]):p*(p-1)/n,k=e[7],h=Math.max(k-Math.abs(d-b),0)/k;d=Math.min(d,b)-h*h*h*k/6}return d};
+  const S=new Float32Array(W*H),V=new Float32Array(W*H),lx=-.52,ly=-.62,lz=.587;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=x0+i*g,y=y0+j*g,q2=j*W+i,f=D(x,y,0,1);S[q2]=-f;if(f>g*2.5)continue;
+    let z=1.8,bz=z,bd=9;for(let n=0;n<26;n++){const d=D(x,y,z);if(d<bd){bd=d;bz=z}if(d<.012||z<-1.5)break;z-=Math.max(d*.85,.02)}
+    const c=D(x,y,bz),e=.03;let a=D(x+e,y,bz)-c,b=D(x,y+e,bz)-c,w=D(x,y,bz+e)-c;const m=Math.hypot(a,b,w)||1;a/=m;b/=m;w/=m;
+    let ao=0;for(const[t,k]of[[.12,.5],[.26,.36],[.5,.24]])ao+=k*Math.max(0,t-(D(x+a*t,y+b*t,bz+w*t)-c))/t;
+    V[q2]=(.1+.84*Math.max(0,(a*lx+b*ly+w*lz+.12)/1.12)+.16*Math.max(0,a*.9+b*.3-.45))*Math.max(0,1-1.15*ao)}
+  // trace the edge of the area where f>0 into closed loops
+  const loops=f=>{const E=new Map(),A=(i,j)=>i<1||j<1||i>W-2||j>H-2?Math.min(-.01,f(j*W+i)):f(j*W+i),P=(i,j,k,l)=>{const a=A(i,j),b=A(k,l),t=a/(a-b);return[x0+(i+(k-i)*t)*g,y0+(j+(l-j)*t)*g]};
+    for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],on=c.map(p=>A(...p)>0),ins=[],outs=[];
+      for(let n=0;n<4;n++){const m=(n+1)%4;if(on[n]===on[m])continue;const p=c[n],q=c[m],fw=p[0]<q[0]||p[1]<q[1],k=(fw?[...p,...q]:[...q,...p]).join();(on[n]?outs:ins).push([k,P(...p,...q)])}
+      outs.forEach((o,n)=>{const t=ins[outs.length===2?1-n:n];if(t)E.set(o[0],[t[0],o[1]])})}
+    const L=[];while(E.size){let k=E.keys().next().value;const l=[];while(E.has(k)){const v=E.get(k);E.delete(k);l.push(v[1]);k=v[0]}if(l.length>7)L.push(l.filter((_,n)=>n%3===0))}return L.sort((a,b)=>b.length-a.length)};
+  R={out:loops(q2=>S[q2])[0],lit:v=>loops(q2=>V[q2]-v),dim:v=>loops(q2=>S[q2]>-g*2?v-V[q2]:-.01)};
+  const memo=new Map();for(const n of['lit','dim']){const f=R[n];R[n]=v=>{const k=n+v;if(!memo.has(k))memo.set(k,f(v));return memo.get(k)}}
+  if(RLF.size>60)RLF.delete(RLF.keys().next().value);RLF.set(key,R);return R}
+// tone shapes for a relief: at() maps its units to the drawing. inkLayer drops .rt, or dark fur tones would count as ink and turn solid black.
+const rlfPath=(L,at)=>L.map(l=>'M'+l.map(p=>at(p).map(F).join(' ')).join('L')+'Z').join('');
+const RTONE=[[.1,-.46],[.19,-.28],[.28,-.12],[.37,.03],[.46,.13],[.55,.22],[.64,.31],[.73,.4],[.83,.5]];
+const rlfTones=(R,f,at)=>`<g class="rt"><path d="${rlfPath([R.out],at)}" fill="${sh(f,-.66)}" opacity=".98"/>`+RTONE.map(([v,c])=>`<path d="${rlfPath(R.lit(v),at)}" fill="${sh(f,c)}" fill-rule="evenodd" opacity=".98"/>`).join('')+'</g>';
 function draw(t,uid,x){t=harmonize(t);
   if(t.cy){const cy=t.cy;t={...t};for(const k in cy)CYB[k].look(t)}
   x=x||{};const FV=plantOnlyT(t)?{...faceOf(x.fseed!=null?x.fseed:seedOfT(t)),mouth:'none',blush:0}:faceOf(x.fseed!=null?x.fseed:seedOfT(t));
   const c=t.colors,M=c.main,Bl=c.belly,Ac=c.acc,H=c.head||M,D='#241b19',O='#16100f',SC='#f4d3c4',BD='#f6f1e4';
   const lv=x.lvl||1,gm=Math.min(1.25,1+.03*(lv-1));
   const bulk=Math.min(1,x.mus||0),roid=x.roid||0;
-  const b=t.body,rx=b.w*gm*(1+.1*bulk),ry=b.h*gm*(1+.26*bulk),up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
-  const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len;
+  const b=t.body,gb=b.o==='gorilla'?.84:1, // a gorilla's trunk is drawn smaller than its body size, so the limbs carry the bulk
+    rx=b.w*gm*(1+.1*bulk)*gb,ry=b.h*gm*(1+.26*bulk)*gb,up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
+  const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len*(up&&L.knuckle?1.36:1);
   const cy=G-ll-ry*(up?.85:.7);
   const r=t.head.r*Math.min(1.15,1+.015*(lv-1))*(1+.04*bulk);
   let hx,hy;
@@ -1519,7 +1546,7 @@ function draw(t,uid,x){t=harmonize(t);
   const form=(P,fill,e)=>{e=e||{};const d=e.hard?'M'+P.map(v=>F(v[0])+' '+F(v[1])).join('L')+'Z':curve(P),id=`p${uid}_${pc++}`,X=P.map(v=>v[0]),Y=P.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=e.z||Math.max(1.6,Math.min(x1-x0,y1-y0)*.13),m=z+3;
     const off=(dx,dy,col,op)=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(x0-m)} ${F(y0-m)}H${F(x1+m)}V${F(y1+m)}H${F(x0-m)}Z${d}" fill="${col}" opacity="${op}"/>`;
     return{ink:`<path d="${d}" fill="${O}" stroke="${O}" stroke-width="${e.w||5.6}" stroke-linejoin="round"/>`,
-      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12*(e.soft||1))}${off(-z*.7,-z*1.5,'#140a1e',.2*(e.soft||1))}${off(-z*.35,-z*.7,'#140a1e',.24*(e.soft||1))}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
+      fill:`<g><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"${e.gr?` data-gr="${e.gr}"`:''}/><g clip-path="url(#${id})">${e.in||''}${off(-z*1.2,-z*2.4,'#140a1e',.12*(e.soft||1))}${off(-z*.7,-z*1.5,'#140a1e',.2*(e.soft||1))}${off(-z*.35,-z*.7,'#140a1e',.24*(e.soft||1))}${off(z*.35,z*.65,'#fff6dc',.4)}${off(z*.12,z*.26,'#ffffff',.18)}${off(0,-z*.3,'#bfe3ff',.16)}</g></g>`}};
   const put=(P,fill,e)=>{const f=form(P,fill,e);o.push(f.ink+f.fill)};
   const at=(P,X,Y,sx,sy)=>P.map(v=>[X+v[0]*sx,Y+v[1]*(sy||sx)]);
   if(t.abo)return drawAbo(t,o,put,gm,O);
@@ -1666,30 +1693,49 @@ function draw(t,uid,x){t=harmonize(t);
   if(L.type==='quad'){
     const lw=Math.max(7,Math.min(rx,ry)*.34)*(L.thick||1)*(1+.55*bulk),pil=(L.thick||1)>1.5,low=L.len<30&&!L.hop,yt=cy+ry*(low?.35:.12),h=G-yt;
     if(L.knuckle){// ape arms: shoulder, elbow, heavy forearm, narrow wrist and a fist. Upright bodies stand on two legs with the arms hanging; others walk on their knuckles
-      const u=Math.max(9,Math.min(rx,ry)*(up?.4:.44))*(1+.3*bulk),
-        fist=(q2,x,y,a,f)=>{const w=u*.82,R=(px,py)=>[x+Math.cos(a)*px-Math.sin(a)*py,y+Math.sin(a)*px+Math.cos(a)*py],ln=L2=>`M${L2.map(v=>F(v[0])+' '+F(v[1])).join('L')}`,hf=sh(f,-.12);
-          // back of the hand, then four curled fingers with a knuckle each, then the thumb
-          const g=form([[-w*.5,-w*.5],[w*.42,-w*.52],[w*.72,-w*.1],[w*.78,w*.42],[w*.52,w*.78],[w*.2,w*.72],[-w*.06,w*.8],[-w*.34,w*.7],[-w*.62,w*.7],[-w*.74,w*.2]].map(v=>R(...v)),hf,{w:4.4,in:`<path d="${[-.36,-.04,.28].map(v=>ln([R(w*v,w*.2),R(w*(v+.03),w*.9)])).join('')}" stroke="${sh(f,-.5)}" stroke-width="${F(Math.max(1.5,w*.09))}" fill="none" stroke-linecap="round"/><path d="${[-.5,-.2,.12,.42].map(v=>ln([R(w*v,w*.12),R(w*(v+.14),w*.1)])).join('')}" stroke="#fff" stroke-opacity=".28" stroke-width="${F(Math.max(1.6,w*.12))}" stroke-linecap="round" fill="none"/>`});
-          const th=form(tube([R(w*.5,-w*.2),R(w*.86,w*.1),R(w*.74,w*.46)],[w*.42,w*.4,w*.28]),hf,{w:3.8});q2.push(g.ink+g.fill+th.ink+th.fill)},
-        arm=(q2,S0,E0,W0,f)=>{const mid=(A,B,v,o2)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;return[A[0]+dx*v-dy/l*o2,A[1]+dy*v+dx/l*o2]},a=Math.atan2(W0[1]-E0[1],W0[0]-E0[0])-Math.PI/2;
-          fist(q2,W0[0]-Math.sin(a)*u*.42,W0[1]+Math.cos(a)*u*.42,a,f);
-const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[1][0])} ${F(P[1][1])} ${F(P[2][0])} ${F(P[2][1])}" stroke="${c}" stroke-opacity="${op}" stroke-width="${F(Math.max(1.5,u*w))}" fill="none" stroke-linecap="round"/>`,A=(v,o2)=>mid(S0,E0,v,u*o2),B=(v,o2)=>mid(E0,W0,v,u*o2),hair=(at2,n,sd)=>t.tex!=='fur'?'':[0,1].map(tone=>{let d='';for(let i=0;i<n;i++){if(i%2!==tone)continue;const v=(i+.5)/n*.96,o2=(q(sd+i*7)-.5)*1.5,p=at2(v,o2),e=at2(v+.13+q(sd+i*3)*.07,o2*1.04+(q(sd+i)-.5)*.16);d+=`M${F(p[0])} ${F(p[1])}L${F(e[0])} ${F(e[1])}`}return `<path d="${d}" stroke="${tone?sh(f,.34):sh(f,-.55)}" stroke-opacity="${tone?.6:.7}" stroke-width="${F(Math.max(1.1,u*.045))}" stroke-linecap="round" fill="none"/>`}).join(''),glow=(p,rx2,ry2,op)=>`<ellipse cx="${F(p[0])}" cy="${F(p[1])}" rx="${F(u*rx2)}" ry="${F(u*ry2)}" fill="#fff6dc" opacity="${op}"/>`;
-          // forearm: thick just under the elbow, with two long muscle ridges
-          const low=form([B(-.12,.46),B(.12,.74),B(.36,.76),B(.66,.52),B(1,.38),B(1,-.38),B(.7,-.5),B(.36,-.78),B(.1,-.72),B(-.12,-.44)],f,{w:4.8,in:glow(B(.3,-.3),.2,.42,.13)+glow(B(.3,.34),.16,.36,.1)+ln2([B(.02,.05),B(.35,.16),B(.78,.02)],.085,dk,.9)+ln2([B(.12,-.42),B(.4,-.42),B(.72,-.22)],.06,dk,.75)+hair(B,34,11)});
-          // upper arm: biceps on one side, triceps on the other, split by a groove
-          const top=form([A(.02,.62),A(.3,.7),A(.52,.92),A(.76,.8),A(1.02,.5),A(1.08,0),A(1.02,-.5),A(.78,-.78),A(.52,-.9),A(.28,-.7),A(.02,-.62)],f,{w:4.8,in:glow(A(.56,-.4),.26,.36,.15)+glow(A(.56,.44),.22,.34,.12)+ln2([A(.3,.02),A(.6,.12),A(.9,.0)],.09,dk,.9)+ln2([A(.86,-.62),A(.96,-.3),A(.9,-.06)],.065,dk,.8)+hair((v,o2)=>A(.3+v*.7,o2),24,43)});
-          // shoulder cap
-          const cap=form([A(-.4,.1),A(-.3,.62),A(-.04,.96),A(.24,.92),A(.44,.44),A(.5,0),A(.42,-.46),A(.22,-.94),A(-.06,-.94),A(-.32,-.55)],f,{w:4.8,in:glow(A(-.02,-.2),.4,.3,.14)+ln2([A(.02,.34),A(.2,.3),A(.36,.2)],.06,dk,.7)+ln2([A(.02,-.3),A(.2,-.3),A(.36,-.18)],.06,dk,.7)+hair((v,o2)=>A(-.36+v*.76,o2),24,71)});
-          q2.push(low.ink+low.fill+top.ink+top.fill+cap.ink+cap.fill)},
-        leg=(q2,x,y,f,w)=>{const h=G-y,ft=form([[x-w*.62,G-w*.5],[x+w*.3,G-w*.62],[x+w*1.02,G-w*.3],[x+w*1.08,G],[x-w*.6,G]],sh(f,-.12),{w:4.4,in:`<path d="M${F(x+w*.62)} ${F(G)}v${F(-w*.22)}M${F(x+w*.84)} ${F(G)}v${F(-w*.18)}" stroke="${sh(f,-.5)}" stroke-width="1.6"/>`}),g=form(tube([[x,y],[x+w*.2,y+h*.5],[x-w*.06,G-w*.35]],[w*1.7,w*1.42,w*.95]),f);q2.push(ft.ink+g.ink+ft.fill+g.fill)};
+      const u=Math.max(9,Math.min(rx,ry)/gb*(up?.4:.44))*(1+.3*bulk),
+        // one sculpted limb: shoulder, arm, forearm and fist melt into a single form with a single outline
+        // e.join: the limb grows out of the body, so its outline goes under the body's. e.line(p) picks the points that keep a line where the limb
+        // crosses the body, e.fade [x,y,r] melts that spot into the body, and e.hair(p) gives the lie of the hair, or nothing, at a point on the edge
+        sculpt=(q2,O0,Q,f,key,s,e)=>{e=e||{};const R=relief(key,Q,.085),at2=p=>[O0[0]+p[0]*s,O0[1]+p[1]*s],n=R.out.length,area=R.out.reduce((v,p,i)=>{const w=R.out[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;let tuft='',tuft2='';
+          const O2=R.out.map((p,i)=>{const h=e.hair&&e.hair(p);if(!h)return p;const a=R.out[(i+n-1)%n],b=R.out[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l*area,ny=-(b[0]-a[0])/l*area,z=.8+q(i*5+3)*.5;
+              for(let j=0;j<4;j++){const c=.04+j*.17+q(i*7+j)*.1,x=p[0]-nx*c,y=p[1]-ny*c,k=(.34-j*.05)*z,A=at2([x,y]),B=at2([x+h[0]*k+nx*.1,y+h[1]*k+ny*.1]),d=`M${F(A[0])} ${F(A[1])}L${F(B[0])} ${F(B[1])}`;if((i+j)%2)tuft+=d;else tuft2+=d}
+              return i%2?[p[0]+nx*.03,p[1]+ny*.03]:[p[0]+nx*.15*z+h[0]*.2*z,p[1]+ny*.15*z+h[1]*.2*z]}),
+            hw=F(Math.max(1.3,s*.07)),g=form(O2.map(at2),'#4a4446',{w:5,soft:.5,z:u*.12,gr:sh(f,-.3),in:(tuft?`<path class="rt" d="${curve(O2.map(at2))}" fill="${sh(f,-.3)}"/>`:'')+rlfTones(R,f,at2)+(tuft?`<g class="rt" fill="none" stroke-linecap="round" stroke-width="${hw}"><path d="${tuft}" stroke="${sh(f,-.5)}"/><path d="${tuft2}" stroke="${sh(f,.24)}"/></g>`:'')+(e.top?e.top(at2,s):'')});
+          let fl=g.fill,ln='';
+          if(e.fade){const[x,y]=at2(e.fade),id=`sf${uid}_${pc++}`;fl=`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(x)}" cy="${F(y)}" r="${F(e.fade[2]*s)}"><stop offset=".15" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><g mask="url(#${id})">${fl}</g>`}
+          if(e.line)for(const[from,w]of[[.3,2.6],[.5,5]]){const on=O2.map((p,i)=>e.line(R.out[i])>from),st=on.findIndex((v,i)=>v&&!on[(i+n-1)%n]);let d='';
+            if(st>=0)for(let i=0;i<n;i++){const j=(st+i)%n;if(!on[j])break;d+=(i?'L':'M')+at2(O2[j]).map(F).join(' ')}
+            if(d)ln+=`<path d="${d}" stroke="${O}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}
+          if(e.join){uInk.push(g.ink);q2.push(ln+fl)}else q2.push(g.ink+fl)},
+        arm=(q2,S0,E0,W0,f,fade)=>{const rd=v=>Math.round(v*20)/20,E1=[rd((E0[0]-S0[0])/u),rd((E0[1]-S0[1])/u)],W1=[rd((W0[0]-S0[0])/u),rd((W0[1]-S0[1])/u)],
+            m=W1[0]*E1[1]-W1[1]*E1[0]>0?-1:1, // which side the elbow points to
+            seg=(A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,an=Math.atan2(dy,dx);return(v,o2,z,a,b,c,k,tw)=>[A[0]+dx*v+dy/l*o2*m,A[1]+dy*v-dx/l*o2*m,z,a,b,c,an+(tw||0)*m,k]},
+            la=Math.hypot(...E1),lf=Math.hypot(W1[0]-E1[0],W1[1]-E1[1]),A=seg([0,0],E1),B=seg(E1,W1),an=Math.atan2(W1[1]-E1[1],W1[0]-E1[0]),K=seg(W1,[W1[0]+Math.cos(an),W1[1]+Math.sin(an)]);
+          // o2 > 0 is the elbow side (triceps), o2 < 0 the inner side (biceps)
+          sculpt(q2,S0,[A(.5,0,-.1,la*.62,.6,.5,.1),
+            A(.62,.5,.12,la*.44,.42,.42,.3,-.1),A(.5,.2,.26,la*.4,.3,.36,.22,-.08),   // triceps, two heads
+            A(.68,-.46,.28,la*.38,.5,.54,.2,.06),A(.86,-.02,.2,la*.24,.2,.34,.24),       // biceps, brachialis
+            A(.0,.02,.05,.82,.86,.7,.4),A(.12,-.36,.26,.84,.42,.52,.32,-.14),A(.16,.08,.42,.92,.36,.5,.22),A(.12,.48,.24,.8,.38,.48,.26,.14), // deltoid: a round cap with three heads
+            B(.02,.12,0,.46,.42,.42,.24),
+            B(.42,0,-.05,lf*.62,.5,.44,.3),B(.26,-.4,.16,lf*.46,.36,.42,.28,.1),B(.34,.02,.34,lf*.42,.27,.32,.2),B(.32,.42,.14,lf*.42,.34,.4,.24,-.08), // forearm
+            K(.05,0,0,.4,.42,.36,.25),K(.42,.02,.02,.5,.56,.4,.22),                      // wrist, back of the hand
+            ...[-.42,-.14,.14,.42].map((v,i)=>K(.86-Math.abs(v)*.22,v,.16,.3,.17,.34,.05)),K(.5,-.6,.2,.4,.19,.24,.09,.25)],f,'a'+[E1,W1,m],u,{join:!!fade,fade,
+            line:p=>{const v=(p[0]*E1[0]+p[1]*E1[1])/(la*la),w=((p[0]-E1[0])*(W1[0]-E1[0])+(p[1]-E1[1])*(W1[1]-E1[1]))/(lf*lf);return Math.max(v,w>.1?1:0)},
+            hair:t.tex!=='fur'?null:p=>{for(const[C,Z,l,v0,v1]of[[[0,0],E1,la,.45,1],[E1,W1,lf,-.1,.9]]){const dx=(Z[0]-C[0])/l,dy=(Z[1]-C[1])/l,x=p[0]-C[0],y=p[1]-C[1],v=(x*dx+y*dy)/l,o2=(x*dy-y*dx)*m;if(v>v0&&v<v1&&o2>.2)return[dx,dy]}return null}})},
+        leg=(q2,x,y,f,w,join)=>{const TOE=[[.24,.16,.25],[.6,.16,.22],[.91,.15,.19],[1.15,.14,.155]],h=Math.round((G-y)/w*20)/20,V=Math.PI/2;
+          sculpt(q2,[x,y],[[.05,h*.3,-.1,h*.5,.78,.55,V,.1],[-.3,h*.26,.2,h*.36,.42,.5,V+.1,.16],[.22,h*.3,.34,h*.36,.4,.46,V-.06,.14],[.6,h*.24,.16,h*.34,.34,.44,V,.16], // thigh
+            [.14,h*.62,.3,.34,.3,.36,0,.16],[-.02,h*.76,0,h*.26,.52,.46,V,.25],[-.26,h*.72,.2,h*.17,.28,.36,V,.14], // knee, calf
+            [.08,h-.26,.05,.64,.25,.38,.1,.16],...TOE.map(([x,d,a],i)=>[x,h-d,.42-i*.07,a,a*.92,.3,.12,.035])],f,'l'+h,w,{join, // foot, four toes with a nail each
+              top:(at2,s)=>`<g class="rt">${TOE.map(([x,d,a])=>{const[X,Y]=at2([x+a*.3,h-d+a*.1]);return`<ellipse cx="${F(X)}" cy="${F(Y)}" rx="${F(a*.42*s)}" ry="${F(a*.4*s)}" fill="${sh(f,.55)}"/>`}).join('')}</g><path d="${TOE.slice(1).map(([x,d,a],i)=>{const X=(x-a+TOE[i][0]+TOE[i][2])/2,A=at2([X-.1,h-d-a*.95]),B=at2([X+.05,h-d-a*.3]),C=at2([X,h]);return`M${F(A[0])} ${F(A[1])}Q${F(B[0])} ${F(B[1])} ${F(C[0])} ${F(C[1])}`}).join('')}" stroke="${O}" stroke-width="${F(Math.max(1.6,s*.11))}" fill="none" stroke-linecap="round"/>`})};
       const fm=sh(M,-.24);
-      if(up){leg(o,cx+rx*.5,cy+ry*.62,fm,u*.95);leg(o,cx-rx*.36,cy+ry*.62,M,u);
+      if(up){leg(o,cx+rx*.5,cy+ry*.45,fm,u*.98);leg(uLeg,cx-rx*.44,cy+ry*.45,M,u*1.05,1);
         const hy2=Math.min(G-u*1.25,cy+ry*.95);
         arm(o,[cx+rx*.72,cy-ry*.52],[cx+rx*1.32,cy+ry*.1],[cx+rx*1.2,Math.min(hy2,cy+ry*.72)],fm);
-        arm(late,[cx-rx*.72,cy-ry*.5],[cx-rx*1.12,cy+ry*.2],[cx-rx*.74,hy2],M)}
+        arm(late,[cx-rx*.72,cy-ry*.5],[cx-rx*1.12,cy+ry*.2],[cx-rx*.74,hy2],M,[.8,-.3,1.25])}
       else{const wy2=G-u*1.02,sy=cy-ry*.12,ey=sy+(wy2-sy)*.52;
-        leg(o,cx-rx*.62+10,cy+ry*.35,fm,u*.8);arm(o,[cx+rx*.62+10,sy],[cx+rx*.62+10+u*.3,ey],[cx+rx*.62+12,wy2],fm);
-        leg(uLeg,cx-rx*.58,cy+ry*.35,M,u*.86);arm(late,[cx+rx*.5,sy],[cx+rx*.5-u*.55,ey],[cx+rx*.5+u*.1,wy2],M)}
+        leg(o,cx-rx*.6+12,cy+ry*.2,fm,u*.94);const ax=cx+rx*.28;arm(o,[ax+rx*.1+11,sy],[ax+rx*.1+11-u*.35,ey],[ax+rx*.1+13,wy2],fm);
+        leg(uLeg,cx-rx*.6,cy+ry*.2,M,u,1);arm(late,[ax,sy],[ax-u*.55,ey],[ax+u*.1,wy2],M,[.05,-.95,1.25])}
     }
     else for(const[x0,far,hind] of [[cx-rx*.62+9,1,1],[cx+rx*.5+9,1,0],[cx-rx*.58,0,1],[cx+rx*.62,0,0]]){
       const f=far?sh(M,-.24):M,fw=L.hoof?.62:.8;
@@ -1789,7 +1835,12 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
   const cel=BP?[[-bz*1.1,-bz*2.6,'#140a1e',.13],[-bz*.5,-bz*1.5,'#140a1e',.2],[-bz*.25,-bz*.75,'#140a1e',.24],[bz*.3,bz*.7,'#fff6dc',.42],[bz*.12,bz*.28,'#ffffff',.22],[0,-bz*.34,'#bfe3ff',.2]].map(([dx,dy,c2,op])=>`<path transform="translate(${F(dx)} ${F(dy)})" fill-rule="evenodd" d="M${F(cx-rx*1.3)} ${F(cy-ry*1.5)}H${F(cx+rx*1.25)}V${F(cy+ry*1.35)}H${F(cx-rx*1.3)}Z${curve(BP)}" fill="${c2}" opacity="${op}"/>`).join(''):'';
   uInk.push(rot(`<g fill="${O}" stroke="${O}" stroke-width="6" stroke-linejoin="round">${S}</g>`));
   if(b.o==='mammoth'){let z='';for(let i=0;i<12;i++){const X=cx-rx*.85+i*rx*.155;z+=`L${F(X)} ${F(cy+ry*(1.18+q(i+5)*.22))}L${F(X+rx*.07)} ${F(cy+ry*.98)}`}const d=`M${F(cx-rx*.95)} ${F(cy+ry*.7)}${z}L${F(cx+rx*.95)} ${F(cy+ry*.7)}Z`;uLeg.push(`<path d="${d}" fill="${sh(M,-.2)}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`)}
-  const bIn=`<g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${scar}</g>`;
+  // a gorilla's chest and belly get the same sculpting, laid over its own colours as light and shade
+  let bm='';if(b.o==='gorilla'){const R=relief('gbody',[[0,.02,-.45,1.1,1.12,.8,0,.1],[.62,-.4,.16,.4,.3,.3,.2,.1],[-.12,-.42,.2,.5,.34,.32,-.16,.1],
+      ...[-.02,.22,.46].flatMap((v,i)=>[[.2,v,.24-i*.03,.19,.12,.16,-.06,.05],[.6,v-.02,.2-i*.03,.17,.12,.16,.06,.05]]),[.4,.76,.12,.34,.2,.2,0,.1],
+      ...[0,1,2].map(i=>[-.36,.02+i*.24,.12,.3,.12,.2,.5,.07])],.05),at2=p=>[cx+p[0]*rx,cy+p[1]*ry];
+    bm=[[.16,.2],[.26,.16],[.36,.14],[.46,.1]].map(([v,a])=>`<path d="${rlfPath(R.dim(v),at2)}" fill="#0a0610" fill-rule="evenodd" opacity="${a}"/>`).join('')+[[.6,.07],[.7,.08],[.79,.09]].map(([v,a])=>`<path d="${rlfPath(R.lit(v),at2)}" fill="#fff6dc" fill-rule="evenodd" opacity="${a}"/>`).join('')}
+  const bIn=`<g fill="${M}"${b.o==='gorilla'?` data-gr="${sh(M,-.1)}"`:''}>${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${bm}${scar}</g>`;
   uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs>${bIn}`));
   if(L.type==='frog'){
     const X=cx-rx*.5,f=(P,c2,e)=>join2(P,c2,uTop,e);
@@ -1813,6 +1864,7 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
     const nmi=`nm${uid}_${pc}`,FR=Math.max(w0*1.05,Math.hypot(Z[0]-A[0],Z[1]-A[1])*.42),Cx=A[0]+(Z[0]-A[0])*.05,Cy=A[1]+(Z[1]-A[1])*.05;
     uTop.push(`<defs><radialGradient id="${nmi}g" gradientUnits="userSpaceOnUse" cx="${F(Cx)}" cy="${F(Cy)}" r="${F(FR)}"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${nmi}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${nmi}g)"/></mask></defs><g mask="url(#${nmi})">${rot(`<g clip-path="url(#c${uid})">${bIn}</g>`)}</g>`);
   }
+  const nape=up&&b.o==='gorilla'&&!(t.neck>0)&&!fused;if(nape)uInk.push(form(HO,H).ink);
   if(fused)join2(HO,H,uTop,{in:`<path d="M${F(hx-r*1.4)} ${F(hy+r*.42)}Q${F(hx)} ${F(hy+r*.2)} ${F(hx+r*1.7)} ${F(hy+r*.12)}V${F(hy+r)}H${F(hx-r*1.4)}Z" fill="${Bl}"/>`});
   o.push(uInk.join('')+uLeg.join('')+uTop.join(''));
   if(t.cyb>1){const X=cx-rx*.2,Y=cy-ry*(up?.1:.35),z=k*7;wire(late,`M${F(X-z*2.4)} ${F(Y+z*.8)}h${F(z)}l${F(z*.8)} ${F(-z*.8)}h${F(z*2.4)}l${F(z*.7)} ${F(z*.8)}h${F(z)}`,2.6);lamp(late,X-z*2.6,Y+z*.8,2.4);lamp(late,X+z*3.7,Y+z*.8,2.4)}
@@ -1840,7 +1892,9 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
     if(mk==='octopus')m+=E2(-.45,-.6,.2,.16,Ac,.7)+E2(-.1,-.85,.13,.1,Ac,.7)+E2(-.6,-.1,.14,.12,Ac,.7);
     if(hs==='mammoth')for(let i=0;i<7;i++)m+=`<path d="M${F(hx-r*.5+i*r*.14)} ${F(hy-r*1.45)}q${F(-r*.08)} ${F(r*.35)} ${F(r*.05)} ${F(r*(.5+q(i)*.3))}" stroke="${Ac}" stroke-width="${F(r*.08)}" fill="none" opacity=".7"/>`;
     if(stripeCol&&mk!=='octopus')m+=[-.45,-.15,.15].map(v=>`<path d="M${F(hx+r*(v-.05))} ${F(hy-r*1.05)}q${F(r*.12)} ${F(r*.25)} ${F(r*.05)} ${F(r*.5)}q${F(r*.14)} ${F(-r*.25)} ${F(r*.08)} ${F(-r*.5)}Z" fill="${stripeCol}"/>`).join('')+[.05,.35].map(v=>`<path d="M${F(hx-r*1.15)} ${F(hy+r*v)}q${F(r*.35)} ${F(-r*.02)} ${F(r*.55)} ${F(r*.14)}q${F(-r*.3)} ${F(r*.02)} ${F(-r*.55)} ${F(r*.05)}Z" fill="${stripeCol}"/>`).join('');
-    if(!fused)put(HO,H,{in:m});else if(m){o.push(`<g><clipPath id="h${uid}"><path d="${curve(HO)}"/></clipPath><g clip-path="url(#h${uid})">${m}</g></g>`)}
+    if(nape){// melt the back of the neck into the shoulders; only the jaw keeps its line
+      const id=`np${uid}`;o.push(`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(hx-r*.75)}" cy="${F(hy+r*1.15)}" r="${F(r*1.15)}"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><path d="M${F(hx+r*.6)} ${F(hy+r*.9)}Q${F(hx+r*.85)} ${F(hy+r*.8)} ${F(hx+r*.98)} ${F(hy+r*.45)}" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/><g mask="url(#${id})">${form(HO,H,{in:m}).fill}</g>`)}
+    else if(!fused)put(HO,H,{in:m});else if(m){o.push(`<g><clipPath id="h${uid}"><path d="${curve(HO)}"/></clipPath><g clip-path="url(#h${uid})">${m}</g></g>`)}
     if(mk==='goat')put([[hx+r*.75,hy+r*.75],[hx+r*1.15,hy+r*.8],[hx+r*1.02,hy+r*1.2],[hx+r*.85,hy+r*1.6],[hx+r*.75,hy+r*1.2]],Bl,{w:3.4});
   }
   const N=t.snout;
@@ -2183,7 +2237,8 @@ async function rasterize(svg,P,R,gwide){
   const gw=Math.max(8,Math.round(R.w>=R.h?gwide:gwide*R.w/R.h)),gh=Math.max(8,Math.round(R.w>=R.h?gwide*R.h/R.w:gwide));
   const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());
   // outlines live only in the crisp ink layer: leaving their strokes out of the pixel body stops jagged dark pixels poking out past the smooth line
-  c.querySelectorAll('.cr *').forEach(el=>{const st=el.getAttribute('stroke');if(st&&isInk(st))el.setAttribute('stroke','none');if(el.style&&el.style.stroke&&isInk(el.style.stroke))el.style.stroke='none'});
+  c.querySelectorAll('.cr *').forEach(el=>{const st=el.getAttribute('stroke');if(st&&isInk(st))el.setAttribute('stroke','none');if(el.style&&el.style.stroke&&isInk(el.style.stroke))el.style.stroke='none';
+    if(el.dataset.gr){el.setAttribute('stroke',el.dataset.gr);el.setAttribute('stroke-width',5)}}); // sculpted limbs run a little way under the ink line, so no gap shows between them
   c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',gw*4);c.setAttribute('height',gh*4);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));
   try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});
@@ -2213,7 +2268,7 @@ async function silLayer(svg,R,gw){const W=Math.min(1400,Math.round(gw*7)),H=Math
   finally{URL.revokeObjectURL(u)}}
 async function inkLayer(svg,R,gw){
   const W=Math.min(1400,Math.round(gw*7)),H=Math.round(W*R.h/R.w);
-  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
+  const c=svg.cloneNode(true);c.querySelectorAll('.wndg,.shd,.wetfx,.genfx,.rt').forEach(n=>n.remove());c.setAttribute('viewBox',`${R.x} ${R.y} ${R.w} ${R.h}`);c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('style');c.removeAttribute('preserveAspectRatio');
   c.querySelectorAll('.cr, .cr *').forEach(el=>{if(el.closest('.eye')||/^(defs|linearGradient|radialGradient|stop|pattern|clipPath|mask|filter)$/i.test(el.tagName)||el.closest('defs'))return;
     const op=+(el.getAttribute('opacity')||1),fo=+(el.getAttribute('fill-opacity')||1);
     if(el.style){for(const a of['fill','stroke']){const v=el.style[a];if(v&&v!=='none'&&!isInk(v))el.style[a]='#ff00ff'}}
