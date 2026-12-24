@@ -401,7 +401,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **World map**: the Hunt tab's terrain grid is now an illustrated map of the eight biomes. Click a region to pick it; each shows its danger, price and whether you've beaten its boss. 🎲 Random is in the corner.
 - **Route maps**: an expedition opens a branching path map for that biome: four steps of 2–3 stops, then the boss. Only stops connected to where you are can be picked, so every choice shapes the run:
-  - ⚔️ **Fight** – a wild hybrid. ☢️ **Mutant** – a stronger wild hybrid with two mutations (one is an extra attack), pays 75% more. 🥼 **Rival** – a rival scientist's creation with a cybernetic limb and an implant; pays triple, but may capture your creature if you lose.
+  - ⚔️ **Fight** – a wild hybrid. ☢️ **Mutant** – a stronger wild hybrid with two mutations (one is an extra attack), pays 75% more. 🥼 **Rival** – a rival scientist's creation with a cybernetic limb and an implant; pays 2.5×, but may capture your creature if you lose.
   - **Trail icons** – every line between stops that leads to a fight, mutant, rival or the boss shows the icon of a trail event (💧 pond, 📦 crate, 🪤 snare…). Taking that line plays the event first, then the fight. A third of the icons are ❓: the event is random and only revealed once you take the line. Lines out of the start, and lines to camps, caches, events and secrets, have none. Fog hides icons beyond the next step.
   - ❓ **Event** – a trail encounter instead of a fight. 🔥 **Camp** – rest well (heal 50%, +30 control) or patch every limb.
   - 💰 **Cache** – cash, two potions, or a DNA sample.
