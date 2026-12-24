@@ -2212,9 +2212,9 @@ const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptati
 function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>!['inherit','base'].includes(BMUT[k].kind)&&(BMUT[k].kind==='bad')===bad))}
 const hasBM=(c,k)=>!!(c&&c.bm&&c.bm.includes(k));
 // ================= abominations =================
-// Very rarely a mix is born an abomination (c.abo={n: fights, v: which of the ABOF bodies}): huge stats, a deformed blob for a body, a bill and a new bad trait after every real fight,
+// Sometimes a mix is born an abomination (c.abo={n: fights, v: which of the ABOF bodies}): huge stats, a deformed blob for a body, a bill and a new bad trait after every real fight,
 // and after ABO.life fights it dies or breaks out. Escaped ones wait in GS.loose and turn up on expeditions, bad traits and all.
-const ABO={lab:.004,breed:.02,kin:.06,life:8,st:{hp:2.6,atk:2.2,def:2,spd:1.4},rot:.07,bill:60,step:15,food:3,escape:.5,meet:.6,bounty:600,rep:5};
+const ABO={lab:.05,breed:.15,kin:.15,life:8,st:{hp:2.6,atk:2.2,def:2,spd:1.4},rot:.07,bill:60,step:15,food:3,escape:.5,meet:.6,bounty:600,rep:5};
 const ABO_BM=['brittle','twitchy','sickly','clumsy','sluggish','feeble','thinskin'],ABO_TR=['skittish','broken','unstable'];// append-only: share codes store their order
 const aboBill=c=>ABO.bill+ABO.step*((c.abo.n||0)+1),aboLeft=c=>Math.max(0,ABO.life-(c.abo.n||0));
 const aboD=c=>`Far stronger than any normal creature. After every fight it costs $${aboBill(c)} (rising) to contain, gains a bad trait and loses ${Math.round(ABO.rot*100)}% of its strength. After ${ABO.life} fights it dies or breaks out. Meals cost ${ABO.food} times as much`;

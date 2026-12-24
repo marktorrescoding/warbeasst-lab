@@ -257,7 +257,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Species book:** every species grouped by class. Undiscovered ones are silhouettes, and hovering one says where to find it.
 
 ### Abominations
-- Very rarely a mix comes out as an abomination: 0.4% in the lab, 2% when bred, 6% if a parent is one. Pure species never do.
+- Sometimes a mix comes out as an abomination: 5% in the lab, 15% when bred (the same if a parent is one). Pure species never do.
 - **Looks:** an experiment gone wrong, not a mix of its parents: a deformed blob of eyes and teeth. There are five (The Maw, The Cluster, The Weeper, The Stitched, The Crawler), handed out in turn. Its moves and limbs still come from its parents, and boils spread as it falls apart.
 - **Strength:** +160% health, +120% attack, +100% defence and +40% speed at birth.
 - **Decline:** every real fight adds a random bad trait and takes 7% off its strength. Calm draughts don't work on it. Sparring and PvP don't count.
