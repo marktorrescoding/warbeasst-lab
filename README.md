@@ -445,3 +445,6 @@ The Hunt tab no longer has a Single fight button: hunting is done through expedi
 
 ### Stalker removed
 The Stalker no longer hunts you on route maps. Steps 1 and 3 are still always fights, so you can't dodge every battle.
+
+### Guide mode Next button
+The guide bar's Next button now works: it opens the tab you need, or scrolls to the thing to press and flashes it.

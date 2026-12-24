@@ -844,7 +844,7 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .gask .gab{display:flex;gap:10px;justify-content:center}.gask p{text-align:center}
 .gdb{white-space:nowrap;flex:none;font:800 14px "Saira Condensed",sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:2px solid var(--haz);background:transparent;color:var(--haz);cursor:pointer;min-height:34px}.gdb.on{background:var(--haz);color:#0b1014}
 .gdhl{outline:3px solid var(--haz)!important;outline-offset:2px;animation:gdp 1.6s ease-in-out infinite}@keyframes gdp{0%,100%{outline-color:#ffd84a}50%{outline-color:#ffd84a55}}
-.gdbar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.35}.gdbar[hidden]{display:none}.gdbar b{color:var(--haz);text-transform:uppercase;letter-spacing:.08em;font-size:12px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
+.gdbar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.35}.gdbar[hidden]{display:none}.gdbar #gdn{font-weight:800;padding:0 14px}@keyframes gdfl{0%,100%{box-shadow:0 0 0 0 #ffd84a00}40%{box-shadow:0 0 0 6px #ffd84acc}}.gdflash{animation:gdfl .7s ease 2!important;border-radius:10px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
 @media(prefers-reduced-motion:reduce){.gdhl{animation:none!important}}
 @media(max-width:1240px){.gdb span{display:none}.gdb{padding:0;width:34px;height:34px;min-height:34px;font-size:18px}}
 @media(max-width:760px){.gdbar{bottom:calc(76px + env(safe-area-inset-bottom));font-size:14px;padding:8px 10px}header h1{min-width:0}section .q{min-width:32px;min-height:32px}section summary{min-height:36px;display:flex;align-items:center}section input[type=checkbox]{width:20px;height:20px}}
@@ -5416,10 +5416,14 @@ function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;
   if(!GS.guide||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
   const G=guideNext();let el=null;if(G.sel)el=[...document.querySelectorAll(G.sel)].find(vis);gdMark(el||null);
   bar.hidden=false;document.body.classList.add('gdon');if(gdLast!==G.x){bar.querySelector('span').textContent=G.x;gdLast=G.x}}
+// Next: go to the highlighted thing. Tabs and menu links are opened; anything else is scrolled into view and flashed, so nothing is spent without you pressing it.
+function guideGo(){const G=guideNext();const el=G.sel&&[...document.querySelectorAll(G.sel)].find(vis);if(!el){gdLast=null;return guideTick()}
+  if(el.matches('header nav a, a[href^="#"], [data-go], summary')){el.click();setTimeout(guideTick,150);return}
+  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('gdflash');void el.offsetWidth;el.classList.add('gdflash');setTimeout(()=>el.classList.remove('gdflash'),1400);try{el.focus({preventScroll:true})}catch(e){}}
 function guideSet(on){GS.guide=!!on;save();const b=$('gdb');if(b){b.classList.toggle('on',GS.guide);b.setAttribute('aria-pressed',GS.guide)}gdLast=null;guideTick()}
 (()=>{const w=document.querySelector('header .wallet');if(w&&!$('gdb')){w.insertAdjacentHTML('beforebegin',`<button class="gdb" id="gdb" aria-pressed="false" data-tip="Guide mode: shows what to click next" aria-label="Guide mode"><b>?</b><span> Guide</span></button>`)}
-  document.body.insertAdjacentHTML('beforeend',`<div class="gdbar" id="gdbar" hidden role="status"><b>Next</b><span></span><button class="ghost" id="gdx" aria-label="Turn off guide mode">Turn off</button></div>`);
-  $('gdb').onclick=()=>guideSet(!GS.guide);$('gdx').onclick=()=>guideSet(false);
+  document.body.insertAdjacentHTML('beforeend',`<div class="gdbar" id="gdbar" hidden role="status"><button class="go" id="gdn" data-tip="Take me there">Next ›</button><span></span><button class="ghost" id="gdx" aria-label="Turn off guide mode">Turn off</button></div>`);
+  $('gdb').onclick=()=>guideSet(!GS.guide);$('gdx').onclick=()=>guideSet(false);$('gdn').onclick=guideGo;
   if(GS.guide===undefined&&!GS.roster.length&&!(GS.grave||[]).length)GS.guide=true;guideSet(GS.guide);
   setInterval(()=>{try{hintTick()}catch(e){}try{guideTick()}catch(e){}},700)})();
 

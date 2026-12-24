@@ -23,7 +23,7 @@ Then skim "Where things are" and "Rules that are easy to break" below, and read 
 - **State is `GS`**, saved to local storage by `save()`. On load, a migration block fills defaults for old saves; that's where new fields get their default.
 - **Tabs** are `<section>`s switched by `showTab()` (hash routing: `#lab`, `#arena`, …). `refresh()` redraws the panels after most actions.
 - **Creatures** are plain objects made by `mkC()`. `resolveC()` turns one into a drawable body plan, `cStats()` gives its final stats, and `draw()` → `svgOf()` → `cSvg()` paint it as SVG, which `pxRun()` then turns into pixel art.
-- **Hunting:** the Hunt tab's world map (`worldMap`, `WREG`) picks a terrain. `startExp()` builds a route (`genRoute`) and opens it (`routeOpen`); picking a stop (`routeGo`) leads to a fight (`nextEncounter` → `startBattle`), an event (`TRAIL`), a camp, a cache or a secret (`SECRET`).
+- **Hunting:** the Hunt tab's world map (`worldMap`, `WREG`) picks a terrain. Fog hides the route unless your team has a flier (`rtFog`). `startExp()` builds a route (`genRoute`) and opens it (`routeOpen`); picking a stop (`routeGo`) leads to a fight (`nextEncounter` → `startBattle`), an event (`TRAIL`), a camp, a cache or a secret (`SECRET`).
 - **Battles:** `startBattle` makes fighters (`mkF`), `beginTurn` rolls dice, `act` resolves a move, `endFight` pays out and shows the camp or the result.
 - **Help for players:** first-time tips (`HINTS`, `hintTick`), Guide mode (`guideNext`), the Journal's Guide tab (`guideHTML`).
 
@@ -119,6 +119,7 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
+- **Guide Next button** (claude/guide-next): the guide bar's "NEXT" was a label that looked like a button. It's now `#gdn`, calling `guideGo()`: menu/tab links are opened, anything else is scrolled into view and flashed (`.gdflash`), never pressed for you.
 - **Stalker removed** (claude/no-stalker): `STALK`, `stalkFight`, the route marker and the caught/turn-and-fight banners are gone; `genRoute` no longer sets `hd`. Steps 1 and 3 are still fights only, so fights can't all be dodged. `test_route` now checks no Stalker shows and the forced-fight rule holds.
 - **No Single fight** (claude/no-single-fight): removed the `#skb` button from the Hunt tab; expeditions are the only way out. `startSkirmish()` is kept (the sweep test still calls it). Guide/tour text updated.
 - **Seamless necks** (claude/seamless-necks): in `draw()` the body's inner fill is kept as `bIn`; after the neck tube is drawn, the body is painted back over the neck root (clipped to the body, masked by a radial fade `nm…` centred on the neck base), so the neck's shading melts into the body with no crease. Sprites in `art/base` regenerated.
