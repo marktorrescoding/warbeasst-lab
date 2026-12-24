@@ -1596,7 +1596,11 @@ function draw(t,uid,x){t=harmonize(t);
   const stripeCol=t.pattern==='stripes'?Ac:null;
   o.push(`<ellipse class="shd" cx="${cx}" cy="${G+2}" rx="${F(rx*1.25)}" ry="8" fill="#000" opacity=".15"/><defs><linearGradient id="ao${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a1e" stop-opacity=".42"/><stop offset="1" stop-color="#140a1e" stop-opacity="0"/></linearGradient></defs>`);
   // a fused special part is drawn as both of its halves; other fusions get their own touches below
-  const fzD=k=>{const z=fzT(t,k);return z&&inFuse(FUSE[z.f].a,k,t.from?t.from[k]:t.id)&&!['stump','gone','mech','plasma','jet','tesla'].includes(k==='legs'?L.type:t[k])?z:null},GD=Object.values(t.fz||{}).some(isBlk)?'#ff4d6d':'#ffd75a',x2=fzD('extra')&&BY[fzD('extra').o].extra,xIs=v=>t.extra===v||x2===v;
+  const fzD=k=>{const z=fzT(t,k);return z&&inFuse(FUSE[z.f].a,k,t.from?t.from[k]:t.id)&&!['stump','gone','mech','plasma','jet','tesla'].includes(k==='legs'?L.type:t[k])?z:null},GD=Object.values(t.fz||{}).some(isBlk)?'#ff4d6d':'#ffd75a',x2=fzD('extra')&&BY[fzD('extra').o].extra,
+    // odd-couple fusions have their own art; keepC wraps what draw calls push so the pixel palette pass keeps its colours
+    odd=(k,f)=>{const z=fzD(k);return !!z&&(f?z.f===f:!!FUSE[z.f].ch)},keepC=fn=>{const n=o.length;fn();const g=o.splice(n);o.push(`<g class="eye">${g.join('')}</g>`)},
+    ell=(X,Y,a,b,c,e='')=>`<ellipse cx="${F(X)}" cy="${F(Y)}" rx="${F(a)}" ry="${F(b)}" fill="${c}" ${e}/>`,pth=(d,c,w=0,op=1)=>`<path d="${d}" fill="${w?'none':c}" ${w?`stroke="${c}" stroke-width="${F(w)}" stroke-linecap="round" stroke-linejoin="round"`:''} opacity="${op}"/>`,
+    xIs=v=>t.extra===v||x2===v;
   const W=t.wings,wx=cx+rx*.15,wy=cy-ry*.45;
   if(W==='feather'||W==='bat')for(const far of [1,0]){
     const w=[],keep=o.length,col=far?sh(M,-.34):sh(M,-.1);
@@ -1640,6 +1644,11 @@ function draw(t,uid,x){t=harmonize(t);
   if(T==='croc'){const e=Math.max(rx*.95,40);put(tube([[tx+rx*.3,ty],[tx-e*.25,ty+ry*.1],[tx-e*.62,ty+ry*.3],[tx-e,ty-ry*.05]],[ry*1.35,ry*1.05,ry*.6,ry*.14]),M,{in:rings([[-8,-30,-12,30],[-24,-30,-28,30],[-38,-30,-42,30]],4)+`<path d="M${F(tx+rx*.2)} ${F(ty+ry*.62)}Q${F(tx-e*.5)} ${F(ty+ry*.75)} ${F(tx-e)} ${F(ty+ry*.1)}" stroke="${Bl}" stroke-width="${F(ry*.42)}" fill="none" opacity=".8"/>`})}
   {const z=fzD('tail'),f=z&&z.f,scute=(P,q)=>P.forEach(([a,b])=>put([[a-5*q,b+3*q],[a-3*q,b-9*q],[a+5*q,b+2*q]],GD,{w:3}));
     if(f==='armsting'){const e=Math.max(rx*.95,40),X=tx-e,Y=ty-ry*.05,Q=L2=>L2.map(([a,b])=>[X+a*s,Y+b*s]);put(tube(Q([[12,4],[-6,-4],[-16,-24],[-8,-46],[8,-54]]),[12,11,10,9,8].map(v=>v*s)),M);put(Q([[2,-60],[12,-64],[30,-48],[12,-48]]),GD,{w:3.6});scute([.25,.5,.75].map(v=>[tx-e*v,ty-ry*(.5-.3*v)]),s)}
+    if(f==='siren')keepC(()=>{// Siren tail: a rippling, glowing ribbon fin along the outside, with eyespots
+      const E1=[[-12,6],[-26,-2],[-36,-18],[-40,-38],[-32,-62]],E2=[[-20,30],[-52,22],[-72,-6],[-76,-46],[-54,-86]],up2=[],dn=[];
+      for(let i=0;i<=12;i++){const v=i/12*4,j=Math.min(3,Math.floor(v)),u=v-j,L3=E=>[E[j][0]+(E[j+1][0]-E[j][0])*u,E[j][1]+(E[j+1][1]-E[j][1])*u],a=L3(E1),b=L3(E2),w=i%2?1.12:.86;up2.push(a);dn.unshift([a[0]+(b[0]-a[0])*w,a[1]+(b[1]-a[1])*w])}
+      put(TP([...up2,...dn]),'#7a5cff',{w:3,z:3*s,in:up2.map((a,i)=>{const b=dn[12-i],[p1,q1]=TP([a])[0],[p2,q2]=TP([[a[0]+(b[0]-a[0])*.86,a[1]+(b[1]-a[1])*.86]])[0];return i%2?pth(`M${F(p1)} ${F(q1)}L${F(p2)} ${F(q2)}`,'#b9f7ff',Math.max(1.2,1.8*s),.75):''}).join('')});
+      for(const[a,b,z2]of[[-54,-62,4.6],[-62,-28,5],[-46,4,4.2]]){const[X,Y]=TP([[a,b]])[0];o.push(ell(X,Y,z2*1.5*s,z2*1.5*s,'#39e6f5')+ell(X,Y,z2*.9*s,z2*.9*s,'#ff6ad5')+ell(X,Y,z2*.4*s,z2*.4*s,'#1a1030'))}});
     if(f==='bm_sting'){// Puppeteer sting: the barb glows violet and trails fine puppet strings
       const[a,b]=TP([[3,-63]])[0],[tx2,ty2]=TP([[4,-74]])[0],z=8*s;o.push(`<g class="eye"><circle cx="${F(a)}" cy="${F(b)}" r="${F(z*1.9)}" fill="#b45cff" opacity=".22"/><circle cx="${F(a)}" cy="${F(b)}" r="${F(z*1.1)}" fill="#b45cff" opacity=".3"/>${[-1,0,1].map(j=>`<path d="M${F(a+j*z*.5)} ${F(b+z*.6)}q${F(j*z*.4)} ${F(z*1.8)} ${F(j*z*1.1+z*.3)} ${F(z*3.6)}" stroke="#ead6ff" stroke-width="1.1" fill="none" opacity=".8"/><path d="M${F(a+j*z*1.6+z*.3-z*.35)} ${F(b+z*4.2)}h${F(z*.7)}" stroke="#c98bff" stroke-width="${F(Math.max(1.6,z*.22))}" stroke-linecap="round"/>`).join('')}<path d="M${F(tx2)} ${F(ty2)}q${F(z*.25)} ${F(z*.5)} 0 ${F(z*.75)}q${F(-z*.25)} ${F(-z*.25)} 0 ${F(-z*.75)}Z" fill="#d79bff" stroke="#4a1a78" stroke-width="1"/></g>`)}
     if(f==='whipsting'){put(TP([[-40,-60],[-30,-82],[-16,-70],[-26,-58]]),GD,{w:3.6});scute(TP([[-30,-12],[-46,-34]]),s*.8)}
@@ -1896,6 +1905,19 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
   if(N==='sabre'&&mFang)o.push(fangOn(mFang[0],.7)+fangOn(mFang[1],.85));
   if(N==='long'){const ex=ln[1]-.25,qp=t=>[hx+r*((1-t)*(1-t)*.75+2*t*(1-t)*1.15+t*t*ex),hy+r*((1-t)*(1-t)*.52+2*t*(1-t)*.6+t*t*.48)];mouthQ=qp;if(t.head.sh!=='horse')o.push(fangOn(qp(.5),.22)+fangOn(qp(.82),.22))}
   {const z=fzD('snout'),f=z&&z.f,q={sabrejaw:.8,maneater:.6,ripper:.45,hyena:.5,siegetrunk:.55}[f],x0={sabrejaw:.75,maneater:.7,ripper:.7,hyena:.4,siegetrunk:.1}[f];
+    if(f==='abyss')keepC(()=>{// Abyssal grinder: a round lamprey maw, ring inside ring of teeth
+      const X=hx+r*.98,Y=hy+r*.22,a=r*.62,b=r*.74,ring=(n,R0,R1,c,o2)=>Array.from({length:n},(_,i)=>{const t0=(i+o2)/n*Math.PI*2,dt=Math.PI/n*.86,P=(t1,R)=>`${F(X+Math.cos(t1)*a*R)} ${F(Y+Math.sin(t1)*b*R)}`;return `<path d="M${P(t0-dt,R0)}L${P(t0,R1)}L${P(t0+dt,R0)}Z" fill="${c}" stroke="${O}" stroke-width=".8"/>`}).join('');
+      put(Array.from({length:18},(_,i)=>{const t0=i/18*Math.PI*2,R=i%2?1.12:1.26;return[X+Math.cos(t0)*a*R,Y+Math.sin(t0)*b*R]}),'#b8485c',{w:3.4});
+      o.push(ell(X,Y,a*.96,b*.96,'#5a1426')+ring(11,.98,.6,'#fff2d0',0)+ell(X,Y,a*.6,b*.6,'#2c0814')+ring(8,.62,.3,'#e9d3a0',.5)+ell(X,Y,a*.26,b*.26,'#0c0206'))});
+    if(f==='radula')keepC(()=>{// Radula drill: a long ribbed auger with a hooked iron tip
+      const L2=r*1.75,X=hx+r*.55,Y=hy+r*.22,H2=u=>r*(.52-.44*u)*(1+.1*Math.sin(u*22)),P=u=>[X+L2*u,Y+r*.12*u],N3=9,top=[],bot=[];for(let i=0;i<=N3;i++){const[a,b]=P(i/N3);top.push([a,b-H2(i/N3)]);bot.unshift([a,b+H2(i/N3)])}
+      put([...top,[X+L2*1.12,Y+r*.34],...bot],'#c9b48a',{w:3.2,z:r*.05,in:[...Array(7)].map((_,i)=>{const u=.06+i*.135,[a,b]=P(u),h=H2(u)*1.3;return pth(`M${F(a-r*.05)} ${F(b-h)}Q${F(a+r*.26)} ${F(b)} ${F(a+r*.1)} ${F(b+h)}`,'#5a4630',Math.max(1.8,r*.1))+pth(`M${F(a+r*.06)} ${F(b-h)}Q${F(a+r*.34)} ${F(b)} ${F(a+r*.19)} ${F(b+h)}`,'#fff3cf',Math.max(1,r*.045),.8)}).join('')});
+      const[a,b]=P(.9);put([[a,b-r*.14],[a+r*.3,b-r*.08],[a+r*.5,b+r*.32],[a+r*.18,b+r*.16],[a,b+r*.14]],'#6f7d8c',{w:2.6})});
+    if(f==='furnace')keepC(()=>{// Vent furnace: a crusted basalt chimney for a mouth, white-hot inside, breathing fire
+      const X=hx+r*.62,Y=hy+r*.25,E2=X+r*.98;
+      o.push(pth(`M${F(E2)} ${F(Y-r*.42)}Q${F(E2+r*.5)} ${F(Y-r*.62)} ${F(E2+r*.95)} ${F(Y-r*.34)}Q${F(E2+r*.7)} ${F(Y-r*.2)} ${F(E2+r*1.35)} ${F(Y+r*.02)}Q${F(E2+r*.75)} ${F(Y+r*.12)} ${F(E2+r*.95)} ${F(Y+r*.42)}Q${F(E2+r*.4)} ${F(Y+r*.5)} ${F(E2)} ${F(Y+r*.42)}Z`,'#ff5a1f')+pth(`M${F(E2)} ${F(Y-r*.28)}Q${F(E2+r*.5)} ${F(Y-r*.3)} ${F(E2+r*.9)} ${F(Y+r*.02)}Q${F(E2+r*.45)} ${F(Y+r*.26)} ${F(E2)} ${F(Y+r*.28)}Z`,'#ffc23a'));
+      put([[X,Y-r*.46],[X+r*.45,Y-r*.4],[E2-r*.05,Y-r*.6],[E2+r*.12,Y-r*.3],[E2+r*.12,Y+r*.3],[E2-r*.05,Y+r*.6],[X+r*.45,Y+r*.42],[X,Y+r*.46]],'#4a434c',{w:3.4,in:pth(`M${F(X+r*.1)} ${F(Y-r*.2)}l${F(r*.22)} ${F(r*.14)}l${F(r*.12)} ${F(-r*.2)}l${F(r*.26)} ${F(r*.2)}M${F(X+r*.2)} ${F(Y+r*.3)}l${F(r*.2)} ${F(-r*.14)}l${F(r*.24)} ${F(r*.12)}`,'#ff8a2a',Math.max(1.6,r*.075))});
+      o.push(ell(E2,Y,r*.2,r*.44,'#ff7a1a',`stroke="${O}" stroke-width="2"`)+ell(E2+r*.01,Y,r*.12,r*.3,'#fff2a8'))});
     if(q)for(const[u,l] of[[.35,.8],[.72,1]])o.push(toothOn(u,.07,q*l,GD,2));
     if(f==='bm_fang'){for(const[u,l] of[[.4,.85],[.75,1]])o.push(toothOn(u,.07,.8*l,'#eef6ff',2));const[mx,my]=mouthQ?mouthQ(.6):[hx+r,hy+r*.42];o.push(`<g class="eye" filter="drop-shadow(0 0 3px #39e6f5)">${[[-.2,1],[.25,.85]].map(([d,l])=>`<path d="M${F(mx+r*d)} ${F(my+r*.25)}l${F(r*.12)} ${F(r*.22*l)}l${F(-r*.18)} ${F(r*.12)}l${F(r*.16)} ${F(r*.26*l)}" stroke="#9ff3ff" stroke-width="${F(Math.max(1.4,r*.06))}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`)}
     if(f==='vampire')o.push(`<circle cx="${F(hx+r*1.15)}" cy="${F(hy+r*1.4)}" r="${F(r*.22)}" fill="#b3122e" stroke="${O}" stroke-width="2"/>`)}
@@ -1956,7 +1978,32 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
     o.push(`<g class="eye"><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.27)}" fill="#16100f"/><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.2)}" fill="#ff3b4d"/><circle cx="${F(X)}" cy="${F(V)}" r="${F(r*.09)}" fill="#ffe3e6"/></g>`)}
   // visible lab upgrades: silver for Mk I, glowing cyan for Mk II
   // fused legs get golden spurs, fused wings golden blades along the shoulder
-  if(fzD('legs')){const y=G-Math.max(7,(G-cy-ry*.3)*.22),q=Math.max(8,k*11),ph=fzD('legs').f==='bm_step',feet=L.type==='biped'?[cx-rx*.1]:[cx-rx*.58,cx+rx*.55];
+  if(odd('legs'))keepC(()=>{const f=fzD('legs').f,yt=cy+ry*.42,h=Math.max(16,G-yt),W2=rx*1.02,q=Math.max(7,h*.3);
+    if(f==='medusa'){// Medusa mantle: a frilled jelly skirt with trailing stingers, every tip lit
+      for(let i=0;i<7;i++){const X=cx+W2*(-.84+i*.28),Y=yt+h*.34,e=i%2?1:-1,Yb=G-h*(i%2?.02:.16);o.push(pth(`M${F(X)} ${F(Y)}q${F(e*q*.55)} ${F((Yb-Y)*.3)} 0 ${F((Yb-Y)*.55)}t${F(e*q*.2)} ${F((Yb-Y)*.42)}`,'#ff9be8',Math.max(1.8,q*.15))+ell(X+e*q*.2,Yb,q*.32,q*.32,'#39e6f5','opacity=".35"')+ell(X+e*q*.2,Yb,q*.17,q*.17,'#d9fdff'))}
+      const n=7,P=[[cx-W2*.82,yt-h*.2],[cx,yt-h*.3],[cx+W2*.82,yt-h*.2],[cx+W2*1.12,yt+h*.3]];for(let i=0;i<n;i++){const a=1.12-2.24*(i+.5)/n;P.push([cx+W2*a,yt+h*.56],[cx+W2*(1.12-2.24*(i+1)/n),yt+h*.34])}
+      put(P,'#c43c9a',{w:3.2,z:q*.15,in:[...Array(6)].map((_,i)=>{const a=-.75+i*.3;return pth(`M${F(cx+W2*a*.7)} ${F(yt-h*.22)}L${F(cx+W2*a*1.1)} ${F(yt+h*.42)}`,'#ffd0f2',Math.max(1.2,q*.09),.65)}).join('')});
+      for(let i=0;i<5;i++)o.push(ell(cx+W2*(-.72+i*.36),yt+h*.12,q*.15,q*.15,'#9ff3ff'))}
+    if(f==='hydra'){// Hydra arms: thick curling arms that split where they were torn, rows of suckers
+      for(const[sd,x0,rch,lift]of[[-1,.35,1.25,.55],[1,.35,1.3,.62],[-1,.1,.8,.1],[1,.1,.85,.12]]){const X=cx+sd*W2*x0,A=[X,yt],B=[X+sd*W2*rch*.45,G-q*.5],C=[cx+sd*W2*rch,G-h*lift*.55],D2=[C[0]+sd*q*.15,C[1]-q*1.15],T2=[C[0]+sd*q*1.15,C[1]-q*.3],c=lift>.3?'#d8652f':'#f08a45',w=Math.max(5,q*.72);
+        put(tube([A,B,C],[w*1.25,w*1.1,w*.75]),c,{w:3,in:[.2,.4,.6,.8].map(v=>{const a=(1-v)*(1-v)*A[0]+2*v*(1-v)*B[0]+v*v*C[0],b=(1-v)*(1-v)*A[1]+2*v*(1-v)*B[1]+v*v*C[1];return ell(a,b+w*.25,w*.26,w*.22,'#ffe2c0','stroke="#8a3416" stroke-width="1"')}).join('')});
+        if(lift>.3){put(tube([C,[(C[0]+D2[0])/2+sd*q*.3,(C[1]+D2[1])/2],D2],[w*.6,w*.45,1.6]),c,{w:2.6});put(tube([C,[(C[0]+T2[0])/2,C[1]+q*.1],T2],[w*.6,w*.45,1.6]),'#ffb27a',{w:2.6});o.push(ell(C[0],C[1],w*.3,w*.3,'#ffe2c0'))}}}
+    if(f==='dread'){// Dread cloak: a black-red web between the arms, lined with bone hooks
+      const n=5,x=i=>cx+W2*1.18*(-1+2*i/n),P=[[cx-W2*.7,yt-h*.16],[cx,yt-h*.24],[cx+W2*.7,yt-h*.16]];for(let i=n;i>=0;i--){P.push([x(i),G]);if(i)P.push([(x(i)+x(i-1))/2,G-h*.36])}
+      put(P,'#4a1230',{w:3.4,z:1,hard:1,in:[...Array(n+1)].map((_,i)=>pth(`M${F(cx+(x(i)-cx)*.5)} ${F(yt-h*.2)}L${F(x(i))} ${F(G)}`,'#8e2447',Math.max(2,q*.24))).join('')});
+      for(let i=0;i<=n;i++)for(const v of[.42,.68,.92]){const a=cx+(x(i)-cx)*(.5+.5*v),b=yt+(G-yt)*v,z=q*.26;o.push(`<path d="M${F(a-z*.6)} ${F(b-z*.5)}Q${F(a+z*.9)} ${F(b-z*.5)} ${F(a+z*.7)} ${F(b+z*1.1)}Q${F(a+z*.1)} ${F(b+z*.2)} ${F(a-z*.6)} ${F(b+z*.4)}Z" fill="#ffe9c8" stroke="${O}" stroke-width="1"/>`)}}
+    if(f==='moonshot'){// Moonshot legs: huge wound-up haunches over long silver feet, a crescent on each
+      for(const[X,z]of[[cx-rx*.12,.9],[cx-rx*.5,1.08]]){const H3=h*.78*z,w=Math.max(9,Math.min(rx*.52,h*.6))*z,Y=G-q*.4-H3*.42;
+        o.push([1,2,3].map(j=>pth(`M${F(X-w*(1.05+j*.28))} ${F(G-q*.1*j)}q${F(-w*.18)} ${F(-q*.5)} ${F(w*.04)} ${F(-q*(.9+j*.12))}`,'#bfe6ff',Math.max(1.4,q*.12),.8/j)).join(''));
+        put([[X-w*.7,G],[X-w*.8,G-q*.55],[X+w*.2,G-q*.7],[X+w*1.35,G-q*.5],[X+w*1.55,G-q*.1],[X+w*1.4,G]],'#dfe7f2',{w:3,in:[.75,1.05].map(v=>pth(`M${F(X+w*v)} ${F(G-q*.5)}L${F(X+w*(v+.12))} ${F(G)}`,'#8b98ab',1.6)).join('')});
+        put([[X-w*.75,G-q*.3],[X-w*.95,G-q*.8],[X-w*.35,G-H3*.42],[X+w*.35,G-H3*.3],[X+w*.1,G-q*.35]],sh(M,-.08),{w:3.2});
+        put([[X-w*1.05,Y+H3*.12],[X-w*.95,Y-H3*.42],[X-w*.25,Y-H3*.72],[X+w*.55,Y-H3*.42],[X+w*1.12,Y+H3*.22],[X+w*.95,Y+H3*.5],[X+w*.3,Y+H3*.42],[X-w*.5,Y+H3*.42]],sh(M,.1),{w:3.2,in:[.45,.8].map(v=>pth(`M${F(X-w*.8*v)} ${F(Y+H3*.3*v)}Q${F(X-w*.7*v)} ${F(Y-H3*.6*v)} ${F(X+w*.8*v)} ${F(Y+H3*.12*v)}`,sh(M,-.35),Math.max(1.5,w*.07),.55)).join('')});
+        const c=Math.max(3.4,w*.36),a=X+w*.12,b=Y;o.push(`<path d="M${F(a+c*.35)} ${F(b-c)}A${F(c)} ${F(c)} 0 1 0 ${F(a+c*.35)} ${F(b+c)}A${F(c*.45)} ${F(c)} 0 0 1 ${F(a+c*.35)} ${F(b-c)}Z" fill="#fff3b0" stroke="#5a4a1c" stroke-width="1"/>`)}}
+    if(f==='extinct'){// Extinction march: squat armoured pillars, banded in rust and bronze, claws dug in
+      for(const[i,X]of[[1,cx+rx*.42],[1,cx-rx*.36],[0,cx+rx*.78],[0,cx+rx*.04],[0,cx-rx*.74]]){const w=Math.max(6,Math.min(rx*.21,h*.36)),c=i?'#6b3f22':'#a8652f',y0=yt-h*.12,H4=G-y0;
+        put([[X-w*.75,y0],[X+w*.75,y0],[X+w*.95,G-H4*.35],[X+w*1.05,G-q*.15],[X-w*1.05,G-q*.15],[X-w*.95,G-H4*.35]],c,{w:3.2,hard:1,z:1.5,in:[.3,.55,.8].map(v=>pth(`M${F(X-w*1.3)} ${F(y0+H4*v)}Q${F(X)} ${F(y0+H4*v+q*.28)} ${F(X+w*1.3)} ${F(y0+H4*v)}`,'#3a1f10',2)+pth(`M${F(X-w*1.3)} ${F(y0+H4*v-2.4)}Q${F(X)} ${F(y0+H4*v+q*.28-2.4)} ${F(X+w*1.3)} ${F(y0+H4*v-2.4)}`,i?'#9a6438':'#e8a860',1.4,.9)).join('')});
+        for(const j of[-1,0,1])o.push(`<path d="M${F(X+j*w*.68-w*.28)} ${F(G-q*.35)}L${F(X+j*w*.78+w*.22)} ${F(G+2)}L${F(X+j*w*.68+w*.3)} ${F(G-q*.35)}Z" fill="#f3e6c4" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`)}}});
+  if(fzD('legs')&&!odd('legs')){const y=G-Math.max(7,(G-cy-ry*.3)*.22),q=Math.max(8,k*11),ph=fzD('legs').f==='bm_step',feet=L.type==='biped'?[cx-rx*.1]:[cx-rx*.58,cx+rx*.55];
     for(const X of feet){if(ph){const pg=`pg${uid}${Math.round(X)}`;o.push(`<g class="eye"><defs><linearGradient id="${pg}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#9ff3ff" stop-opacity=".7"/><stop offset="1" stop-color="#9ff3ff" stop-opacity="0"/></linearGradient></defs>${[1,2].map(j=>`<ellipse cx="${F(X-q*.9*j)}" cy="${F(G-q*.35)}" rx="${F(q*.9)}" ry="${F(q*.42)}" fill="url(#${pg})" opacity="${.75/j}"/>`).join('')}${[0,1,2].map(j=>`<path d="M${F(X+q*.25)} ${F(G-q*(.75-j*.25))}q${F(q*.5)} ${F(-q*.05)} ${F(q*.85)} ${F(q*.25)}" stroke="#bff8ff" stroke-width="${F(Math.max(1.6,q*.14))}" fill="none" stroke-linecap="round" opacity=".9"/>`).join('')}</g>`);continue}
       // a fused cuff: a curved band round the lower leg with a shine, and a hooked spur behind
       put([[X-q*.62,y-q*.42],[X+q*.58,y-q*.5],[X+q*.66,y+q*.08],[X+q*.52,y+q*.4],[X-q*.55,y+q*.45],[X-q*.68,y+q*.02]],GD,{w:2.8,z:Math.max(1.4,q*.14),in:`<path d="M${F(X-q*.42)} ${F(y-q*.2)}Q${F(X)} ${F(y-q*.36)} ${F(X+q*.42)} ${F(y-q*.24)}" stroke="#fff" stroke-opacity=".55" stroke-width="${F(Math.max(1.2,q*.1))}" fill="none" stroke-linecap="round"/>`});
@@ -1966,7 +2013,14 @@ const dk=sh(f,-.5),ln2=(P,w,c,op)=>`<path d="M${F(P[0][0])} ${F(P[0][1])}Q${F(P[
       for(const[i,l] of[[0,1],[1,.85],[2,.7],[3,.55]]){const X=wx-i*10*k,Y=wy-(4-i*3)*k,P=[[X+4*k,Y+2*k],[X-2*k,Y-14*l*k],[X-12*l*k,Y-30*l*k],[X-8*l*k,Y-44*l*k],[X-18*l*k,Y-34*l*k],[X-14*l*k,Y-18*l*k],[X-6*k,Y+4*k]],fr=form(P,`url(#${fg})`,{w:2.4,z:1.6});o.push(fr.ink+`<g class="eye">${fr.fill}</g>`)}
       o.push(`<g class="eye">${[[-.5,-58],[-1.6,-50],[-2.4,-62],[-1,-70],[-3,-44]].map(([a,b])=>`<circle cx="${F(wx+a*10*k)}" cy="${F(wy+b*k)}" r="${F(1.8*k)}" fill="#ffd25a"/>`).join('')}</g>`)}
     else for(const[i,l] of[[0,1],[1,.82],[2,.64]]){const X=wx-i*11*k,Y=wy-(6-i*4)*k;put(tube([[X+3*k,Y+2*k],[X-6*l*k,Y-22*l*k],[X-15*l*k,Y-44*l*k]],[9*k,6*k,1.2]),i%2?GL:GD,{w:2.6,z:1.6,in:`<path d="M${F(X)} ${F(Y-2*k)}L${F(X-12*l*k)} ${F(Y-38*l*k)}" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>`})}}
-  if(fzD('extra')){const X=t.extra==='shell'?cx:hx-r*.3,Y=t.extra==='shell'?cy-ry*1.1:hy-r*1.05,q=Math.max(6,r*.28);if(x2==='spikes'&&t.extra==='shell')for(let i=-2;i<3;i++){const a=X+i*rx*.34,b=cy-ry*(1.12-.16*i*i);o.push(`<path d="M${F(a-6*k)} ${F(b+5*k)}L${F(a+i*3*k)} ${F(b-17*k)}L${F(a+6*k)} ${F(b+5*k)}Z" fill="${GD}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`)}
+  if(odd('extra','cathedral'))keepC(()=>{// Cathedral shell: gothic spires over the vault, lit windows, a rose window in the middle
+    const top=u=>t.tex!=='skin'?cy+ry*.18-ry*1.3*Math.sqrt(Math.max(0,1-(u*.95)**2)):cy-ry*.55-Math.max(ry*1.35,rx*.62)*(.45+.88*Math.sqrt(Math.max(0,1-(u*rx/Math.max(ry*1.35,rx*.62))**2))),z=Math.max(5,rx*.12);
+    for(const u of[-.74,.7,-.4,.36,-.02]){const X=cx+rx*u,Y=top(u)+z*.8,H5=Math.max(16,ry*(1.25-1.05*Math.abs(u))),w=z*(1-.3*Math.abs(u)),B=Y-H5*.36;
+      put([[X-w,Y+z*.5],[X-w,B],[X+w,B],[X+w,Y+z*.5]],'#8e97a8',{w:3,hard:1,z:1});
+      put([[X-w*1.3,B+1],[X,B-H5*.72],[X+w*1.3,B+1]],'#4d5670',{w:3,hard:1,z:1,in:pth(`M${F(X-w)} ${F(B-H5*.14)}H${F(X+w)}M${F(X-w)} ${F(B-H5*.32)}H${F(X+w)}`,'#8fa0c4',1.4)});
+      o.push(`<path d="M${F(X-w*.42)} ${F(Y)}V${F(B+w*.95)}Q${F(X)} ${F(B+w*.05)} ${F(X+w*.42)} ${F(B+w*.95)}V${F(Y)}Z" fill="#ffd36a" stroke="${O}" stroke-width="1.2"/>`+pth(`M${F(X)} ${F(B-H5*.7)}v${F(-w*.9)}m${F(-w*.4)} ${F(w*.38)}h${F(w*.8)}`,'#ffe9a8',1.8))}
+    const R=Math.max(6,ry*.34),X=cx-rx*.04,Y=cy-ry*.3;o.push(ell(X,Y,R,R,'#39466a',`stroke="${O}" stroke-width="2"`)+[...Array(8)].map((_,i)=>{const a=i/8*Math.PI*2;return ell(X+Math.cos(a)*R*.62,Y+Math.sin(a)*R*.62,R*.23,R*.23,['#ff6a6a','#ffd36a','#6fe0ff','#b98cff'][i%4])}).join('')+ell(X,Y,R*.24,R*.24,'#fff3cf'))});
+  if(fzD('extra')&&!odd('extra','cathedral')){const X=t.extra==='shell'?cx:hx-r*.3,Y=t.extra==='shell'?cy-ry*1.1:hy-r*1.05,q=Math.max(6,r*.28);if(x2==='spikes'&&t.extra==='shell')for(let i=-2;i<3;i++){const a=X+i*rx*.34,b=cy-ry*(1.12-.16*i*i);o.push(`<path d="M${F(a-6*k)} ${F(b+5*k)}L${F(a+i*3*k)} ${F(b-17*k)}L${F(a+6*k)} ${F(b+5*k)}Z" fill="${GD}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`)}
     else o.push(`<path d="M${F(X)} ${F(Y-q)}L${F(X+q*.7)} ${F(Y)}L${F(X)} ${F(Y+q)}L${F(X-q*.7)} ${F(Y)}Z" fill="${GD}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`)}
   if(t.upg){const U=t.upg,met=v=>v===2?'#39e6f5':'#dfe6ee',glow=v=>v===2?' filter="drop-shadow(0 0 3px #39e6f5)"':'';
     if(U.snout&&!['gone','plasma'].includes(t.snout)){const v=U.snout,N2=t.snout;let tt='';
@@ -5248,12 +5302,12 @@ function trQTE(v,o){const{p,who}=trOdds(o),w=Math.max(8,Math.min(62,p*62)),z0=4+
   const b=el.querySelector('.trb');if(!b)return;const[ic,wd]=TST[o.st];
   b.outerHTML=`<div class="tqte" role="group" aria-label="Timing challenge"><p><b>${esc(o.l)}</b> · ${ic} ${esc(who?who.name:'Your beast')}'s ${wd} sets the green zone. Tap <b>Now!</b> (or press Space) when the marker is in it. Hit the gold bullseye for a bonus.</p>
     <div class="tqbar" data-tqgo="1"><i class="tqz" style="left:${z0}%;width:${w}%"></i><i class="tqp" style="left:${pz}%;width:${pw2}%"></i><b class="tqm"></b></div><button class="go tqgo" data-tqgo="1">Now!</button></div>`;
-  TQ={v,z0,w,pz,pw2,t0:performance.now(),per:1500-Math.min(300,(EXP.node||0)*60),stopped:0};trBusy=1;
+  TQ={ex:EXP,nd:EXP.node,v,z0,w,pz,pw2,t0:performance.now(),per:1500-Math.min(300,(EXP.node||0)*60),stopped:0};trBusy=1;
   const m=el.querySelector('.tqm'),step=t=>{if(!TQ||TQ.stopped)return;const ph=((t-TQ.t0)/TQ.per)%2,x=ph<1?ph:2-ph;TQ.x=x*100;m.style.left=TQ.x+'%';if(t-TQ.t0>7000)return trStop();requestAnimationFrame(step)};requestAnimationFrame(step);
   el.querySelector('.tqgo').focus()}
 function trStop(){if(!TQ||TQ.stopped)return;TQ.stopped=1;const x=TQ.x||0,ok=x>=TQ.z0&&x<=TQ.z0+TQ.w,perfect=ok&&x>=TQ.pz&&x<=TQ.pz+TQ.pw2,bar=document.querySelector('#trev .tqbar');
   if(bar)bar.classList.add(perfect?'perfect':ok?'hit':'miss');const btn=document.querySelector('#trev .tqgo');if(btn){btn.disabled=true;btn.textContent=perfect?'🎯 Bullseye!':ok?'✓ Got it!':'✗ Missed'}
-  const v=TQ.v;setTimeout(()=>{TQ=null;trBusy=0;trailChoose(v,{ok,perfect})},650)}
+  const{v,ex,nd}=TQ;setTimeout(()=>{TQ=null;trBusy=0;if(EXP&&EXP===ex&&EXP.node===nd)trailChoose(v,{ok,perfect})},650)} // the outing may have ended meanwhile
 addEventListener('keydown',e=>{if(TQ&&!TQ.stopped&&(e.key===' '||e.key==='Enter')){e.preventDefault();trStop()}});
 function trailApply(fx){const chips=[];let scr="";const L=trailMembers();
   for(const{c,cc} of L){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));

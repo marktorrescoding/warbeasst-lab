@@ -35,6 +35,10 @@ async def run(browser, url):
     await pg.wait_for_timeout(800)
     await pg.evaluate(wbtest.QUIET)
     r = await pg.evaluate(JS)
+    # a timing challenge that outlives its outing must not touch the next one
+    await pg.evaluate("""()=>{EXP={node:1,trail:{1:'x'}};TQ={ex:EXP,nd:1,v:'0',x:0,z0:10,w:10,pz:12,pw2:2,stopped:0};trBusy=1;trStop();EXP={node:1}}""")
+    await pg.wait_for_timeout(900)
+    if await pg.evaluate("!!TQ||!!trBusy"): errs.append("timing challenge never let go")
     print(f"  odd couple odds {r['r0']:.2f}, with the potion {r['r1']:.2f}; scraps seen: {', '.join(r['kinds'])}")
     await pg.close()
     return r["bad"] + errs

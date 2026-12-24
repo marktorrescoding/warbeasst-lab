@@ -10,7 +10,7 @@ STRIP_S = ["tut", "inv", "rep", "labUp", "grants", "story", "bossW", "sold", "lr
 async def load_with(pg, url, save):
     errs = []; h = lambda e: errs.append(str(e)[:200]); pg.on("pageerror", h)
     await pg.evaluate("(s)=>localStorage.setItem('warbeast.v1',s)", json.dumps(save))
-    await pg.goto(url + "/index.html#shop"); await pg.wait_for_timeout(1500)
+    await pg.goto(url + "/index.html#shop", wait_until="domcontentloaded"); await pg.wait_for_timeout(1500)
     tab = await pg.evaluate("document.body.dataset.tab||''")
     for t in TABS:
         await pg.evaluate(f"location.hash='#{t}'"); await pg.wait_for_timeout(120)
@@ -22,7 +22,7 @@ async def run(b, url):
     fails = []
     pg = await b.new_page(viewport={"width": 1280, "height": 800})
     # a played-in save, built through the test copy where the game's functions are reachable
-    await pg.goto(url + "/_test_game.html"); await pg.wait_for_timeout(1200)
+    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded"); await pg.wait_for_timeout(1200)
     await pg.evaluate(QUIET)
     vet = json.loads(await pg.evaluate("""()=>{noSave=false;GS.money=3000;for(const[a,b] of [['lion','eagle'],['gorilla','cobra'],['orca','hare'],['pitbull','cockroach']]){
         const c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=4;c.wins=3;c.losses=1;c.lost={tail:2};c.injured=true;GS.roster.push(c)}

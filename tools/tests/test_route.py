@@ -40,7 +40,7 @@ async def trails(pg):
 async def run(b, url):
     fails = []; errs = []
     pg = await b.new_page(viewport={"width": 1280, "height": 860}); pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-    await pg.goto(url + "/_test_game.html"); await pg.wait_for_timeout(1200); await pg.evaluate(QUIET)
+    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded"); await pg.wait_for_timeout(1200); await pg.evaluate(QUIET)
     await pg.evaluate("""()=>{GS.money=5000;const c=mkC({a:'orca',b:'eagle',p:randPicks()},GS.nid++);c.lvl=12;GS.roster=[c];showTab('arena');GS.pmode='solo';fillArena();$('s1').value='c'+c.id}""")
     await pg.click('#tg .wreg[data-t="reef"]'); await pg.wait_for_timeout(200)
     if await pg.evaluate("GS.tsel") != "reef": fails.append("world map click didn't select the reef")

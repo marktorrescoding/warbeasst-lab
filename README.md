@@ -489,7 +489,7 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 
 ### Fusion pairings and odd couples
 - Each fusion now comes from two or three named animals a side (`FZBY`), instead of any animal with the right shape. Fusion parts you already own keep working.
-- Ten new fusions come from exactly one obscure pair each, such as jellyfish and anemone or starfish and octopus. Those animals are poor fighters, but the pair fuses 2 to 3 times as often as others (`ch` in `FUSE`), and two poor parts can become an S-grade one.
+- Ten new fusions come from exactly one obscure pair each, such as jellyfish and anemone or starfish and octopus. Those animals are poor fighters, but the pair fuses 2 to 3 times as often as others (`ch` in `FUSE`), and two poor parts can become an S-grade one. Each of the ten has its own art (`odd(` and `keepC` in `draw()`).
 - Weak animals stay weak, but every ordinary animal has at least one B-grade part (`LIFT`).
 
 ### Synergy potion

@@ -6,7 +6,7 @@ LISTS = ["CSP", "CTR", "CAUG", "CBM", "FLO_IDS", "ABO_BM", "Object.keys(FUSE)"]
 async def run(b, url, update=False):
     fails = []
     pg = await b.new_page()
-    await pg.goto(url + "/_test_game.html"); await pg.wait_for_timeout(1200)
+    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded"); await pg.wait_for_timeout(1200)
     cur = {k: await pg.evaluate(f"{k}.slice ? {k}.slice() : {k}") for k in LISTS}
     if update or not SNAP.exists():
         SNAP.write_text(json.dumps(cur, indent=1)); print("  wrote code_lists.json snapshot")

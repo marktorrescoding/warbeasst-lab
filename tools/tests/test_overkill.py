@@ -12,7 +12,7 @@ async def run(b, url):
     fails = []
     pg = await b.new_page(viewport={"width": 390, "height": 844})
     pg.on("pageerror", lambda e: fails.append(f"page error: {str(e)[:200]}"))
-    await pg.goto(url + "/_test_game.html"); await pg.wait_for_timeout(1200)
+    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded"); await pg.wait_for_timeout(1200)
     for name, need, limb, burst in [("big overkill", .3, False, True), ("narrow kill", .9, False, False), ("aimed hit that just kills", .45, True, False)]:
         err = await pg.evaluate(STRIKE, [need, limb])
         if err: fails.append(f"{name}: {err}"); continue

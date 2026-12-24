@@ -25,7 +25,7 @@ async def run(b, url):
     pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
     pg.on('console',lambda m:cons.append(m.text[:200]) if m.type=='error' else None)
     await pg.add_init_script(FAST)
-    await pg.goto(url+'/_test_game.html');await pg.wait_for_timeout(1500)
+    await pg.goto(url+'/_test_game.html', wait_until="domcontentloaded");await pg.wait_for_timeout(1500)
     # 1. every tab on a fresh save
     tabs=await pg.evaluate("[...document.querySelectorAll('nav a[href^=\"#\"]')].map(a=>a.getAttribute('href'))")
     for t in tabs:
@@ -65,7 +65,7 @@ async def run(b, url):
     print('dossier renders',r,'errs',len(errs))
     # 8. save & reload round trip
     r=await pg.evaluate("()=>{noSave=false;save();return JSON.stringify(GS).length}")
-    await pg.reload();await pg.wait_for_timeout(1500)
+    await pg.reload(wait_until="domcontentloaded");await pg.wait_for_timeout(1500)
     print('reloaded roster',await pg.evaluate("GS.roster.length"),'save bytes',r,'errs',len(errs))
     await ctx.close()
     return [f"page error: {e}" for e in errs]+[f"console error: {c}" for c in cons if '404' not in c]
