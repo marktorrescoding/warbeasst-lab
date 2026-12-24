@@ -3551,8 +3551,8 @@ function worldMap(sel){const L=TER.filter(T=>WREG[T.id]),on=WREG[sel]?sel:'';
     ${on?`<g class="wsel" pointer-events="none"><path class="wsg" d="${wCurve(on)}" filter="url(#wsoft)"/><path d="${wCurve(on)}"/></g>`:''}
     <g pointer-events="none">${lab}</g></svg>
     <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
-const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path. Fights keep the Stalker at bay.'},mutant:{e:'☢️',n:'Mutant',d:'A stronger wild hybrid with two mutations, one of them an extra attack. Pays 75% more and pushes the Stalker back a step.'},rival:{e:'🥼',n:'Rival',d:'A rival scientist\'s creation, with a cybernetic limb and an implant. Pays triple and pushes the Stalker back a step, but if you lose, it may drag your creature away.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
-  camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb. The Stalker closes 2 steps while you rest.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'}};
+const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path.'},mutant:{e:'☢️',n:'Mutant',d:'A stronger wild hybrid with two mutations, one of them an extra attack. Pays 75% more.'},rival:{e:'🥼',n:'Rival',d:'A rival scientist\'s creation, with a cybernetic limb and an implant. Pays triple, but if you lose, it may drag your creature away.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
+  camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'}};
 const SECRET={savanna:{n:'Elephant graveyard',need:null,d:'Bones as far as you can see, and something still glowing among them.'},
   reef:{n:'Sunken submarine',need:'swim',d:'A wreck on the sea floor. Only a swimmer can reach the hatch.'},
   cliffs:{n:'Thunderbird nest',need:'fly',d:'A nest on a ledge no climber could reach.'},
@@ -3577,7 +3577,7 @@ function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(
   // Then a third of those lines become mysteries ('?'): their event is rolled when you take them (routeGo)
   let deck=[];const legs=[];for(let l=0;l<4;l++)for(const a of L[l]){a.ev={};for(const k of a.nx)if(isRF(L[l+1][k])){if(!deck.length)deck=shuffle(TRAIL.map(x=>x.k));const i=Math.max(0,deck.findIndex(e=>!Object.values(a.ev).includes(e)));a.ev[k]=deck.splice(i,1)[0];legs.push([a,k])}}
   for(const[a,k] of shuffle(legs).slice(0,Math.round(legs.length*MYST.share)))a.ev[k]=MYST.k;
-  return{L,cur:null,path:[],hd:STALK.start}}
+  return{L,cur:null,path:[]}}
 // the trail event on the line from stop a to stop b, or null
 const rtLeg=(a,b)=>a&&b&&isRF(b)&&a.ev&&(a.ev[b.k]===MYST.k?MYST:TRAIL.find(x=>x.k===a.ev[b.k]))||null;
 const rtTeam=()=>(EXP?EXP.ids:[]).map(id=>GS.roster.find(c=>c.id===id)).filter(Boolean);
@@ -3603,31 +3603,23 @@ function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1
   const startPt=R.cur?'':`<g aria-hidden="true"><circle cx="44" cy="${F(H/2-6)}" r="10" fill="#ffd84a" stroke="#0b1014" stroke-width="3"/>${R.L[0].map(n=>{const[x2,y2]=pos(n);return `<path d="M44 ${F(H/2-6)}C80 ${F(H/2-6)} ${F(x2-40)} ${F(y2)} ${F(x2)} ${F(y2)}" class="rt-mid" style="opacity:.5"/>`}).join('')}</g>`;
   // you are here
   let you='';{const c=R.cur?R.L[R.cur[0]][R.cur[1]]:null;const[x,y]=c?pos(c):[44,H/2-6];you=`<g class="ryou" aria-hidden="true"><path d="M${F(x)} ${F(y-30)}l-7 -12h14z" fill="#fff"/><rect x="${F(x-18)}" y="${F(y-56)}" width="36" height="15" rx="7.5" fill="#fff"/><text x="${F(x)}" y="${F(y-45)}" text-anchor="middle" class="ryt">YOU</text></g>`}
-  // the stalker, trailing behind you
-  let stk='';if(R.hd!=null&&EXP.node<4){const c=R.cur?R.L[R.cur[0]][R.cur[1]]:null,[cx,cy]=c?pos(c):[44,H/2-6],gap=(W-160)/(cols-1)*.5,x=Math.max(40,cx-Math.max(.75,R.hd)*gap),near=R.hd<=1;
-    stk=`<g class="rstk${near?' near':''}" data-tip="${esc(`The Stalker: ${R.hd} step${R.hd===1?'':'s'} behind. Camps let it close 2 steps, events, caches and secrets 1. Fights hold it back; taking on a mutant or rival pushes it back. If it catches you, you fight it.`)}"><circle cx="${F(x)}" cy="${F(cy+30)}" r="15" fill="#2a0f14" stroke="#e2304a" stroke-width="2.5"/><text x="${F(x)}" y="${F(cy+36)}" text-anchor="middle" font-size="16">🐾</text><text class="rl" x="${F(x)}" y="${F(cy+60)}" text-anchor="middle" fill="#ff8a9a">Stalker · ${R.hd}</text></g>`}
-  return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Expedition route"><g class="rbg" opacity=".38">${scenery(TERR()).replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="${W}" height="${H}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">`)}</g><rect width="${W}" height="${H}" fill="url(#rvig)"/><defs><radialGradient id="rvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>${edges}${startPt}${stk}${pips}${nodes}${you}</svg>`}
+  return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Expedition route"><g class="rbg" opacity=".38">${scenery(TERR()).replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="${W}" height="${H}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">`)}</g><rect width="${W}" height="${H}" fill="url(#rvig)"/><defs><radialGradient id="rvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>${edges}${startPt}${pips}${nodes}${you}</svg>`}
 
-// ---- the Stalker: a powerful hunter that trails you across the route. Slow stops let it close in; fights keep it back.
-// If it catches you, you fight it. Turn and fight it early on purpose for a big payout.
-const STALK={start:3,cost:{camp:2,event:1,cache:1,secret:1,fight:0,mutant:-1,rival:-1,boss:0},pay:2.2};
 const rtFog=()=>!rtCan('fly');
-function stalkFight(){const R=EXP&&EXP.rt;if(!R||R.hd==null||EXP.node>=4)return;R.hd=null;R.stalkDone=1;EXP.stalk=1;EXP.stalkFix=1;EXP.press=(EXP.press||1)*STALK.pay;routeClose();nextEncounter();alog('🐾 The Stalker steps out of the brush. This is the fight it has been waiting for.')}
-function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();if(EXP.stalkFix){EXP.stalkFix=0;EXP.node=Math.max(0,EXP.node-1);const T=TERR(),s2=pick(T.nat.filter(x=>!has(x)));let rw;if(s2){GS.dna[s2]=1;EXP.dna.push(s2);buildPickers();rw=`${BY[s2].n} DNA`}else{GS.money+=250;EXP.loot+=250;rw='$250 in trophies'}EXP.rt.stalkMsg=`🐾 You beat the Stalker! It won't hunt you again this run. Bonus: ${rw}.`;save()}
+function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
   el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
     <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>
-    ${EXP.rt.stalkMsg?`<p class="rnote good">${esc(EXP.rt.stalkMsg)}</p>`:''}${EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4?`<div class="rcaught"><b>🐾 The Stalker caught up with you.</b> There's no getting around it this time.<button class="go" data-rstalk="1">Fight the Stalker</button></div>`:EXP.rt.hd!=null&&EXP.rt.hd<=2&&EXP.node>0&&EXP.node<4?`<div class="rturn"><span>🐾 The Stalker is ${EXP.rt.hd} step${EXP.rt.hd===1?'':'s'} behind you.</span><button class="ghost" data-rstalk="1" data-tip="Fight it now: a hunter 3 levels above the natives. Pays 2.2× and drops a rare sample.">Turn and fight it</button></div>`:''}
-    <div class="rmap${EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4?' dim':''}" style="--rbg:${(SCN[T.id]||SCN.savanna).sky[2]}">${routeSVG()}</div>
+    <div class="rmap" style="--rbg:${(SCN[T.id]||SCN.savanna).sky[2]}">${routeSVG()}</div>
     <div class="rleg">${['fight','mutant','rival','event','camp','cache','secret','boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
     <div class="rstop" id="rstop" hidden></div>
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
 function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('routeon')}
-function routeGo(l,k){const n=rnodeAt(l,k);if(EXP.rt&&EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4)return;if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;R.stalkMsg='';if(R.hd!=null)R.hd=Math.min(STALK.start,R.hd-(STALK.cost[n.t]||0));
+function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;
   if(isRF(n)&&!leg){rtFight(n);return}
-  routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot,#route .rturn,#route .rcaught').forEach(x=>x.remove()); // finish this stop first
+  routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove()); // finish this stop first
   if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)),ev=leg===MYST?pick(pool.length?pool:TRAIL).k:leg.k;EXP.trail[l]=ev;EXP.trSeen.push(ev);EXP.trQ=null;rtStopDraw();save();return}
   if(n.t==='event'){EXP.trQ=null;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l]){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));const e=pick(pool.length?pool:TRAIL);EXP.trail[l]=e.k;EXP.trSeen.push(e.k)}rtStopDraw();return}
   if(n.t==='camp'){st.innerHTML=`<h4>🔥 Camp</h4><p>A sheltered spot with a view of the trail. Pick one:</p><div class="camp"><button data-rcamp="rest">${ico('heal','Rest')}<span>Rest well<small>Heal 50%, +30 control</small></span></button><button data-rcamp="patch">${ico('broken','Patch')}<span>Patch every limb<small>Fix all crippled limbs</small></span></button></div>`;return}
@@ -3656,7 +3648,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
-document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('[data-rstalk]')){stalkFight();return}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+document.addEventListener('click',e=>{if(!EXP)return;const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
   if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtFight(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
   const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
   if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
@@ -4114,7 +4106,6 @@ function settleAbandoned(){const F=GS.fight;if(!F)return '';delete GS.fight;cons
 window.addEventListener('beforeunload',e=>{if(BT&&!BT.over&&BT.mode!=='spar'&&BT.mode!=='pvp'){fightLock();e.preventDefault();e.returnValue=''}});
 function startBattle(me,op,o){
   const T=TERR(),A=Array.isArray(me)?me:[me],B=Array.isArray(op)?op:[op],multi=A.length>1||B.length>1;
-  if(o.mode==='exp'&&EXP&&EXP.stalk){EXP.stalk=0;const tg=B.filter(c=>c.wild&&!c.minion);(tg.length?tg:B).slice(0,1).forEach(c=>{c.lvl=(c.lvl||1)+3;c.name='The Stalker ('+String(c.name||'').replace(/^Wild /,'')+')';c.stalker=1})}
   const tA=A.map(c=>mkF(c,{mine:true,cpu:false,carry:o.carry||(o.carryMap&&o.carryMap[c.id])}));
   const tB=B.map(c=>mkF(c,{mine:!!o.spar,cpu:o.cpu2,boss:!!c.boss,pack:B.length>1}));
   if(EXP&&EXP.trailRage){tA.forEach(f=>f.am*=EXP.trailRage);EXP.trailRage=0}

@@ -1,4 +1,4 @@
-"""Expeditions on the route map: the world map picks a biome, stops resolve, the Stalker catches and can be beaten."""
+"""Expeditions on the route map: the world map picks a biome, stops resolve, fights can't all be dodged, no Stalker."""
 from wbtest import QUIET
 
 WIN = """()=>{if(!BT||BT.over)return true;const f=BT.team?BT.team[1]:[BT.f[1]];for(const x of f)x.hp=Math.min(x.hp,1);
@@ -24,7 +24,7 @@ async def trails(pg):
             await pg.evaluate(RESET, party)
             r = await pg.evaluate("""(kind)=>{const R=EXP.rt,boss=kind==='boss',a=boss?R.L[3][0]:R.L[0][0];if(boss){R.cur=[3,0];R.path=[[3,0]];EXP.node=4}
               R.hd=boss?3:1;a.nx=[0];a.ev={0:'pond'};R.L[a.l+1][0].t=kind;routeOpen();const pip=!!document.querySelector('#route .rpip.reach');
-              routeGo(a.l+1,0);const ev=document.querySelector('#rstop .trev');return{pip,ev:ev&&ev.textContent.includes('A still pond'),fight:!!BT&&!BT.over||!!document.querySelector('#route [data-rstalk]')}}""", kind)
+              routeGo(a.l+1,0);const ev=document.querySelector('#rstop .trev');return{pip,ev:ev&&ev.textContent.includes('A still pond'),fight:!!BT&&!BT.over}}""", kind)
             if not r["pip"] or not r["ev"] or r["fight"]: fails.append(f"trail event before the {kind} didn't show: {r}")
             await pg.evaluate("()=>document.querySelector('#rstop [data-trail=\"skip\"]').click()"); await pg.wait_for_timeout(400)
             await pg.evaluate("()=>document.querySelector('#rstop [data-rcont]').click()"); await pg.wait_for_timeout(300)
@@ -54,7 +54,7 @@ async def run(b, url):
         st = await pg.evaluate("""()=>({exp:!!EXP,route:!!$('route')&&!$('route').hidden,bt:!!BT&&!BT.over,over:!!BT&&BT.over})""")
         if not st["exp"]: break
         if st["route"]:
-            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rstalk]')||r.querySelector('[data-rn]');
+            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rn]');
               if(!c)return null;c.dispatchEvent(new MouseEvent('click',{bubbles:true}));return c.dataset.rn?'pick '+c.getAttribute('class'):Object.keys(c.dataset)[0]}""")
             steps.append(a); await pg.wait_for_timeout(900); continue
         if st["bt"]: await pg.evaluate(WIN); await pg.wait_for_timeout(1300); continue
@@ -63,27 +63,13 @@ async def run(b, url):
         await pg.wait_for_timeout(400)
     print(f"  played a run: {len(steps)} map actions, ended={'yes' if not await pg.evaluate('!!EXP') else 'no'}")
     fails += await trails(pg)
-    # the Stalker: catch the player after a camp, force the fight, then beat it
-    await pg.evaluate("""()=>{try{closeBT()}catch(e){};routeClose();EXP=null;const c=GS.roster[0]||mkC({a:'gorilla',b:'tiger',p:randPicks()},GS.nid++);c.lvl=12;GS.roster=[c];GS.roster[0].meals=3;
-      GS.tsel='jungle';fillArena();$('s1').value='c'+c.id;startExp();EXP.carry={hp:200,ctrl:60,broken:[]};const R=EXP.rt;R.cur=[0,0];R.path=[[0,0]];EXP.node=1;
-      const s=R.L[1][0];s.t='camp';R.L[0][0].nx=[0];R.hd=2;routeOpen();document.querySelector('#route [data-rn]').dispatchEvent(new MouseEvent('click',{bubbles:true}))}""")
-    await pg.evaluate("()=>document.querySelector('#rstop [data-rcamp]').click()"); await pg.wait_for_timeout(100)
-    await pg.evaluate("()=>document.querySelector('#rstop [data-rcont]').click()"); await pg.wait_for_timeout(300)
-    if not await pg.evaluate("!!document.querySelector('#route .rcaught')"): fails.append("Stalker didn't catch the player at 0 steps")
-    before = await pg.evaluate("EXP.node")
-    await pg.evaluate("()=>document.querySelector('[data-rstalk]').click()"); await pg.wait_for_timeout(800)
-    foe = await pg.evaluate("BT&&(BT.team?BT.team[1][0]:BT.f[1]).name")
-    if not foe or "Stalker" not in foe: fails.append(f"Stalker fight didn't start (foe={foe})")
-    for _ in range(15):
-        if await pg.evaluate(WIN): break
-        await pg.wait_for_timeout(1300)
-    # the camp appears once the knockout animation is over, which takes longer on a busy machine
-    try: await pg.wait_for_function("()=>BT&&BT.over&&document.querySelector('#ctl [data-camp=\"rest\"]')", timeout=15000)
-    except Exception: fails.append("no camp after beating the Stalker")
-    await pg.evaluate("()=>{const b=document.querySelector('[data-camp=\"rest\"]');if(b)b.click()}"); await pg.wait_for_timeout(500)
-    after = await pg.evaluate("({hd:EXP&&EXP.rt.hd,node:EXP&&EXP.node,msg:EXP&&EXP.rt.stalkMsg})")
-    if after["hd"] is not None or after["node"] != before: fails.append(f"after beating the Stalker the run should resume at step {before + 1}: {after}")
-    print(f"  Stalker: caught, fought ({foe}), beaten -> {after['msg'] or after}")
+    # no Stalker any more; the route still forces fights (steps 1 and 3 are fights only)
+    chk = await pg.evaluate("""()=>{try{closeBT()}catch(e){};routeClose();EXP=null;const c=GS.roster[0]||mkC({a:'gorilla',b:'tiger',p:randPicks()},GS.nid++);GS.roster=[c];c.meals=3;
+      GS.tsel='jungle';fillArena();$('s1').value='c'+c.id;startExp();routeOpen();const R=EXP.rt,ft=['fight','mutant','rival'];
+      return{stalk:!!document.querySelector('#route .rstk,#route [data-rstalk],#route .rcaught'),hd:R.hd,forced:[0,2].every(l=>R.L[l].every(n=>ft.includes(n.t)))}}""")
+    if chk["stalk"] or chk["hd"] is not None: fails.append(f"Stalker still shows on the route: {chk}")
+    if not chk["forced"]: fails.append("steps 1 and 3 should be fights only")
+    print(f"  no Stalker on the route; steps 1 and 3 are fights only: {chk['forced']}")
     fails += [f"page error: {e}" for e in errs]
     await pg.close()
     return fails

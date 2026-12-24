@@ -442,3 +442,6 @@ Necks now melt into the body: the body's shading and pattern are blended over th
 
 ### Single fight removed
 The Hunt tab no longer has a Single fight button: hunting is done through expeditions.
+
+### Stalker removed
+The Stalker no longer hunts you on route maps. Steps 1 and 3 are still always fights, so you can't dodge every battle.

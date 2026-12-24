@@ -23,7 +23,7 @@ Then skim "Where things are" and "Rules that are easy to break" below, and read 
 - **State is `GS`**, saved to local storage by `save()`. On load, a migration block fills defaults for old saves; that's where new fields get their default.
 - **Tabs** are `<section>`s switched by `showTab()` (hash routing: `#lab`, `#arena`, …). `refresh()` redraws the panels after most actions.
 - **Creatures** are plain objects made by `mkC()`. `resolveC()` turns one into a drawable body plan, `cStats()` gives its final stats, and `draw()` → `svgOf()` → `cSvg()` paint it as SVG, which `pxRun()` then turns into pixel art.
-- **Hunting:** the Hunt tab's world map (`worldMap`, `WREG`) picks a terrain. `startExp()` builds a route (`genRoute`) and opens it (`routeOpen`); picking a stop (`routeGo`) leads to a fight (`nextEncounter` → `startBattle`), an event (`TRAIL`), a camp, a cache or a secret (`SECRET`). The Stalker (`STALK`) trails you, and fog hides the route unless your team has a flier.
+- **Hunting:** the Hunt tab's world map (`worldMap`, `WREG`) picks a terrain. `startExp()` builds a route (`genRoute`) and opens it (`routeOpen`); picking a stop (`routeGo`) leads to a fight (`nextEncounter` → `startBattle`), an event (`TRAIL`), a camp, a cache or a secret (`SECRET`).
 - **Battles:** `startBattle` makes fighters (`mkF`), `beginTurn` rolls dice, `act` resolves a move, `endFight` pays out and shows the camp or the result.
 - **Help for players:** first-time tips (`HINTS`, `hintTick`), Guide mode (`guideNext`), the Journal's Guide tab (`guideHTML`).
 
@@ -112,13 +112,14 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 | syntax | The script parses (the deploy runs the same check). |
 | `load` | The real `index.html` opens on a deep link with a played-in save and 12 older-style saves with missing fields: tabs work, no error banner, no page errors, no sideways scrolling at 360px. |
 | `codes` | Share-code lists only ever grow at the end (compared with `code_lists.json`), and every mutation survives a share-code round trip. If you add to a list on purpose, rerun with `--update-code-lists` and commit the snapshot. |
-| `route` | The world map picks a biome, route rules hold (steps 1 and 3 are fights, one secret), a full run plays through, and the Stalker catches you and can be beaten. |
+| `route` | The world map picks a biome, route rules hold (steps 1 and 3 are fights, one secret), a full run plays through, and no Stalker appears. |
 | `sweep` (`--full`) | Every tab, a solo expedition in each biome, party runs, breeding, PvP, 30 random creations, every dossier tab, and a save/reload, with zero page errors. |
 
 The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game.html`, git-ignored, deleted afterwards), so they can call game functions directly. Also look at your change by eye at 390px and 1280px. For balance changes, compare win rates over hundreds of fights before and after.
 
 ## Recent merges
 
+- **Stalker removed** (claude/no-stalker): `STALK`, `stalkFight`, the route marker and the caught/turn-and-fight banners are gone; `genRoute` no longer sets `hd`. Steps 1 and 3 are still fights only, so fights can't all be dodged. `test_route` now checks no Stalker shows and the forced-fight rule holds.
 - **No Single fight** (claude/no-single-fight): removed the `#skb` button from the Hunt tab; expeditions are the only way out. `startSkirmish()` is kept (the sweep test still calls it). Guide/tour text updated.
 - **Seamless necks** (claude/seamless-necks): in `draw()` the body's inner fill is kept as `bIn`; after the neck tube is drawn, the body is painted back over the neck root (clipped to the body, masked by a radial fade `nm…` centred on the neck base), so the neck's shading melts into the body with no crease. Sprites in `art/base` regenerated.
 - **Clearer stat icons** (claude/stat-icons): `IC.atk` is now a sword, `IC.spd` a fast-forward double chevron, `IC.dodge` a ghost circle sidestepping to a solid one with a curved arrow (also `GX.dodge`), `IC.def` an outlined shield; `atkUp`/`atkDown` are the sword plus a green/red arrow. All have dark outlines so they read on light and dark backgrounds.
