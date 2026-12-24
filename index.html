@@ -1329,6 +1329,7 @@ const HKIND={lion:'bigcat',tiger:'bigcat',smilodon:'bigcat',cat:'cat',bat:'cat',
  Object.assign(HKIND,{hare:'rabbit',sheep:'horse',hippo:'bear',gorilla:'ape',pitbull:'dog',porcupine:'cat',platypus:'rept',orca:'shark',ostrich:'bird',chameleon:'rept',tortoise:'rept',cobra:'rept',axolotl:'frog',piranha:'shark',anglerfish:'frog',squid:'octopus'});
  BOUT.hare=BOUT.rabbit;BOUT.sheep=BOUT.goat;BOUT.orca=BOUT.shark;
 }
+for(const[id,st]of Object.entries({deer:'hoof',goat:'hoof',sheep:'hoof',rabbit:'hop',hare:'hop'})){const a=AN.find(a=>a.id===id);a.legs={...a.legs,st}}
 AN.forEach(a=>{if(BOUT[a.id])a.body={...a.body,o:a.id};if(HKIND[a.id])a.head={...a.head,sh:HKIND[a.id],mk:a.id}});
 // ===== World sets II and III: their own species. Clones of existing body plans with their own looks (Z: base species, extinct?) =====
 {const Z=(id,base,ext,o)=>{const b=JSON.parse(JSON.stringify(AN.find(a=>a.id===base)));const s={...b,...o,id,body:{...b.body,...(o.body||{})},head:{...b.head,...(o.head||{})},legs:{...b.legs,...(o.legs||{})}};if(ext)s.ext=1;else delete s.ext;AN.push(s)};
@@ -1587,6 +1588,27 @@ function relief(key,Q,g){let R=RLF.get(key);if(R)return R;
   R={out:loops(q2=>S[q2])[0],lit:v=>loops(q2=>V[q2]-v),dim:v=>loops(q2=>S[q2]>-g*2?v-V[q2]:-.01)};
   const memo=new Map();for(const n of['lit','dim']){const f=R[n];R[n]=v=>{const k=n+v;if(!memo.has(k))memo.set(k,f(v));return memo.get(k)}}
   if(RLF.size>60)RLF.delete(RLF.keys().next().value);RLF.set(key,R);return R}
+// ---- fine anatomy for the starter animals (and whatever is built from their parts): bodies, heads and legs as muscle bellies, see relief().
+// Bodies are in units of the body's half height (A: half width in those units), heads in units of the head radius.
+const bone=(A,B,w,z=0,k=.16)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);return[(A[0]+B[0])/2,(A[1]+B[1])/2,z,l/2+w*.55,w,w*.9,Math.atan2(dy,dx),k]};
+const WOOL=(()=>{const L=[[0,.02,0,1.42,.78,.7,0,.1]],n=17;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,z=.27+q(i+5)*.07;L.push([Math.cos(a)*1.4,Math.sin(a)*.77,.05,z,z,z,0,.05])}
+  for(let j=0;j<46;j++){const a=j*2.39996,d=Math.sqrt((j+.5)/46),x=Math.cos(a)*d*1.45,y=Math.sin(a)*d*.8,e=1-(x/1.5)**2-(y/.86)**2;if(e<.05)continue;const z=.17+q(j*7+3)*.12;L.push([x,y,.66*Math.sqrt(e)+.06,z,z*.92,z*.8,0,.05])}return L})();
+const FBODY={
+ deer:{A:1.875,Q:[[.35,0,0,1.05,.76,.66,.06,.1],[1.22,-.04,0,.66,.8,.58,-.35,.3],[-.5,-.2,0,1,.57,.55,-.02,.3],[-1.22,-.12,0,.66,.7,.58,.3,.3],[.92,-.6,0,.55,.24,.3,.1,.2],[1.12,-.1,.5,.6,.27,.26,1.15,.07],[.72,.02,.46,.4,.2,.2,1.3,.08],[-1.25,-.02,.5,.56,.42,.26,1.25,.08],[.1,.14,.52,.6,.36,.2,.1,.12],[-.62,.16,.34,.34,.16,.2,-.7,.1]]},
+ goat:{A:1.69,Q:[[-.02,.14,0,1.2,.84,.76,.02,.1],[1.05,-.02,0,.62,.82,.6,-.3,.3],[-1.02,-.14,0,.62,.72,.6,.25,.3],[-.1,-.55,0,1.25,.3,.4,.03,.25],[1,-.1,.5,.58,.27,.26,1.2,.07],[.62,.06,.5,.42,.2,.2,1.3,.08],[-1.08,0,.5,.55,.38,.26,1.2,.08],[-1.05,-.52,.28,.24,.15,.2,.2,.09],[-.05,.26,.62,.58,.38,.2,.05,.12]],tuft:p=>p[1]>.45&&p[0]<1.2?[-.25,1]:p[0]>1.1&&p[1]>-.2?[.1,1]:null},
+ sheep:{A:1.61,wool:1,Q:WOOL},
+ rabbit:{A:1.54,Q:[[-.55,.04,0,1.02,.94,.8,.08,.1],[.62,.12,0,.88,.72,.62,.12,.4],[.02,-.3,0,1,.55,.5,.1,.3],[1.1,.12,.1,.46,.56,.42,.2,.2],[.72,.12,.42,.5,.26,.2,1.2,.15],[-.1,.34,.5,.6,.36,.24,-.1,.2]],tuft:p=>p[0]>1.05&&p[1]>-.15?[.1,1]:p[1]>.72?[-.6,.7]:p[0]<-1.2?[-.8,.6]:null},
+ hare:{A:1.69,Q:[[-.72,-.02,0,.96,.8,.7,.12,.1],[.78,.02,0,.86,.68,.6,-.02,.35],[0,-.24,0,1.1,.5,.48,.06,.3],[1.24,-.02,.1,.42,.56,.4,.2,.2],[.88,.02,.42,.52,.25,.2,1.2,.15],[.2,.14,.45,.6,.32,.22,0,.2]],tuft:p=>p[0]>1.2&&p[1]>-.1?[.1,1]:p[0]<-1.45?[-.8,.6]:null}};
+const FHEAD={
+ deer:{sn:'long',iris:'#4a2a16',Q:[[-.14,-.24,0,.8,.64,.55,.2,.1],[.12,.2,.12,.6,.5,.4,.55,.2],[.92,.14,0,1,.34,.34,.4,.24],[1.68,.5,0,.26,.25,.28,.3,.12],[.9,.52,-.05,.76,.18,.24,.3,.12],[.3,-.4,.34,.3,.13,.2,.25,.1]]},
+ goat:{sn:'long',iris:'#d9a53a',slit:1,Q:[[-.16,-.22,0,.78,.66,.55,.2,.1],[.1,.24,.12,.6,.52,.4,.6,.2],[.9,.16,0,1,.38,.36,.43,.24],[1.66,.55,0,.28,.28,.3,.3,.12],[.88,.6,-.05,.76,.19,.24,.34,.12],[.32,-.38,.34,.3,.13,.2,.3,.1]]},
+ sheep:{sn:'long',iris:'#c9963a',slit:1,Q:[[-.16,-.18,0,.76,.66,.55,.2,.1],[.1,.24,.12,.6,.52,.4,.6,.2],[.84,.08,0,.96,.44,.38,.48,.26],[1.58,.56,0,.27,.28,.3,.4,.12],[.84,.62,-.05,.72,.19,.24,.4,.12]]},
+ rabbit:{sn:'nibble',iris:'#3a2016',Q:[[-.12,-.12,0,.88,.76,.64,.12,.1],[.14,.28,.2,.6,.46,.4,.35,.2],[.76,.2,0,.52,.42,.4,.22,.24],[1.02,.34,.1,.2,.2,.3,0,.12]]},
+ hare:{sn:'nibble',iris:'#c8862a',Q:[[-.14,-.14,0,.9,.7,.6,.14,.1],[.14,.24,.2,.58,.42,.38,.35,.2],[.8,.16,0,.58,.39,.38,.24,.24],[1.1,.32,.1,.2,.19,.28,0,.12]]}};
+// light and shade of a relief, to lay over a part's own colours
+const rlfShade=(R,at,z=1,zl=z)=>[[.14,.2],[.22,.17],[.31,.14],[.4,.12],[.49,.09]].map(([v,a])=>`<path d="${rlfPath(R.dim(v),at)}" fill="#24101c" fill-rule="evenodd" opacity="${F(a*z*100)/100}"/>`).join('')+[[.62,.1],[.71,.11],[.8,.13],[.88,.14]].map(([v,a])=>`<path d="${rlfPath(R.lit(v),at)}" fill="#fff8e6" fill-rule="evenodd" opacity="${F(a*zl*100)/100}"/>`).join('');
+// ragged fur along part of an edge: hair(p) gives the lie of the hair at a point, or nothing
+const furEdge=(L,hair,z)=>{const n=L.length,ar=L.reduce((v,p,i)=>{const w=L[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;return L.map((p,i)=>{const h=hair(p);if(!h)return p;const a=L[(i+n-1)%n],b=L[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l*ar,ny=-(b[0]-a[0])/l*ar,k=i%2?.2+q(i)*.3:z*(.45+q(i*5+3)*1.1);return[p[0]+nx*.1*k+h[0]*.1*k,p[1]+ny*.1*k+h[1]*.1*k]})};
 // tone shapes for a relief: at() maps its units to the drawing. inkLayer drops .rt, or dark fur tones would count as ink and turn solid black.
 const rlfPath=(L,at)=>L.map(l=>'M'+l.map(p=>at(p).map(F).join(' ')).join('L')+'Z').join('');
 const RTONE=[[.1,-.46],[.19,-.28],[.28,-.12],[.37,.03],[.46,.13],[.55,.22],[.64,.31],[.73,.4],[.83,.5]];
@@ -1599,7 +1621,9 @@ function draw(t,uid,x){t=harmonize(t);
   const bulk=Math.min(1,x.mus||0),roid=x.roid||0;
   const b=t.body,gb=b.o==='gorilla'?.84:1, // a gorilla's trunk is drawn smaller than its body size, so the limbs carry the bulk
     rx=b.w*gm*(1+.1*bulk)*gb,ry=b.h*gm*(1+.26*bulk)*gb,up=!!b.up,G=250,cx=170,L=t.legs,bs=b.shape;
-  const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len*(up&&L.knuckle?1.36:1);
+  const ll=L.type==='none'?34:L.type==='tentacles'?44:L.len*(up&&L.knuckle?1.36:1)*(L.st==='hop'&&FBODY[b.o]?.8:1);
+  // fine anatomy: which of the body and head are sculpted, and which animal gave the ears and tail
+  const FB=!up&&bs==='oval'&&FBODY[b.o],FHd=t.head.mk&&FHEAD[t.head.mk]&&FHEAD[t.head.mk].sn===t.snout?FHEAD[t.head.mk]:null,from=k=>(t.from&&t.from[k])||t.id;
   const cy=G-ll-ry*(up?.85:.7);
   const r=t.head.r*Math.min(1.15,1+.015*(lv-1))*(1+.04*bulk);
   let hx,hy;
@@ -1753,31 +1777,35 @@ function draw(t,uid,x){t=harmonize(t);
     if(f==='mirage')for(const[a,b] of[[-34,-20],[-46,2],[-36,24]]){put(tube(TP([[2,0],[a*.6,b*.5],[a*1.3,b*1.3]]),[5,4,3].map(v=>v*s)),sh(M,.12),{w:3});const[X,Y]=TP([[a*1.35,b*1.35]])[0];o.push(`<circle cx="${F(X)}" cy="${F(Y)}" r="${F(8*s)}" fill="${GD}" stroke="${O}" stroke-width="3"/><circle cx="${F(X)}" cy="${F(Y)}" r="${F(3.4*s)}" fill="${GL}"/>`)}}
   if(T==='fan')for(let i=0;i<5;i++){const a=(-26+i*13)*Math.PI/180,l=[42,48,50,47,40][i]*s;put(tube([[tx+8*s,ty],[tx-Math.cos(a)*l*.6,ty+Math.sin(a)*l*.6],[tx-Math.cos(a)*l,ty+Math.sin(a)*l]],[7*s,12*s,8*s]),sh(M,i%2?-.2:-.06),{w:3.4})}
   if(T==='thin'){put(tube(TP([[5,0],[-7,10],[-11,28],[-8,46]]),[7,5,4,3].map(v=>v*s)),M,{w:4.4});put(TP([[-9,42],[-4,50],[-6,60],[-11,62],[-14,52]]),Ac,{w:3.4})}
-  if(T==='puff')put(Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,z=(i%2?9:12)*s;return[tx-4*s+Math.cos(a)*z,ty+Math.sin(a)*z]}),'#f7f2ea',{w:4});
+  if(T==='puff'&&from('tail')==='deer'){// a white-tail's flag: brown on top, white fringe
+    put(TP([[10,-8],[-3,-10],[-13,-7],[-20,3],[-22,16],[-19,27],[-15,23],[-11,29],[-7,20],[-2,20],[1,10],[8,6]]),'#fbf6ea',{w:4,z:3*s,in:`<path d="${curve(TP([[12,-14],[-4,-15],[-17,-10],[-22,2],[-20,13],[-13,6],[-5,1],[10,0]]))}" fill="${M}"/>`})}
+  else if(T==='puff'&&FBODY[from('tail')]){const wl=from('tail')==='sheep',R=(wl?11:13)*s,n=wl?12:18;put([...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2,z=R*(i%2?.94:1.05+q(i)*.07);return[tx-(wl?1:6)*s+Math.cos(a)*z*(wl?.72:1),ty+(wl?10:-3)*s+Math.sin(a)*z*(wl?1.35:.92)]}),wl?M:'#fbf6ea',{w:4,z:3*s,in:[...Array(9)].map((_,i)=>pth(`M${F(tx-(wl?1:6)*s+(q(i+4)-.5)*R*1.3)} ${F(ty+(wl?10:-3)*s+(q(i+14)-.5)*R*1.3)}q${F(-3*s)} ${F(1*s)} ${F(-4*s)} ${F(4*s)}`,sh(wl?M:'#fbf6ea',-.3),1.3,.55)).join('')})}
+  else if(T==='puff')put(Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,z=(i%2?9:12)*s;return[tx-4*s+Math.cos(a)*z,ty+Math.sin(a)*z]}),'#f7f2ea',{w:4});
   if(T==='tesla'){const C=TP([[8,0],[-10,2],[-25,-6],[-36,-20],[-41,-37],[-40,-53]]);
     put(tube(C,[12,11,10,9,8,7].map(v=>v*s)),MJ,{w:4.4});
     C.slice(1).forEach(([X,Y],i)=>{const z=(8.4-i*.7)*s;metal(o,[[X-z,Y-z*.45],[X-z*.45,Y-z],[X+z*.45,Y-z],[X+z,Y-z*.45],[X+z,Y+z*.45],[X+z*.45,Y+z],[X-z*.45,Y+z],[X-z,Y+z*.45]],i%2?MF:MT,{w:3.4})});
     const[X,Y]=C[5];metal(o,TP([[-46,-54],[-56,-70],[-50,-86],[-47,-70],[-40,-62],[-33,-70],[-30,-86],[-24,-70],[-34,-54]]),MT,{w:3.6});
     wire(o,`M${F(X-9*s)} ${F(Y-30*s)}l${F(5*s)} ${F(5*s)}l${F(2*s)} ${F(-7*s)}l${F(5*s)} ${F(8*s)}l${F(5*s)} ${F(-7*s)}`,2.6*s);lamp(o,X,Y-13*s,5*s)}
   if(T==='stump')o.push(`<circle cx="${F(tx-3*s)}" cy="${F(ty)}" r="${F(7*s)}" fill="${M}" stroke="${O}" stroke-width="2"/><path d="M${F(tx-8*s)} ${F(ty-5*s)}l${F(9*s)} ${F(10*s)}" stroke="${BD}" stroke-width="${F(3*s)}"/>`);
+  // one sculpted limb: shoulder, arm, forearm and fist melt into a single form with a single outline
+  // e.join: the limb grows out of the body, so its outline goes under the body's. e.line(p) picks the points that keep a line where the limb
+  // crosses the body, e.fade [x,y,r] melts that spot into the body, and e.hair(p) gives the lie of the hair, or nothing, at a point on the edge
+  const limb=(q2,O0,Q,f,key,s,e)=>{e=e||{};const R=relief(key,Q,e.g||.085),at2=p=>[O0[0]+p[0]*s,O0[1]+p[1]*s],n=R.out.length,area=R.out.reduce((v,p,i)=>{const w=R.out[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;let tuft='',tuft2='';
+          const O2=R.out.map((p,i)=>{const h=e.hair&&e.hair(p);if(!h)return p;const a=R.out[(i+n-1)%n],b=R.out[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l*area,ny=-(b[0]-a[0])/l*area,z=.8+q(i*5+3)*.5;
+              for(let j=0;j<4;j++){const c=.04+j*.17+q(i*7+j)*.1,x=p[0]-nx*c,y=p[1]-ny*c,k=(.34-j*.05)*z,A=at2([x,y]),B=at2([x+h[0]*k+nx*.1,y+h[1]*k+ny*.1]),d=`M${F(A[0])} ${F(A[1])}L${F(B[0])} ${F(B[1])}`;if((i+j)%2)tuft+=d;else tuft2+=d}
+              return i%2?[p[0]+nx*.03,p[1]+ny*.03]:[p[0]+nx*.15*z+h[0]*.2*z,p[1]+ny*.15*z+h[1]*.2*z]}),
+            hw=F(Math.max(1.3,s*.07)),g=form(O2.map(at2),'#4a4446',{w:5,soft:.5,z:(e.z||s)*.12,gr:sh(f,-.3),in:(tuft?`<path class="rt" d="${curve(O2.map(at2))}" fill="${sh(f,-.3)}"/>`:'')+rlfTones(R,f,at2)+(tuft?`<g class="rt" fill="none" stroke-linecap="round" stroke-width="${hw}"><path d="${tuft}" stroke="${sh(f,-.5)}"/><path d="${tuft2}" stroke="${sh(f,.24)}"/></g>`:'')+(e.top?e.top(at2,s):'')});
+          let fl=g.fill,ln='';
+          if(e.fade){const[x,y]=at2(e.fade),id=`sf${uid}_${pc++}`;fl=`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(x)}" cy="${F(y)}" r="${F(e.fade[2]*s)}"><stop offset="${e.g?.5:.15}" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><g mask="url(#${id})">${fl}</g>`}
+          if(e.line)for(const[from,w]of[[.3,2.6],[.5,5]]){const on=O2.map((p,i)=>e.line(R.out[i])>from),st=on.findIndex((v,i)=>v&&!on[(i+n-1)%n]);let d='';
+            if(st>=0)for(let i=0;i<n;i++){const j=(st+i)%n;if(!on[j])break;d+=(i?'L':'M')+at2(O2[j]).map(F).join(' ')}
+            if(d)ln+=`<path d="${d}" stroke="${O}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}
+          if(e.join){uInk.push(g.ink);q2.push(ln+fl)}else q2.push(g.ink+fl)};
   if(L.type==='quad'){
     const lw=Math.max(7,Math.min(rx,ry)*.34)*(L.thick||1)*(1+.55*bulk),pil=(L.thick||1)>1.5,low=L.len<30&&!L.hop,yt=cy+ry*(low?.35:.12),h=G-yt;
     if(L.knuckle){// ape arms: shoulder, elbow, heavy forearm, narrow wrist and a fist. Upright bodies stand on two legs with the arms hanging; others walk on their knuckles
       const u=Math.max(9,Math.min(rx,ry)/gb*(up?.4:.44))*(1+.3*bulk),
-        // one sculpted limb: shoulder, arm, forearm and fist melt into a single form with a single outline
-        // e.join: the limb grows out of the body, so its outline goes under the body's. e.line(p) picks the points that keep a line where the limb
-        // crosses the body, e.fade [x,y,r] melts that spot into the body, and e.hair(p) gives the lie of the hair, or nothing, at a point on the edge
-        sculpt=(q2,O0,Q,f,key,s,e)=>{e=e||{};const R=relief(key,Q,.085),at2=p=>[O0[0]+p[0]*s,O0[1]+p[1]*s],n=R.out.length,area=R.out.reduce((v,p,i)=>{const w=R.out[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;let tuft='',tuft2='';
-          const O2=R.out.map((p,i)=>{const h=e.hair&&e.hair(p);if(!h)return p;const a=R.out[(i+n-1)%n],b=R.out[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/l*area,ny=-(b[0]-a[0])/l*area,z=.8+q(i*5+3)*.5;
-              for(let j=0;j<4;j++){const c=.04+j*.17+q(i*7+j)*.1,x=p[0]-nx*c,y=p[1]-ny*c,k=(.34-j*.05)*z,A=at2([x,y]),B=at2([x+h[0]*k+nx*.1,y+h[1]*k+ny*.1]),d=`M${F(A[0])} ${F(A[1])}L${F(B[0])} ${F(B[1])}`;if((i+j)%2)tuft+=d;else tuft2+=d}
-              return i%2?[p[0]+nx*.03,p[1]+ny*.03]:[p[0]+nx*.15*z+h[0]*.2*z,p[1]+ny*.15*z+h[1]*.2*z]}),
-            hw=F(Math.max(1.3,s*.07)),g=form(O2.map(at2),'#4a4446',{w:5,soft:.5,z:u*.12,gr:sh(f,-.3),in:(tuft?`<path class="rt" d="${curve(O2.map(at2))}" fill="${sh(f,-.3)}"/>`:'')+rlfTones(R,f,at2)+(tuft?`<g class="rt" fill="none" stroke-linecap="round" stroke-width="${hw}"><path d="${tuft}" stroke="${sh(f,-.5)}"/><path d="${tuft2}" stroke="${sh(f,.24)}"/></g>`:'')+(e.top?e.top(at2,s):'')});
-          let fl=g.fill,ln='';
-          if(e.fade){const[x,y]=at2(e.fade),id=`sf${uid}_${pc++}`;fl=`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(x)}" cy="${F(y)}" r="${F(e.fade[2]*s)}"><stop offset=".15" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><g mask="url(#${id})">${fl}</g>`}
-          if(e.line)for(const[from,w]of[[.3,2.6],[.5,5]]){const on=O2.map((p,i)=>e.line(R.out[i])>from),st=on.findIndex((v,i)=>v&&!on[(i+n-1)%n]);let d='';
-            if(st>=0)for(let i=0;i<n;i++){const j=(st+i)%n;if(!on[j])break;d+=(i?'L':'M')+at2(O2[j]).map(F).join(' ')}
-            if(d)ln+=`<path d="${d}" stroke="${O}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}
-          if(e.join){uInk.push(g.ink);q2.push(ln+fl)}else q2.push(g.ink+fl)},
+        sculpt=(a,b,c,d,e,f,g)=>limb(a,b,c,d,e,f,{...g,z:u}),
         arm=(q2,S0,E0,W0,f,fade)=>{const rd=v=>Math.round(v*20)/20,E1=[rd((E0[0]-S0[0])/u),rd((E0[1]-S0[1])/u)],W1=[rd((W0[0]-S0[0])/u),rd((W0[1]-S0[1])/u)],
             m=W1[0]*E1[1]-W1[1]*E1[0]>0?-1:1, // which side the elbow points to
             seg=(A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,an=Math.atan2(dy,dx);return(v,o2,z,a,b,c,k,tw)=>[A[0]+dx*v+dy/l*o2*m,A[1]+dy*v-dx/l*o2*m,z,a,b,c,an+(tw||0)*m,k]},
@@ -1807,6 +1835,19 @@ function draw(t,uid,x){t=harmonize(t);
         leg(o,cx-rx*.6+12,cy+ry*.2,fm,u*.94);const ax=cx+rx*.28;arm(o,[ax+rx*.1+11,sy],[ax+rx*.1+11-u*.35,ey],[ax+rx*.1+13,wy2],fm);
         leg(uLeg,cx-rx*.6,cy+ry*.2,M,u,1);arm(late,[ax,sy],[ax-u*.55,ey],[ax+u*.1,wy2],M,[.05,-.95,1.25])}
     }
+    else if(L.st){// hoofed runners and hoppers: haunch, knee, hock and pastern in the right places, melted into the body at the top
+      const hop=L.st==='hop',u=Math.max(8,Math.min(rx,ry)*(hop?.6:.46))*(L.thick||1)*(1+.3*bulk),fur=t.tex==='fur',big=hop&&L.len>32;
+      for(const[X,far,hind]of[[cx-rx*(hop?.3:.52),1,1],[cx+rx*(hop?.68:.74),1,0],[cx-rx*(hop?.5:.66),0,1],[cx+rx*(hop?.52:.6),0,0]]){
+        const f=far?sh(M,-.3):M,y=cy+ry*(hind?(hop?.12:.02):.1),h=Math.max(1.6,Math.round((G-y)/u*10)/10),q2=far?o:late,B=[];let foot=null,hoofX=0;
+        if(hop&&hind){const g=h-.2;B.push([0,h*.2,0,1.08,.98,.62,1.1,.1],[.3,h*.32,.28,.7,.62,.4,.5,.2],bone([.78,h*.52],[-.72,g-.3],.36,.05),[-.8,g-.22,0,.32,.3,.26,.9,.14],bone([-.8,g],[1.15,g+.02],.2,.05,.12),[1.2,g,.05,.34,.2,.22,0,.1])}
+        else if(hop){const W=[.02,h-.5];B.push([-.05,0,0,.62,.5,.4,1.5,.1],bone([-.1,.1],[-.2,h*.5],.36),bone([-.2,h*.45],W,.27),[.2,h-.2,.04,.42,.2,.24,.04,.12])}
+        else if(hind){const K=[.46,h*.3],C=[-.6,h*.57],T=[-.42,h*.87],P=[-.16,h-.3];hoofX=P[0];B.push([0,h*.1,0,h*.17+.55,.92,.6,1.25,.1],[-.45,h*.17,.08,h*.14+.3,.5,.4,1.75,.2],bone(K,C,.4,0,.24),[-.05,h*.36,.12,h*.1+.1,.3,.3,2.2,.18],[C[0]-.04,C[1],0,.3,.25,.24,1.2,.14],bone(C,T,.19,0,.14),[T[0]-.02,T[1],0,.25,.24,.22,1,.1],bone(T,P,.2,0,.12))}
+        else{const E=[-.26,h*.2],K=[.04,h*.55],T=[.02,h*.87],P=[.2,h-.3];hoofX=P[0];B.push([.02,h*.02,0,h*.13+.45,.6,.45,1.7,.1],bone(E,K,.33,0,.24),[-.2,h*.28,.12,h*.09+.12,.28,.26,1.4,.18],[K[0]+.02,K[1],.04,.28,.25,.25,1.5,.12],bone(K,T,.18,0,.14),[T[0]-.03,T[1],0,.24,.23,.22,1.3,.1],bone(T,P,.19,0,.12))}
+        const wool=FB&&FB.wool&&fur,lg=from('legs');limb(far?o:wool?uLeg:q2,[X,y],B,f,'q'+L.st+hind+h,u,{g:.075,join:!far,fade:far||wool?0:hop&&hind?[-.15,-.35,1.7]:hind?[-.1,-.75,1.75]:[-.05,-.55,1.5],
+          line:p=>hop&&hind?(p[0]>.35&&p[1]>-.35&&p[1]<h*.6?.4:0):hind?(p[0]>.2&&p[1]>h*.12&&p[1]<h*.3?.4:0):0,
+          hair:!fur||lg==='deer'||lg==='sheep'?null:p=>hop?(hind&&p[0]<-.5&&p[1]<h-.6&&p[1]>.2?[-.3,.8]:null):p[0]<0&&p[1]>h*.12&&p[1]<h*.4?[-.35,.9]:null,
+          top:(at2,s2)=>hop?`<path d="${(hind?[.92,1.14,1.34]:[.3,.44]).map(v=>{const a=at2([v,h-.3]),b2=at2([v+.05,h]);return`M${F(a[0])} ${F(a[1])}L${F(b2[0])} ${F(b2[1])}`}).join('')}" stroke="${sh(f,-.6)}" stroke-width="${F(Math.max(1.2,s2*.08))}" stroke-linecap="round" fill="none"/>`:''});
+        if(!hop){const a=X+hoofX*u,z=u*.5,g=form([[a-z*.55,G-z*.95],[a+z*.42,G-z*.95],[a+z*1.05,G-z*.12],[a+z*.95,G],[a-z*.6,G]],far?'#2e2522':'#43352f',{w:4,z:z*.12,in:`<path d="M${F(a-z*.7)} ${F(G-z*.82)}h${F(z*1.3)}" stroke="#7a6558" stroke-width="${F(Math.max(1,z*.12))}"/>`});(!far&&wool?uLeg:q2).push(g.ink+g.fill+`<path d="M${F(a+z*.2)} ${F(G-z*.8)}L${F(a+z*.5)} ${F(G)}" stroke="${O}" stroke-width="${F(Math.max(1.2,z*.14))}"/>`)}}}
     else for(const[x0,far,hind] of [[cx-rx*.62+9,1,1],[cx+rx*.5+9,1,0],[cx-rx*.58,0,1],[cx+rx*.62,0,0]]){
       const f=far?sh(M,-.24):M,fw=L.hoof?.62:.8;
       const P=pil?[[x0,yt],[x0,yt+h*.5],[x0,G-3]]:low?[[x0,yt],[x0+(hind?-1:1)*lw*.75,yt+h*.45],[x0+lw*.1,G-3]]:hind?[[x0,yt],[x0+lw*.45,yt+h*.42],[x0-lw*.55,yt+h*.7],[x0,G-3]]:[[x0,yt],[x0-lw*.12,yt+h*.45],[x0+lw*.08,yt+h*.72],[x0,G-3]];
@@ -1855,8 +1896,9 @@ function draw(t,uid,x){t=harmonize(t);
     else{for(const[a,b2] of [[-.5,-.62],[0,-.72],[.5,-.62]])d+=`M${F(X+a*W-W*.18)} ${F(Y+b2*H*.75)}l${F(W*.18)} ${F(-H*.18)}l${F(W*.18)} ${F(H*.18)}l0 ${F(H*.26)}l${F(-W*.18)} ${F(H*.14)}l${F(-W*.18)} ${F(-H*.14)}Z`;d+=`M${F(X-W*.92)} ${F(Y-H*.12)}L${F(X+W*.92)} ${F(Y-H*.12)}`}
     put(pts,Ac,{in:`<path d="${d}" stroke="${O}" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M${F(X-W*.95)} ${F(Y)}L${F(X+W*.95)} ${F(Y)}" stroke="${sh(Ac,-.35)}" stroke-width="4"/>`})}
   else if(xIs('shell')){const R=Math.max(ry*1.35,rx*.62),X=cx-rx*.12,Y=cy-ry*.55-R*.45;put(Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2;return[X+Math.cos(a)*R,Y+Math.sin(a)*R*.92]}),Ac,{in:`<path d="M${F(X)} ${F(Y)}m${F(R*.12)} 0a${F(R*.12)} ${F(R*.12)} 0 1 0 ${F(-R*.24)} 0a${F(R*.3)} ${F(R*.3)} 0 1 0 ${F(R*.6)} 0a${F(R*.52)} ${F(R*.52)} 0 1 0 ${F(-R*1.04)} 0a${F(R*.74)} ${F(R*.7)} 0 1 0 ${F(R*1.48)} 0" stroke="${O}" stroke-width="2.6" fill="none"/>`})}
-  let S,BP=null;
-  if(BOUT[b.o]){BP=at(BOUT[b.o],cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
+  let S,BP=null,FR=null;const fat=p=>[cx+p[0]*rx/FB.A,cy+p[1]*ry];
+  if(FB){FR=relief('f'+b.o,FB.Q,.055);BP=(FB.tuft&&t.tex==='fur'?furEdge(FR.out,FB.tuft,.9):FR.out).map(fat);S=`<path d="${curve(BP)}"/>`}
+  else if(BOUT[b.o]){BP=at(BOUT[b.o],cx,cy,rx,ry);S=`<path d="${curve(BP)}"/>`}
   else if(bs!=='segmented'){
     // shoulder hump and deep chest at the front, tucked belly, rounded rump; streamlined for swimmers, egg-shaped when upright
     const GS0=Array.from({length:22},(_,i)=>{const A=i/22*Math.PI*2,c=Math.cos(A),sn=Math.sin(A),bump=(ang,w,amt)=>amt*Math.exp(-((((A-ang+Math.PI*3)%(Math.PI*2))-Math.PI)**2)/(2*w*w));
@@ -1869,8 +1911,10 @@ function draw(t,uid,x){t=harmonize(t);
   else S=`<ellipse cx="${cx}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}"/>`;
   // shoulder and haunch: a soft light with a shadow behind it
   const mus=(X,Y,w,h2)=>`<ellipse cx="${F(X-w*.22)}" cy="${F(Y+h2*.14)}" rx="${F(w)}" ry="${F(h2)}" fill="#140a1e" opacity=".15"/><ellipse cx="${F(X)}" cy="${F(Y)}" rx="${F(w)}" ry="${F(h2)}" fill="${M}" opacity=".75"/><ellipse cx="${F(X+w*.08)}" cy="${F(Y-h2*.22)}" rx="${F(w*.62)}" ry="${F(h2*.5)}" fill="#fff6dc" opacity=".16"/>`;
-  const mz=1+.3*bulk,det=!up&&!tor&&bs!=='segmented'&&L.type==='quad'&&(t.pattern==='none'||bulk>.3)?mus(cx+rx*.62,cy+ry*.02,rx*.27*mz,ry*.7*mz)+mus(cx-rx*.6,cy+ry*.02,rx*.32*mz,ry*.68*mz):'';
+  const mz=1+.3*bulk,det=!FB&&!up&&!tor&&bs!=='segmented'&&L.type==='quad'&&(t.pattern==='none'||bulk>.3)?mus(cx+rx*.62,cy+ry*.02,rx*.27*mz,ry*.7*mz)+mus(cx-rx*.6,cy+ry*.02,rx*.32*mz,ry*.68*mz):'';
   const belly=up?`<ellipse cx="${F(cx+rx*.3)}" cy="${F(cy+ry*.12)}" rx="${F(rx*.68)}" ry="${F(ry*.84)}" fill="${Bl}"/>`:tor?`<path d="M${F(cx-rx*1.3)} ${F(cy+ry*.3)}Q${F(cx)} ${F(cy+ry*.05)} ${F(cx+rx*1.2)} ${F(cy+ry*.3)}V${F(cy+ry*1.2)}H${F(cx-rx*1.3)}Z" fill="${Bl}"/>`:`<path d="M${F(cx-rx)} ${F(cy+ry*.62)}Q${F(cx-rx*.2)} ${F(cy+ry*.12)} ${F(cx+rx*.5)} ${F(cy+ry*.42)}T${F(cx+rx*1.1)} ${F(cy+ry*.1)}V${F(cy+ry*1.1)}H${F(cx-rx)}Z" fill="${Bl}"/>`;
+  // pale underside with a ragged edge where the two coats meet
+  let fbelly='';if(FB){const n=26,E0=[...Array(n+1)].map((_,i)=>{const u=-1.1+i*2.25/n;return[cx+rx*u,cy+ry*(.5-.16*Math.sin((u+1)*1.7)+(u>.75?-(u-.75)*1.3:0)+(i%2?.1:-.03))]});fbelly=`<path d="M${E0.map(p=>p.map(F).join(' ')).join('L')}V${F(cy+ry*1.4)}H${F(cx-rx*1.2)}Z" fill="${Bl}"/>`}
   let pt='';
   // tapered stripes, long and short, some forked
   if(t.pattern==='stripes')for(let i=-6;i<=6;i++){const x0=cx+i*rx*.17,l=ry*(i%2?1.5:2),w=Math.max(2.6,rx*.055),y=cy-ry*1.12;pt+=`<path d="M${F(x0-w)} ${F(y)}Q${F(x0+9)} ${F(y+l*.45)} ${F(x0-3)} ${F(y+l)}Q${F(x0+w+7)} ${F(y+l*.5)} ${F(x0+w)} ${F(y)}Z${i%3?'':`M${F(x0+5)} ${F(y+l*.5)}q${F(w*2)} ${F(l*.12)} ${F(w*1.6)} ${F(l*.32)}q${F(w)} ${F(-l*.2)} ${F(-w*.6)} ${F(-l*.4)}Z`}" fill="${Ac}"/>`}
@@ -1887,7 +1931,11 @@ function draw(t,uid,x){t=harmonize(t);
     <path d="M${F(cx-rx*.3)} ${F(cy-ry*.62)}C${F(cx-rx*.6)} ${F(cy-ry*.66)} ${F(cx-rx*.72)} ${F(cy-ry*.3)} ${F(cx-rx*.62)} ${F(cy)}" stroke="${hl}" stroke-width="${F(sw*1.6)}" fill="none" stroke-linecap="round" opacity="${a*.8}"/>`;
     if(bulk>.3)for(let i=0;i<3;i++){const x0=cx+rx*(.02+i*.12);tz+=`<path d="M${F(x0)} ${F(cy+ry*.15)}q${F(rx*.05)} ${F(ry*.12)} 0 ${F(ry*.28)}" stroke="${O}" stroke-width="${F(sw*.8)}" fill="none" stroke-linecap="round" opacity="${F(a*.6)}"/>`}}
   if(roid>0)for(let i=0;i<roid*2;i++){const x0=cx+rx*(-.55+i*.22),y0=cy-ry*(.55-q(i+9)*.3);tz+=`<path d="M${F(x0)} ${F(y0)}q${F(rx*.06)} ${F(ry*.1)} ${F(rx*.02)} ${F(ry*.22)}t${F(rx*.05)} ${F(ry*.2)}m${F(-rx*.03)} ${F(-ry*.24)}l${F(rx*.07)} ${F(ry*.05)}" stroke="#7a1f4a" stroke-width="${F(Math.max(2,rx*.034))}" fill="none" stroke-linecap="round" opacity=".75"/>`}
-  if(t.tex==='fur')for(let i=0;i<46;i++){const x0=cx+(q(i+3)-.5)*2*rx,y=cy+(q(i+70)-.5)*2*ry;tz+=`<path d="M${F(x0)} ${F(y)}l-4 7M${F(x0+4)} ${F(y)}l-3 6" stroke="${tc}" stroke-width="1.4" opacity=".45"/>`}
+  // a coat that follows the body: short hairs swept back and down, darker and lighter ones mixed; wool gets curls instead
+  if(FB&&t.tex==='fur'){const L3=['',''];if(FB.wool)for(let i=0;i<60;i++){const X=cx+(q(i+3)-.5)*1.9*rx,Y=cy+(q(i+70)-.5)*1.6*ry,z=ry*(.05+q(i+40)*.05);L3[i%2]+=`M${F(X-z)} ${F(Y)}q${F(z)} ${F(-z*1.2)} ${F(z*2)} ${F(z*.2)}`}
+    else for(let i=0;i<150;i++){const u=(q(i+3)-.5)*2.1,v=(q(i+70)-.5)*2,a=Math.PI-.35-.35*v-.25*u,l=ry*(.1+q(i+20)*.1);L3[i%2]+=`M${F(cx+rx*u)} ${F(cy+ry*v)}q${F(Math.cos(a)*l*.5)} ${F(Math.sin(a)*l*.3)} ${F(Math.cos(a)*l)} ${F(Math.sin(a)*l)}`}
+    tz+=L3.map((d,j)=>`<path d="${d}" stroke="${j?sh(M,.42):sh(M,-.42)}" stroke-width="${F(Math.max(1.2,ry*.045))}" stroke-opacity="${FB.wool?.42:.34}" fill="none" stroke-linecap="round"/>`).join('')}
+  else if(t.tex==='fur')for(let i=0;i<46;i++){const x0=cx+(q(i+3)-.5)*2*rx,y=cy+(q(i+70)-.5)*2*ry;tz+=`<path d="M${F(x0)} ${F(y)}l-4 7M${F(x0+4)} ${F(y)}l-3 6" stroke="${tc}" stroke-width="1.4" opacity=".45"/>`}
   if(t.tex==='scales'){let n=0;for(let y=cy-ry;y<cy+ry;y+=7){n++;for(let x0=cx-rx*1.2+(n%2)*5;x0<cx+rx*1.2;x0+=10)tz+=`<path d="M${F(x0)} ${F(y)}a5 5 0 0 0 10 0" stroke="${tc}" stroke-width="1.3" fill="none" opacity=".55"/>`}}
   if(t.tex==='feathers'){let n=0;for(let y=cy-ry;y<cy+ry*.4;y+=10){n++;for(let x0=cx-rx+(n%2)*7;x0<cx+rx;x0+=14)tz+=`<path d="M${F(x0)} ${F(y)}a7 7 0 0 0 14 0" stroke="${tc}" stroke-width="1.5" fill="none" opacity=".5"/>`}}
   if(t.tex==='skin')for(let i=0;i<24;i++){const x0=cx+(q(i+7)-.5)*1.8*rx,y=cy+(q(i+31)-.5)*1.6*ry;tz+=`<path d="M${F(x0)} ${F(y)}q3-3 7 0q3 3 7 0" stroke="${tc}" stroke-width="1.2" fill="none" opacity=".4"/>`}
@@ -1910,7 +1958,8 @@ function draw(t,uid,x){t=harmonize(t);
       ...[-.02,.22,.46].flatMap((v,i)=>[[.2,v,.24-i*.03,.19,.12,.16,-.06,.05],[.6,v-.02,.2-i*.03,.17,.12,.16,.06,.05]]),[.4,.76,.12,.34,.2,.2,0,.1],
       ...[0,1,2].map(i=>[-.36,.02+i*.24,.12,.3,.12,.2,.5,.07])],.05),at2=p=>[cx+p[0]*rx,cy+p[1]*ry];
     bm=[[.16,.2],[.26,.16],[.36,.14],[.46,.1]].map(([v,a])=>`<path d="${rlfPath(R.dim(v),at2)}" fill="#0a0610" fill-rule="evenodd" opacity="${a}"/>`).join('')+[[.6,.07],[.7,.08],[.79,.09]].map(([v,a])=>`<path d="${rlfPath(R.lit(v),at2)}" fill="#fff6dc" fill-rule="evenodd" opacity="${a}"/>`).join('')}
-  const bIn=`<g fill="${M}"${b.o==='gorilla'?` data-gr="${sh(M,-.1)}"`:''}>${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${bm}${scar}</g>`;
+  if(FR)bm=rlfShade(FR,fat,FB.wool?1.15:1.25,FB.wool?.55:.9);
+  const bIn=FR?`<g fill="${M}">${S}</g><g clip-path="url(#c${uid})">${FB.wool?'':fbelly}${pt}${tz}${bm}${scar}</g>`:`<g fill="${M}"${b.o==='gorilla'?` data-gr="${sh(M,-.1)}"`:''}>${S}</g><g clip-path="url(#c${uid})">${belly}${pt}${tz}${det}<g fill="url(#v${uid})">${S}</g>${cel}<g fill="url(#g${uid})" opacity=".7">${S}</g>${bm}${scar}</g>`;
   uTop.push(rot(`<defs><clipPath id="c${uid}">${S}</clipPath>${gr}</defs>${bIn}`));
   if(L.type==='frog'){
     const X=cx-rx*.5,f=(P,c2,e)=>join2(P,c2,uTop,e);
@@ -1919,8 +1968,8 @@ function draw(t,uid,x){t=harmonize(t);
     f(tube([[cx+rx*.5,cy+ry*.4],[cx+rx*.42,cy+ry*1.05],[cx+rx*.68,G-4]],[10*k,8*k,6*k]),M,{w:4.4});
     f([[cx+rx*.55,G-6],[cx+rx*.95,G-6],[cx+rx*1.12,G-1],[cx+rx*.55,G]],M,{w:4});
   }
-  const HO=at(HOUT[t.head.sh]||HOUT.bird,hx,hy,r),fused=tor&&t.neck<12&&(t.head.sh==='shark'||t.head.sh==='rept');
-  if(t.neck>0&&!fused){
+  const HR=FHd&&relief('h'+t.head.mk,FHd.Q,.05),hat=p=>[hx+p[0]*r,hy+p[1]*r],HO=HR?HR.out.map(hat):at(HOUT[t.head.sh]||HOUT.bird,hx,hy,r),fused=tor&&t.neck<12&&(t.head.sh==='shark'||t.head.sh==='rept');
+  if(t.neck>0&&!fused&&!(HR&&FB&&t.neck<8)){
     const A=up?[cx+rx*.05,cy-ry*.55]:[cx+rx*.62,cy-ry*.1],Z=[hx-r*.25,hy+r*.3],long=t.neck>30,m2=[(A[0]+Z[0])/2+(long?-r*.12:0),(A[1]+Z[1])/2],w0=Math.min(ry*1.5,r*(long?2:1.9)),w1=r*(long?1.05:1.3);
     let pn2='';const ang=Math.atan2(Z[1]-A[1],Z[0]-A[0]);
     if(t.pattern==='stripes'||t.pattern==='patches')for(let i=0,nn=t.pattern==='stripes'?5:9;i<nn;i++){const f=(i+.3)/nn,X=A[0]+(Z[0]-A[0])*f,Y=A[1]+(Z[1]-A[1])*f,nx=-Math.sin(ang),ny=Math.cos(ang);
@@ -1934,7 +1983,7 @@ function draw(t,uid,x){t=harmonize(t);
     const nmi=`nm${uid}_${pc}`,FR=Math.max(w0*1.05,Math.hypot(Z[0]-A[0],Z[1]-A[1])*.42),Cx=A[0]+(Z[0]-A[0])*.05,Cy=A[1]+(Z[1]-A[1])*.05;
     uTop.push(`<defs><radialGradient id="${nmi}g" gradientUnits="userSpaceOnUse" cx="${F(Cx)}" cy="${F(Cy)}" r="${F(FR)}"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${nmi}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${nmi}g)"/></mask></defs><g mask="url(#${nmi})">${rot(`<g clip-path="url(#c${uid})">${bIn}</g>`)}</g>`);
   }
-  const nape=up&&b.o==='gorilla'&&!(t.neck>0)&&!fused;if(nape)uInk.push(form(HO,H).ink);
+  const nape=(up&&b.o==='gorilla'&&!(t.neck>0)||HR)&&!fused;if(nape)uInk.push(form(HO,H).ink);
   if(fused)join2(HO,H,uTop,{in:`<path d="M${F(hx-r*1.4)} ${F(hy+r*.42)}Q${F(hx)} ${F(hy+r*.2)} ${F(hx+r*1.7)} ${F(hy+r*.12)}V${F(hy+r)}H${F(hx-r*1.4)}Z" fill="${Bl}"/>`});
   o.push(uInk.join('')+uLeg.join('')+uTop.join(''));
   if(t.cyb>1){const X=cx-rx*.2,Y=cy-ry*(up?.1:.35),z=k*7;wire(late,`M${F(X-z*2.4)} ${F(Y+z*.8)}h${F(z)}l${F(z*.8)} ${F(-z*.8)}h${F(z*2.4)}l${F(z*.7)} ${F(z*.8)}h${F(z)}`,2.6);lamp(late,X-z*2.6,Y+z*.8,2.4);lamp(late,X+z*3.7,Y+z*.8,2.4)}
@@ -1944,10 +1993,16 @@ function draw(t,uid,x){t=harmonize(t);
   const E=t.ears;
   if(E==='round')for(const[ex,ey] of [[hx-r*.55,hy-r*.8],[hx+r*.1,hy-r*.95]])o.push(`<circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.33)}" fill="${H}" stroke="${O}" stroke-width="2"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.17)}" fill="${Bl}"/>`);
   if(E==='pointed'||E==='bat'){const hh=E==='bat'?1.9:1.35;for(const ex of [hx-r*.6,hx+r*.05])o.push(`<path d="M${F(ex-r*.32)} ${F(hy-r*.45)}L${F(ex+r*.02)} ${F(hy-r*hh)}L${F(ex+r*.36)} ${F(hy-r*.55)}Z" fill="${H}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${F(ex-r*.14)} ${F(hy-r*.6)}L${F(ex+r*.02)} ${F(hy-r*(hh-.3))}L${F(ex+r*.2)} ${F(hy-r*.62)}Z" fill="${Bl}"/>`)}
-  if(E==='tall')for(const[ex,rt] of [[hx-r*.5,-20],[hx-r*.1,-5]])o.push(`<ellipse cx="${F(ex)}" cy="${F(hy-r*1.05)}" rx="${F(r*.2)}" ry="${F(r*.55)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.05)})" fill="${H}" stroke="${O}" stroke-width="2"/>`);
+  const ES0=from('ears'),leafEar=(X,Y,a,l,w,far,tip)=>{const c=Math.cos(a),s2=Math.sin(a),m=(u,v)=>[X+(c*u-s2*v)*l,Y+(s2*u+c*v)*l],f=far?sh(H,-.22):H,P=[[0,-.1],[.25,-w],[.6,-w*.95],[.88,-w*.45],[1,0],[.86,w*.4],[.55,w*.72],[.22,w*.6],[0,.1]].map(v=>m(...v)),I=[[.14,-.02],[.34,-w*.55],[.62,-w*.55],[.84,-w*.18],[.62,w*.34],[.3,w*.3]].map(v=>m(...v));
+    put(P,f,{w:4,z:l*.05,in:`<path d="${curve(I)}" fill="${far?'#b98d86':'#e6b9b0'}"/>${[.3,.5,.7].map(u=>pth(`M${m(u-.12,w*.3).map(F).join(' ')}L${m(u+.1,-w*.2).map(F).join(' ')}`,Bl,Math.max(1.2,l*.045),.75)).join('')}${tip?`<path d="${curve([[.74,-w*1.2],[1.1,-w],[1.15,w],[.8,w*1.1],[.86,0]].map(v=>m(...v)))}" fill="${tip}"/>`:''}`})};
+  if(E==='tall'&&ES0==='deer'){leafEar(hx-r*.1,hy-r*.62,-1.25,r*1.05,.3,1);leafEar(hx-r*.52,hy-r*.52,-2.62,r*1.35,.29,0)}
+  else if(E==='tall'&&ES0==='goat'){leafEar(hx-r*.6,hy-r*.38,2.75,r*1.25,.24,0)}
+  else if(E==='tall')for(const[ex,rt] of [[hx-r*.5,-20],[hx-r*.1,-5]])o.push(`<ellipse cx="${F(ex)}" cy="${F(hy-r*1.05)}" rx="${F(r*.2)}" ry="${F(r*.55)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.05)})" fill="${H}" stroke="${O}" stroke-width="2"/>`);
   if(E==='ossicones')o.push(`<ellipse cx="${F(hx-r*.85)}" cy="${F(hy-r*.4)}" rx="${F(r*.42)}" ry="${F(r*.16)}" transform="rotate(20 ${F(hx-r*.85)} ${F(hy-r*.4)})" fill="${H}"/><path d="M${F(hx-r*.35)} ${F(hy-r*.6)}L${F(hx-r*.45)} ${F(hy-r*1.6)}M${F(hx-r*.02)} ${F(hy-r*.7)}L${F(hx-r*.02)} ${F(hy-r*1.65)}" stroke="${H}" stroke-width="${F(r*.24)}" stroke-linecap="round"/><circle cx="${F(hx-r*.45)}" cy="${F(hy-r*1.62)}" r="${F(r*.18)}" fill="${Ac}"/><circle cx="${F(hx-r*.02)}" cy="${F(hy-r*1.68)}" r="${F(r*.18)}" fill="${Ac}"/>`);
-  if(E==='long')for(const[ex,rt] of [[hx-r*.5,-18],[hx-r*.05,4]])o.push(`<ellipse cx="${F(ex)}" cy="${F(hy-r*1.45)}" rx="${F(r*.24)}" ry="${F(r*.85)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.45)})" fill="${H}" stroke="${O}" stroke-width="2"/><ellipse cx="${F(ex)}" cy="${F(hy-r*1.45)}" rx="${F(r*.11)}" ry="${F(r*.6)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.45)})" fill="#f2c9c4"/>`);
-  if(E==='flap')put(at([[.15,-.75],[-.5,-1.05],[-1.3,-.85],[-1.65,-.1],[-1.4,.75],[-.85,1.3],[-.35,.95],[-.05,.3]],hx-r*.1,hy+r*.05,r),sh(H,-.12),{in:`<path d="M${F(hx-r*.2)} ${F(hy-r*.5)}Q${F(hx-r*1.3)} ${F(hy-r*.6)} ${F(hx-r*1.2)} ${F(hy+r*.5)}Q${F(hx-r*.8)} ${F(hy+r*.9)} ${F(hx-r*.35)} ${F(hy+r*.4)}Z" fill="#d9a3a0" opacity=".35"/>`});
+  if(E==='long'&&(ES0==='rabbit'||ES0==='hare')){const hr=ES0==='hare',l=r*(hr?2.25:1.85),tip=hr?'#2a1d16':0;leafEar(hx-r*.02,hy-r*.62,hr?-1.42:-1.36,l*.96,hr?.15:.17,1,tip);leafEar(hx-r*.44,hy-r*.6,hr?-1.95:-1.86,l,hr?.155:.18,0,tip)}
+  else if(E==='long')for(const[ex,rt] of [[hx-r*.5,-18],[hx-r*.05,4]])o.push(`<ellipse cx="${F(ex)}" cy="${F(hy-r*1.45)}" rx="${F(r*.24)}" ry="${F(r*.85)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.45)})" fill="${H}" stroke="${O}" stroke-width="2"/><ellipse cx="${F(ex)}" cy="${F(hy-r*1.45)}" rx="${F(r*.11)}" ry="${F(r*.6)}" transform="rotate(${rt} ${F(ex)} ${F(hy-r*1.45)})" fill="#f2c9c4"/>`);
+  if(E==='flap'&&ES0==='sheep')leafEar(hx-r*.5,hy-r*.1,2.5,r*1.1,.27,0);
+  else if(E==='flap')put(at([[.15,-.75],[-.5,-1.05],[-1.3,-.85],[-1.65,-.1],[-1.4,.75],[-.85,1.3],[-.35,.95],[-.05,.3]],hx-r*.1,hy+r*.05,r),sh(H,-.12),{in:`<path d="M${F(hx-r*.2)} ${F(hy-r*.5)}Q${F(hx-r*1.3)} ${F(hy-r*.6)} ${F(hx-r*1.2)} ${F(hy+r*.5)}Q${F(hx-r*.8)} ${F(hy+r*.9)} ${F(hx-r*.35)} ${F(hy+r*.4)}Z" fill="#d9a3a0" opacity=".35"/>`});
   if(E==='tufts')o.push(`<path d="M${F(hx-r*.55)} ${F(hy-r*.7)}L${F(hx-r*.72)} ${F(hy-r*1.45)}L${F(hx-r*.2)} ${F(hy-r*.85)}ZM${F(hx-r*.05)} ${F(hy-r*.85)}L${F(hx)} ${F(hy-r*1.5)}L${F(hx+r*.35)} ${F(hy-r*.8)}Z" fill="${sh(H,-.18)}"/>`);
   if(E==='antennae')o.push(`<path d="M${F(hx)} ${F(hy-r*.6)}q${F(-r*.5)} ${F(-r*2)} ${F(-r*1.4)} ${F(-r*3)}M${F(hx+r*.3)} ${F(hy-r*.6)}q${F(r*.2)} ${F(-r*2)} ${F(-r*.4)} ${F(-r*3.2)}" stroke="${D}" stroke-width="2" fill="none"/><circle cx="${F(hx-r*1.4)}" cy="${F(hy-r*3.6)}" r="${F(Math.max(2.5,r*.25))}" fill="${D}"/><circle cx="${F(hx-r*.1)}" cy="${F(hy-r*3.8)}" r="${F(Math.max(2.5,r*.25))}" fill="${D}"/>`);
   {const hs=t.head.sh,mk=t.head.mk,E2=(X,Y,a,b2,f,op)=>`<ellipse cx="${F(hx+r*X)}" cy="${F(hy+r*Y)}" rx="${F(r*a)}" ry="${F(r*b2)}" fill="${f}"${op?` opacity="${op}"`:''}/>`;let m='';
@@ -1957,16 +2012,27 @@ function draw(t,uid,x){t=harmonize(t);
     if(hs==='ape'&&t.snout!=='muzzle')m+=E2(.42,.28,.66,.64,'#3e3634')+E2(.6,.58,.42,.32,'#4a403d')+E2(.72,.48,.08,.06,'#120d0c')+E2(.9,.46,.08,.06,'#120d0c')+`<path d="M${F(hx+r*.45)} ${F(hy+r*.72)}q${F(r*.25)} ${F(r*.08)} ${F(r*.5)} 0" stroke="#120d0c" stroke-width="2" fill="none"/>`;
     if(hs==='owl')m+=E2(.32,-.05,.78,.82,sh(H,.34))+E2(.34,-.05,.6,.66,sh(H,.52));
     if(mk==='penguin')m+=E2(-.45,.35,.42,.5,Ac)+E2(-.3,.75,.5,.35,sh(Ac,.45));
-    if(mk==='deer'||mk==='goat')m+=E2(.35,-.2,.4,.42,sh(H,.3));
+    if(HR){const el=(X,Y,a,b2,f,an,op=1)=>`<ellipse cx="${F(hx+r*X)}" cy="${F(hy+r*Y)}" rx="${F(r*a)}" ry="${F(r*b2)}" fill="${f}" opacity="${op}" transform="rotate(${an} ${F(hx+r*X)} ${F(hy+r*Y)})"/>`;
+      if(mk==='deer')m+=el(.36,-.16,.36,.3,sh(H,.5),10,.8)+el(1.1,.78,1,.24,Bl,18)+el(1.52,.42,.17,.5,Bl,20,.95)+el(-.2,.72,.7,.24,Bl,20,.9)+el(.1,-.62,.5,.2,sh(H,-.3),20,.55);
+      if(mk==='goat')m+=el(1,.72,.9,.2,Bl,22,.7)+el(.36,-.14,.34,.28,sh(H,-.2),10,.45)+el(1.05,.1,.75,.1,sh(H,.6),25,.7);
+      if(mk==='sheep')m+=el(1.5,.6,.45,.4,sh(H,-.18),20,.6);
+      if(mk==='rabbit'||mk==='hare')m+=el(.34,-.16,.36,.33,sh(H,.5),0,.75)+el(.95,.42,.42,.28,Bl,10)+el(.1,.75,.75,.26,Bl,12,.85)+el(-.5,-.55,.5,.25,sh(H,-.25),-25,.4);
+      const L3=['',''];if(t.tex==='fur')for(let i=0;i<54;i++){const u=-.95+q(i+301)*1.9,v=-.8+q(i+401)*1.5,l=.1+q(i+501)*.08,a=Math.PI-.5+v*.5;L3[i%2]+=`M${F(hx+r*u)} ${F(hy+r*v)}l${F(Math.cos(a)*r*l)} ${F(Math.sin(a)*r*l)}`}
+      m+=L3.map((d,j)=>`<path d="${d}" stroke="${j?sh(H,.4):sh(H,-.42)}" stroke-opacity=".34" stroke-width="${F(Math.max(1.1,r*.05))}" stroke-linecap="round" fill="none"/>`).join('')+rlfShade(HR,hat,.6,.95)}
+    else if(mk==='deer'||mk==='goat')m+=E2(.35,-.2,.4,.42,sh(H,.3));
     if(mk==='trex'||mk==='croc'||mk==='megalania')for(let i=0;i<7;i++)m+=E2((q(i+11)-.6)*1.5,-.5+q(i+21)*.7,.1,.08,Ac,.6);
     if(mk==='octopus')m+=E2(-.45,-.6,.2,.16,Ac,.7)+E2(-.1,-.85,.13,.1,Ac,.7)+E2(-.6,-.1,.14,.12,Ac,.7);
     if(hs==='mammoth')for(let i=0;i<7;i++)m+=`<path d="M${F(hx-r*.5+i*r*.14)} ${F(hy-r*1.45)}q${F(-r*.08)} ${F(r*.35)} ${F(r*.05)} ${F(r*(.5+q(i)*.3))}" stroke="${Ac}" stroke-width="${F(r*.08)}" fill="none" opacity=".7"/>`;
     if(stripeCol&&mk!=='octopus')m+=[-.45,-.15,.15].map(v=>`<path d="M${F(hx+r*(v-.05))} ${F(hy-r*1.05)}q${F(r*.12)} ${F(r*.25)} ${F(r*.05)} ${F(r*.5)}q${F(r*.14)} ${F(-r*.25)} ${F(r*.08)} ${F(-r*.5)}Z" fill="${stripeCol}"/>`).join('')+[.05,.35].map(v=>`<path d="M${F(hx-r*1.15)} ${F(hy+r*v)}q${F(r*.35)} ${F(-r*.02)} ${F(r*.55)} ${F(r*.14)}q${F(-r*.3)} ${F(r*.02)} ${F(-r*.55)} ${F(r*.05)}Z" fill="${stripeCol}"/>`).join('');
-    if(nape){// melt the back of the neck into the shoulders; only the jaw keeps its line
+    if(HR&&nape){// the back of the head flows into the neck; the jaw keeps a soft line
+      const id=`np${uid}`,nb=FHd.sn==='nibble'?[-.55,.72,1.3]:[-.5,.68,1.15];o.push(`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(hx+r*nb[0])}" cy="${F(hy+r*nb[1])}" r="${F(r*nb[2])}"><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><path d="M${F(hx+r*.95)} ${F(hy+r*(FHd.sn==='nibble'?.62:.8))}Q${F(hx+r*.55)} ${F(hy+r*.9)} ${F(hx+r*.18)} ${F(hy+r*.74)}" stroke="${O}" stroke-width="3.6" fill="none" stroke-linecap="round"/><g mask="url(#${id})">${form(HO,H,{in:m,soft:.25,z:r*.05}).fill}</g>`)}
+    else if(nape){// melt the back of the neck into the shoulders; only the jaw keeps its line
       const id=`np${uid}`;o.push(`<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${F(hx-r*.75)}" cy="${F(hy+r*1.15)}" r="${F(r*1.15)}"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="url(#${id}g)"/></mask></defs><path d="M${F(hx+r*.6)} ${F(hy+r*.9)}Q${F(hx+r*.85)} ${F(hy+r*.8)} ${F(hx+r*.98)} ${F(hy+r*.45)}" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/><g mask="url(#${id})">${form(HO,H,{in:m}).fill}</g>`)}
     else if(!fused)put(HO,H,{in:m});else if(m){o.push(`<g><clipPath id="h${uid}"><path d="${curve(HO)}"/></clipPath><g clip-path="url(#h${uid})">${m}</g></g>`)}
-    if(mk==='goat')put([[hx+r*.75,hy+r*.75],[hx+r*1.15,hy+r*.8],[hx+r*1.02,hy+r*1.2],[hx+r*.85,hy+r*1.6],[hx+r*.75,hy+r*1.2]],Bl,{w:3.4});
+    if(mk==='goat'&&HR){const P=[[.72,.66],[1.06,.78],[1.16,.98],[1.06,1.2],[1.1,1.42],[.96,1.6],[.92,1.86],[.8,1.62],[.7,1.52],[.72,1.25],[.6,1.05]];put(at(P,hx,hy,r),Bl,{w:3.4,in:[.75,.88,1].map(v=>pth(`M${F(hx+r*v)} ${F(hy+r*.8)}q${F(r*.04)} ${F(r*.4)} ${F(-r*.02)} ${F(r*.7)}`,sh(Bl,-.35),1.4,.6)).join('')})}
+    else if(mk==='goat')put([[hx+r*.75,hy+r*.75],[hx+r*1.15,hy+r*.8],[hx+r*1.02,hy+r*1.2],[hx+r*.85,hy+r*1.6],[hx+r*.75,hy+r*1.2]],Bl,{w:3.4});
   }
+  if(HR&&t.head.mk==='sheep'&&t.tex==='fur'){const C=relief('wcap',[[-.42,-.5,0,.5,.34,.34,-.3,.1],...[[-.95,-.2],[-.86,-.48],[-.62,-.74],[-.3,-.88],[.02,-.84],[.24,-.62],[-.1,-.6],[-.4,-.56],[-.66,-.36],[-.8,-.02]].map(([a,b],i)=>[a,b,.12+(i>5?.2:0),.2+q(i)*.05,.2+q(i)*.05,.2,0,.05])],.05);put(C.out.map(hat),H,{w:3.4,soft:.2,z:r*.04,in:rlfShade(C,hat)})}
   const N=t.snout;
   const noseAt=(nx,ny,z,pinkish)=>{const col=FV.nc==='pink'||pinkish&&FV.nc!=='dark'?'#d98a96':FV.nc==='brown'?sh(H,-.55):D;
     if(FV.nose==='round')return `<ellipse cx="${F(nx)}" cy="${F(ny)}" rx="${F(z*.75)}" ry="${F(z*.6)}" fill="${col}"/><ellipse cx="${F(nx-z*.25)}" cy="${F(ny-z*.22)}" rx="${F(z*.22)}" ry="${F(z*.15)}" fill="#fff" opacity=".7"/>`;
@@ -1984,7 +2050,10 @@ function draw(t,uid,x){t=harmonize(t);
     return `<path d="M${F(mx-z*.8)} ${F(my)}q${F(z*.8)} ${F(z*.75)} ${F(z*1.6)} 0" stroke="${D}" stroke-width="${lw}" fill="none" stroke-linecap="round"/>`};
   let mouthQ=null; // u in 0..1 -> point on this snout's mouth line, back to front
   // muzzles and rodent snouts are their own shape that juts past the round head, with an outline, a jaw line and a chin
-  if(N==='nibble'){const P=at([[.48,-.02],[.92,-.08],[1.2,.1],[1.24,.38],[1.02,.6],[.62,.6],[.46,.42]],hx,hy,r);put(P,sh(H,.1),{w:3.4,in:`<path d="M${F(hx+r*.5)} ${F(hy+r*.36)}Q${F(hx+r*.9)} ${F(hy+r*.3)} ${F(hx+r*1.26)} ${F(hy+r*.34)}V${F(hy+r*.7)}H${F(hx+r*.5)}Z" fill="${Bl}"/>`});
+  if(HR&&N==='nibble'){// a small split lip, a twitchy nose and whiskers
+    mouthQ=u=>[hx+r*((1-u)*(1-u)*.92+2*u*(1-u)*1.04+u*u*1.12),hy+r*((1-u)*(1-u)*.42+2*u*(1-u)*.48+u*u*.36)];const X=v=>F(hx+r*v),Y=v=>F(hy+r*v),w=F(Math.max(1.6,r*.06)),nx=t.head.mk==='hare'?.08:0;
+    o.push(`<path d="M${X(1.02+nx)} ${Y(.46)}h${F(r*.17)}v${F(r*.15)}q${F(-r*.08)} ${F(r*.06)} ${F(-r*.17)} 0Z" fill="#fffaf0" stroke="${D}" stroke-width="1"/><path d="M${X(1.02+nx)} ${Y(.14)}q${F(r*.15)} ${F(-r*.05)} ${F(r*.24)} ${F(r*.06)}q${F(-r*.02)} ${F(r*.13)} ${F(-r*.13)} ${F(r*.13)}q${F(-r*.11)} ${F(-r*.05)} ${F(-r*.11)} ${F(-r*.19)}Z" fill="#c97b80" stroke="${D}" stroke-width="1"/><path d="M${X(1.14+nx)} ${Y(.32)}V${Y(.44)}M${X(.78)} ${Y(.5)}Q${X(1)} ${Y(.6)} ${X(1.14+nx)} ${Y(.44)}Q${X(1.2+nx)} ${Y(.52)} ${X(1.25+nx)} ${Y(.46)}" stroke="${D}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${X(.9)} ${Y(.34)}L${X(.3)} ${Y(.5)}M${X(.9)} ${Y(.4)}L${X(.36)} ${Y(.68)}M${X(.94)} ${Y(.28)}L${X(.36)} ${Y(.32)}" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/>`)}
+  else if(N==='nibble'){const P=at([[.48,-.02],[.92,-.08],[1.2,.1],[1.24,.38],[1.02,.6],[.62,.6],[.46,.42]],hx,hy,r);put(P,sh(H,.1),{w:3.4,in:`<path d="M${F(hx+r*.5)} ${F(hy+r*.36)}Q${F(hx+r*.9)} ${F(hy+r*.3)} ${F(hx+r*1.26)} ${F(hy+r*.34)}V${F(hy+r*.7)}H${F(hx+r*.5)}Z" fill="${Bl}"/>`});
     mouthQ=u=>[hx+r*((1-u)*(1-u)*.92+2*u*(1-u)*1.04+u*u*1.12),hy+r*((1-u)*(1-u)*.42+2*u*(1-u)*.48+u*u*.36)];
     o.push(`${noseAt(hx+r*1.14,hy+r*.12,r*.12,1)}<path d="M${F(hx+r*1.12)} ${F(hy+r*.22)}V${F(hy+r*.36)}M${F(hx+r*.92)} ${F(hy+r*.42)}Q${F(hx+r*1.04)} ${F(hy+r*.48)} ${F(hx+r*1.12)} ${F(hy+r*.36)}Q${F(hx+r*1.18)} ${F(hy+r*.46)} ${F(hx+r*1.24)} ${F(hy+r*.4)}" stroke="${D}" stroke-width="${F(Math.max(1.6,r*.05))}" fill="none" stroke-linecap="round"/><rect x="${F(hx+r*1.02)}" y="${F(hy+r*.44)}" width="${F(r*.16)}" height="${F(r*.2)}" rx="${F(r*.03)}" fill="#fffaf0" stroke="${D}" stroke-width="1"/>`)}
   let mFang=null;
@@ -2002,7 +2071,11 @@ function draw(t,uid,x){t=harmonize(t);
     // points on that mouth curve (quadratic from 1.36,.34 via 1.22,.5 to 1.02,.42): fangs hang from here
     const qp=t=>[X((1-t)*(1-t)*1.36+2*t*(1-t)*1.22+t*t*1.02),Y((1-t)*(1-t)*.34+2*t*(1-t)*.5+t*t*.42)];mFang=[qp(.3),qp(.72)];mouthQ=u=>qp(1-u)}
   const LN={horse:[[[.4,-.45],[1.15,-.2],[1.85,.22],[2.02,.6],[1.72,.88],[1.1,.78],[.35,.7]],1.78,.42],bear:[[[.25,-.2],[.85,-.18],[1.42,.05],[1.5,.4],[1.05,.72],[.25,.75]],1.4,.08],rept:[[[.35,-.35],[1.1,-.28],[1.85,.02],[2,.32],[1.4,.55],[.35,.55]],1.75,.02],dog:[[[.35,-.15],[1,-.14],[1.7,.02],[1.88,.26],[1.6,.52],[1,.7],[.35,.68]],1.78,.06]},ln=LN[t.head.sh]||LN.dog;
-  if(N==='long'){put(at(ln[0],hx,hy,r),t.head.sh==='bear'?sh(H,.18):H,{w:4.6,in:t.head.sh==='dog'?`<path d="M${F(hx+r*.3)} ${F(hy+r*.3)}L${F(hx+r*2)} ${F(hy+r*.26)}V${F(hy+r)}H${F(hx+r*.3)}Z" fill="${Bl}"/>`:t.head.sh==='horse'?`<ellipse cx="${F(hx+r*1.9)}" cy="${F(hy+r*.62)}" rx="${F(r*.42)}" ry="${F(r*.5)}" fill="${sh(H,-.35)}" opacity=".7"/>`:''});
+  if(HR&&N==='long'){// the muzzle is part of the head: only the nose, nostril and lips go on top
+    const X=v=>F(hx+r*v),Y=v=>F(hy+r*v),w=F(Math.max(1.6,r*.07)),dr=t.head.mk==='deer',e=t.head.mk==='sheep'?-.06:0;
+    o.push((dr?`<path d="M${X(1.62)} ${Y(.3)}Q${X(1.86)} ${Y(.28)} ${X(1.95)} ${Y(.46)}Q${X(1.94)} ${Y(.62)} ${X(1.8)} ${Y(.6)}Q${X(1.64)} ${Y(.5)} ${X(1.62)} ${Y(.3)}Z" fill="#1d1614" stroke="${O}" stroke-width="1.4"/><path d="M${X(1.72)} ${Y(.36)}Q${X(1.82)} ${Y(.35)} ${X(1.88)} ${Y(.42)}" stroke="#fff" stroke-opacity=".7" stroke-width="${F(Math.max(1.2,r*.05))}" fill="none" stroke-linecap="round"/>`
+      :`<path d="M${X(1.66+e)} ${Y(.42)}q${F(r*.16)} ${F(-r*.02)} ${F(r*.18)} ${F(r*.12)}M${X(1.88+e)} ${Y(.58)}q${F(-r*.1)} ${F(r*.06)} ${F(-r*.12)} ${F(r*.16)}" stroke="#7a3d3a" stroke-width="${F(Math.max(2,r*.1))}" fill="none" stroke-linecap="round"/>`)+`<path d="M${X(1.84+e)} ${Y(dr?.62:.72)}Q${X(1.5)} ${Y(.8)} ${X(.86)} ${Y(.5)}q${F(-r*.08)} ${F(-r*.04)} ${F(-r*.1)} ${F(-r*.12)}" stroke="${D}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`)}
+  else if(N==='long'){put(at(ln[0],hx,hy,r),t.head.sh==='bear'?sh(H,.18):H,{w:4.6,in:t.head.sh==='dog'?`<path d="M${F(hx+r*.3)} ${F(hy+r*.3)}L${F(hx+r*2)} ${F(hy+r*.26)}V${F(hy+r)}H${F(hx+r*.3)}Z" fill="${Bl}"/>`:t.head.sh==='horse'?`<ellipse cx="${F(hx+r*1.9)}" cy="${F(hy+r*.62)}" rx="${F(r*.42)}" ry="${F(r*.5)}" fill="${sh(H,-.35)}" opacity=".7"/>`:''});
     o.push(`<ellipse cx="${F(hx+r*ln[1])}" cy="${F(hy+r*ln[2])}" rx="${F(r*(t.head.sh==='horse'||t.head.sh==='rept'?.09:.17))}" ry="${F(r*.12)}" fill="${D}"/><path d="M${F(hx+r*.75)} ${F(hy+r*.52)}q${F(r*.4)} ${F(r*.08)} ${F(r*(ln[1]-1))} ${F(-r*.04)}" stroke="${D}" stroke-width="1.8" fill="none"/>`)}
   if(N==='beak'){put(at([[.7,-.2],[1.25,-.08],[1.75,.16],[1.2,.2],[.7,.18]],hx,hy,r),sh(Ac,-.3),{w:3.6});put(at([[.7,.12],[1.2,.18],[1.6,.2],[1.15,.36],[.7,.36]],hx,hy,r),Ac,{w:3.2})}
   if(N==='hook'){const z=t.head.mk==='dodo'?1.45:1;put(at([[.65,.2],[1.05,.24],[1.3,.32],[1.1,.44],[.65,.42]],hx,hy,r*Math.sqrt(z)),sh(Ac,-.25),{w:3});put(at([[.62,-.28],[1.05,-.32],[1.42,-.08],[1.5,.3],[1.36,.62],[1.24,.32],[1,.2],[.62,.22]],hx,hy,r*Math.sqrt(z)),Ac,{w:3.6});o.push(`<ellipse cx="${F(hx+r*.95)}" cy="${F(hy-r*.12)}" rx="${F(r*.07)}" ry="${F(r*.05)}" fill="${D}"/>`)}
@@ -2027,7 +2100,7 @@ function draw(t,uid,x){t=harmonize(t);
     toothOn=(u,w,l,fill,sw)=>{const a=mq(u-w),b=mq(u+w),m=mq(u),up=r*.03;return `<path d="M${F(a[0])} ${F(a[1]-up)}L${F(m[0]+r*.015)} ${F(m[1]+r*l)}L${F(b[0])} ${F(b[1]-up)}Z" fill="${fill}" stroke="${O}" stroke-width="${F(sw)}" stroke-linejoin="round"/>`};
   if(N==='muzzle'&&FV.fang&&mFang)o.push(fangOn(mFang[0],.2)+fangOn(mFang[1],.22));
   if(N==='sabre'&&mFang)o.push(fangOn(mFang[0],.7)+fangOn(mFang[1],.85));
-  if(N==='long'){const ex=ln[1]-.25,qp=t=>[hx+r*((1-t)*(1-t)*.75+2*t*(1-t)*1.15+t*t*ex),hy+r*((1-t)*(1-t)*.52+2*t*(1-t)*.6+t*t*.48)];mouthQ=qp;if(t.head.sh!=='horse')o.push(fangOn(qp(.5),.22)+fangOn(qp(.82),.22))}
+  if(N==='long'){const ex=ln[1]-.25,qp=HR?t=>[hx+r*(.86+t*.9),hy+r*(.52+.38*t-.18*t*t)]:t=>[hx+r*((1-t)*(1-t)*.75+2*t*(1-t)*1.15+t*t*ex),hy+r*((1-t)*(1-t)*.52+2*t*(1-t)*.6+t*t*.48)];mouthQ=qp;if(t.head.sh!=='horse')o.push(fangOn(qp(.5),.22)+fangOn(qp(.82),.22))}
   {const z=fzD('snout'),f=z&&z.f,q={sabrejaw:.8,maneater:.6,ripper:.45,hyena:.5,siegetrunk:.55}[f],x0={sabrejaw:.75,maneater:.7,ripper:.7,hyena:.4,siegetrunk:.1}[f];
     if(f==='abyss')keepC(()=>{// Abyssal grinder: a round lamprey maw, ring inside ring of teeth
       const X=hx+r*.98,Y=hy+r*.22,a=r*.62,b=r*.74,ring=(n,R0,R1,c,o2)=>Array.from({length:n},(_,i)=>{const t0=(i+o2)/n*Math.PI*2,dt=Math.PI/n*.86,P=(t1,R)=>`${F(X+Math.cos(t1)*a*R)} ${F(Y+Math.sin(t1)*b*R)}`;return `<path d="M${P(t0-dt,R0)}L${P(t0,R1)}L${P(t0+dt,R0)}Z" fill="${c}" stroke="${O}" stroke-width=".8"/>`}).join('');
@@ -2071,7 +2144,11 @@ function draw(t,uid,x){t=harmonize(t);
     return ''};
   // the far eye goes down first so the near eye overlaps it
   if(Y==='bulge')o.push(farEye());
-  else if(!((x&&x.pain)>=2))o.push(farEye());
+  else if(!HR&&!((x&&x.pain)>=2))o.push(farEye());
+  if(HR&&Y==='dot'){// prey animals: one big dark eye on the side of the head, lids all round, with that creature's own iris
+    const a=r*.235*ES,b2=a*(FHd.slit?.84:.96),ic=x.mut?'#39e6f5':x.fseed!=null?FV.iris:FHd.iris,E2=`M${F(ex-a*1.15)} ${F(ey+b2*.2)}Q${F(ex-a*.5)} ${F(ey-b2*1.25)} ${F(ex+a*.5)} ${F(ey-b2*.9)}Q${F(ex+a*1.2)} ${F(ey-b2*.3)} ${F(ex+a*1.25)} ${F(ey+b2*.45)}Q${F(ex+a*.2)} ${F(ey+b2*1.35)} ${F(ex-a*1.15)} ${F(ey+b2*.2)}Z`,id=`ey${uid}`;
+    o.push(`<g class="eye"><clipPath id="${id}"><path d="${E2}"/></clipPath><path d="${E2}" fill="${FHd.slit?ic:'#16100f'}" stroke="#16100f" stroke-width="${F(Math.max(2,r*.1))}" stroke-linejoin="round"/><g clip-path="url(#${id})">${FHd.slit?`<rect x="${F(ex-a*.62)}" y="${F(ey-b2*.26)}" width="${F(a*1.35)}" height="${F(b2*.56)}" rx="${F(b2*.24)}" fill="#16100f"/>`:`<circle cx="${F(ex+a*.05)}" cy="${F(ey+b2*.05)}" r="${F(a*.98)}" fill="${ic}"/><circle cx="${F(ex+a*.08)}" cy="${F(ey)}" r="${F(a*.66)}" fill="#16100f"/>`}${FV.eye==='sleepy'&&x.fseed!=null?`<rect x="${F(ex-a*1.5)}" y="${F(ey-b2*1.5)}" width="${F(a*3)}" height="${F(b2*1.25)}" fill="${H}"/>`:''}</g><circle cx="${F(ex-a*.2)}" cy="${F(ey-b2*.36)}" r="${F(a*.3)}" fill="#fff"/><circle cx="${F(ex+a*.45)}" cy="${F(ey+b2*.35)}" r="${F(a*.13)}" fill="#fff"/></g>`)}
+  else
   if(Y==='dot')o.push(`${blush}<g class="eye">${dotEye(ex,ey,1)}${x.mut?`<ellipse cx="${F(ex)}" cy="${F(ey)}" rx="${F(r*.24*ES)}" ry="${F(r*.29*ES)}" fill="none" stroke="#39e6f5" stroke-width="1.6"/>`:''}</g>`);
   if(Y==='big')o.push(`${blush}<g class="eye"><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.36)}" fill="${Bl}" stroke="${O}" stroke-width="2"/><circle cx="${F(ex)}" cy="${F(ey)}" r="${F(r*.27)}" fill="${x.mut?'#39e6f5':FV.iris}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(ex+r*.02)}" cy="${F(ey+r*.02)}" r="${F(r*.19)}" fill="#16100f"/>${shine(ex,ey,r*.22)}</g>`);
   if(Y==='bulge')o.push(`${blush}<g class="eye"><circle cx="${F(hx+r*.2)}" cy="${F(hy-r*.75)}" r="${F(r*.38)}" fill="${H}" stroke="${O}" stroke-width="2.6"/><circle cx="${F(hx+r*.25)}" cy="${F(hy-r*.78)}" r="${F(r*.27)}" fill="${x.mut?'#39e6f5':'#e8c040'}" stroke="${O}" stroke-width="1.4"/><circle cx="${F(hx+r*.27)}" cy="${F(hy-r*.77)}" r="${F(r*.18)}" fill="#16100f"/>${shine(hx+r*.27,hy-r*.77,r*.2)}</g>`);
@@ -2082,10 +2159,11 @@ function draw(t,uid,x){t=harmonize(t);
   const pn=(x&&x.pain)||0;
   if(t.head.sh==='ape'&&Y!=='compound'&&Y!=='none'&&Y!=='bulge'&&!pn){// one heavy, level brow across both eyes
     const R0=fx2+r*.24,L0=ex-r*.34,yy=(ey+fy2)/2;put([[L0,yy-r*.08],[L0+r*.1,yy-r*.17],[(L0+R0)/2,yy-r*.2],[R0-r*.1,yy-r*.17],[R0,yy-r*.08],[R0-r*.1,yy-r*.06],[(L0+R0)/2,yy-r*.08],[L0+r*.1,yy-r*.06]],sh(H,.14),{w:Math.max(1.4,r*.05),z:r*.03,soft:.6})}
+  else if(HR){}
   else if(Y!=='compound'&&Y!=='none'&&!pn){const by=Y==='bulge'?hy-r*1.2:ey-r*(Y==='big'?.46:.4),bx=Y==='bulge'?hx+r*.25:ex;o.push(`<path d="M${F(bx-r*.24)} ${F(by-r*.03)}Q${F(bx)} ${F(by-r*.06)} ${F(bx+r*.22)} ${F(by+r*.06)}" stroke="#16100f" stroke-width="${F(Math.max(2.4,r*.09))}" fill="none" stroke-linecap="round"/>`);
     if(Y!=='bulge'){const b2y=fy2-r*(Y==='big'?.4:.34);o.push(`<path d="M${F(fx2-r*.16)} ${F(b2y+r*.04)}Q${F(fx2)} ${F(b2y-r*.04)} ${F(fx2+r*.15)} ${F(b2y+r*.02)}" stroke="#16100f" stroke-width="${F(Math.max(2,r*.075))}" fill="none" stroke-linecap="round"/>`)}}
   if(pn&&Y!=='compound'&&Y!=='none'){const bx=Y==='bulge'?hx+r*.25:ex+(Y==='side'?r*.1:0),by=Y==='bulge'?hy-r*.77:Y==='side'?hy-r*.25:ey,lw=F(Math.max(2.6,r*.1));
-    if(pn>=2&&Y!=='bulge')o.push(`<path d="M${F(fx2-r*.14)} ${F(fy2-r*.12)}L${F(fx2+r*.1)} ${F(fy2)}L${F(fx2-r*.14)} ${F(fy2+r*.12)}" stroke="${O}" stroke-width="${F(Math.max(2.2,r*.08))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+    if(pn>=2&&Y!=='bulge'&&!HR)o.push(`<path d="M${F(fx2-r*.14)} ${F(fy2-r*.12)}L${F(fx2+r*.1)} ${F(fy2)}L${F(fx2-r*.14)} ${F(fy2+r*.12)}" stroke="${O}" stroke-width="${F(Math.max(2.2,r*.08))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
     if(pn>=2&&!(sc>=6&&Y!=='bulge'))o.push(`<g class="eye"><ellipse cx="${F(bx)}" cy="${F(by)}" rx="${F(r*.42)}" ry="${F(r*.4)}" fill="${H}"/><path d="M${F(bx-r*.2)} ${F(by-r*.17)}L${F(bx+r*.14)} ${F(by)}L${F(bx-r*.2)} ${F(by+r*.17)}" stroke="${O}" stroke-width="${lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${F(bx-r*.02)} ${F(by+r*.26)}q${F(-r*.1)} ${F(r*.18)} 0 ${F(r*.26)}q${F(r*.1)} ${F(-r*.08)} 0 ${F(-r*.26)}Z" fill="#8fdcff" stroke="${O}" stroke-width="1"/></g>`);
     o.push(`<path d="M${F(bx+r*.26)} ${F(by-r*.36)}L${F(bx-r*.26)} ${F(by-r*.62)}" stroke="${O}" stroke-width="${lw}" stroke-linecap="round"/>`);
     o.push(`<g class="eye"><path d="M${F(hx-r*.6)} ${F(hy-r*1.05)}q${F(-r*.2)} ${F(r*.3)} 0 ${F(r*.42)}q${F(r*.2)} ${F(-r*.12)} 0 ${F(-r*.42)}Z" fill="#9fe0ff" stroke="${O}" stroke-width="1.4"/>${pn>=2?`<path d="M${F(hx-r*.9)} ${F(hy-r*.7)}q${F(-r*.16)} ${F(r*.24)} 0 ${F(r*.34)}q${F(r*.16)} ${F(-r*.1)} 0 ${F(-r*.34)}Z" fill="#9fe0ff" stroke="${O}" stroke-width="1.2"/>`:''}</g>`);
@@ -2227,7 +2305,11 @@ function draw(t,uid,x){t=harmonize(t);
     else{const bc=sh(M,-.35),bx=hx+r*.1,by=hy-r*.7;horn([[bx,by],[bx+R3*.35,by-R3*.9],[bx+R3*1.25,by-R3*1.1],[bx+R3*1.7,by-R3*.55]],R3*.36,bc,0,3);
       for(const u of [.45,.62])o.push(`<path d="M${F(bx+R3*1.7*u)} ${F(by-R3*(.95-u*.2))}l${F(R3*.06)} ${F(R3*.2)}" stroke="${O}" stroke-width="${F(R3*.1+2)}" stroke-linecap="round"/><path d="M${F(bx+R3*1.7*u)} ${F(by-R3*(.95-u*.2))}l${F(R3*.06)} ${F(R3*.2)}" stroke="${bc}" stroke-width="${F(R3*.1)}" stroke-linecap="round"/>`)}}
   // antlers: an outlined beam with tines, far antler darker and set back
-  if(xIs('antlers')){const R3=Math.max(r,24),W2=Math.max(3.4,R3*.13);
+  if(xIs('antlers')&&FBODY[from('extra')]){const R3=Math.max(r,22)*1.25;
+    for(const far of [1,0]){const X=hx-r*(far?-.08:.3),Y=hy-r*.7,col=far?'#a58a60':'#d6bf93',P=L=>L.map(([a,b])=>[X+a*R3*(far?.92:1),Y+b*R3*(far?.95:1)]);
+      const tine=(A,w)=>{const Q=P(A),f=form(tube(Q,Q.map((_,i)=>R3*(w*(1-i/(Q.length-1))+.035))),col,{w:4,z:R3*.03,soft:.6});return[f.ink,f.fill]};
+      const T2=[tine([[.02,-.86],[.08,-1.2],[.02,-1.62]],.12),tine([[.34,-1.02],[.46,-1.4],[.4,-1.76]],.11),tine([[-.3,-.6],[-.36,-1],[-.5,-1.42]],.12),tine([[-.1,-.12],[.14,-.3],[.2,-.6]],.1),tine([[.06,.1],[-.16,-.16],[-.4,-.44],[-.34,-.72],[0,-.92],[.42,-1.04],[.82,-1.3]],.2)];o.push(T2.map(v=>v[0]).join('')+T2.map(v=>v[1]).join(''))}}
+  else if(xIs('antlers')){const R3=Math.max(r,24),W2=Math.max(3.4,R3*.13);
     for(const far of [1,0]){const ox=far?-R3*.28:0,col=far?'#a88f63':'#cdb487',b0=[hx-R3*.12+ox,hy-r*.75];
       const seg=[[b0,[b0[0]-R3*.25,b0[1]-R3*.8],[b0[0]-R3*.55,b0[1]-R3*1.5]],[[b0[0]-R3*.16,b0[1]-R3*.55],[b0[0]+R3*.25,b0[1]-R3*1.0]],[[b0[0]-R3*.34,b0[1]-R3*1.05],[b0[0]+R3*.02,b0[1]-R3*1.55]],[[b0[0]-R3*.45,b0[1]-R3*1.3],[b0[0]-R3*1.0,b0[1]-R3*1.65]],[[b0[0]-R3*.2,b0[1]-R3*.7],[b0[0]-R3*.75,b0[1]-R3*.95]]];
       const d=seg.map(P=>'M'+P.map(p=>F(p[0])+' '+F(p[1])).join('L')).join('');
