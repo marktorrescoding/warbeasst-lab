@@ -540,7 +540,7 @@ The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a
 New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
 
 ### Your first base: the Old farm
-A new game starts at the Old farm, a free, five-stop trip that explains itself as you go. You take one creature, the animals are weak, and the last stop is Duke, a guard dog who is much weaker than a real boss and doesn't count as one. Win and the farm becomes your first base, a shoddy one. The rest of the map is open the whole time. Automated players who made one creature from the starter animals won it about 77-87% of the time.
+A new game's first trip is to the Savanna, as part of the tutorial. Next comes the Old farm, a free, five-stop trip that explains itself as you go. You take one creature, the animals are weak, and the last stop is Duke, a guard dog who is much weaker than a real boss and doesn't count as one. Win and the farm becomes your first base, a shoddy one. The rest of the map is open the whole time. Automated players who made one creature from the starter animals won it about 77-87% of the time.
 
 - **No base:** no limb upgrades.
 - **The farm:** Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.

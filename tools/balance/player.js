@@ -83,6 +83,7 @@ function home(n){for(const g of gReady())claimGrant(g.id);
   if(s){const reserve=R().length<3?330:90;while((GS.inv.tonic||0)<3&&buyPot('tonic',reserve));
     if(R().length>=3){for(const q of ['rage','iron'])while((GS.inv[q]||0)<3&&buyPot(q,reserve+250));let k=0;while(k++<30&&R().slice(0,3).some(c=>upg(c,1,reserve)));k=0;while(k++<20&&R().slice(0,3).some(c=>upg(c,2,reserve+400)));}}
   else{if((GS.inv.tonic||0)<1&&Math.random()<.5)buyPot('tonic',120);if(Math.random()<.5&&R().length)upg(pick(R()),1,250)}}
+GS.nfx=1;GS.nex=9;GS.tt=9;   // past the tutorial
 const base=JSON.stringify(GS);
 window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;
   GS=JSON.parse(base);L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,out:[],tm:[]};
