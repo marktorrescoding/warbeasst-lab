@@ -432,3 +432,9 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - The Hunt tab's map is a physical relief map: snowy ranges, crags, a volcano, a wetland at sea level, low rocky ground for the caves, a raised dry savanna, dark green jungle and an underwater coral reef. Neighbouring biomes fade into each other.
 - It is one picture, `art/world-map.jpg`. `python tools/generate_map.py` makes it (needs `numpy scipy numba pillow`): it pushes land up, lets rivers carve it, colours it by height and biome, and writes each biome's outline into `WREG`.
 - The game lays an overlay on top: a soft tint and edge per region, names, danger and price, 👑 where you've beaten the boss, ⛺ at your base, and a gold outline on the region you've picked.
+
+### Clearer stat icons
+Attack is now a sword, Speed a fast-forward arrow, Dodge a sidestep (ghost and solid ball with a curved arrow) and Defence an outlined shield. Attack up/down show the sword with a green or red arrow. All have dark outlines so they stand out in light and dark mode.
+
+### Seamless necks
+Necks now melt into the body: the body's shading and pattern are blended over the base of the neck, so there's no crease or colour edge at the shoulder. The species sprites were regenerated.

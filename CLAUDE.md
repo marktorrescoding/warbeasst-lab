@@ -119,6 +119,8 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
+- **Seamless necks** (claude/seamless-necks): in `draw()` the body's inner fill is kept as `bIn`; after the neck tube is drawn, the body is painted back over the neck root (clipped to the body, masked by a radial fade `nm…` centred on the neck base), so the neck's shading melts into the body with no crease. Sprites in `art/base` regenerated.
+- **Clearer stat icons** (claude/stat-icons): `IC.atk` is now a sword, `IC.spd` a fast-forward double chevron, `IC.dodge` a ghost circle sidestepping to a solid one with a curved arrow (also `GX.dodge`), `IC.def` an outlined shield; `atkUp`/`atkDown` are the sword plus a green/red arrow. All have dark outlines so they read on light and dark backgrounds.
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
 - **2026-12-24, elevation world map:** the Hunt tab's map is one picture, `art/world-map.jpg`, with a light overlay on top (`worldMap`: soft tints and edges, names, crowns, the ⛺ base marker, selection). `tools/generate_map.py` simulates the land, draws the picture and writes the matching region outlines into `WREG`; rerun it rather than editing either by hand (`--draft` is a quick preview). It replaced the drawn regions, props and patterns (`WTEX`, `WPR`, `ISLE`).
