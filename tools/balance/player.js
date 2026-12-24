@@ -65,7 +65,7 @@ function expedition(){startExp();if(!EXP)return 'none';const m0=GS.money;let g=0
 const own=()=>Object.keys(GS.dna).filter(k=>BY[k]&&!isFlo(k));
 function buyBeast(budget){const ids=own();let best=null;const s=who==='informed',L2=[];
   if(s){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)L2.push([ids[i],ids[j],(SC[ids[i]]||45)+(SC[ids[j]]||45)]);L2.sort((a,b)=>b[2]-a[2]);L2.length=Math.min(L2.length,25)}
-  else {if(who==='reader')for(const x of shuffle((GS.scr||[]).filter(x=>(x.t==='pair'||x.t==='want')&&has(x.a)&&has(x.b))))L2.push([x.a,x.b,0,x.t==='pair'?x.k:'']);
+  else {if(who==='reader')for(const x of shuffle((GS.scr||[]).filter(x=>!x.h&&(x.t==='pair'||x.t==='want')&&has(x.a)&&has(x.b))))L2.push([x.a,x.b,0,x.t==='pair'?x.k:'']);
     for(let i=0;i<4;i++){const a=pick(ids);L2.push([a,pick(ids.filter(x=>x!==a)),0])}}
   for(const[a,b,,k] of L2){S.a=a;S.b=b;let p=randPicks();if(k){p.body='B';p[k]='A'}if(s)for(let r=0;r<2;r++){const q=randPicks();if((costOf({...S,p:q})||{P:0}).P>(costOf({...S,p})||{P:0}).P)p=q}
     S.p=p;const c=costOf(S);if(c&&c.total<=budget){best=1;break}}

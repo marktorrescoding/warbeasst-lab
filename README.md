@@ -494,6 +494,7 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 ### Scribbled scraps
 - Someone tried this before you, and their notes are scattered around. You find ripped, clawed and bloodstained scraps after fights (more often when you lose), in caches and in secret places. The first one is guaranteed after your first fight on an expedition.
 - They hint at pairings and who should give what ("hare legs on a deer body"), good parts and bodies, animals worth hunting and where one was seen, general advice and, after your first boss, odd couples that fuse. They favour animals you have DNA for.
+- **Ripped halves:** the best notes (winning pairs, odd couples and fusion recipes) come in two halves. One half names one animal. The other stays in the same area: 60% of the scraps found there will be it, and recipes turn up three times as easily (`HALF`, `addHalf`, `joinHalf`, `halfHTML`). The Hunt tab marks areas where you're missing a half. A recipe is only learnt once both halves are taped together.
 - The newest are pinned up in the Lab, and all of them are in Journal → Scraps. In the code: `findScrap`, `scrapPick`, `scrapHTML`, `SCR_CH`.
 
 ### Fusion pairings and odd couples
