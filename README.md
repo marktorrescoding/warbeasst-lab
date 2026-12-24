@@ -534,3 +534,6 @@ Every biome has its own scenery, boss, secret and home parts, and each set has i
 
 ### Legendary looks legendary
 The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a sweeping shine. Also: the Hunt map now switches when you pick a different world set.
+
+### Easier first steps
+New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
