@@ -492,7 +492,7 @@ Ears are a real part, but you could only ever find signature ones. Now any foe w
 ### Potions before every fight, and fixes
 - When you pick a fight on the route and you're carrying potions, a "Before the fight" panel lets you heal up or drink a Rage brew or Ironhide elixir first.
 - Picking a spare part in one slot no longer clears the part you'd picked in another slot.
-- The gorilla stands upright: a barrel chest, a silver back, and long jointed arms ending in fists, with heavy eyebrows and a flat mouth. On a hybrid with another body, the same arms walk on their knuckles.
+- The gorilla stands upright: a barrel chest, a silver back, and long jointed arms ending in fists, with a flat face and small deep-set eyes. On a hybrid with another body, the same arms walk on their knuckles.
 - Status icons in fights (bleeding, poison, attack up…) no longer overlap their numbers.
 - The "ears" slot is named for what it is: antennae, gills, a hood, a lure or ear tufts.
 
