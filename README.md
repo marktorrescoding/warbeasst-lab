@@ -551,4 +551,6 @@ A new game's first trip is to the Savanna, as part of the tutorial. Next comes t
 Each generation after the first lowers a creature's highest possible control by 3 (15 at most). Inbreeding lowers it much more: 20 for a child of siblings, 40 at worst. Distrust still comes on top, and it never goes below 20. Tap "Max control" on a creature to see why, and the Breed tab shows the cost before you pay.
 
 ### Cloning
-Beat three bosses and the cloning vat opens. Press Clone on a creature in the Corral: it costs 1.5 times what the lab charges to make that animal. The clone has the same parts, fusions, mutations, generation and inbreeding, at level 1. Upgrades, implants, robotics, gear and grafted plants aren't copied, parts cut from a clone don't keep, and abominations can't be cloned. A clone and its original count as the closest possible relatives when you breed.
+Beat three bosses and the cloning vat opens. Press Clone on a creature in the Corral: it costs 1.5 times what the lab charges to make that animal. Only an untouched creature can be cloned, so do it before any limb upgrades, implants, robotics, fitted parts, grafted plants or lab doses. Levels and gear don't get in the way.
+
+The clone is identical in body, parts, fusions, mutations, generation and inbreeding, and starts at level 1. For breeding, a clone and its original are the same animal: they share relatives, offspring and the rising breeding fee, and pairing them is the closest inbreeding there is. Parts cut from a clone don't keep, and abominations can't be cloned.
