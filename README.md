@@ -400,7 +400,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **World map**: the Hunt tab's terrain grid is now an illustrated map of the eight biomes. Click a region to pick it; each shows its danger, price and whether you've beaten its boss. 🎲 Random is in the corner.
 - **Route maps**: an expedition opens a branching path map for that biome: four steps of 2–3 stops, then the boss. Only stops connected to where you are can be picked, so every choice shapes the run:
-  - ⚔️ **Fight** – a wild hybrid. 💀 **Elite** – 2 levels higher, pays 75% more.
+  - ⚔️ **Fight** – a wild hybrid. ☢️ **Mutant** – a stronger wild hybrid with two mutations (one is an extra attack), pays 75% more. 🥼 **Rival** – a rival scientist's creation with a cybernetic limb and an implant; pays triple, but may capture your creature if you lose.
+  - **Trail icons** – every line between stops that leads to a fight, mutant, rival or the boss shows the icon of a trail event (💧 pond, 📦 crate, 🪤 snare…). Taking that line plays the event first, then the fight. A third of the icons are ❓: the event is random and only revealed once you take the line. Lines out of the start, and lines to camps, caches, events and secrets, have none. Fog hides icons beyond the next step.
   - ❓ **Event** – a trail encounter instead of a fight. 🔥 **Camp** – rest well (heal 50%, +30 control) or patch every limb.
   - 💰 **Cache** – cash, two potions, or a DNA sample.
   - ✦ **Secret** – each biome hides one, off the main path, revealed when you're next to it. Some need an ability in your team: the reef's Sunken submarine needs a swimmer, the cliffs' Thunderbird nest a flier, the swamp's Witch's hut fungus blood, the volcano's Obsidian forge a giant, the jungle's Lost temple a predator. The savanna, tundra and caves secrets are open to anyone. Rewards include Lazarus serums, cybernetic kits, extinct DNA, potions and cash.
@@ -410,8 +411,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ## Route maps: Stalker, fog, no fight-dodging, new look
 
-- **Can't dodge every fight**: steps 1 and 3 of every route are always fights or elites, so every run has at least two fights before the boss.
-- **The Stalker** trails you across the map (it starts 3 steps behind). Camps let it close 2 steps; events, caches and secrets 1; fights hold it; beating an elite pushes it back. If it catches you, you have to fight it. When it's 2 or fewer steps behind you can **turn and fight it** on purpose. It's an elite 3 levels above the natives, pays 2.2×, and drops a bonus sample. Beat it and it's gone for the rest of the run.
+- **Can't dodge every fight**: steps 1 and 3 of every route are always fights, mutants or rivals, so every run has at least two fights before the boss.
+- **The Stalker** trails you across the map (it starts 3 steps behind). Camps let it close 2 steps; events, caches and secrets 1; fights hold it; taking on a mutant or rival pushes it back. If it catches you, you have to fight it. When it's 2 or fewer steps behind you can **turn and fight it** on purpose. It's a hunter 3 levels above the natives, pays 2.2×, and drops a bonus sample. Beat it and it's gone for the rest of the run.
 - **Fog**: you only see one step ahead (the boss is always visible). A flier in your team scouts the whole route.
 - **New look**: the biome's pixel scenery behind the map, dirt trails, colour-coded stop badges with labels, a start flag, a YOU marker, and the Stalker's position.
 
