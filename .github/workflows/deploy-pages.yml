@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
+          cp favicon.svg favicon-32.png apple-touch-icon.png icon-512.png _site/
           cp -r art _site/
           touch _site/.nojekyll
 
