@@ -540,10 +540,12 @@ The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a
 New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
 
 ### Your first base: the Old farm
-A new game's first trip is to the Savanna, as part of the tutorial. Next comes the Old farm, a free, five-stop trip that explains itself as you go. You take one creature, the animals are weak, and the last stop is Duke, a guard dog who is much weaker than a real boss and doesn't count as one. Win and the farm becomes your first base, a shoddy one. The rest of the map is open the whole time. Automated players who made one creature from the starter animals won it about 77-87% of the time.
+A new game's first trip is to the Savanna, as part of the tutorial, and it ends at the Old farm. You take one creature. The animals are your level, already hurt, and never much stronger than what you made, and the last stop is Duke, an old hybrid who guards the barn. He isn't a real boss and doesn't count as one. Win and the farm becomes your first base, and the creature that won it gets used to the savanna: no terrain penalties or event damage there. If you flee or lose, the farm stays on the map as a free trip until you win it. Automated players who made one creature from the starter animals cleared the first trip about 97-100% of the time, and about three times in four with the weakest animals in the game.
+
+After your first real expedition you can build a **workbench** at the farm, in the Corral. Parties of three open up when you first come face to face with an area's boss, and slipping away that once costs nothing.
 
 - **No base:** no limb upgrades.
-- **The farm:** Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.
+- **The farm:** animals made there have a 10% chance to be born adapted to the savanna. With a workbench it also fits Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.
 - **A proper base** (beat an area's boss, then set up there): Mk II upgrades. Combining spare parts follows the same rule.
 - Existing saves already have the farm. Upgrades you've already fitted, and Mk II parts you find, always work.
 

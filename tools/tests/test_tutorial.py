@@ -1,10 +1,10 @@
-"""A brand-new save, played by clicking: tabs open in order, a rabbit first, control second, aiming and potions after the first expedition, then notes, grants and the shop."""
-import os
+"""A brand-new save, played by clicking: tabs open in order, a rabbit first, control second, potions when needed, aiming at the barn; then the note, grants and the shop, the first boss (parties) and the workbench."""
+import asyncio, os
 SHOTS = os.environ.get("WB_SHOTS")
 FIGHT = """async win=>{const zz=ms=>new Promise(r=>setTimeout(r,ms));if(!BT)return 'no fight';BT.busy=false;const i=win?1:0;if(!win)BT.fled=true;BT.f[i].hp=0;
   if(BT.team){for(const x of BT.team[i])x.hp=0;fieldCheck()}else endFight(win?0:1);for(let k=0;k<60&&!document.querySelector('#ctl .result');k++)await zz(100);return ''}"""
 
-async def play(browser, url, w, h, bad, errs):
+async def play(browser, url, w, h, bad, errs, lose=False):
     pg = await browser.new_page(viewport={"width": w, "height": h})
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     n = [0]
@@ -54,16 +54,45 @@ async def play(browser, url, w, h, bad, errs):
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt1", "fight1")
     hid = lambda q: f"![...document.querySelectorAll({q!r})].some(vis)"
     await ok(hid("#bt .ctl2") + "&&" + hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "fight 1 should only have moves")
-    await ev(FIGHT, True); await lesson("note1", "note")
-    await ok("GS.scr.length===1&&!GS.scr[0].h", "the first note should be a whole one")
+    await ev(FIGHT, True)
+    await ok("!(GS.scr||[]).length&&!tourOn", "no note before the end of the trip")
     await click('#ctl [data-camp="press"]'); await pg.wait_for_timeout(300)
     await ev("EXP.rt.L[1].forEach(n=>n.t='fight');routeOpen();document.querySelector('#route [data-rn]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await pg.wait_for_timeout(300)
     await ok("BT&&!BT.f[1].c.tutb&&BT.nv===1", "fight 2 should be a real one")
+    await ok("BT.f[1].lvl===BT.f[0].lvl&&BT.f[1].c.injured&&BT.f[1].hp<BT.f[1].max&&$('f1').textContent.includes('Injured')", "the second animal should be the player's level and hurt")
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt2", "fight2")
     await ok("vis(document.querySelector('#bt .ctl2'))&&vis(document.querySelector('#ctl .ls'))", "fight 2 should show control")
-    await ok(hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "no aiming or potions before the first expedition is over")
-    await ev(FIGHT, False)
-    await ok("GS.nex===1", "fleeing should end the first expedition")
+    await ok(hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "no aiming or potions before they are needed")
+    # every attack goes for the body, whoever makes it
+    await ok("(()=>{for(let k=0;k<60;k++)if(pickDie(BT.f[0],BT.f[1]).tgt!=='body'||pickDie(BT.f[1],BT.f[0]).tgt!=='body')return false;return true})()", "attacks should only go for the body")
+    # potions: healing at half health, calming spray when control runs out, and only then the word about fleeing
+    await ev("BT.f[0].hp=Math.round(BT.f[0].max*.45);upd();controls()"); await lesson("btT", "tonic")
+    await want('[data-p="tonic"]'); await ok(hid('#ctl [data-p="spray"]'), "the spray should wait until control is low")
+    await ev("BT.f[0].ctrl=30;upd();controls()"); await lesson("btS", "spray")
+    await ev("BT.f[0].hp=Math.round(BT.f[0].max*.2);BT.kt=GS.inv.tonic;GS.inv.tonic=0;upd();controls()"); await lesson("btF", "flee"); await ev("GS.inv.tonic=BT.kt")
+    if w < 761:   # the guide bar lets go of the screen
+        await ev("BT.f[0].hp=BT.f[0].max;BT.f[0].ctrl=90;upd();controls();guideTick()"); await shot("bar")
+        await ok("(()=>{const b=$('gdbar').getBoundingClientRect(),c=$('ctl').getBoundingClientRect();return !$('gdbar').classList.contains('gdaway')&&b.bottom<=c.top})()", "the bar should sit above the move cards")
+        await ev("guideTick();gdTill=0;guideTick()")
+        try: await pg.wait_for_function("getComputedStyle($('gdbar')).visibility==='hidden'", timeout=4000)
+        except Exception: bad.append(f"{w}px: the bar should fade")
+    await ev(FIGHT, not lose)
+    if not lose:
+        await ok("!(GS.scr||[]).length", "still no note after fight 2")
+        await ev("EXP.node=4;EXP.rt.cur=[3,0];EXP.rt.L[3][0].nx=[0];routeOpen()"); await shot("route-end")
+        await ok("EXP.rt.L[4][0].t==='chief'&&$('route').textContent.includes('Something is living in it')", "the trip should end at the barn")
+        await ev("routeGo(4,0)"); await pg.wait_for_timeout(300); await shot("prep"); await ev("(()=>{const b=document.querySelector('[data-rfight]');if(b)b.click()})()"); await pg.wait_for_timeout(300)
+        await ok("BT&&!BT.team&&BT.f[1].c.chief&&!BT.f[1].c.boss&&BT.f[1].c.a!==BT.f[1].c.b&&BT.f[1].lvl===BT.f[0].lvl", "the last fight should be one ordinary hybrid of the player's level")
+        await ev(f"async()=>{{{myturn}}}"); await lesson("bt3", "barn")
+        await ok("vis(document.querySelector('#f1 .limbs'))", "aiming should arrive with the last fight")
+        await ev(FIGHT, True); await ok("$('stm').hidden", "a story card covers the first note"); await lesson("note1", "note")
+        await ok("GS.scr.length===1&&!GS.scr[0].h", "the first note should be a whole one")
+        await ok("GS.den===2&&GS.bench===0&&GS.tsel==='savanna'&&P_.bosses()===0", "winning should give the farm, and count as no boss")
+        await ok("!baseCan(GS.roster[0],TB.savanna)||GS.roster[0].bm.includes('at_sav')", "the winner should settle in")
+    await ok("GS.nex===1", "that should end the first expedition")
+    if lose:
+        await click("#again"); await closecards(); await ev("guideTick()")
+        await ok("GS.tt===4&&inYard()&&GS.den===0", "after fleeing: no note, and the farm is still there to be won"); await pg.close(); return
     await click("#again"); await closecards(); await ev("guideTick()")
     await ok("GS.tt===3", "should be sent to the note"); await want('a[href="#journal"]'); await shot("back")
     await click('header nav a[href="#shop"]'); await ok("document.body.dataset.tab!=='shop'", "the Shop should wait its turn")
@@ -73,6 +102,7 @@ async def play(browser, url, w, h, bad, errs):
     await click('[data-jt="grants"]'); await ev("guideTick()"); await pg.wait_for_timeout(200)
     await ok("!$('stm').hidden&&$('stm').textContent.includes('Institute')", "no Institute intro"); await shot("institute")
     await closecards(); await want("[data-claim]"); await shot("grants")
+    await ev("GS.dna=Object.fromEntries(Object.keys(GS.dna).slice(0,7).map(k=>[k,1]))")
     await click("[data-claim]"); await want('a[href="#shop"]')
     await click('header nav a[href="#shop"]'); await pg.wait_for_timeout(200)
     await ok("[...document.querySelectorAll('#shp [data-buy]')].map(b=>b.dataset.buy).sort().join()==='spray,tonic'", "the shop should only sell health and control potions"); await shot("shop")
@@ -82,14 +112,39 @@ async def play(browser, url, w, h, bad, errs):
     await want('a[href="#arena"]'); await click('header nav a[href="#arena"]'); await ev("guideTick()")
     await ok("GS.tt===9&&!document.querySelector('.nvg')", "the tutorial should end with every tab open"); await shot("done")
     await ok("document.documentElement.scrollWidth<=innerWidth", "sideways scroll")
-    await ok("inYard()&&vis(document.querySelector('.wyard'))", "the Old farm should come after the first trip")
-    await ev("GS.tsel=GS.terr='savanna';GS.roster[0].meals=3;startBattle(GS.roster[0],genWild(1,TERR(),false),{mode:'sk',cpu2:true,tier:TIERS[0],enc:'normal'})")
-    await ev(f"async()=>{{{myturn}}}"); await ok("vis(document.querySelector('#f1 .limbs'))&&vis(document.querySelector('#ctl .pt'))", "aiming and potions should be on now"); await lesson("bt3", "fight3")
-    await ev("closeBT();showTab('lab')"); await shot("lab-notes")
+    await ok("!inYard()&&!document.querySelector('.wyard')", "the farm is won, so the Savanna is next")
+    await ok("!GS.pty&&!vis($('pm'))&&!vis($('ptip'))&&!benchDue()", "parties and the workbench should wait"); await shot("hunt2")
+    # the first real expedition: the boss brings in parties
+    await ev("GS.tsel='savanna';GS.guide=true;GS.rep=5;GS.nemesis=null;GS.roster[0].meals=3;GS.money=500;fillArena();startExp()")
+    await ok("EXP&&!EXP.tut&&EXP.rt.L[4][0].t==='boss'", "the next trip should be a real one")
+    await ev("const m=GS.roster[0];EXP.carry={hp:cStats(m).hp,ctrl:80,broken:[]};EXP.node=4;EXP.rt.cur=[3,0];EXP.rt.L[3][0].nx=[0];EXP.rt.L[3][0].ev={};EXP.rt.L[4][0].ev={};routeOpen();routeGo(4,0)"); await pg.wait_for_timeout(300)
+    for _ in range(4):   # an encounter on the way may come first
+        if await ev("!!document.querySelector('[data-scout]')"): break
+        await ev("rtPrep(rnodeAt(4,0))"); await pg.wait_for_timeout(200)
+    await ok("GS.pty===1&&$('rstop').textContent.includes('better retreat')", "the first boss should bring in parties"); await shot("boss")
+    await click('[data-scout="home"]'); await pg.wait_for_timeout(200)
+    await ok("!EXP&&GS.rep===5&&GS.rx===1", f"slipping away should be free"); await click("#again"); await closecards()
+    await ok("benchDue()&&GS.seen.bench===1", "the workbench should come after the first real trip"); await ev("GS.roster[0].injured=false;GS.money=500;refresh();guideTick()")
+    await ev("showTab('roster')"); await want("[data-bench]"); await shot("bench")
+    await ok("upCap()===0", "no upgrades before the workbench"); await click("[data-bench]"); await ok("GS.bench===1&&upCap()===1&&GS.money===500-deal(BENCH)", "the workbench should allow Mk I")
+    await ev("guideTick()"); await want("#roster [data-upg]"); await shot("upgrade")
+    await ev("showTab('arena')"); await ok("vis($('pm'))", "party buttons should show now"); await shot("party")
+    await want('a[href="#lab"]')
+    await ev("showTab('lab')"); await shot("lab-notes")
     await ok("!document.querySelector('#lscr .scrap')&&vis(document.querySelector('#lscr [data-scall]'))", "the lab should have a Review notes button, not notes")
     await ev("GS.scr=[{t:'want',a:'goat',b:'lion',w:'savanna',v:0,c:'rip'},{t:'body',a:'lion',w:'savanna',v:1,c:'blood'},{t:'pair',a:'goat',b:'deer',k:'head',w:'savanna',v:0,h:'L'},{t:'tip',a:1,w:'savanna',v:2,c:'claw'}];delete GS.dna.lion;renderScraps();document.querySelector('[data-scall]').click()"); await pg.wait_for_timeout(300)
     await ok("JTAB==='scraps'&&document.querySelectorAll('.scw.own').length===2&&document.querySelector('.scw').classList.contains('own')", "notes about owned DNA should be highlighted first"); await shot("notes-all")
     await ok("document.documentElement.scrollWidth<=innerWidth", "sideways scroll in the notes")
+    # searching the parent lists
+    await ev("showTab('lab');GS.dna.eagle=1;GS.dna.lion=1;buildPickers()")
+    find = lambda k, q: ev("([k,q])=>{const e=$('q'+k);e.value=q;e.dispatchEvent(new Event('input'));return [...$('p'+k).children].filter(b=>!b.hidden).map(b=>b.dataset.id).join()}", [k, q])
+    if await find("A", "LIO") != "lion": bad.append(f"{w}px: search by name")
+    if await find("B", "birds") != "eagle": bad.append(f"{w}px: search by group")
+    await ev("$('qA').scrollIntoView({block:'center'})"); await shot("search")
+    await ev("$('qA').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))"); await ok("S.a==='lion'", "Enter should pick the first match")
+    if await find("B", "zzz") != "" or not await ev("vis($('noB'))"): bad.append(f"{w}px: no-match message")
+    if len(await find("B", "")) < 9: bad.append(f"{w}px: clearing the search")
+    await ok("document.documentElement.scrollWidth<=innerWidth", "sideways scroll in the lab")
     # skipping, more DNA, and an old save
     await ev("AN.slice(0,20).forEach(a=>GS.dna[a.id]=1);refresh()"); await ok("document.querySelectorAll('#shp [data-buy]').length===POT.length", "20 species should unlock every potion")
     await ev("GS.tt=2;GS.nex=0;GS.nfx=0;tutSkip()"); await ok("!TUT()&&NVX()===1&&!document.querySelector('.nvg')", "skip should open every tab")
@@ -98,6 +153,6 @@ async def play(browser, url, w, h, bad, errs):
 
 async def run(browser, url):
     bad, errs = [], []
-    for w, h in ((390, 844), (1280, 800)): await play(browser, url, w, h, bad, errs)
+    await asyncio.gather(*(play(browser, url, w, h, bad, errs, lose) for w, h, lose in ((390, 844, False), (1280, 800, False), (360, 740, True))))
     print(f"  the first hour, step by step: {'ok' if not bad else bad}")
     return bad + errs

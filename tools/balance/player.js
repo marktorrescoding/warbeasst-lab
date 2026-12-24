@@ -72,7 +72,7 @@ function buyBeast(budget){const ids=own();let best=null;const s=who==='informed'
   if(!best)return null;const n=GS.roster.length;S.name='x';S.nick='x';create();if(GS.roster.length>n){L.made++;return GS.roster[0]}return null}
 function upg(c,max,keep){for(const k of ['legs','snout','tail','wings','extra']){if(!c.up||!c.up[k]||c.up[k]<max){if(!bodyMove(k,resolveC(c))||(c.lost||{})[k])continue;SEL=c.id;if(GS.money-upPrice(k,c)>=keep){upgrade(k);L.ups++;return true}}}return false}
 const buyPot=(id,keep)=>{const pr=deal(PB[id].price);if(GS.money-pr<keep)return false;GS.money-=pr;GS.inv[id]=(GS.inv[id]||0)+1;return true};
-function home(n){for(const g of gReady())claimGrant(g.id);
+function home(n){buildBench();for(const g of gReady())claimGrant(g.id);
   if(!GS.roster.filter(cap3).length&&GS.money<100){GS.money+=200;L.broke++}
   const s=who==='informed',R=()=>GS.roster.filter(cap3);
   for(const c of R())if(c.injured&&have('tonic')){GS.inv.tonic--;c.injured=false}
@@ -83,7 +83,7 @@ function home(n){for(const g of gReady())claimGrant(g.id);
   if(s){const reserve=R().length<3?330:90;while((GS.inv.tonic||0)<3&&buyPot('tonic',reserve));
     if(R().length>=3){for(const q of ['rage','iron'])while((GS.inv[q]||0)<3&&buyPot(q,reserve+250));let k=0;while(k++<30&&R().slice(0,3).some(c=>upg(c,1,reserve)));k=0;while(k++<20&&R().slice(0,3).some(c=>upg(c,2,reserve+400)));}}
   else{if((GS.inv.tonic||0)<1&&Math.random()<.5)buyPot('tonic',120);if(Math.random()<.5&&R().length)upg(pick(R()),1,250)}}
-GS.nfx=1;GS.nex=9;GS.tt=9;   // past the tutorial
+GS.nfx=1;GS.nex=9;GS.tt=9;GS.pty=2;   // past the tutorial
 const base=JSON.stringify(GS);
 window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;
   GS=JSON.parse(base);L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,out:[],tm:[]};
@@ -99,7 +99,7 @@ window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=
   window.setTimeout=realST;L.money=GS.money;L.lvl=Math.max(0,...GS.roster.map(c=>c.lvl));L.bosses=Object.keys((GS.bossW||{})[1]||{}).length;L.dna=own().length;L.scr=(GS.scr||[]).length;L.fzn=Object.keys(GS.fzn||{}).length;return L};
 window.simErrs=()=>errs.splice(0);
 // fixed match-ups: a team of n at a given level and upgrade rank sent on one full expedition
-window.probe=(w,n,lvl,up,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;GS=JSON.parse(base);GS.den=opt.terr==='yard'?0:1;L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,strong:n>2&&up>0};
+window.probe=(w,n,lvl,up,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;GS=JSON.parse(base);GS.den=opt.terr==='yard'||opt.tut?0:1;GS.bench=GS.den;if(opt.tut){GS.nfx=GS.nex=0;GS.tt=2;GS.tut={bt1:1,bt2:1,bt3:1,btT:1,btS:1,btF:1}}L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,strong:n>2&&up>0};
   const ids=AN.filter(a=>!isFlo(a.id)&&!a.ext).map(a=>a.id),good=[['piranha','croc'],['piranha','elephant'],['elephant','anglerfish'],['elephant','owl'],['piranha','owl'],['elephant','croc']];
   GS.dna=Object.fromEntries(AN.map(a=>[a.id,1]));GS.money=2000;GS.roster=[];const gp=shuffle(good);
   for(let i=0;i<n;i++){const[a,b]=opt.starter?(()=>{const Q=shuffle(STARTERS);return[Q[0],Q[1]]})():opt.weak?[pick(WEAK),pick(WEAK)]:(opt.best??w==='informed')?gp[i%gp.length]:[pick(ids),pick(ids)],c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=lvl;c.temp='aggressive';c.cost=400;c.wins=lvl*2;c.fights=lvl*2;c.meals=3;c.up={};for(const k of limbsOf(resolveC(c)))if(up)c.up[k]=up;if(opt.abo){c.abo={n:0,v:0}}GS.roster.push(c)}
