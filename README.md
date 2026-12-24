@@ -482,8 +482,16 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 ### Better-looking implants
 Surgery implants now look like real body parts instead of blocks: curved armour scutes along the back, swept porcupine quills, a ridged bone crest, a ring of curved horns, a bright frilled-lizard frill, glossy venom glands, glowing photophores and a lidded golden third eye.
 
+### Scribbled scraps
+- Someone tried this before you, and their notes are scattered around. You find ripped, clawed and bloodstained scraps after fights (more often when you lose), in caches and in secret places. The first one is guaranteed after your first fight on an expedition.
+- They hint at pairings and who should give what ("hare legs on a deer body"), good parts and bodies, animals worth hunting and where one was seen, underrated animals, and general advice. They favour animals you have DNA for.
+- The newest are pinned up in the Lab, and all of them are in Journal → Scraps. In the code: `findScrap`, `scrapPick`, `scrapHTML`, `SCR_CH`.
+
+### Every animal has a good part
+The weakest species (snail, earthworm, jellyfish, squid and others) each have one part that is better than you'd expect, so every ordinary animal has at least one B-grade part. It goes wherever the part goes. See `LIFT`.
+
 ### Fusions are discovered, not handed out
-- The Journal's Fusions list now starts mostly locked. You learn recipes from research notes found in route caches, map secrets and boss lairs, or from the lost field biologist when you answer his question. A fusion that forms by luck in the lab is added too.
+- The Journal's Fusions list now starts mostly locked. You learn recipes from research notes, which are rare and never turn up until you have beaten your first expedition boss. After that they sometimes appear in route caches, map secrets and boss lairs, or come from the lost field biologist when you answer his question (chances in `NOTE_CH`). A fusion that forms by luck in the lab is added too.
 - Abominations now look like abominations in the family tree (with a ☣ tag) instead of normal hybrids.
 
 ### Spare ears

@@ -2,7 +2,7 @@
 
   python3 tools/balance/run.py [careers per player] [outings per career] [probe runs per row]
 
-"normal" picks at random and spends loosely; "informed" follows the 22 December balance report. See player.js.
+"normal" picks at random and spends loosely; "reader" is the same but follows the scribbled scraps it finds; "informed" follows the 22 December balance report. See player.js.
 """
 import asyncio, collections, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 ONLY = [a for a in sys.argv[1:] if a.startswith("--")]
 sys.argv = [a for a in sys.argv if not a.startswith("--")]
 N, OUT, PN = (list(map(int, sys.argv[1:4])) + [60, 20, 60][len(sys.argv) - 1:])[:3]
-WORK = 3
+WORK = 3 if len(ONLY) == 0 else 2
 PROBES = [("normal", 1, 3, 0), ("normal", 3, 3, 0), ("normal", 3, 6, 1), ("normal", 3, 10, 1),
           ("informed", 1, 3, 1), ("informed", 3, 3, 1), ("informed", 3, 6, 1), ("informed", 3, 10, 2)]
 # --why: what makes the informed player strong? The same trip with one thing changed at a time
@@ -26,6 +26,9 @@ if "--why" in ONLY: PROBES = WHY; N = 0
 if "--first" in ONLY:
     T = '{"terr":"savanna","best":false,"pots":false}'
     PROBES = [("informed", n, l, u, T) for n in (1, 3) for l in (1, 3) for u in (0, 1, 2)]; N = 0
+
+# --weak: a party of three made only from the report's weakest animals
+if "--weak" in ONLY: PROBES = [("normal", 3, 3, 1, '{"weak":true}'), ("normal", 3, 6, 1, '{"weak":true}'), ("informed", 3, 5, 1, '{"weak":true}')]; N = 0
 
 async def page(b, url):
     for t in range(5):
@@ -45,7 +48,7 @@ async def page(b, url):
 
 async def main():
     wbtest.make_test_copy()
-    jobs = [("c", w, OUT) for w in ("normal", "informed") for _ in range(N)] + [("p", *p) for p in PROBES for _ in range(PN)]
+    jobs = [("c", w, OUT) for w in ("normal", "reader", "informed") for _ in range(N)] + [("p", *p) for p in PROBES for _ in range(PN)]
     res = collections.defaultdict(list); errs = []
     with wbtest.Server() as s:
         async with async_playwright() as p:
@@ -70,7 +73,7 @@ async def main():
             print(f"  first fight won {pc(sum(r['f'][0][1] > 0 for r in L if r['f']), len(L))} | ever beats a boss {pc(sum(r['bosses']>0 for r in L), len(L))} | bosses beaten {avg([r['bosses'] for r in L]):.1f}/8")
             print(f"  outings: {dict(c)}")
             print(f"  fights won: {fights}")
-            print(f"  per career: deaths {avg([r['deaths'] for r in L]):.1f}, beasts made {avg([r['made'] for r in L]):.1f}, upgrades {avg([r['ups'] for r in L]):.1f}, emergency grants {avg([r['broke'] for r in L]):.1f}, $1 rabbits {avg([r['rab'] for r in L]):.1f}, end money ${avg([r['money'] for r in L]):.0f}, top level {avg([r['lvl'] for r in L]):.1f}, species {avg([r['dna'] for r in L]):.0f}")
+            print(f"  per career: deaths {avg([r['deaths'] for r in L]):.1f}, beasts made {avg([r['made'] for r in L]):.1f}, upgrades {avg([r['ups'] for r in L]):.1f}, emergency grants {avg([r['broke'] for r in L]):.1f}, $1 rabbits {avg([r['rab'] for r in L]):.1f}, end money ${avg([r['money'] for r in L]):.0f}, top level {avg([r['lvl'] for r in L]):.1f}, species {avg([r['dna'] for r in L]):.0f}, scraps {avg([r['scr'] for r in L]):.1f}, fusion notes {avg([r['fzn'] for r in L]):.1f}")
             print(f"  hit a $200 emergency grant: {pc(sum(r['broke']>0 for r in L), len(L))}")
             for a, z in ((0, 5), (5, 10), (10, 20)):
                 t = [x for r in L for x in r["out"][a:z]]

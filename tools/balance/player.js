@@ -1,9 +1,11 @@
 /* Automated players for balance checks. Runs inside the test copy of the game, on the game's own rules:
    only drawing, sound and waiting are switched off. Two players:
    normal   picks random parents it owns, follows instinct about half the time, spends money loosely
+   reader   plays like normal, but follows the scribbled scraps it finds when it makes a creature
    informed uses the 22 December balance report: best parents, party of three, Mk I on every limb, boss potions */
 (()=>{
 const SC={mammoth:79,megalodon:78,trex:73,piranha:73,haast:72,dunkleosteus:70,elephant:70,croc:68,dodo:67,deinosuchus:67,smilodon:66,woollyrhino:66,owl:64,shark:64,orca:63,andrewsarchus:62,eagle:61,anglerfish:60,tiger:60,quetzalcoatlus:60,cobra:59,paraceratherium:58,lion:57,scorpion:57,mantisshrimp:55,bat:54,cat:52,megalania:52,beetle:52,cavebear:51,honeybee:51,chameleon:51,pitbull:50,tarantula:50,armadillo:48,deer:47,zebra:46,hippo:46,wolf:46,crab:45,tortoise:44,gorilla:44,fox:44,platypus:44,penguin:44,mantis:43,horse:43,giraffe:43,seahorse:42,frog:42,goat:41,sheep:39,porcupine:38,axolotl:37,ostrich:37,butterfly:37,octopus:32,hare:32,tardigrade:31,earthworm:28,rabbit:28,squid:28,snail:27,starfish:26,jellyfish:26,anemone:26};
+const WEAK=['snail','jellyfish','anemone','starfish','earthworm','squid','octopus','rabbit','hare'];   // bottom of the report's ranking
 const EASY=['savanna','jungle','tundra','swamp','reef','cliffs','volcano','caves'];
 for(const n of ['pxRun','drawF','buildCard','buildSide','anim','partAnim','pop','hitfx','gore','trail','renderPreviews','renderRoster','renderShop','renderLab','renderDossier','renderBreed','renderInv','fillArena','showTab','banter','buildPickers','campDraw','dishScene','fit','decimate','blowUp','boom','rtStopDraw','fightLock','fightUnlock','maybeBattleTour','progTick','updFunds','refresh','upd','cardFx'])
   if(typeof window[n]==='function')window[n]=()=>'';
@@ -63,8 +65,9 @@ function expedition(){startExp();if(!EXP)return 'none';const m0=GS.money;let g=0
 const own=()=>Object.keys(GS.dna).filter(k=>BY[k]&&!isFlo(k));
 function buyBeast(budget){const ids=own();let best=null;const s=who==='informed',L2=[];
   if(s){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)L2.push([ids[i],ids[j],(SC[ids[i]]||45)+(SC[ids[j]]||45)]);L2.sort((a,b)=>b[2]-a[2]);L2.length=Math.min(L2.length,25)}
-  else for(let i=0;i<4;i++){const a=pick(ids);L2.push([a,pick(ids.filter(x=>x!==a)),0])}
-  for(const[a,b] of L2){S.a=a;S.b=b;let p=randPicks();if(s)for(let r=0;r<2;r++){const q=randPicks();if((costOf({...S,p:q})||{P:0}).P>(costOf({...S,p})||{P:0}).P)p=q}
+  else {if(who==='reader')for(const x of shuffle((GS.scr||[]).filter(x=>(x.t==='pair'||x.t==='want')&&has(x.a)&&has(x.b))))L2.push([x.a,x.b,0,x.t==='pair'?x.k:'']);
+    for(let i=0;i<4;i++){const a=pick(ids);L2.push([a,pick(ids.filter(x=>x!==a)),0])}}
+  for(const[a,b,,k] of L2){S.a=a;S.b=b;let p=randPicks();if(k){p.body='B';p[k]='A'}if(s)for(let r=0;r<2;r++){const q=randPicks();if((costOf({...S,p:q})||{P:0}).P>(costOf({...S,p})||{P:0}).P)p=q}
     S.p=p;const c=costOf(S);if(c&&c.total<=budget){best=1;break}}
   if(!best)return null;const n=GS.roster.length;S.name='x';S.nick='x';create();if(GS.roster.length>n){L.made++;return GS.roster[0]}return null}
 function upg(c,max,keep){for(const k of ['legs','snout','tail','wings','extra']){if(!c.up||!c.up[k]||c.up[k]<max){if(!bodyMove(k,resolveC(c))||(c.lost||{})[k])continue;SEL=c.id;if(GS.money-upPrice(k,c)>=keep){upgrade(k);L.ups++;return true}}}return false}
@@ -78,7 +81,7 @@ function home(n){for(const g of gReady())claimGrant(g.id);
   for(const g of gReady())claimGrant(g.id);
   for(const c of R())if(mealsOf(c)<1&&GS.money>=feedPrice(c)){GS.money-=feedPrice(c);c.meals=MEALS}
   if(s){const reserve=R().length<3?330:90;while((GS.inv.tonic||0)<3&&buyPot('tonic',reserve));
-    if(R().length>=3){while((GS.inv.rage||0)<3&&buyPot('rage',reserve+250));let k=0;while(k++<30&&R().slice(0,3).some(c=>upg(c,1,reserve)));k=0;while(k++<20&&R().slice(0,3).some(c=>upg(c,2,reserve+400)));}}
+    if(R().length>=3){for(const q of ['rage','iron'])while((GS.inv[q]||0)<3&&buyPot(q,reserve+250));let k=0;while(k++<30&&R().slice(0,3).some(c=>upg(c,1,reserve)));k=0;while(k++<20&&R().slice(0,3).some(c=>upg(c,2,reserve+400)));}}
   else{if((GS.inv.tonic||0)<1&&Math.random()<.5)buyPot('tonic',120);if(Math.random()<.5&&R().length)upg(pick(R()),1,250)}}
 const base=JSON.stringify(GS);
 window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;
@@ -90,13 +93,13 @@ window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=
       const bw=(GS.bossW||{})[1]||{};const tn=GS.tier+1;GS.tsel=who==='informed'&&GS.money>=TPRICE[1]+20?(EASY.find(t=>TB[t].tier<=tn&&!bw[t]&&GS.money>=TPRICE[TB[t].tier])||'savanna'):'rand';
       const r=expedition();L.out.push(r);L.tm.push([T.length,teamLvl(T),r,GS.terr])}catch(e){errs.push(String(e.stack).slice(0,400));BT=null;EXP=null;L.out.push('err')}
     L.tm.length&&(L.tm[L.tm.length-1][4]=GS.money)}
-  window.setTimeout=realST;L.money=GS.money;L.lvl=Math.max(0,...GS.roster.map(c=>c.lvl));L.bosses=Object.keys((GS.bossW||{})[1]||{}).length;L.dna=own().length;return L};
+  window.setTimeout=realST;L.money=GS.money;L.lvl=Math.max(0,...GS.roster.map(c=>c.lvl));L.bosses=Object.keys((GS.bossW||{})[1]||{}).length;L.dna=own().length;L.scr=(GS.scr||[]).length;L.fzn=Object.keys(GS.fzn||{}).length;return L};
 window.simErrs=()=>errs.splice(0);
 // fixed match-ups: a team of n at a given level and upgrade rank sent on one full expedition
 window.probe=(w,n,lvl,up,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;GS=JSON.parse(base);L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,strong:n>2&&up>0};
   const ids=AN.filter(a=>!isFlo(a.id)&&!a.ext).map(a=>a.id),good=[['piranha','croc'],['piranha','elephant'],['elephant','anglerfish'],['elephant','owl'],['piranha','owl'],['elephant','croc']];
   GS.dna=Object.fromEntries(AN.map(a=>[a.id,1]));GS.money=2000;GS.roster=[];const gp=shuffle(good);
-  for(let i=0;i<n;i++){const[a,b]=(opt.best??w==='informed')?gp[i%gp.length]:[pick(ids),pick(ids)],c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=lvl;c.temp='aggressive';c.cost=400;c.wins=lvl*2;c.fights=lvl*2;c.meals=3;c.up={};for(const k of limbsOf(resolveC(c)))if(up)c.up[k]=up;if(opt.abo){c.abo={n:0,v:0}}GS.roster.push(c)}
-  GS.inv=(opt.pots??w==='informed')?{tonic:3,rage:3,spray:1}:{tonic:1};const T=GS.roster.slice();myTeam=()=>T.filter(c=>GS.roster.includes(c));GS.pmode=n>2?'party':'solo';GS.tier=lvl<=3?0:lvl<=7?1:2;GS.tsel=opt.terr||'rand';
+  for(let i=0;i<n;i++){const[a,b]=opt.weak?[pick(WEAK),pick(WEAK)]:(opt.best??w==='informed')?gp[i%gp.length]:[pick(ids),pick(ids)],c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=lvl;c.temp='aggressive';c.cost=400;c.wins=lvl*2;c.fights=lvl*2;c.meals=3;c.up={};for(const k of limbsOf(resolveC(c)))if(up)c.up[k]=up;if(opt.abo){c.abo={n:0,v:0}}GS.roster.push(c)}
+  GS.inv=(opt.pots??w==='informed')?{tonic:3,rage:3,iron:3,spray:1}:{tonic:1};const T=GS.roster.slice();myTeam=()=>T.filter(c=>GS.roster.includes(c));GS.pmode=n>2?'party':'solo';GS.tier=lvl<=3?0:lvl<=7?1:2;GS.tsel=opt.terr||'rand';
   const m0=GS.money;let r='err';try{r=expedition()}catch(e){errs.push(String(e.stack).slice(0,400))}window.setTimeout=realST;BT=null;EXP=null;L.r=r;L.pay=GS.money-m0;return L};
 })();

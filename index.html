@@ -124,7 +124,7 @@ section[data-hide]{display:none!important}
 .tg button.B.on{background:var(--red);color:#fff;border-color:var(--red)}
 .tg button.M.on{background:var(--haz);color:#3a2a00;border-color:var(--haz)}
 </style>
-<section id="lab"><div class="wrap labg">
+<section id="lab"><div class="wrap lscr" id="lscr" aria-label="Scribbled scraps you have found" hidden></div><div class="wrap labg">
   <div class="pk pa"><h3><i>A</i>Parent</h3><div class="strip" id="pA"></div></div>
   <div class="mid">
     <div class="stage">
@@ -602,7 +602,7 @@ button.die{min-height:0}
 .qs button{background:var(--haz);color:#3a2a00;font-weight:700}
 footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
-<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="files">🗂️ Case files</button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="fuse">⚛ Fusions</button><button data-jt="book">🦓 Species book</button><button data-jt="guide">📘 Guide</button></div><div id="jbody"></div></div></section>
+<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jtabs" id="jtabs"><button data-jt="story">📖 Story</button><button data-jt="grants">🏛️ Grants<span id="jtg"></span></button><button data-jt="files">🗂️ Case files</button><button data-jt="lab">🔬 Lab upgrades</button><button data-jt="fuse">⚛ Fusions</button><button data-jt="scraps">📝 Scraps</button><button data-jt="book">🦓 Species book</button><button data-jt="guide">📘 Guide</button></div><div id="jbody"></div></div></section>
 <div class="stmodal" id="stm" hidden></div>
 <section id="quiz"><div class="wrap">
   <h2>Earn cash <button class="q" data-tip="Answer animal questions against the clock. Streaks multiply the payout. Three misses ends it." aria-label="Help">?</button></h2>
@@ -1024,6 +1024,18 @@ i.gr{margin:0}.pc2{align-items:center}
 svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75em!important;min-height:0!important;max-width:none!important;vertical-align:-.05em;display:inline-block!important;overflow:visible;position:static!important;flex:none!important;margin:0!important}.bmh svg.bmi{width:1.6em!important;height:.9em!important}
 .mshop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:6px 8px;border-radius:12px;background:#0b10144d;border:1px solid var(--line)}.mshop>b{font-size:13px;color:var(--soft);flex-basis:100%}
 .msb{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-height:40px;padding:4px 8px;border-radius:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:700;font-size:13px}.msb svg{height:22px;width:auto;flex:none}.msb span{flex:1;line-height:1.15}.msb small{display:block;font-weight:600;font-size:11px;color:var(--soft)}.msb em{font-style:normal;font-weight:800;color:#ffd84a;white-space:nowrap}.msb:disabled em{color:var(--soft)}
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:4px 2px}.lscr:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}.scfound{display:block;font-size:14px}.scres{margin:10px 0;text-align:center}
+.scrap{position:relative;display:inline-block;margin:6px 4px;padding:12px 18px 14px 16px;color:#2b3a67;background:repeating-linear-gradient(#0000 0 25px,#5b7bb033 25px 26px),#f1e8cd;font:italic 700 18px/26px "Segoe Print","Bradley Hand","Chalkboard SE","Marker Felt","Comic Sans MS",cursive;text-align:left;transform:rotate(-1.6deg);clip-path:polygon(0 3%,14% 0,38% 3%,63% 0,100% 2%,98% 40%,100% 78%,97% 100%,78% 95%,60% 100%,41% 95%,22% 99%,2% 95%,1% 50%)}
+.scrap.s1,.scrap.s4{transform:rotate(1.4deg)}.scrap.s2{transform:rotate(-.6deg);background-color:#e9dfc0}.scrap.s5{transform:rotate(2deg);background-color:#f4ecd6}
+/* the main line sets the width, other lines wrap inside it, so a rip always runs through the main line's last word */
+.scrap .sl{display:block;white-space:nowrap}.scrap .ss{display:block;width:0;min-width:100%;font-size:.88em}.scrap.rip .ss{min-width:calc(100% - 10px)}
+.scrap.rip{padding-right:7px;clip-path:polygon(0 3%,20% 0,46% 3%,72% 0,calc(100% - 5px) 1%,calc(100% - 1px) 9%,calc(100% - 9px) 17%,calc(100% - 3px) 26%,calc(100% - 7px) 35%,100% 44%,calc(100% - 8px) 52%,calc(100% - 2px) 63%,calc(100% - 11px) 72%,calc(100% - 4px) 82%,calc(100% - 12px) 91%,calc(100% - 7px) 100%,74% 96%,52% 100%,30% 96%,2% 98%,1% 50%)}
+.scrap .off{display:inline-block;width:0;font-weight:inherit;white-space:nowrap}.scrap .cov{position:relative;font-weight:inherit}
+.scrap.blood .cov:after{content:"";position:absolute;inset:-9px -13px -11px -3px;background:radial-gradient(ellipse 46% 38% at 52% 48%,#7a0d14f5 0 72%,#8e151ccc 88%,#0000),radial-gradient(circle at 12% 30%,#7a0d14e6 0 5px,#0000 6px),radial-gradient(circle at 88% 78%,#8e151ce6 0 5px,#0000 6px),radial-gradient(circle at 74% 10%,#7a0d14d9 0 3px,#0000 4px),radial-gradient(circle at 28% 92%,#7a0d14d9 0 3px,#0000 4px)}
+.scrap.blood{background-image:radial-gradient(circle at 12% 88%,#7a0d14b0 0 3px,#0000 4px),radial-gradient(circle at 20% 78%,#7a0d1490 0 2px,#0000 3px),repeating-linear-gradient(#0000 0 25px,#5b7bb033 25px 26px)}
+.scrap.claw .cov:after{content:"";position:absolute;z-index:1;top:-9px;bottom:-32px;right:-13px;width:calc(100% + 22px);min-width:68px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 100' preserveAspectRatio='none'%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%23fff6dc' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%236b5534' stroke-width='.9' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+@media(max-width:700px){.lscr:not([hidden]){gap:4px 10px;margin-bottom:6px}.lscr .scrow{gap:6px;padding:0}.lscr .scrap{margin:2px;padding-top:8px;padding-bottom:10px;font-size:15px;line-height:21px;background-size:auto 21px}.lscr .scrap.blood{background-size:auto,auto,auto 21px}.lscr .scrap:nth-child(n+3){display:none}}
 .fznote{display:block;margin:8px 0;padding:8px 10px;border-radius:10px;background:#c9a7ff1f;border:1px solid #c9a7ff66}.jup.locked{opacity:.65;border-style:dashed}.jup em.fzn{color:#c9a7ff}
 .tier.t0,i.tier.t0,.tags i.tier.t0{background:linear-gradient(90deg,#ff3b5c,#ff9b2f,#ffe23b,#4cf07a,#3bd2ff,#7a5cff,#e44cff,#ff3b5c)!important;background-size:200% 100%!important;background-repeat:repeat-x!important;color:#fff!important;font-weight:900!important;letter-spacing:.04em;text-shadow:0 1px 2px #000a,0 0 6px #0006;border:1px solid #ffffffb0!important;box-shadow:0 0 10px #ff7ae6aa,0 0 18px #7ad8ff66,inset 0 0 4px #fff8;position:relative;overflow:hidden;isolation:isolate;animation:legrb 3.2s linear infinite,legglow 1.6s ease-in-out infinite alternate}
 .tier.t0::before{content:'✦ ';display:inline}
@@ -2535,11 +2547,60 @@ const labFusions=()=>fusionsFor(()=>[S.a],()=>[S.b]);
 const genesFor=z=>k=>[...new Set([...kinds(z),...(z.graft&&z.graft[k]&&!(z.lost||{})[k]?[z.graft[k]]:[])])];
 // puts a species' part in a slot through the gene pick if the creature has that animal, as a graft if not
 function setPart(c,k,sp){const p=c.a===sp?'A':c.b===sp?'B':c.c3===sp?'C':'';if(p){c.p[k]=p;c.graft=without(c.graft||{},k)}else c.graft={...c.graft,[k]:sp}}
-// fusion research notes: the Journal only lists fusions you've made or found a note for. Notes turn up in caches, secrets, boss lairs and from the lost biologist.
+// fusion research notes (rare, and none until the first expedition boss is beaten): the Journal only lists fusions you've made or found a note for. Notes turn up in caches, secrets, boss lairs and from the lost biologist.
 const fzKnown=f=>!!((GS.fzd||{})[f]||(GS.fzn||{})[f]);
-function findNote(){const L=Object.keys(FUSE).filter(f=>!FUSE[f].blk&&!fzKnown(f));if(!L.length)return '';const f=pick(L),F=FUSE[f];GS.fzn={...(GS.fzn||{}),[f]:1};GS.fznNew=(GS.fznNew||0)+1;
+function findNote(ch=1){if(!P_.bosses()||Math.random()>=ch)return '';const L=Object.keys(FUSE).filter(f=>!FUSE[f].blk&&!fzKnown(f));if(!L.length)return '';const f=pick(L),F=FUSE[f];GS.fzn={...(GS.fzn||{}),[f]:1};GS.fznNew=(GS.fznNew||0)+1;
   const nm=L2=>AN.filter(a=>inFuse(L2,F.k,a.id)).slice(0,2).map(a=>a.n).join(' or ');alog(`📜 Research note: how to grow ⚛ ${F.n} (${LKN[F.k].toLowerCase()}). It's in the Journal.`);
   return `📜 A research note! It describes <b>⚛ ${esc(F.n)}</b>: a ${esc(LKN[F.k].toLowerCase())} that grows when a ${esc(nm(F.a))} part meets a ${esc(nm(F.b))} part. Added to the Journal.`}
+const NOTE_CH={cache:.12,secret:.3,boss:.25,quiz:.3};
+// ---- scribbled scraps: half-legible tips in someone's handwriting, picked to suit the DNA you own. GS.scr keeps what was found, newest first ----
+// each is ripped through a word (rip), or has blood or claw marks over it (c)
+// kinds: pair (two parents that work), want (a partner you lack, and where it lives), part, body, lift (an underrated part), tip (general)
+const SCOV=['rip','rip','rip','blood','claw'];
+const SCR_CH={cache:.4,win:.15,loss:.35},SCR_MAX=40;
+const SCTIP=[['legs first, then jaws','the rest can wait'],['for the crown bring three','NEVER go alone'],['small bites big, big flattens middling','middling eats small'],['red bottles?','keep the rage for the boss'],['before the crown','ALWAYS rest'],['bring one that flies','it sees the whole road'],['let it do what it wants','it listens better after']];
+const scNm=id=>{const n=BY[id].n.toLowerCase();return n.includes(id)?id:n};
+const scPart=(k,id)=>limbName(k,BY[id]).toLowerCase();
+const scKey=x=>[x.t,...[x.a,x.b].filter(q=>q!=null).sort(),x.k||''].join(':');
+// what a pair is worth with the better part taken from each side, and who should carry what: {s, o: body from, d: part from, k: that part}
+const SCQ={},scPair=(a,b)=>{const q=[a,b].sort().join('+');return SCQ[q]??(SCQ[q]=scPair0(a,b))};
+function scPair0(a,b){const o=scBody(a)>=scBody(b)?a:b,d=o===a?b:a,p={body:'A'},f=(x,k)=>donorOK(k,x)?partBase(k,x).sc:-1;let k='',g=4;
+  for(const q of LIMB_KEYS){const df=f(d,q)-f(o,q);p[q]=df>0?'B':'A';if(df>g&&f(d,q)>0){g=df;k=q}}
+  return{s:pw(cStats(mkC({a:o,b:d,p,sp:'x'},0))),o,d,k}}
+const SCB={},scBody=id=>SCB[id]??(SCB[id]=pw(stats(resolveC(mkC({a:id,b:'goat',p:Object.fromEntries(SLOTS.map(([k])=>[k,k==='body'?'A':'B'])),sp:'x'},0)))));
+const SCP={},scPure=id=>SCP[id]??(SCP[id]=pw(cStats(mkC({a:id,b:id,p:{},sp:'x'},0))));
+function scrapPick(kind){
+  const own=AN.filter(a=>has(a.id)&&!isFlo(a.id)).map(a=>a.id),got=new Set((GS.scr||[]).map(scKey)),used={},
+    fresh=L=>L.filter(x=>!got.has(scKey(x))&&(x.t==='tip'||(used[x.b]||0)<1+2*(x.t==='pair')&&(used[x.a]||0)<3));   // no animal hogs the notes
+  for(const x of GS.scr||[])if(x.t!=='tip')for(const q of [x.a,x.b])if(q)used[q]=(used[q]||0)+1;
+  const best=(L,n)=>{const q=fresh(L.sort((x,y)=>y.s-x.s).slice(0,n));return q.length?pick(q.slice(0,4)):null};
+  if(kind==='tip')return pick(fresh(SCTIP.map((_,i)=>({t:'tip',a:i}))))||null;
+  if(own.length<2)return null;
+  if(kind==='pair'){const T=own.sort((x,y)=>scPure(y)-scPure(x)).slice(0,12),L=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const q=scPair(T[i],T[j]);if(q.k)L.push({t:'pair',a:q.d,b:q.o,k:q.k,s:q.s})}   // only pairs where it matters who gives what
+    return best(L,Math.max(3,Math.ceil(L.length/4)))}
+  if(kind==='want'){const W=TERC().filter(T=>T.tier<=(GS.tier||0)+1).flatMap(T=>T.nat.filter(q=>!isFlo(q)&&!has(q)).map(b=>({b,w:T.id}))),A=own.sort((x,y)=>scPure(y)-scPure(x)).slice(0,5),L=W.flatMap(q=>A.map(a=>({t:'want',a,...q,s:scPair(a,q.b).s})));return best(L,8)}
+  if(kind==='part'){const L=LIMB_KEYS.flatMap(k=>own.filter(q=>donorOK(k,q)&&['A','B'].includes(partGrade({k,sp:q}))).map(a=>({t:'part',a,k,s:partBase(k,a).sc})).sort((x,y)=>y.s-x.s).slice(0,2));return best(L,99)}
+  if(kind==='body')return best(own.map(a=>({t:'body',a,s:scBody(a)})),Math.max(1,Math.ceil(own.length/4)));
+  return pick(fresh(own.filter(a=>LIFT[a]).map(a=>({t:'lift',a,k:LIFT[a].k}))))||null}
+function findScrap(){let x=null;const W=[['pair',.42],['want',.16],['part',.16],['body',.1],['lift',.06],['tip',.1]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
+  for(const k of [W[i][0],...shuffle(W.map(w=>w[0]))])if(x=scrapPick(k))break;
+  if(!x)return '';delete x.s;x.v=rnd(6);x.c=pick(SCOV);GS.scr=[x,...(GS.scr||[])].slice(0,SCR_MAX);save();
+  alog('📝 You found a scribbled scrap. It is pinned up in the lab.');return `<span class="scfound">📝 A torn scrap of paper, in someone's hurried handwriting:</span>${scrapHTML(x)}`}
+// after a fight: the first one is certain, and losing turns up more of them than winning
+const scrapRoll=won=>!(GS.scr||[]).length||Math.random()<(won?SCR_CH.win:SCR_CH.loss)?findScrap():'';
+// main line: `lead` stays readable, `w` is the word that gets ripped off or covered. On a ripped note the rest of the word hangs past the torn edge.
+const scLine=(x,lead,w)=>{const n=Math.max(2,Math.ceil(w.length*.5));return `<span class="sl">${esc(lead)}${x.c==='rip'?`${esc(w.slice(0,n))}<b class="off" aria-hidden="true">${esc(w.slice(n))}</b>`:`${esc(w.slice(0,n-1))}<b class="cov">${esc(w.slice(n-1))}</b>`}</span>`};
+function scrapHTML(x){const A=x.t!=='tip'?scNm(x.a):'',an=q=>/^[aeiou]/.test(q)?'an':'a',v=x.v||0,sub=t=>`<span class="ss">${t}</span>`,L=(l,w)=>scLine(x,l,w);let h='';
+  if(x.t==='pair'){const B=scNm(x.b),q=scPart(x.k,x.a);h=[L(`${A} ${q} on ${an(B)} `,B)+sub('body. it WON'),L(`${B} body + ${A} `,q)+sub('best one yet <u>!!</u>'),L(`${A} gives the `,q)+sub(`${esc(B)} gives the body<br>NOT the other way round`)][v%3]}
+  else if(x.t==='want'){const T=TALL.find(t=>t.id===x.w);h=L(`${A} needs ${an(scNm(x.b))} `,scNm(x.b))+sub(`saw one: ${esc(T?T.n.toLowerCase():'?')}`)}
+  else if(x.t==='part'){const q=scPart(x.k,x.a);h=[L(`keep the ${A} `,q)+sub('goes on anything'),L(`best ${q}: `,A)+sub('tried them all'),L(`${A} `,q)+sub('<u>always</u>')][v%3]}
+  else if(x.t==='body')h=[L(`use ${an(A)} ${A} `,'body')+sub('someone else\'s head'),L('BODY: ',A)+sub('the rest can be anything')][v%2];
+  else if(x.t==='lift')h=sub(`don't laugh at the ${esc(A)}`)+L('look at its ',scPart(x.k,x.a));
+  else{const t=SCTIP[x.a]||SCTIP[0],c=t[1].lastIndexOf(' ')+1;h=sub(esc(t[0]))+L(t[1].slice(0,c),t[1].slice(c))}
+  return `<span class="scrap s${v} ${x.c||'rip'}">${h}</span>`}
+// the lab board: the newest scraps
+function renderScraps(){const el=$('lscr');if(!el)return;const L=(GS.scr||[]).slice(0,3);el.hidden=!L.length;el.innerHTML=L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>${GS.scr.length>3?`<button class="ghost" data-scall="1">All ${GS.scr.length} scraps</button>`:''}`:''}
+document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){JTAB='scraps';showTab('journal')}});
 function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=ch){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
 const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
@@ -2564,11 +2625,16 @@ const sigChip=g=>g.fz&&isBlk(g.fz)?`<i class="sig gr A" data-tip="${esc(`Black m
 const BW={rabbit:.82,hare:.84,goat:.8,sheep:.8,deer:.8,
  piranha:.9,elephant:.92,croc:.95,owl:.96,
  snail:1.16,jellyfish:1.16,anemone:1.16,starfish:1.16,earthworm:1.14,squid:1.12,tardigrade:1.12,octopus:1.12,axolotl:1.08,ostrich:1.08,butterfly:1.08,porcupine:1.06,cockroach:1.06};
+// The weakest species each have one better-than-expected part (it goes wherever the part goes), so every ordinary animal has something of at least B grade.
+const LIFT={snail:{k:'extra',st:{def:14,hp:6}},scalysnail:{k:'extra',st:{def:16,hp:6}},ammonite:{k:'extra',st:{def:14,hp:6}},
+ earthworm:{k:'snout',st:{hp:18,atk:4}},hagfish:{k:'snout',st:{atk:10}},pompeiiworm:{k:'snout',st:{hp:16,def:5}},tubeworm:{k:'snout',st:{hp:20,def:4}},
+ dumbo:{k:'legs',st:{def:8,ev:3,spd:6}},jellyfish:{k:'legs',st:{atk:12,ev:2}},anemone:{k:'legs',st:{atk:14,def:4}},starfish:{k:'legs',st:{hp:24,def:12}},squid:{k:'legs',st:{atk:14,def:5}},vampiresquid:{k:'legs',st:{ev:5,atk:6}}};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
   const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os*(hasBM(c,'revenant')?.88:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1)*(hasBM(c,'revenant')?1.08:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
+  for(const k of LIMB_KEYS){const F=LIFT[srcSp(c,k)];if(F&&F.k===k&&!(c.lost||{})[k]&&!fzOf(c,k))for(const x in F.st)u[x]+=F.st[x]}
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
@@ -3203,7 +3269,7 @@ function renderTax(){
   $('tt').textContent=n===7?'Same species':`They split at the ${RANKS[n].toLowerCase()} level`;
   $('ver').innerHTML=verdict(n,a,out);
 }
-function renderLab(){markPickers();renderStage();renderTraits();renderTax()}
+function renderLab(){renderScraps();markPickers();renderStage();renderTraits();renderTax()}
 // ================= petri dish scene =================
 // A dropper puts one drop from each parent into a dish; they mix, then the culture takes or fails.
 // o: {a,b (animal ids), ok, c (the new creature), title, note}
@@ -3863,7 +3929,7 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
     else if(r<.85){const a=pick(POT.filter(x=>x.bat)),b=pick(POT.filter(x=>x.bat));GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
     else{const s=wpick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
-    const nt=Math.random()<.35?findNote():'';st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p>${nt?`<p class="fznote">${nt}</p>`:''}<button class="go" data-rcont="1">Continue</button>`;save()}
+    const nt=findNote(NOTE_CH.cache)||(Math.random()<SCR_CH.cache?findScrap():'');st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p>${nt?`<div class="fznote">${nt}</div>`:''}<button class="go" data-rcont="1">Continue</button>`;save()}
   if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
   save();updFunds()}
 // the fight at a stop; mutant and rival stops tell nextEncounter which foe to send
@@ -3893,7 +3959,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
   else if(id==='caves'){out=`Vex's notes, and ${cash(450)} in equipment you can sell.`;if(Math.random()<.25){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out+=' Hidden in a drawer: a <b>Lazarus serum</b>.'}}
   else if(id==='jungle')out=`Temple offerings: ${cash(300)} and ${dnaN(T.nat)}.`;
   else{const S=SECRET[id]||{};out=`${esc(S.n||'A hidden place')}: ${dnaN(T.nat.concat([T.boss]))}, and ${cash(200+100*T.tier)} in rare finds.`}
-  alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);const nt=findNote();if(nt)out+=`<span class="fznote">${nt}</span>`;return out}
+  alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);const nt=findNote(NOTE_CH.secret)||findScrap();if(nt)out+=`<span class="fznote">${nt}</span>`;return out}
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
@@ -4781,10 +4847,11 @@ function partBase(k,sp,z){
     sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0)+(!m[1]&&m[2]==='accUp'?18:0):0)}
   return PSC[key]={d,sc};
 }
+const liftSc=(k,sp)=>{const F=LIFT[sp],d=F&&F.k===k?F.st:{};return (d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5};
 let GCUT=null;
 function gradeCuts(k){
   GCUT=GCUT||{};if(GCUT[k])return GCUT[k];
-  const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc).sort((x,y)=>y-x);
+  const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc-liftSc(k,a.id)).sort((x,y)=>y-x);   // lifted parts don't push others down a grade
   const at=f=>v[Math.min(v.length-1,Math.floor(v.length*f))]??0;
   return GCUT[k]=[at(.12),at(.35),at(.65),at(.87)];
 }
@@ -4969,7 +5036,7 @@ function expOver(won){
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
   if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7)GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-(foes.some(x=>x.c.rival&&!x.c.routeRival)?3:1))}
-    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');if(Math.random()<.5)findNote();if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER3.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
+    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');findNote(NOTE_CH.boss);if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER3.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
   else GS.noto=Math.max(0,(GS.noto||0)-1)}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
@@ -4993,7 +5060,8 @@ function endFight(wi){
     counterTick(wi,extra)}catch(e){console.error(e)}
   if(wi===0&&l.wild&&!BT.team){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1)*tierPay()*(BT.team?.6:1));GS.money+=prize;dropPart(l,extra);const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).filter(f=>f.captured).map(f=>`<div class="rcard dead capt"><div class="rart">${cSvg(f.c,'cap'+f.c.id)}</div><div><b>⛓ ${esc(f.c.name)} was captured</b><ul><li>Dragged away by ${esc(f.c.capt.sci)}</li><li>Rescue it from the Hunt tab within 3 fights</li></ul></div></div>`).join('')}${(BT.team?BT.deadList:dead).filter(f=>!f.captured).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
+  const scr=mode==='exp'?scrapRoll(wi===0):'';
+  let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${extra.map(x=>`<p class="res">${esc(x)}</p>`).join('')}${scr?`<div class="scres">${scr}</div>`:''}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).filter(f=>f.captured).map(f=>`<div class="rcard dead capt"><div class="rart">${cSvg(f.c,'cap'+f.c.id)}</div><div><b>⛓ ${esc(f.c.name)} was captured</b><ul><li>Dragged away by ${esc(f.c.capt.sci)}</li><li>Rescue it from the Hunt tab within 3 fights</li></ul></div></div>`).join('')}${(BT.team?BT.deadList:dead).filter(f=>!f.captured).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4&&!aboOut){
       EXP.node++;EXP.carry={hp:meF.hp,ctrl:meF.ctrl,broken:Object.keys(meF.limbs).filter(k=>meF.limbs[k].broken)};
@@ -5149,7 +5217,7 @@ function trStop(){if(!TQ||TQ.stopped)return;TQ.stopped=1;const x=TQ.x||0,ok=x>=T
   if(bar)bar.classList.add(perfect?'perfect':ok?'hit':'miss');const btn=document.querySelector('#trev .tqgo');if(btn){btn.disabled=true;btn.textContent=perfect?'🎯 Bullseye!':ok?'✓ Got it!':'✗ Missed'}
   const v=TQ.v;setTimeout(()=>{TQ=null;trBusy=0;trailChoose(v,{ok,perfect})},650)}
 addEventListener('keydown',e=>{if(TQ&&!TQ.stopped&&(e.key===' '||e.key==='Enter')){e.preventDefault();trStop()}});
-function trailApply(fx){const chips=[];const L=trailMembers();
+function trailApply(fx){const chips=[];let scr="";const L=trailMembers();
   for(const{c,cc} of L){const mx=Math.round(cStats(c).hp*(c.injured?.85:1));
     if(fx.heal)cc.hp=Math.min(mx,cc.hp+Math.round(mx*fx.heal));if(fx.hurt)cc.hp=Math.max(1,cc.hp-Math.round(mx*fx.hurt));
     if(fx.ctrl)cc.ctrl=Math.max(0,Math.min(100,cc.ctrl+fx.ctrl));if(fx.mut){c.mut=c.mut||{};c.mut.atk=(c.mut.atk||0)+fx.mut}
@@ -5160,18 +5228,18 @@ function trailApply(fx){const chips=[];const L=trailMembers();
   if(fx.rage){EXP.trailRage=1.25;chips.push(['ok','🔥 +25% attack next fight'])}
   if(fx.scout&&EXP.rt){EXP.rt.scout=1;chips.push(['ok','🔭 Whole route revealed'])}
   if(fx.foe){EXP.trailFoe=Math.min(EXP.trailFoe||1,fx.foe);chips.push(['ok',`🎯 Next foe starts at ${Math.round(fx.foe*100)}% health`])}
-  if(fx.note){const nt=findNote();if(nt)chips.push(['ok','📜 Fusion research note'])}
+  if(fx.note){if(findNote(NOTE_CH.quiz))chips.push(['ok','📜 Fusion research note']);else scr=findScrap()}
   if(fx.boss){EXP.bossHurt=Math.min(EXP.bossHurt||1,fx.boss);chips.push(['ok',`👑 Boss starts at ${Math.round(fx.boss*100)}% health`])}
   let pn='';if(fx.potion){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
   if(fx.money){const m=fx.money[0]+rnd(fx.money[1]-fx.money[0]);GS.money+=m;EXP.loot+=m;chips.push(['ok',`💰 +$${m}`])}
   if(fx.cost){GS.money-=fx.cost;chips.push(['bad',`💰 −$${fx.cost}`])}
-  return{chips,pn}}
+  return{chips,pn,scr}}
 let trBusy=0;
 function trailChoose(v,forced){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;if(!forced&&!E.quiz&&v!=='skip'){const o=E.opts[+v];if(o&&o.st&&!(o.cost&&GS.money<o.cost))return trQTE(v,o)}EXP.trailDone=EXP.trailDone||{};const L=trLead(),nm=L?L.name:'Your beast';
   let txt,fx={},good=1,txt0='',note='',bonus=0;
   if(v==='skip'){txt=`${nm} gives it one last look and moves on.`}
   else if(E.quiz){const q=trQuiz(),ans=v.slice(2);good=ans===q.cl;
-    txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and, grateful, tears a research note out of his notebook for you.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
+    txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and, grateful, tears a page out of his notebook for you.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
     fx=good?{money:[60,120],ctrl:10,note:1}:{}}
   else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let pick_;
     if(o.st){const{p,who}=trOdds(o),ok=forced?forced.ok:Math.random()<p;pick_=ok?o.win:o.lose;txt0=forced?(forced.perfect?'🎯 Bullseye! Perfect timing.':ok?'✓ Good timing.':'✗ Missed the zone.'):(who?`${TST[o.st][0]} ${who.name}'s ${TST[o.st][1]}: ${Math.round(p*100)}%, ${ok?'and it worked':'and it didn\'t'}.`:'');
@@ -5179,7 +5247,7 @@ function trailChoose(v,forced){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k=
     else{let r=Math.random();pick_=o.out[o.out.length-1];for(const x of o.out){if(r<x[0]){pick_=x;break}r-=x[0]}}
     txt=pick_[0]!=null&&typeof pick_[0]==='string'?pick_[0]:pick_[1];fx={...(typeof pick_[0]==='string'?pick_[1]:pick_[2])};if(bonus){if(fx.money)fx.money=fx.money.map(m=>Math.round(m*1.5));fx.heal=(fx.heal||0)+.1}if(o.cost)fx.cost=o.cost;good=!(fx.hurt||fx.ctrl<0||fx.trust<0);if(E.note)note=E.note}
   const R=trailApply(fx);txt=esc(txt.replace(/\{n\}/g,nm).replace(/\{potion\}/g,R.pn?`${/^[aeiou]/i.test(R.pn)?'an':'a'} ${R.pn}`:'a potion'));
-  const res=`<div class="tres ${good?'good':'bad'}">${txt0?`<small class="trodd">${esc(txt0)}</small>`:''}<p>${txt}</p>${note?`<p class="tnote">🔬 <b>Field note:</b> ${esc(note)}</p>`:''}${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
+  const res=`<div class="tres ${good?'good':'bad'}">${txt0?`<small class="trodd">${esc(txt0)}</small>`:''}<p>${txt}</p>${note?`<p class="tnote">🔬 <b>Field note:</b> ${esc(note)}</p>`:''}${R.scr||''}${R.chips.length?`<div class="tchips">${R.chips.map(([k,s])=>`<i class="${k}">${esc(s)}</i>`).join('')}</div>`:''}</div>`;
   EXP.trailDone[EXP.node]=res;EXP.trailRes=EXP.trailRes||{};EXP.trailRes[EXP.node]=v==='skip'?'':good?'won':'lost';EXP.trFresh=EXP.node;save();
   const el=$('trev');trBusy=1;if(el&&!forced){const b=el.querySelector('.trb');if(b)b.outerHTML=`<div class="trroll"><span>${v==='skip'?'👣':'🎲'}</span></div>`}
   setTimeout(()=>{trBusy=0;updFunds();campDraw();if($('route')&&!$('route').hidden)rtStopDraw();alog(`🧭 ${E.n}: ${txt}`)},v==='skip'?150:forced?100:600)}
@@ -5651,7 +5719,8 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
     return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(L,k)=>{const A=AN.filter(a=>inFuse(L,k,a.id)),K=A.filter(a=>has(a.id));return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
     GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
-    h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: research notes turn up in route caches, map secrets and boss lairs, and the lost field biologist pays in notes. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
+    h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
+  if(JTAB==='scraps'){const L=GS.scr||[];h+=`<p class="jint">Scraps of someone else's lab notes. They turn up after fights (more often when you lose), in caches and in secret places, and they lean towards animals you have DNA for. Most are ripped, clawed or bled on, so work out the rest.</p>${L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>`:'<p class="jint">None yet. Go on a hunt.</p>'}`}
   if(JTAB==='guide')h+=guideHTML();
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
     const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
@@ -5758,6 +5827,7 @@ const HINTS=[
   {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
   {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
   {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
+  {id:'scraps',tab:'lab',sel:'#lscr .scrap',t:'Scribbled scraps',x:'Tips from someone who did this before you. They are ripped, clawed and bled on, but they favour animals you already have DNA for. All of them are kept in the Journal.'},
   {id:'genes',sel:'.gene',t:'Gene edits',x:'Each gene shows which parent gives that trait. Tap one to swap it to the other parent before you create.'},
   {id:'trail',sel:'#trev .trb',t:'Trail encounter',x:'Something on the path. Pick what to do: each choice says what it costs and what it might give. You can always leave it.'},
   {id:'camp',sel:'[data-camp="rest"]',t:'Camp',x:'A break between fights. Rest to heal, patch a broken limb, swap parts in field surgery, or keep going to the next fight. Going home keeps your loot.'},
