@@ -424,8 +424,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ## Where panel restyle
 
-- The world map has a sandy coastline, waves, a compass, little pixel scenery in each region (trees, peaks, lava, reeds, coral), names and prices in readable pill labels, a crown on biomes whose boss you've beaten, and a glowing animated outline on the selected one.
 - The biome card opens with a banner of that biome's pixel scenery (name, danger and price on top), then tidy rows for the terrain event, home advantage and base, and a **Natives** collection grid with a progress bar: collected species show their sprite and name, unknown ones a dark silhouette and "?", and the boss tile is highlighted.
 
-### Where map textures
-The world map's regions now have real surfaces: a pixel texture per biome (snow, cracked stone, lava cracks, swamp water, crystal rock, canopy, grass, reef ripples), lots of small scattered props, shading along the borders, surf around the coast, a river and trails between regions.
+## Elevation world map
+
+- The Hunt tab's map is a physical relief map: snowy ranges, crags, a volcano, a wetland at sea level, low rocky ground for the caves, a raised dry savanna, dark green jungle and an underwater coral reef. Neighbouring biomes fade into each other.
+- It is one picture, `art/world-map.jpg`. `python tools/generate_map.py` makes it (needs `numpy scipy numba pillow`): it pushes land up, lets rivers carve it, colours it by height and biome, and writes each biome's outline into `WREG`.
+- The game lays an overlay on top: a soft tint and edge per region, names, danger and price, 👑 where you've beaten the boss, ⛺ at your base, and a gold outline on the region you've picked.

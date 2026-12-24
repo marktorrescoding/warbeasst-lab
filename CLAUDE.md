@@ -64,6 +64,7 @@ Several people and agents work on this repo at the same time, so nobody commits 
 |---|---|
 | `index.html` | The whole game: styles, markup and one inline script. No build step, no libraries. |
 | `art/` | Base sprites and `manifest.json`, made by `tools/generate_art.py` |
+| `art/world-map.jpg` | The Hunt tab's map picture, made by `tools/generate_map.py` |
 | `desktop/` | Electron wrapper for Steam. It copies the game in; see `desktop/README.md` |
 | `.github/workflows/deploy-pages.yml` | Publishes `main` to the `gh-pages` branch |
 
@@ -118,10 +119,10 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
-- **Where map textures** (claude/where-textures): each biome region is filled with its own pixel tile pattern (`WTEX`, `wPattern`), up to 14 scattered props placed inside the polygon (`WPR`, `wProps` using `wPts`/`wIn`/`wEdge`), inner edge shading, surf foam, a river and dotted trails. Labels are drawn on a top layer (`labS`) so the river/trails never cover them. Replaced the old `WPROP`.
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
-- **2026-12-24, Where panel restyle (`claude/where-panel`):** the world map (`worldMap`, `WPROP`, `ISLE`) has a coastline, waves, pixel props per region, pill labels and a crown on beaten biomes; the biome card (`#terr`, `.tcard`) is a scenery banner plus rows and a native-species collection grid.
+- **2026-12-24, elevation world map:** the Hunt tab's map is one picture, `art/world-map.jpg`, with a light overlay on top (`worldMap`: soft tints and edges, names, crowns, the ⛺ base marker, selection). `tools/generate_map.py` simulates the land, draws the picture and writes the matching region outlines into `WREG`; rerun it rather than editing either by hand (`--draft` is a quick preview). It replaced the drawn regions, props and patterns (`WTEX`, `WPR`, `ISLE`).
+- **2026-12-24, Where panel restyle (`claude/where-panel`):** the biome card (`#terr`, `.tcard`) is a scenery banner plus rows and a native-species collection grid.
 - **2026-12-24, merge rule:** agents now merge their own finished branch into `main` themselves, after catching up with `main`, resolving conflicts and re-running the tests (Mark's call). Pull requests are optional.
 - **2026-12-24, test suite and quick start (`claude/agent-quickstart`):** `tools/tests/` (`python3 tools/tests/run.py`, `--full` for the long sweep), the quick start at the top of this file, and `.gitignore`. The `codes` test keeps `tools/tests/code_lists.json` as a snapshot of every share-code list and fails if one changes order.
 - **2026-12-24, bases, fusion odds, black market stock:** a base (`GS.base`, `BASE`) in a terrain whose boss you've beaten gives births a 10% chance of that terrain's adaptation (the `at_` mutations). Fusions form more often, and more so after each miss (`FUSE_CH`, `fuseCh`). The black market holds 1 or 2 of each design (`BMSTOCK`). Adapting after a fight was held back on purpose: it is saved on the branch `claude/base-camp`. Don't merge or delete that branch unless the owner asks.
