@@ -31,7 +31,7 @@ async def run(b, url):
     for t in tabs:
       await pg.evaluate(f"()=>{{location.hash='{t}'}}");await pg.wait_for_timeout(250)
     print('tabs',tabs,'errs',len(errs))
-    await pg.evaluate("()=>{noSave=true;GS.nfx=Math.max(1,GS.nfx||0);GS.nex=9;GS.tt=9;fillArena()}")
+    await pg.evaluate("()=>{noSave=true;GS.nfx=Math.max(1,GS.nfx||0);GS.nex=9;GS.tt=9;GS.pty=2;GS.bench=1;GS.rx=9;fillArena()}")
     mk="(a,b,l)=>{const c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=l;c.temp='aggressive';c.cost=300;GS.roster.push(c);return c}"
     await pg.evaluate(f"()=>{{window.__mk={mk}}}")
     pairs=[['hippo','gorilla'],['slimemold','kelp'],['tardigrade','orca'],['axolotl','cobra'],['honeybee','rose'],['anglerfish','tarantula'],['ostrich','armadillo'],['glowcap','mantisshrimp']]

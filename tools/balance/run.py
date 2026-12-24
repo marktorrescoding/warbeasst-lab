@@ -34,6 +34,10 @@ if "--weak" in ONLY: PROBES = [("normal", 3, 3, 1, '{"weak":true}'), ("normal", 
 if "--farm" in ONLY:
     PROBES = [("normal", 1, 1, 0, '{"terr":"yard","starter":true}'), ("normal", 1, 1, 0, '{"terr":"yard"}'), ("informed", 1, 1, 0, '{"terr":"yard","starter":true,"best":false,"pots":false}')]; N = 0
 
+# --tutorial: the first expedition with one fresh creature: starter animals, any, and the weakest there are. It should nearly always be cleared
+if "--tutorial" in ONLY:
+    PROBES = [("normal", 1, 1, 0, '{"tut":1,"starter":true}'), ("normal", 1, 1, 0, '{"tut":1}'), ("normal", 1, 1, 0, '{"tut":1,"weak":true}'), ("informed", 1, 1, 0, '{"tut":1,"starter":true,"pots":false}')]; N = 0
+
 async def page(b, url):
     for t in range(5):
         pg = await b.new_page()
