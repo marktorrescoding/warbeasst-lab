@@ -93,9 +93,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Reputation runs from −50 to 100 and is shown at the top of the shop. Beating a boss gives +12 the first time and +6 after, Dr. Vex's Chimera +15. Fleeing costs 6 and going home early from camp costs 4. Retreating after a Lizard tail drop is free. Older saves start with 6 per boss already beaten, up to 60.
 - Every point changes prices by 0.25%: potions, limb upgrades, implants, gear, lab upgrades and the black market get cheaper, and spare parts sell for more. Below 0 it works against you. Tune it in `REP`.
 - The black market opens at 30 reputation, with more parts at 50 and 75. It sells six A-grade designs that never drop (`BMKT`, with `blk:1` in `FUSE`).
+- Stock is limited to 1 or 2 of each design. A delivery refills it after every 3 expedition bosses beaten (`BMSTOCK`).
 
 ### Fusion parts
-- When a creature is created in the lab (6%) or bred (10%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. They never form from splicing spare limbs, drops or combining.
+- When a creature is created in the lab (10%) or bred (16%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. Every matching birth that misses adds 1% to the next chance, up to 15%, until one forms. They never form from splicing spare limbs, drops or combining.
 - There are 25 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
 - A fusion part stays with its limb: it can be swapped into the inventory, combined to Mk I and II, harvested and shared by code. Two hybrids always pass it on; a pure parent makes it an even chance. The chances are in `FUSE_CH`. Add recipes only at the end, because share codes store their order.
 
@@ -413,3 +414,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **The Stalker** trails you across the map (it starts 3 steps behind). Camps let it close 2 steps; events, caches and secrets 1; fights hold it; beating an elite pushes it back. If it catches you, you have to fight it. When it's 2 or fewer steps behind you can **turn and fight it** on purpose. It's an elite 3 levels above the natives, pays 2.2×, and drops a bonus sample. Beat it and it's gone for the rest of the run.
 - **Fog**: you only see one step ahead (the boss is always visible). A flier in your team scouts the whole route.
 - **New look**: the biome's pixel scenery behind the map, dirt trails, colour-coded stop badges with labels, a start flag, a YOU marker, and the Stalker's position.
+
+## Base
+
+- Once you've beaten a terrain's boss (in any set), its panel on the Hunt tab lets you set up a base there for $150, $250 or $400 by danger. You have one base; setting up another moves it. The map marks it with ⛺.
+- While you have a base, animals made or bred have a 10% chance to be born adapted to its terrain.
+- There is one adaptation per terrain, such as Reef lungs or Ember hide. It works like a home part that can't be broken: no terrain penalties, no event damage, and the home bonus if the animal has no other bonus there. Animals already at home there don't roll.
+- Tune it in `BASE`. The mutations are the `at_` entries in `BMUT`; they never appear as ordinary birth mutations.
