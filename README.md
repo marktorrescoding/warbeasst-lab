@@ -478,3 +478,6 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 - Each event opens with a little scene: your creature facing whatever you've run into, in front of the biome's scenery.
 - Risky choices are now a timing challenge: a marker sweeps across a bar and you tap **Now!** (or press Space) to stop it in the green zone. Better stats make the zone bigger; landing on the gold bullseye pays a bonus (+50% cash, extra healing).
 - Your creature reacts: it hops and sparkles when it pulls it off, and shakes with a red flash when it doesn't.
+
+### Better-looking implants
+Surgery implants now look like real body parts instead of blocks: curved armour scutes along the back, swept porcupine quills, a ridged bone crest, a ring of curved horns, a bright frilled-lizard frill, glossy venom glands, glowing photophores and a lidded golden third eye.
