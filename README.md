@@ -426,3 +426,6 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - The world map has a sandy coastline, waves, a compass, little pixel scenery in each region (trees, peaks, lava, reeds, coral), names and prices in readable pill labels, a crown on biomes whose boss you've beaten, and a glowing animated outline on the selected one.
 - The biome card opens with a banner of that biome's pixel scenery (name, danger and price on top), then tidy rows for the terrain event, home advantage and base, and a **Natives** collection grid with a progress bar: collected species show their sprite and name, unknown ones a dark silhouette and "?", and the boss tile is highlighted.
+
+### Where map textures
+The world map's regions now have real surfaces: a pixel texture per biome (snow, cracked stone, lava cracks, swamp water, crystal rock, canopy, grass, reef ripples), lots of small scattered props, shading along the borders, surf around the coast, a river and trails between regions.

@@ -891,7 +891,9 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 @media(max-width:640px){.rmap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rsvg{min-width:600px}.route{padding:8px;place-items:start center}.rbox{padding:12px}}
 .wshape{stroke:#0b1014;stroke-width:2.5;stroke-linejoin:round;transition:filter .15s}.wedge{stroke:#0b1014;stroke-width:2.5;stroke-linejoin:round}.wreg{cursor:pointer}.wreg:hover .wshape,.wreg:focus .wshape{filter:brightness(1.18)}
 .wreg.on .wedge{stroke:#ffd84a;stroke-width:4;filter:url(#wglow);stroke-dasharray:7 5;animation:wdash 1.2s linear infinite}@keyframes wdash{to{stroke-dashoffset:-24}}.wreg:focus{outline:none}
-.wreg .wn{font:700 10.5px "Saira Condensed",sans-serif;fill:#fff;letter-spacing:.02em}.wreg .wd,.wmap .wd{font:700 8.5px Barlow,sans-serif;fill:#ffd84a}
+.wmap .wn{font:700 10.5px "Saira Condensed",sans-serif;fill:#fff;letter-spacing:.02em}.wmap .wd{font:700 8.5px Barlow,sans-serif;fill:#ffd84a}
+.wlab.on rect:first-child{fill:#3a2e08f0;stroke:#ffd84a;stroke-width:1.2}
+@media(max-width:520px){.wmap .wrand{min-width:0!important;width:auto!important;min-height:28px!important;height:28px;font-size:12px!important;padding:5px 10px!important;left:6px!important;bottom:6px!important}}
 .wrand{position:absolute;left:10px;bottom:10px}
 .tcard{padding:0!important;overflow:hidden;background:#141e25!important;border:1px solid #ffffff14;min-height:0!important;display:block!important;text-shadow:none}
 .tban{position:relative;height:104px;overflow:hidden;background:linear-gradient(135deg,#3a2650,#1a0a0f)}.tban .tbsc{position:absolute;inset:0;width:100%;height:100%}
@@ -3447,33 +3449,63 @@ const WREG={tundra:{e:'❄️',p:'M28 26L70 12L128 18L150 40L140 78L96 88L48 80L
   jungle:{e:'🌴',p:'M238 82L276 86L314 98L362 92L386 128L370 168L320 176L272 158L248 112Z',lx:316,ly:132},
   savanna:{e:'🦁',p:'M110 150L118 112L132 128L176 146L232 140L248 112L272 158L262 196L210 222L148 220L104 196Z',lx:186,ly:184},
   reef:{e:'🐠',p:'M272 158L320 176L370 168L392 202L378 236L322 244L276 226L262 196Z',lx:326,ly:206}};
-// little pixel props drawn inside each region, around (x,y)
-const WPROP={tundra:(x,y)=>`<path d="M${x-30} ${y+18}l7-12 7 12zM${x+18} ${y+20}l6-10 6 10z" fill="#e8f4fb"/><path d="M${x-26} ${y+11}l3-5 3 5z" fill="#fff"/>`,
-  cliffs:(x,y)=>`<path d="M${x-34} ${y+22}l10-18 10 18zM${x+22} ${y+22}l8-14 8 14z" fill="#5e6f82"/><path d="M${x-27} ${y+10}l3-6 3 6z" fill="#dfe8f0"/>`,
-  volcano:(x,y)=>`<path d="M${x-14} ${y+24}l9-14h10l9 14z" fill="#24100c"/><rect x="${x-4}" y="${y+8}" width="8" height="3" fill="#ff7a2f"/><rect x="${x-1}" y="${y+2}" width="2" height="6" fill="#ff9a3a"/>`,
-  swamp:(x,y)=>`<rect x="${x-30}" y="${y+16}" width="2" height="10" fill="#1a2010"/><rect x="${x-26}" y="${y+18}" width="2" height="8" fill="#1a2010"/><rect x="${x+20}" y="${y+20}" width="16" height="3" rx="1.5" fill="#2c3a1c"/>`,
-  caves:(x,y)=>`<path d="M${x+22} ${y+26}q8-14 16 0z" fill="#05040a"/><rect x="${x-34}" y="${y+18}" width="3" height="6" fill="#7df9ff"/><rect x="${x-31}" y="${y+20}" width="3" height="4" fill="#c38bff"/>`,
-  jungle:(x,y)=>`<rect x="${x-33}" y="${y+14}" width="3" height="12" fill="#3a2a14"/><rect x="${x-39}" y="${y+10}" width="15" height="6" rx="3" fill="#2f6f33"/><rect x="${x+27}" y="${y+16}" width="3" height="10" fill="#3a2a14"/><rect x="${x+21}" y="${y+12}" width="15" height="6" rx="3" fill="#3e8a3f"/>`,
-  savanna:(x,y)=>`<rect x="${x-44}" y="${y+12}" width="2" height="10" fill="#4a2c12"/><rect x="${x-51}" y="${y+9}" width="16" height="4" rx="2" fill="#5d7a2a"/><rect x="${x+42}" y="${y+14}" width="2" height="8" fill="#4a2c12"/><rect x="${x+36}" y="${y+11}" width="14" height="4" rx="2" fill="#6f8f33"/>`,
-  reef:(x,y)=>`<rect x="${x-34}" y="${y+14}" width="3" height="10" fill="#ff7aa8"/><rect x="${x-30}" y="${y+18}" width="3" height="6" fill="#ffb35a"/><rect x="${x+28}" y="${y+16}" width="3" height="8" fill="#c96bff"/><circle cx="${x+34}" cy="${y+10}" r="1.6" fill="#bff3ff"/><circle cx="${x+31}" cy="${y+5}" r="1.2" fill="#bff3ff"/>`};
+// ---- world map art: a pixel texture per biome, scattered props, inner shading, coast foam, a river and trails
+const WTEX={ // [base, dark, light, accent] and how the tile is speckled
+  tundra:['#dfeef6','#b7cfdd','#ffffff','#9fc3d8'],cliffs:['#7d8794','#5e6873','#a3adb8','#4a5361'],volcano:['#3a1712','#24100c','#5a2418','#ff7a2f'],
+  swamp:['#4d5a30','#36401f','#66763e','#5f8a7a'],caves:['#2b2440','#1c1830','#3d3458','#7df9ff'],jungle:['#3f7f44','#2a5f2f','#5aa65a','#2f6f33'],
+  savanna:['#c99a4a','#a8763a','#e0b566','#8f5a26'],reef:['#1f8fb3','#16708f','#5fd3e8','#ff7aa8']};
+function wPattern(id){const[b,d,l,a]=WTEX[id],R=k=>q(k*13.7+id.length*3.1),px=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;let o=px(0,0,24,24,b);
+  for(let k=0;k<22;k++){const x=Math.floor(R(k)*24),y=Math.floor(R(k+50)*24);o+=px(x,y,k%3?1:2,1,k%2?d:l)}
+  if(id==='cliffs')o+=`<path d="M2 6l5 3 3-2M14 16l4 4 4-1" stroke="${a}" stroke-width="1" fill="none"/>`;
+  if(id==='volcano')o+=`<path d="M1 18l5-3 4 2 5-5M13 4l3 3 5-1" stroke="${a}" stroke-width="1" fill="none" opacity=".85"/>`;
+  if(id==='swamp')o+=`<ellipse cx="17" cy="7" rx="4" ry="1.6" fill="${a}" opacity=".8"/><ellipse cx="6" cy="18" rx="3" ry="1.2" fill="${a}" opacity=".7"/>`;
+  if(id==='caves')o+=px(5,8,1,1,a)+px(18,17,1,1,'#c38bff')+px(12,3,1,1,a);
+  if(id==='jungle')o+=`<circle cx="6" cy="6" r="3" fill="${d}"/><circle cx="18" cy="15" r="3.5" fill="${a}"/><circle cx="8" cy="19" r="2" fill="${l}" opacity=".6"/>`;
+  if(id==='savanna')o+=`<path d="M3 10l1-3 1 3M15 20l1-3 1 3M19 6l1-2 1 2" stroke="${a}" stroke-width="1" fill="none"/>`;
+  if(id==='reef')o+=`<path d="M2 8q3-2 6 0t6 0M10 18q3-2 6 0t6 0" stroke="${l}" stroke-width="1" fill="none" opacity=".7"/>`;
+  if(id==='tundra')o+=`<path d="M1 14q5-2 10 0M13 5q4-2 9 0" stroke="${l}" stroke-width="1.2" fill="none"/>`;
+  return `<pattern id="wp-${id}" width="24" height="24" patternUnits="userSpaceOnUse">${o}</pattern>`}
+const WPR={ // one small prop, base at (x,y)
+  tundra:[(x,y)=>`<path d="M${x-4} ${y}l4-9 4 9z" fill="#2f5d4a"/><path d="M${x-2} ${y-5}l2-4 2 4z" fill="#fff"/>`,(x,y)=>`<ellipse cx="${x}" cy="${y-1}" rx="5" ry="2" fill="#fff"/>`],
+  cliffs:[(x,y)=>`<path d="M${x-5} ${y}l2-5h6l2 5z" fill="#4a5361"/><path d="M${x-2} ${y-5}h4l-1 -2h-2z" fill="#a3adb8"/>`,(x,y)=>`<path d="M${x-6} ${y}l6-10 6 10z" fill="#5e6f82"/><path d="M${x-2} ${y-6}l2-4 2 4z" fill="#e8f0f6"/>`],
+  volcano:[(x,y)=>`<ellipse cx="${x}" cy="${y-1}" rx="4" ry="1.8" fill="#ff7a2f"/><ellipse cx="${x}" cy="${y-1}" rx="2" ry=".9" fill="#ffd84a"/>`,(x,y)=>`<path d="M${x-4} ${y}l2-4h4l2 4z" fill="#1a0b08"/>`,(x,y)=>`<circle cx="${x}" cy="${y-6}" r="2.5" fill="#8a8f94" opacity=".6"/><circle cx="${x+2}" cy="${y-9}" r="2" fill="#8a8f94" opacity=".45"/>`],
+  swamp:[(x,y)=>`<path d="M${x} ${y}v-9M${x} ${y-5}l-3-2M${x} ${y-7}l3-2" stroke="#1a2010" stroke-width="1.5" fill="none"/>`,(x,y)=>`<ellipse cx="${x}" cy="${y-1}" rx="3" ry="1.4" fill="#6f9a3a"/>`,(x,y)=>`<path d="M${x-2} ${y}v-5M${x} ${y}v-6M${x+2} ${y}v-4" stroke="#7a8a3a" stroke-width="1" fill="none"/>`],
+  caves:[(x,y)=>`<path d="M${x-3} ${y}l3-8 3 8z" fill="#141022"/>`,(x,y)=>`<path d="M${x-1.5} ${y}l1.5-6 1.5 6z" fill="#7df9ff"/><path d="M${x+1} ${y}l1.5-4 1.5 4z" fill="#c38bff"/>`],
+  jungle:[(x,y)=>`<rect x="${x-.8}" y="${y-4}" width="1.6" height="4" fill="#3a2a14"/><circle cx="${x}" cy="${y-6}" r="4" fill="#2a5f2f"/><circle cx="${x-1.5}" cy="${y-7.5}" r="2" fill="#5aa65a"/>`,(x,y)=>`<circle cx="${x}" cy="${y-3}" r="3" fill="#3e8a3f"/><circle cx="${x+3}" cy="${y-2}" r="2.4" fill="#2f6f33"/>`],
+  savanna:[(x,y)=>`<rect x="${x-.6}" y="${y-6}" width="1.2" height="6" fill="#4a2c12"/><rect x="${x-5}" y="${y-8}" width="10" height="2.5" rx="1.2" fill="#5d7a2a"/>`,(x,y)=>`<path d="M${x-2} ${y}l1-3 1 3 1-4 1 4" stroke="#8f5a26" stroke-width="1" fill="none"/>`,(x,y)=>`<ellipse cx="${x}" cy="${y-1.5}" rx="3" ry="1.8" fill="#8f6a3a"/>`],
+  reef:[(x,y)=>`<path d="M${x} ${y}v-6M${x} ${y-3}l-2-2M${x} ${y-4}l2-2" stroke="#ff7aa8" stroke-width="1.5" fill="none"/>`,(x,y)=>`<path d="M${x-3} ${y-2}q3-3 6 0q-3 3-6 0zM${x+3} ${y-2}l2-1.5v3z" fill="#ffd84a"/>`,(x,y)=>`<circle cx="${x}" cy="${y-2}" r="1.3" fill="none" stroke="#bff3ff" stroke-width=".8"/>`]};
+const wPts=d=>(d.match(/-?\d+(\.\d+)?/g)||[]).map(Number).reduce((a,v,i,A)=>i%2?a:[...a,[v,A[i+1]]],[]);
+const wIn=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[e,f]=P[j];if((b>y)!==(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
+const wEdge=(P,x,y)=>{let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[j],[e,f]=P[i],dx=e-a,dy=f-b,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(x-a-t*dx,y-b-t*dy))}return m};
+function wProps(id,R){const P=wPts(R.p),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),F2=WPR[id]||[],out=[];
+  for(let k=0;k<160&&out.length<14;k++){const x=x0+q(k*7.3+id.length)*(x1-x0),y=y0+q(k*3.9+id.length*2)*(y1-y0);
+    if(!wIn(P,x,y)||wEdge(P,x,y)<7)continue;if(Math.abs(x-R.lx)<44&&y>R.ly-18&&y<R.ly+26)continue;if(out.some(o=>Math.hypot(o[0]-x,o[1]-y)<11))continue;out.push([x,y,k])}
+  return out.sort((a,b)=>a[1]-b[1]).map(([x,y,k])=>F2[k%F2.length](Math.round(x),Math.round(y))).join('')}
 const ISLE='M28 26L70 12L128 18L166 14L214 8L300 14L352 24L378 56L386 128L392 202L378 236L322 244L210 222L148 220L104 196L66 168L24 152L10 104L22 54Z';
-function worldMap(sel){const reg=TER.map(T=>{const R=WREG[T.id];if(!R)return '';const S=SCN[T.id]||SCN.savanna,on=T.id===sel,beat=(()=>{try{return bossBeat(T.id)}catch(e){return false}})(),bn=(()=>{try{return BY[bossOf(T)].n}catch(e){return 'Boss'}})();
-    const nw=Math.max(56,T.n.length*6.4+30),dt=`${'●'.repeat(T.tier)} $${TPRICE[T.tier]}`;
+function worldMap(sel){const reg=TER.map(T=>{const R=WREG[T.id];if(!R)return '\u0001';const on=T.id===sel,beat=(()=>{try{return bossBeat(T.id)}catch(e){return false}})(),bn=(()=>{try{return BY[bossOf(T)].n}catch(e){return 'Boss'}})();
+    const nw=Math.max(56,T.n.length*6.4+30),dt=`${'●'.repeat(T.tier)} $${TPRICE[T.tier]}`,cid=`wc-${T.id}`;
     return `<g class="wreg${on?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}`)}">
-      <path class="wshape" d="${R.p}" fill="${S.mid}"/><path d="${R.p}" fill="url(#wsh)" opacity=".9" pointer-events="none"/>${(WPROP[T.id]||(()=>''))(R.lx,R.ly)}
-      <path class="wedge" d="${R.p}" fill="none"/>
-      <g class="wlab" pointer-events="none"><rect x="${R.lx-nw/2}" y="${R.ly-12}" width="${nw}" height="17" rx="8.5" fill="#0b1014d9"/><text x="${R.lx-nw/2+10}" y="${R.ly+1}" font-size="11">${R.e}</text><text class="wn" x="${R.lx-nw/2+22}" y="${R.ly+1}">${esc(T.n)}</text>
+      <clipPath id="${cid}"><path d="${R.p}"/></clipPath>
+      <path class="wshape" d="${R.p}" fill="url(#wp-${T.id})"/>
+      <g clip-path="url(#${cid})" pointer-events="none"><path d="${R.p}" fill="url(#wsh)"/><path d="${R.p}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="9"/><path d="${R.p}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" transform="translate(0 1.5)"/>${wProps(T.id,R)}</g>
+      <path class="wedge" d="${R.p}" fill="none"/></g>`+'\u0001'+`<g class="wlab${on?' on':''}" pointer-events="none"><rect x="${R.lx-nw/2}" y="${R.ly-12}" width="${nw}" height="17" rx="8.5" fill="#0b1014d9"/><text x="${R.lx-nw/2+10}" y="${R.ly+1}" font-size="11">${R.e}</text><text class="wn" x="${R.lx-nw/2+22}" y="${R.ly+1}">${esc(T.n)}</text>
         <rect x="${R.lx-23}" y="${R.ly+7}" width="46" height="13" rx="6.5" fill="#0b1014b3"/><text class="wd" x="${R.lx}" y="${R.ly+16.5}" text-anchor="middle">${dt}</text></g>
-      ${beat?`<g pointer-events="none"><circle cx="${R.lx+nw/2-2}" cy="${R.ly-12}" r="7" fill="#ffd84a" stroke="#0b1014" stroke-width="2"/><text x="${R.lx+nw/2-2}" y="${R.ly-9}" text-anchor="middle" font-size="8">👑</text></g>`:''}</g>`}).join('');
-  return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><defs>
-      <linearGradient id="wsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a63"/><stop offset="1" stop-color="#0e2c3d"/></linearGradient>
-      <linearGradient id="wsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+      ${beat?`<g pointer-events="none"><circle cx="${R.lx+nw/2-2}" cy="${R.ly-12}" r="7" fill="#ffd84a" stroke="#0b1014" stroke-width="2"/><text x="${R.lx+nw/2-2}" y="${R.ly-9}" text-anchor="middle" font-size="8">👑</text></g>`:''}`}),regS=reg.map(r=>r.split('\u0001')[0]).join(''),labS=reg.map(r=>r.split('\u0001')[1]||'').join('');
+  const C=Object.fromEntries(Object.entries(WREG).map(([k,R])=>[k,[R.lx,R.ly+30]]));
+  const trail=[['tundra','cliffs'],['cliffs','volcano'],['swamp','caves'],['caves','jungle'],['caves','savanna'],['savanna','reef'],['tundra','swamp'],['volcano','jungle']].map(([a,b])=>{const[x1,y1]=C[a]||[0,0],[x2,y2]=C[b]||[0,0];return `M${x1} ${y1}Q${(x1+x2)/2+8} ${(y1+y2)/2-10} ${x2} ${y2}`}).join('');
+  return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt" shape-rendering="geometricPrecision"><defs>${Object.keys(WTEX).map(wPattern).join('')}
+      <pattern id="wsea-p" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="none"/><path d="M4 8q4-3 8 0t8 0M22 19q4-3 8 0t8 0" stroke="#5aa7c9" stroke-width="1.2" fill="none" opacity=".45"/></pattern>
+      <linearGradient id="wsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5470"/><stop offset="1" stop-color="#0d2a3a"/></linearGradient>
+      <linearGradient id="wsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
       <filter id="wglow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffd84a" flood-opacity=".9"/></filter></defs>
-    <rect width="400" height="250" rx="14" fill="url(#wsea)"/>
-    ${[[20,40],[350,12],[12,200],[380,150],[60,232],[250,240],[300,248]].map(([x,y],i)=>`<path d="M${x} ${y}q5-4 10 0t10 0" stroke="#5aa7c9" stroke-width="1.6" fill="none" opacity=".5"/>`).join('')}
+    <rect width="400" height="250" rx="14" fill="url(#wsea)"/><rect width="400" height="250" rx="14" fill="url(#wsea-p)"/>
+    <path d="${ISLE}" fill="none" stroke="#7fc9e6" stroke-width="22" stroke-linejoin="round" opacity=".25"/><path d="${ISLE}" fill="none" stroke="#e9f6fb" stroke-width="15" stroke-linejoin="round" stroke-dasharray="3 5" opacity=".55"/>
     <path d="${ISLE}" fill="#0b1014" transform="translate(0 7)" opacity=".55"/><path d="${ISLE}" fill="#d9c38a" stroke="#e9d9a6" stroke-width="10" stroke-linejoin="round"/>
-    ${reg}
-    <g transform="translate(372 30)" opacity=".75" pointer-events="none"><circle r="12" fill="#0b1014aa"/><path d="M0 -9L3 0L0 9L-3 0Z" fill="#ffd84a"/><text y="-13" text-anchor="middle" class="wd">N</text></g></svg>
+    ${regS}
+    <path d="M98 30Q110 70 84 98T70 150Q60 170 44 188" stroke="#2c7fa8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9" pointer-events="none"/><path d="M98 30Q110 70 84 98T70 150Q60 170 44 188" stroke="#7fd0ee" stroke-width="1.4" fill="none" stroke-linecap="round" pointer-events="none"/>
+    <path d="${trail}" stroke="#f3e2b0" stroke-width="1.6" stroke-dasharray="2 4" fill="none" opacity=".75" pointer-events="none"/>
+    <g pointer-events="none">${labS}</g>
+    <g transform="translate(372 30)" opacity=".8" pointer-events="none"><circle r="12" fill="#0b1014aa"/><path d="M0 -9L3 0L0 9L-3 0Z" fill="#ffd84a"/><text y="-13" text-anchor="middle" class="wd">N</text></g></svg>
     <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
 const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path. Fights keep the Stalker at bay.'},elite:{e:'💀',n:'Elite',d:'A tougher hybrid (+2 levels). Pays 75% more and pushes the Stalker back a step.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
   camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb. The Stalker closes 2 steps while you rest.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'}};

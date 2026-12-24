@@ -118,6 +118,7 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
+- **Where map textures** (claude/where-textures): each biome region is filled with its own pixel tile pattern (`WTEX`, `wPattern`), up to 14 scattered props placed inside the polygon (`WPR`, `wProps` using `wPts`/`wIn`/`wEdge`), inner edge shading, surf foam, a river and dotted trails. Labels are drawn on a top layer (`labS`) so the river/trails never cover them. Replaced the old `WPROP`.
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
 - **2026-12-24, Where panel restyle (`claude/where-panel`):** the world map (`worldMap`, `WPROP`, `ISLE`) has a coastline, waves, pixel props per region, pill labels and a crown on beaten biomes; the biome card (`#terr`, `.tcard`) is a scenery banner plus rows and a native-species collection grid.
