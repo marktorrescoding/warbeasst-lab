@@ -19,7 +19,7 @@ if(/fuse/i.test(synD())||!synD().includes('???'))bad.push('the potion explains i
 if($('shp')){renderShop();if(!$('shp').innerHTML.includes('???'))bad.push('shop shows no ???')}
 go('goat','sheep');if(GS.inv.syn!==2)bad.push('potion used up with nothing to fuse');
 GS.dna.jellyfish=GS.dna.anemone=1;go('jellyfish','anemone');if(GS.inv.syn!==1)bad.push('potion not used');if(synOn)bad.push('potion still switched on');
-GS.bossW={};GS.scr=[];GS.fzn={};for(let i=0;i<300;i++){findScrap();findNote()}
+GS.terr='reef';GS.dna.starfish=1;GS.bossW={};GS.scr=[];GS.fzn={};for(let i=0;i<300;i++){findScrap();findNote()}
 if(Object.keys(GS.fzn).length||GS.scr.some(x=>x.t==='odd')||synK(2))bad.push('fusion hints before the first boss');
 GS.bossW={1:{savanna:1}};GS.scr=[];const T={};for(let i=0;i<300;i++){GS.scr=GS.scr.slice(0,5);findScrap();T[GS.scr[0].t]=1;const h=scrapHTML(GS.scr[0]);if(/undefined|NaN/.test(h))bad.push('scrap text: '+h)}
 if(!T.odd)bad.push('no odd-couple scraps after the boss');if(!synAll()||synD().includes('???'))bad.push('the potion never gets explained: '+synD());

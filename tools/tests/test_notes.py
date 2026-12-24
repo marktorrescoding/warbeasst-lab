@@ -1,0 +1,36 @@
+"""Area scientists: every area has one, all notes found there are signed and about its animals, and three pages come from fights, caches and the boss."""
+
+JS = r"""()=>{const bad=[],ok=(c,m)=>{if(!c)bad.push(m)},info={};noSave=true;const dna0=GS.dna;
+const names=new Set(),all=[1,2,3].flatMap(n=>TERS[n].map(T=>[n,T]));
+for(const[n,T]of all){const X=SCI[T.id];if(!X){bad.push('no scientist: '+T.id);continue}names.add(X.n);ok(X.s&&X.p.length===3,T.id+': pages');
+  X.p.forEach(([sp,t],i)=>{ok(BY[sp],T.id+': unknown '+sp);ok(i===2?sp===T.boss:T.nat.includes(sp),`${T.id}: page ${i+1} is about ${sp}, not from there`);ok(t.length>30&&t.length<215,`${T.id}: page ${i+1} length ${t.length}`)});
+  // scraps, with little DNA and with nearly all of it
+  const kinds={};for(const full of [0,1]){GS.wset=n;GS.terr=T.id;GS.bossW={1:{savanna:1}};GS.scr=[];GS.synk={};GS.fzn={};GS.fzd={};GS.dna=full?Object.fromEntries(AN.map((a,i)=>[a.id,i%4?1:0]).filter(x=>x[1])):{...dna0};
+    for(let i=0;i<60;i++){GS.scr=GS.scr.slice(0,6);const h=findScrap();if(!h)continue;const x=GS.scr[0],F=x.t==='tip'||x.t==='syn'?[x.n]:[x.a,x.b];kinds[x.t]=1;if(!F.some(q=>T.nat.includes(q)))bad.push(`${T.id}: a ${x.t} note about ${F}`);
+      const el=document.createElement('div');el.innerHTML=h;if(!el.querySelector('.scrap .sg')||!el.textContent.includes(X.s))bad.push(T.id+': unsigned');if(/undefined|NaN|null/.test(el.textContent))bad.push('text: '+el.textContent)}
+    if(!GS.scr.length)bad.push(T.id+': no scraps at all')}
+  info[T.id]=Object.keys(kinds).join(' ')}
+ok(names.size===24,'repeated scientist');
+// pages: first win, then a cache with DNA, the third only from the boss
+GS.dna={lion:1,wolf:1};GS.pg={};GS.bossW={};GS.wset=1;GS.terr='savanna';EXP={set:1,dna:[],node:0};let h=findPage('win');ok(h.includes('Kevin')&&pgN('savanna')===1,'page 1');h=findPage('cache');ok(pgN('savanna')===2&&GS.dna.scorpion&&h.includes('unlocked'),'page 2 and its DNA');
+ok(!findPage('secret')&&pgN('savanna')===2,'page 3 without the boss');ok(findPage('boss').includes('Sabre')&&pgN('savanna')===3&&!findPage('boss'),'page 3');GS.terr='reef';h=findPage('boss');ok((h.match(/class="fpage"/g)||[]).length===3&&GS.dna.mantisshrimp,'boss gives every page left');
+// rivals belong to the area
+for(let i=0;i<20;i++){const r=rivalOf([mkC({a:'lion',b:'wolf',p:randPicks()},1)]);ok(r.rival===sciNm('reef')&&TERR().nat.includes(r.a),'rival from elsewhere: '+r.rival+' '+r.a)}
+// Journal and Hunt tab show them; old saves get the pages of bosses they've beaten, and no pile of cards
+JTAB='files';GS.labUp=GS.labUp||{};renderJournal();ok($('jbody').querySelectorAll('.fpage').length===6,'pages in the Journal');EXP=null;GS.tsel='savanna';fillArena();ok($('terr').textContent.includes('3 of 3 pages'),'Hunt tab');
+delete GS.pg;GS.seen={};GS.bossW={1:Object.fromEntries(TER.map(T=>[T.id,1]))};progInit();ok(pgFull(1)===8&&GS.seen.names&&GS.seen.left&&!GS.seen.team,'old save');delete GS.pg;GS.bossW={};GS.seen={};progInit();ok(GS.pg&&!Object.keys(GS.pg).length&&!GS.seen.names,'new save');
+return{bad:[...new Set(bad)],info}}"""
+
+
+async def run(browser, url):
+    errs = []
+    pg = await browser.new_page(viewport={"width": 360, "height": 780})
+    pg.on("pageerror", lambda e: errs.append("page error: " + str(e)[:200]))
+    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded")
+    await pg.wait_for_timeout(1500)
+    import wbtest
+    await pg.evaluate(wbtest.QUIET)
+    r = await pg.evaluate(JS)
+    for k, v in r["info"].items(): print(f"  {k}: {v}")
+    await pg.close()
+    return r["bad"] + errs

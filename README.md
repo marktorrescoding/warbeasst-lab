@@ -58,7 +58,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **Notoriety:** easy wins (70%+ health left) raise it, losses lower it. Each point makes wild animals tougher. From 3 stars they evolve counters to your team: Thick hide, Clotting blood, Iron will, Net thrower, EMP glands, Keen senses, Venom fangs. From 5 stars a **rival scientist's** creation may hunt you on an expedition: it pays triple, always drops loot, and beating it calms the wild.
 - **Hazard contracts:** Blood moon, Horde, No potions and Iron will, each opt-in for extra pay.
-- **Expedition sets:** Set I (present day). **Set II, Primordial** unlocks after beating all 8 bosses and brings 8 real prehistoric giants (Paraceratherium, Dunkleosteus, Quetzalcoatlus, woolly rhinoceros, Deinosuchus, Arthropleura, Andrewsarchus, Meganeura). **Set III, Endless** loops and gets harder with every clear.
+- **Expedition sets:** Set I (present day). **Set II, Primordial** unlocks after beating all 8 bosses and brings 8 real prehistoric giants (Paraceratherium, Dunkleosteus, Quetzalcoatlus, woolly rhinoceros, Deinosuchus, Arthropleura, Andrewsarchus, Meganeura). **Set III, Endless** is the last and hardest.
 - **Robotic parts** can't be bought. They are rare salvage from rival scientists (50%), escaped lab cyborgs (35%) and bosses (10%), and cost $250 to fit. See Cyberware limits.
 - **PvP arena:** two players fight their own custom creatures, either player 2 from another save slot on the same device, or a friend's creature code (share codes from the arena or a creature's profile). Nobody dies: winners get a PvP record.
 - Kill effects finish before the results slide up.
@@ -90,10 +90,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - The breeding panel shows both chosen parents side by side.
 
 ### Reputation and the black market
-- Reputation runs from −50 to 100 and is shown at the top of the shop. Beating a boss gives +12 the first time and +6 after, Dr. Vex's Chimera +15. Fleeing costs 6 and going home early from camp costs 4. Retreating after a Lizard tail drop is free. Older saves start with 6 per boss already beaten, up to 60.
+- Reputation runs from −50 to 100 and is shown at the top of the shop. Beating a boss gives +12, Dr. Vex's Chimera +15. Fleeing costs 6 and going home early from camp costs 4. Retreating after a Lizard tail drop is free. Older saves start with 6 per boss already beaten, up to 60.
 - Every point changes prices by 0.25%: potions, limb upgrades, implants, gear, lab upgrades and the black market get cheaper, and spare parts sell for more. Below 0 it works against you. Tune it in `REP`.
 - The black market opens at 30 reputation, with more parts at 50 and 75. It sells six A-grade designs that never drop (`BMKT`, with `blk:1` in `FUSE`).
-- Stock is limited to 1 or 2 of each design. A delivery refills it after every 3 expedition bosses beaten (`BMSTOCK`).
+- Stock is limited to 1 or 2 of each design. A delivery refills it after every 3 bosses or mutant nests beaten (`BMSTOCK`).
 
 ### Fusion parts
 - When a creature is created in the lab (10%) or bred (16%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. Every matching birth that misses adds 1% to the next chance, up to 15%, until one forms. They never form from splicing spare limbs, drops or combining.
@@ -242,6 +242,16 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Rage serum, Ironhide elixir and Smelling salts used at camp last for the next fight.
 - **Boosts don't stack:** one Rage serum and one Ironhide elixir per creature per fight, counting doses taken at camp. The two can be combined.
 - The No potions contract also blocks potions at camp.
+
+### Area scientists and field notes
+- Every area has its own scientist (`SCI`), with their own signature and pen: the eight contestants in the Present day, the team that followed Vex in the Primordial, and the Institute's last staff in the Deep earth.
+- Each left three pages, every one about an animal of that area. Page 1 comes with your first win there. Page 2 is in a cache or secret (or a 25% chance after a win) and has that animal's DNA taped to it. The boss gives whatever is left. The Hunt tab and the route say where the next page is, and the Journal's Case files tab keeps them. State: `GS.pg`; code: `findPage`, `pgHint`.
+- Torn scraps are about animals of the area you find them in and are signed by its scientist (`x.w`). Fusion notes prefer recipes that use a local animal. Rival creatures belong to that area's scientist and have a local animal as one parent.
+- Finishing sets of notes moves the story on: 3 and 5 contestants, 2 of Vex's team, and Theo Crane's.
+
+### Beaten bosses stay gone
+- Once you beat an area's boss it never comes back. You can still explore there (`EXP.clr`, `clr()`): half of the plain fights become mutants, and the route ends at a **mutant nest** (solo: a mutant and a minion; party: three creatures, two of them mutants) that pays 75% more. Clearing a nest still counts towards black market deliveries.
+- The Deep earth no longer loops. Old saves that had cleared it keep all eight bosses beaten.
 
 ### Story: Dr. Vex
 - **Setup:** you found **the Singularity**: splice enough and hybrids start improving themselves until all life, people included, is raw material. Your old boss, Dr. Vex, kept splicing anyway. You take prize money from **the Institute**, which wants hybrids to sell as weapons, and secretly spend it on the DNA that can stop all of it.
