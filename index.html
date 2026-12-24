@@ -258,7 +258,7 @@ section[data-hide]{display:none!important}
 .lrow .up{min-height:32px;padding:2px 10px;font-size:12px}.upg{font-style:normal;font-weight:700;font-size:12px;color:#5a6bd1}
 .ssp{font-size:12px;font-weight:700;background:#5a6bd122;color:#5a6bd1;border-radius:99px;padding:1px 8px}
 .sb.ev u{background:#9b6bff}.bio{font-style:italic;color:var(--soft);margin:4px 0 8px;line-height:1.4}.mgood{color:#8a3fd1;font-weight:600}.mbad{color:#c0521c;font-weight:600}
-.nem{color:#ff9aa6;font-weight:700}.destmsg{color:#ffd166;font-weight:700}
+.nem{color:#ff9aa6;font-weight:700}.basep{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35)}.basep p{margin:0;font-size:14px}.basep.on{outline:2px solid #ffd84a}.basep button{margin-top:8px;min-height:44px}.destmsg{color:#ffd166;font-weight:700}
 #tg .rnd{background:linear-gradient(135deg,#3a2650,#1a0a0f)!important;color:#fff}
 #trail span.nm{outline:2px solid #ff4d5e;border-radius:50%}
 </style>
@@ -1965,7 +1965,7 @@ function resolveC(c){
   for(const k in c.graft||{}){const d=BY[c.graft[k]];if(d&&!(SHAPE_SLOTS.includes(k)&&isPlantSp(d.id)&&!plantOnly({a:c.a,b:c.b,c3:c.c3}))){t[k]=d[k];t.from={...t.from,[k]:d.id};delete t.art}}
   if(c.gen>=2){t.gen=c.gen;delete t.art}
   if(c.fz)for(const k in c.fz){const z=fzOf(c,k);if(z&&!(c.lost||{})[k]){t.fz={...t.fz,[k]:z};t.pal=[...(t.pal||[]),z.o];delete t.art}}
-  t.ad={};for(const k of c.bm||[])if(BMUT[k]&&BMUT[k].kind==='adapt')t.ad[k]=1;
+  t.ad={};t.bt=[];for(const k of c.bm||[])if(BMUT[k]){if(BMUT[k].kind==='adapt')t.ad[k]=1;else if(BMUT[k].T)t.bt.push(k)}
   const cy=cybOn(c);if(cy.length){t.cyb=cy.length;t.cy=Object.fromEntries(cy.map(k=>[k,1]));t.pal=[...t.pal,'cyber'];delete t.art}
   {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;delete t.art}}
   if(c.flora&&BOTA[c.flora]){const q=BY[c.flora].colors,w=FTINT[c.flora]||q.main;t.flora=c.flora;t.colors={...t.colors,main:tint(t.colors.main,w,.34),belly:tint(t.colors.belly,w,.2),head:tint(t.colors.head||t.colors.main,w,.28)};delete t.art;t.pal=[...(t.pal||[]),c.flora,'flora']}
@@ -2071,7 +2071,16 @@ const BMUT={
  thickhide:{n:'Scar-tough hide',kind:'inherit',d:'A parent was covered in scars: +8% defence'},
  unstable:{n:'Unstable genes',kind:'inherit',d:'A parent was dosed with Mutagen: born with an extra mutation'},
  revenant:{n:'Revenant',kind:'bad',d:'Came back from the dead: −12% health, +8% attack'},
- chromeborn:{n:'Chrome-born',kind:'inherit',d:'A parent carried cybernetics: +10% speed, but a little colder (5 less trust to start)'}};
+ chromeborn:{n:'Chrome-born',kind:'inherit',d:'A parent carried cybernetics: +10% speed, but a little colder (5 less trust to start)'},
+ // from living at a base: one per terrain (T). They work like a home part that can't be broken
+ at_sav:{n:'Dust lungs',kind:'base',T:'savanna',d:'Adapted to the savanna: no terrain penalties or event damage there'},
+ at_ree:{n:'Reef lungs',kind:'base',T:'reef',d:'Adapted to the coral reef: no terrain penalties or event damage there'},
+ at_cli:{n:'Cliff grip',kind:'base',T:'cliffs',d:'Adapted to the sky cliffs: no terrain penalties or event damage there'},
+ at_tun:{n:'Frost blood',kind:'base',T:'tundra',d:'Adapted to the frozen tundra: no terrain penalties or event damage there'},
+ at_swa:{n:'Bog skin',kind:'base',T:'swamp',d:'Adapted to the swamp: no terrain penalties or event damage there'},
+ at_vol:{n:'Ember hide',kind:'base',T:'volcano',d:'Adapted to the volcano: no terrain penalties or event damage there'},
+ at_cav:{n:'Cave senses',kind:'base',T:'caves',d:'Adapted to the night caves: no terrain penalties or event damage there'},
+ at_jun:{n:'Vine limbs',kind:'base',T:'jungle',d:'Adapted to the jungle: no terrain penalties or event damage there'}};
 // ===== Funny bios: each parent has a kind and a quirk; pairs of kinds pick a joke =====
 const PER={hare:['prey','can hit 70 km/h and still looks surprised','boxes other hares for fun every spring'],sheep:['prey','is mostly wool and opinions','follows the flock straight into battle'],hippo:['giant','kills more people than lions do and looks smug about it','sweats its own red sunscreen'],gorilla:['giant','shares 98% of your DNA and none of your patience','beats its chest as a formal complaint'],porcupine:['prey','has 30,000 quills and zero chill','floats, thanks to hollow quills'],armadillo:['prey','jumps straight up when startled, which helps nobody','is basically a taco with legs'],platypus:['weird','lays eggs, has venom, glows under UV and refuses to explain','was assumed to be a prank by the first scientists who saw one'],orca:['pred','is technically a dolphin, which is worse','teaches its kids to hunt sharks for fun'],ostrich:['giant','can disembowel a lion with one kick','has eyes bigger than its brain'],chameleon:['pred','changes colour with its mood, and its mood is murder','has a tongue longer than its body'],tortoise:['ancient','can live 170 years out of pure spite','has outlived every scientist who studied it'],cobra:['pred','has no legs and no problem with that','spits venom at your eyes from two metres'],axolotl:['weird','can regrow its own brain and still forgets things','smiles constantly and nobody knows why'],piranha:['pred','travels in gangs and eats in seconds','barks when annoyed. Yes, barks'],anglerfish:['weird','hunts with a glowing forehead flashlight','fuses permanently to its partner on the first date'],seahorse:['sea','is a fish where the dads give birth','swims so badly it can be beaten by a current'],tarantula:['pred','flicks itchy butt-hairs as a weapon','can go two years without eating and stay cranky'],pitbull:['pred','was bred for loyalty and has a lot of it','wags its whole body, not just its tail'],cockroach:['prey','can live a week without its head','has outlasted the dinosaurs and plans to outlast you'],beetle:['giant','can lift 850 times its own weight','uses its horn to bench-press rivals'],honeybee:['sky','dies after one sting and considers it worth it','dances to tell friends where the snacks are'],squid:['sea','has eyes the size of dinner plates','wrestles sperm whales in total darkness'],mantisshrimp:['pred','punches as fast as a bullet and boils the water doing it','sees colours you will never know exist'],earthworm:['prey','has five hearts and still gets eaten','is a mouth on one end and a problem on the other'],tardigrade:['weird','survived being shot into open space','can be dried out, frozen and boiled, then shrug'],anemone:['sea','looks like a flower and stings like a wasp','lets clownfish live in it rent-free'],pitcher:['weird','is a cup of soup that eats whoever falls in','has been caught digesting a rat'],rose:['weird','is a gift with knives','smells lovely while it stabs you'],kelp:['weird','grows 60 cm a day and is not even a plant','holds itself up with tiny gas balloons'],glowcap:['weird','glows green at night and will not say why','lights the forest floor one creepy patch at a time'],slimemold:['weird','has no brain and still solves mazes','redesigned a rail network better than engineers'],paraceratherium:['ancient','is the biggest land mammal that ever lived','eats the tops off trees like popcorn'],dunkleosteus:['ancient','has bone plates instead of teeth','bites harder than almost anything ever'],quetzalcoatlus:['ancient','is as tall as a giraffe and can fly','stalks prey on foot like a terrible stork'],woollyrhino:['ancient','grows a horn as long as your arm','sweeps snow aside with its face'],deinosuchus:['ancient','ate dinosaurs','is a crocodile the size of a bus'],arthropleura:['ancient','is a millipede longer than a car','has never once lost a race to a snail'],andrewsarchus:['ancient','has a skull nearly a metre long','is either a wolf, a pig or a hippo, depending who you ask'],meganeura:['ancient','is a dragonfly with the wingspan of a hawk','breathed air with far more oxygen in it'],scorpion:['pred','glows under ultraviolet light and is smug about it','carries its babies on its back to every fight'],mantis:['pred','eats its dates','prays before every meal, which is you'],crab:['prey','only walks sideways out of spite','pinches first and apologises never'],jellyfish:['weird','has no brain and still beats you at chess','is 95% water and 5% sting'],snail:['prey','carries its whole house everywhere','leaves a slime trail across your notes'],starfish:['weird','can regrow its arms and keeps showing off','eats by pushing its stomach out of its mouth'],flytrap:['pred','counts to two before it snaps','is technically a vegetarian\'s nightmare'],cactus:['prey','gives the worst hugs in the lab','has not needed a drink since March'],sunflower:['weird','turns to stare at the lab lamps','is relentlessly, suspiciously cheerful'],flyagaric:['weird','is extremely poisonous and very proud of its spots','looks like it belongs in a fairy tale, but the bad kind'],cordyceps:['weird','would like to borrow your brain for a while','turns ants into zombies as a hobby'],lion:['pred','demands to be called "Your Majesty"','naps 20 hours a day'],tiger:['pred','thinks stripes count as camouflage indoors','hates being called a big cat'],cat:['pred','knocks your test tubes off the bench on purpose','ignores every command on principle'],
  wolf:['pred','howls at the lab lights','insists on a pack meeting before every fight'],fox:['pred','steals the lab snacks','has a scheme for everything'],horse:['prey','spooks at plastic bags','is convinced it is faster than you'],
@@ -2105,8 +2114,8 @@ function bioOf(c){
   const extra=[A[1],B[2],B[1],A[2]].filter(q=>!main.includes(q)).slice(0,2);
   return `${main} Also ${extra.join(', and ')}.`;
 }
-const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptation',bad:'Defect',inherit:'Inherited from a parent'};
-function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>BMUT[k].kind!=='inherit'&&(BMUT[k].kind==='bad')===bad))}
+const MKIND={attack:'Signature attack',passive:'Passive ability',adapt:'Adaptation',bad:'Defect',inherit:'Inherited from a parent',base:'Adapted at your base'};
+function rollMutation(n){if(Math.random()>=(MCH[n]||0))return null;const bad=Math.random()<.12;return pick(Object.keys(BMUT).filter(k=>!['inherit','base'].includes(BMUT[k].kind)&&(BMUT[k].kind==='bad')===bad))}
 const hasBM=(c,k)=>!!(c&&c.bm&&c.bm.includes(k));
 // ================= abominations =================
 // Very rarely a mix is born an abomination (c.abo={n: fights}): huge stats, a bill and a new bad trait after every real fight,
@@ -2646,9 +2655,9 @@ for(const T in HOME)for(const k of FLO_IDS)delete HOME[T][k];   // plants carry 
 const HOMEB={savanna:{spd:1.1},reef:{spd:1.1},cliffs:{def:1.1},tundra:{def:1.1},swamp:{ev:.05},volcano:{def:1.1},caves:{acc:.1},jungle:{ev:.06}};
 const HOMEI={savanna:'🌾',reef:'🌊',cliffs:'⛰️',tundra:'❄️',swamp:'🐸',volcano:'🌋',caves:'🦇',jungle:'🌴'};
 const hasLimb=(t,k)=>{const v=k==='legs'?t.legs.type:t[k];return !!v&&!['none','stump','gone'].includes(v)};
-function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const z=fzT(t,k),sp=[t.from?t.from[k]:t.id,z&&z.o].find(q=>q&&H[q]&&H[q][0]===k);return sp&&hasLimb(t,k)?{k,sp,n:H[sp][1]}:null}).filter(Boolean)}
+function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const z=fzT(t,k),sp=[t.from?t.from[k]:t.id,z&&z.o].find(q=>q&&H[q]&&H[q][0]===k);return sp&&hasLimb(t,k)?{k,sp,n:H[sp][1]}:null}).filter(Boolean).concat((t.bt||[]).filter(b=>BMUT[b].T===T.id).map(b=>({bt:b,n:BMUT[b].n})))}
 // in a fight: is a home part still working?
-const atEase=(f,T)=>homeOf(f.t,T).some(h=>!(f.limbs[h.k]&&f.limbs[h.k].broken));
+const atEase=(f,T)=>homeOf(f.t,T).some(h=>h.bt||!(f.limbs[h.k]&&f.limbs[h.k].broken));
 const homeSp=(x,T)=>[x.sp,x.fz&&x.fz.o].find(q=>q&&HOME[T.id][q]&&HOME[T.id][q][0]===x.k),homeBiomes=x=>x.bare?[]:TER.filter(T=>homeSp(x,T));
 const homeChip=(x,mini)=>homeBiomes(x).map(T=>`<i class="hmt" data-tip="${esc(`${HOME[T.id][homeSp(x,T)][1]}: no penalties or event damage in the ${T.n.toLowerCase()} while this part works`)}">${HOMEI[T.id]}${mini?'':` ${esc(T.n)}`}</i>`).join('');
 const FOUND={};TER.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});FOUND[T.boss]=['Boss of the '+T.n.toLowerCase()];FOUND[T.boss2]=['Primordial boss: '+T.n.toLowerCase()]});
@@ -2663,7 +2672,7 @@ function envOf(t,T){
   return{m,tags};
 }
 const effDesc=e=>Object.entries(e).map(([k,v])=>k==='drain'?`loses ${Math.round(v*100)}% health every turn`:k==='ev'?`${v>0?'+':''}${Math.round(v*100)}% dodge`:k==='acc'?`${v>0?'+':''}${Math.round(v*100)}% accuracy`:`${v>1?'+':''}${Math.round((v-1)*100)}% ${{atk:'attack',def:'defence',spd:'speed'}[k]}`).join(', ');
-const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="${esc(x.home?`Home part (${LKN[x.home.k].toLowerCase()}, ${BY[x.home.sp].n}): no terrain penalties, and terrain events can't hurt it while this part works${effDesc(x.e)?'. Also '+effDesc(x.e):''}`:`${x.l} (terrain ${x.good?'bonus':'penalty'}): ${effDesc(x.e)}`)}">${x.home?'🏠 ':''}${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
+const etags=E=>`<div class="etags">${E.tags.length?E.tags.map(x=>`<i class="${x.good?'g':'b'}" data-tip="${esc(x.home&&x.home.bt?`Adapted from living at a base: no terrain penalties, and terrain events can't hurt it${effDesc(x.e)?'. Also '+effDesc(x.e):''}`:x.home?`Home part (${LKN[x.home.k].toLowerCase()}, ${BY[x.home.sp].n}): no terrain penalties, and terrain events can't hurt it while this part works${effDesc(x.e)?'. Also '+effDesc(x.e):''}`:`${x.l} (terrain ${x.good?'bonus':'penalty'}): ${effDesc(x.e)}`)}">${x.home?'🏠 ':''}${esc(x.l)}</i>`).join(''):'<i>No terrain effect</i>'}</div>`;
 
 // ================= game state =================
 // Three save slots. Slot 1 keeps the original key, so older saves carry over into it.
@@ -2690,6 +2699,22 @@ function save(){if(noSave)return;GS.at=Date.now();try{localStorage.setItem(KEY,J
 const musOf=c=>Math.min(1,Math.min(.6,((c.lvl||1)-1)*.07)+(c.roid||0)*.22+Object.values(c.up||{}).filter(Boolean).length*.07);
 const fsOf=c=>c.fs!=null?c.fs:((c.id||0)*37)%1024;
 const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{fseed:fsOf(c),lvl:c.lvl,mus:musOf(c),roid:c.roid||0,sc:c.scars,mut:c.muts>0||(c.bm||[]).some(k=>BMUT[k]&&BMUT[k].kind!=='bad'),prop:!!prop});
+// ================= base =================
+// Set up a base in any terrain whose boss you've beaten (GS.base = terrain id). Creatures made there, and creatures that survive
+// a real fight while it's their home, have a small chance to grow that terrain's adaptation. Those already at home there don't roll.
+const BASE={born:.1,fight:.04,cost:{1:150,2:250,3:400}};
+const baseT=()=>TB[GS.base]||null,baseBeat=id=>[1,2,3].some(n=>!!((GS.bossW||{})[n]||{})[id]);
+const baseMut=T=>Object.keys(BMUT).find(k=>BMUT[k].T===T.id);
+const baseCan=(c,T)=>!!T&&!plantOnly(c)&&!homeOf(resolveC(c),T).length;
+function baseRoll(c,ch){const T=baseT();if(!T||c.guest||!baseCan(c,T)||Math.random()>=ch)return null;const k=baseMut(T);c.bm=[...(c.bm||[]),k];return k}
+const baseLine=(c,k)=>`${HOMEI[BMUT[k].T]} ${c.name} adapted to life at your base: ${BMUT[k].n}. ${BMUT[k].d}.`;
+const baseHint=()=>{const T=baseT();return T?`<span class="mut" data-tip="${esc(`Your base is in the ${T.n.toLowerCase()}. Chance to be born with ${BMUT[baseMut(T)].n}: ${BMUT[baseMut(T)].d}. Animals already at home there don't need it`)}">⛺ ${Math.round(BASE.born*100)}% adapted</span>`:''};
+function setBase(id){const T=TB[id];if(!T||GS.base===id||!baseBeat(id)||EXP||BT&&!BT.over)return;const p=deal(BASE.cost[T.tier]);if(GS.money<p)return;GS.money-=p;GS.base=id;save();refresh()}
+function basePanel(T){const k=baseMut(T),odds=`With your base here, each animal you make or breed has a ${Math.round(BASE.born*100)}% chance to grow <b>${esc(BMUT[k].n)}</b>, and ${Math.round(BASE.fight*100)}% each time it survives a real fight anywhere: no terrain penalties or event damage in the ${esc(T.n.toLowerCase())}.`;
+  if(GS.base===T.id)return `<div class="basep on"><p><b>⛺ Your base is here.</b> ${odds}</p></div>`;
+  if(!baseBeat(T.id))return `<div class="basep"><p>⛺ Beat this terrain's boss to set up a base here.</p></div>`;
+  const p=deal(BASE.cost[T.tier]),o=baseT();return `<div class="basep"><p>⛺ ${odds}${o?` You can only have one base, so this moves it from the ${esc(o.n.toLowerCase())}.`:''}</p><button class="ghost" data-setbase="${T.id}" ${GS.money<p?'disabled':''}>${o?'Move base here':'Set up base here'} ($${p})</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-setbase]');if(b)setBase(b.dataset.setbase)});
 // ================= reputation =================
 // Beating bosses raises it, retreating lowers it. It sets shop prices and opens the black market.
 const REP={min:0,max:100,first:12,again:6,vex:15,flee:-6,home:-4,step:.0025,ranks:[[-50,'Runaway'],[0,'Unknown'],[15,'Known'],[30,'Respected'],[50,'Feared'],[75,'Legend']]};
@@ -2822,7 +2847,7 @@ function renderCost(){
   const{n}=htax(BY[S.a],BY[S.b]);
   if(n===7){$('cost').innerHTML='<p class="msg"><b>Same animal twice.</b> Pick a different parent.</p>';updFunds();return}
   const C=costOf(S),cost=C.total,short=GS.money<cost,c=labC(S.p),st=cStats(c),t=resolveC(c),rn=nOf(c);
-  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),FUSE_CH.lab)}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
+  $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),FUSE_CH.lab)}${baseHint()}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
   <p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
@@ -2922,10 +2947,10 @@ function create(){
   GS.money-=cost;
   const nick=($('nk')?.value||'').trim()||S.nick||randName();
   const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick,fs:rollOf().fs},GS.nid++);c.cost=cost;c.temp=$('tmp')?.value||'aggressive';S.temp=c.temp;
-  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),FUSE_CH.lab);rollShed(c);const ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
+  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),FUSE_CH.lab);rollShed(c);const bs=baseRoll(c,BASE.born),ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
   S.nick=randName([S.a,S.b]);if(GS.lr)delete GS.lr[pairK()];S.p={...rollOf().p};
   GS.roster.unshift(c);SEL=c.id;save();
-  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}${ab?` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`:''}`;
+  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}${bs?` <span class="mgood">${esc(baseLine(c,bs))}</span>`:''}${ab?` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`:''}`;
   refresh();dishScene({a:c.a,b:c.b,ok:true,c,title:ab?'☣ Abomination!':fz?`⚛ Fusion! ${esc(c.name)} is alive!`:`${esc(c.name)} is alive!`,note:bornNote(c)});
 }
 
@@ -2954,7 +2979,7 @@ const slim=c=>{const K=['a','b','c3','flora','abo','p','sp','nick','name','lvl',
 const CSP=['lion','tiger','cat','wolf','fox','horse','zebra','elephant','giraffe','bat','eagle','owl','penguin','croc','frog','shark','octopus','butterfly','rabbit','goat','deer','scorpion','mantis','crab','jellyfish','snail','starfish','flytrap','cactus','sunflower','flyagaric','cordyceps','smilodon','megalodon','haast','mammoth','megalania','trex','cavebear','dodo','paraceratherium','dunkleosteus','quetzalcoatlus','woollyrhino','deinosuchus','arthropleura','andrewsarchus','meganeura','hare','sheep','hippo','gorilla','porcupine','armadillo','platypus','orca','ostrich','chameleon','tortoise','cobra','axolotl','piranha','anglerfish','seahorse','tarantula','beetle','honeybee','squid','mantisshrimp','earthworm','tardigrade','anemone','pitcher','rose','kelp','glowcap','slimemold'];
 AN.forEach(a=>{if(!CSP.includes(a.id))CSP.push(a.id)});
 const CTR=['bloodthirsty','hardened','fearless','vengeful','avenger','cunning','skittish','broken','unstable'],CTEMP=['','aggressive','stoic','skittish','loyal','feral'],CDYE=['','crimson','ash','gold','midnight','toxic','bone','ember'],CGEAR=['','collar','charm','harness','cloak','banner','muzzle'],
- CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=['venom','thunder','acid','spurs','howl','regen','hide','heart','reflex','sense','gills','glide','coat','night','brittle','twitchy','sickly','clumsy','sluggish','feeble','thinskin','mighty','calm','ironbone','roidbaby','overspliced','battleborn','thickhide','unstable','chromeborn','shed','aim','revenant'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+ CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=['venom','thunder','acid','spurs','howl','regen','hide','heart','reflex','sense','gills','glide','coat','night','brittle','twitchy','sickly','clumsy','sluggish','feeble','thinskin','mighty','calm','ironbone','roidbaby','overspliced','battleborn','thickhide','unstable','chromeborn','shed','aim','revenant','at_sav','at_ree','at_cli','at_tun','at_swa','at_vol','at_cav','at_jun'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
 // CBM is written out because codes store positions in it: add new mutations at its end, wherever they sit in BMUT.
 Object.keys(BMUT).forEach(k=>{if(!CBM.includes(k))CBM.push(k)});
 function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v|0));for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
@@ -3082,7 +3107,7 @@ function inheritLife(c,x,y){const got=[],has0=k=>(c.bm||[]).includes(k),add=k=>{
   const life=z=>[(z.roid||0)>0&&'roidbaby',Object.keys(z.graft||{}).length+Object.keys(z.fz||{}).length>=2&&'overspliced',(z.vet||(z.wins||0)>=10)&&'battleborn',(z.scars||0)>=5&&'thickhide',(z.muts||0)>=2&&'unstable',Object.values(z.cyb||{}).some(Boolean)&&'chromeborn'].filter(Boolean);
   for(const k of [...new Set([...life(x),...life(y)])])if(Math.random()<.35)add(k);
   if(got.includes('roidbaby'))c.roid=Math.max(c.roid||0,1);
-  if(got.includes('unstable')){const m=pick(Object.keys(BMUT).filter(k=>!['bad','inherit'].includes(BMUT[k].kind)&&!has0(k)));if(m)add(m)}
+  if(got.includes('unstable')){const m=pick(Object.keys(BMUT).filter(k=>!['bad','inherit','base'].includes(BMUT[k].kind)&&!has0(k)));if(m)add(m)}
   if(got.includes('chromeborn'))addDis(c,5);
   return got.filter(k=>BMUT[k].kind==='inherit').map(k=>`<b class="prize">Inherited: ${esc(BMUT[k].n)}</b>`).join(' ')}
 function inbreedOutcome(c,F){if(F<=0)return '';c.inb=Math.round(F*1000)/1000;c.bm=c.bm||[];const notes=[];
@@ -3147,9 +3172,9 @@ function breed(){
   if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
   const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed);
   c.par=[x.name,y.name];c.ped=[pedSnap(x,2),pedSnap(y,2)];c.cost=Q.total;c.temp=x.temp||c.temp;
-  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=[inbreedOutcome(c,Q.F),inheritLife(c,x,y)].filter(Boolean).join(' '),ab=rollAbo(c,x.abo||y.abo?ABO.kin:ABO.breed);c.bio=bioOf(c);
+  const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=[inbreedOutcome(c,Q.F),inheritLife(c,x,y)].filter(Boolean).join(' '),bs=baseRoll(c,BASE.born),ab=rollAbo(c,x.abo||y.abo?ABO.kin:ABO.breed);c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;if(ab)brdMsg+=` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`;
+  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;if(bs)brdMsg+=` <span class="mgood">${esc(baseLine(c,bs))}</span>`;if(ab)brdMsg+=` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`;
   save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:ab?'☣ Abomination!':fz?`⚛ Fusion! ${esc(c.name)} is born!`:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
 }
 function renderBreed(){
@@ -3167,7 +3192,7 @@ function renderBreed(){
     const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div>${relLine(x,y)}${inbW}<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
-    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed)}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
+    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),FUSE_CH.breed)}${baseHint()}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
@@ -3400,10 +3425,10 @@ const WREG={tundra:{e:'❄️',p:'M28 26L70 12L128 18L150 40L140 78L96 88L48 80L
   savanna:{e:'🦁',p:'M110 150L118 112L132 128L176 146L232 140L248 112L272 158L262 196L210 222L148 220L104 196Z',lx:186,ly:184},
   reef:{e:'🐠',p:'M272 158L320 176L370 168L392 202L378 236L322 244L276 226L262 196Z',lx:326,ly:206}};
 function worldMap(sel){const reg=TER.map(T=>{const R=WREG[T.id];if(!R)return '';const S=SCN[T.id]||SCN.savanna,on=T.id===sel,beat=(()=>{try{return bossBeat(T.id)}catch(e){return false}})(),bn=(()=>{try{return BY[bossOf(T)].n}catch(e){return 'Boss'}})();
-    return `<g class="wreg${on?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}`)}">
+    return `<g class="wreg${on?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}${GS.base===T.id?'. Your base is here':''}`)}">
       <path d="${R.p}" fill="${S.mid}" stroke="#0b1014" stroke-width="3" stroke-linejoin="round"/><path d="${R.p}" fill="${S.far}" opacity=".35" transform="translate(0 -3)"/>
       <text x="${R.lx}" y="${R.ly-6}" text-anchor="middle" font-size="20">${R.e}</text><text class="wn" x="${R.lx}" y="${R.ly+12}" text-anchor="middle">${esc(T.n)}</text>
-      <text class="wd" x="${R.lx}" y="${R.ly+24}" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}${beat?' 👑':''}</text></g>`}).join('');
+      <text class="wd" x="${R.lx}" y="${R.ly+24}" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}${beat?' 👑':''}${GS.base===T.id?' ⛺':''}</text></g>`}).join('');
   return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><rect width="400" height="250" rx="14" fill="#123447"/>
     ${[...Array(9)].map((_,i)=>`<path d="M${10+i*44} ${30+(i%3)*80}q8 -4 16 0t16 0" stroke="#2b5d78" stroke-width="2" fill="none"/>`).join('')}
     <path d="M28 26L70 12L128 18L166 14L214 8L300 14L352 24L378 56L386 128L392 202L378 236L322 244L210 222L148 220L104 196L66 168L24 152L10 104L22 54Z" fill="#0b1014" transform="translate(0 6)" opacity=".5"/>${reg}</svg>
@@ -3547,7 +3572,7 @@ function renderPreviews(){
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='linear-gradient(135deg,#3a2650,#1a0a0f)';$('terr').innerHTML=`<b>Random</b><p>Free. Lands you in any terrain.</p>${nem}${dm}`}
   else{$('terr').style.background=T.bg;
-    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><p><small>🏠 Natives carry a part that makes them immune to this place. Splice one on and your creature is too.</small></p><div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${esc(`${has(x)?'':'Beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${HOME[T.id][x][1]} (${LKN[HOME[T.id][x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs${bossBeat(T.id)?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bossBeat(T.id)?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}${bossBeat(T.id)?'✓ Beaten':'Boss'}</div></div>${nem}${dm}`;fit($('terr'))}
+    $('terr').innerHTML=`<b>${T.n} ${danger(T)}</b>${me?etags(envOf(resolveC(me),T)):''}<p>${ico(T.ic,'Terrain event')} <small>Every 3 rounds: ${T.ev}</small></p><p><small>🏠 Natives carry a part that makes them immune to this place. Splice one on and your creature is too.</small></p>${basePanel(T)}<div class="wild">${T.nat.map(x=>`<div class="${has(x)?'':'new'}" data-tip="${esc(`${has(x)?'':'Beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${HOME[T.id][x][1]} (${LKN[HOME[T.id][x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}${has(x)?esc(BY[x].n):'New DNA'}</div>`).join('')}<div class="bs${bossBeat(T.id)?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bossBeat(T.id)?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}${bossBeat(T.id)?'✓ Beaten':'Boss'}</div></div>${nem}${dm}`;fit($('terr'))}
   $('threat').innerHTML=threat(team,TT,rand?TER:[T]);
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
@@ -4281,6 +4306,7 @@ function progress(f,won,opp,spar,final){
   if(!spar&&!c.guest)for(const k of cybOn(c))c.cyw={...c.cyw,[k]:((c.cyw||{})[k]||0)+1};
   let xp=won?60+10*opp.lvl+(opp.boss?80:0):25;if(spar)xp=Math.round(xp/2);
   c.xp+=xp;lines.push(`+${xp} XP`);
+  if(!spar){const k=baseRoll(c,BASE.fight);if(k)lines.push(baseLine(c,k))}
   while(c.xp>=c.lvl*100&&c.lvl<20){c.xp-=c.lvl*100;c.lvl++;lines.push(`Level up! Now level ${c.lvl}, and a little bigger`)}
   let ns=0;for(let k=0;k<Math.min(3,f.wounds);k++)if(Math.random()<.55)ns++;
   ns=Math.min(ns,12-c.scars);if(ns>0){c.scars+=ns;lines.push(`${ns} wound${ns>1?'s':''} healed into scars (+${String(+(ns*1.5).toFixed(1))} defence)`)}
