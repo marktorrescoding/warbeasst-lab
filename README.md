@@ -421,3 +421,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - While you have a base, animals made or bred have a 10% chance to be born adapted to its terrain.
 - There is one adaptation per terrain, such as Reef lungs or Ember hide. It works like a home part that can't be broken: no terrain penalties, no event damage, and the home bonus if the animal has no other bonus there. Animals already at home there don't roll.
 - Tune it in `BASE`. The mutations are the `at_` entries in `BMUT`; they never appear as ordinary birth mutations.
+
+## Where panel restyle
+
+- The world map has a sandy coastline, waves, a compass, little pixel scenery in each region (trees, peaks, lava, reeds, coral), names and prices in readable pill labels, a crown on biomes whose boss you've beaten, and a glowing animated outline on the selected one.
+- The biome card opens with a banner of that biome's pixel scenery (name, danger and price on top), then tidy rows for the terrain event, home advantage and base, and a **Natives** collection grid with a progress bar: collected species show their sprite and name, unknown ones a dark silhouette and "?", and the boss tile is highlighted.
