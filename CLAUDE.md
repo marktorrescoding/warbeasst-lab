@@ -44,6 +44,7 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 | Terrains, wild animals, bosses | `TER`, `genWild`, `TMULT`, `TIERS` |
 | Expeditions and route maps | `startExp`, `nextEncounter`, `EXP`, `WREG` |
 | Battles | `startBattle`, `act`, `missOf`, `preview`, `endFight`, `BT` |
+| Bases and black market stock | `BASE`, `baseRoll`, `BMKT`, `bmStock` |
 | Prices and creation cost | `costOf`, `LABUP`, `upPrice` |
 | Save data | `GS`, `save()`; three slots in local storage |
 
@@ -76,6 +77,7 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
+- **2026-12-24, bases, fusion odds, black market stock:** a base (`GS.base`, `BASE`) in a terrain whose boss you've beaten gives births a 10% chance of that terrain's adaptation (the `at_` mutations). Fusions form more often, and more so after each miss (`FUSE_CH`, `fuseCh`). The black market holds 1 or 2 of each design (`BMSTOCK`). Adapting after a fight was held back on purpose: it is saved on the branch `claude/base-camp`. Don't merge or delete that branch unless the owner asks.
 - **2026-12-24, share codes and tab icon:** codes carry every mutation in the right place again (`packC`, `unpackC`). The deploy copies the icon files: a new file at the top level of the repo reaches the site only if `deploy-pages.yml` copies it.
 - **2026-12-23, Stalker and fog of war:** a Stalker hunts you on route maps, fliers scout hidden stops, and some steps are always fights.
 - **2026-12-23, agent guide:** this file, and the branch-then-merge workflow above.
