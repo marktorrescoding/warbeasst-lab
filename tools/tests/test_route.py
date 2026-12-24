@@ -72,6 +72,12 @@ async def run(b, url):
     if chk["stalk"] or chk["hd"] is not None: fails.append(f"Stalker still shows on the route: {chk}")
     if not chk["forced"]: fails.append("steps 1 and 3 should be fights only")
     print(f"  no Stalker on the route; steps 1 and 3 are fights only: {chk['forced']}")
+    # switching world set by clicking redraws the map with that set's picture and biomes
+    sw = await pg.evaluate("""async()=>{const W=t=>new Promise(r=>setTimeout(r,t));GS.bossW={1:Object.fromEntries(TER.map(T=>[T.id,1])),2:Object.fromEntries(TER2.map(T=>[T.id,1]))};try{closeBT()}catch(e){};routeClose();EXP=null;
+      showTab('arena',true);fillArena();await W(200);const out=[];for(const n of [2,3,1]){document.querySelector(`#wsets [data-wset="${n}"]`).click();await W(200);out.push([n,document.querySelector('#tg image').getAttribute('href'),document.querySelector('#tg .wn').textContent,TERS[n][0].n])}return out}""")
+    for n, href, first, want in sw:
+        if (n > 1 and f"-{n}" not in href) or first != want: fails.append(f"set {n} click didn't redraw the map: {href}, {first} (want {want})")
+    print(f"  world set switch redraws the map: {[x[2] for x in sw]}")
     fails += [f"page error: {e}" for e in errs]
     await pg.close()
     return fails

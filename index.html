@@ -3868,7 +3868,7 @@ function fillArena(){
   s2.innerHTML=GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">No creatures</option>';
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
   if(s2.value===s1.value){const o=[...s2.options].find(o=>o.value!==s1.value);if(o)s2.value=o.value}
-  const sel=GS.tsel||'rand';
+  bossMigrate();tselFix();const sel=GS.tsel||'rand';
   $('tg').className='wmapbox';$('tg').innerHTML=worldMap(sel);
   renderPreviews();
 }
@@ -5355,7 +5355,7 @@ $('tpick').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if
   if(PARTY()){if(['s1','s1b','s1c'].some(k=>$(k).value===v))return;$('s1').value=$('s1b').value;$('s1b').value=$('s1c').value;$('s1c').value=v}else $('s1').value=v;$('s1').dispatchEvent(new Event('change'))});
 $('s1b').addEventListener('change',renderPreviews);$('s1c').addEventListener('change',renderPreviews);
 for(const id of['pm','ptip'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b||BT||EXP)return;GS.pmode=b.dataset.pm;save();fillArena()});
-$('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');if(!b||b.disabled||BT||EXP)return;GS.wset=+b.dataset.wset;save();renderPreviews()});
+$('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');if(!b||b.disabled||BT||EXP)return;GS.wset=+b.dataset.wset;tselFix();save();fillArena()});
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
