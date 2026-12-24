@@ -4,6 +4,42 @@ Read this first. It is the short version; `README.md` (long) explains individual
 
 **The game:** splice real animals into hybrids, upgrade them, and fight through expeditions to a boss. It plays in the browser on phones and desktops, and it is live at https://marktorrescoding.github.io/warbeasst-lab/.
 
+## Quick start: your first 10 minutes
+
+```bash
+git fetch origin && git checkout -b claude/<feature> origin/main   # never work on main
+python3 -m http.server 8000                                          # then open http://localhost:8000
+pip install playwright && playwright install chromium                # once, for the tests
+python3 tools/tests/run.py                                           # quick checks, ~2 min; must pass before you merge
+python3 tools/tests/run.py --full                                    # adds the long sweep, ~15 min; run it before merging big changes
+grep -n "// =====" index.html                                        # the script's section headers: your map of the code
+```
+
+Then skim "Where things are" and "Rules that are easy to break" below, and read the top few "Recent merges" so you know what just changed.
+
+### How the game hangs together
+
+- **One file.** `index.html` holds the styles, the markup for every tab, and one inline script wrapped in `{ … }` (so nothing is global). There's no build step or framework.
+- **State is `GS`**, saved to local storage by `save()`. On load, a migration block fills defaults for old saves; that's where new fields get their default.
+- **Tabs** are `<section>`s switched by `showTab()` (hash routing: `#lab`, `#arena`, …). `refresh()` redraws the panels after most actions.
+- **Creatures** are plain objects made by `mkC()`. `resolveC()` turns one into a drawable body plan, `cStats()` gives its final stats, and `draw()` → `svgOf()` → `cSvg()` paint it as SVG, which `pxRun()` then turns into pixel art.
+- **Hunting:** the Hunt tab's world map (`worldMap`, `WREG`) picks a terrain. `startExp()` builds a route (`genRoute`) and opens it (`routeOpen`); picking a stop (`routeGo`) leads to a fight (`nextEncounter` → `startBattle`), an event (`TRAIL`), a camp, a cache or a secret (`SECRET`). The Stalker (`STALK`) trails you, and fog hides the route unless your team has a flier.
+- **Battles:** `startBattle` makes fighters (`mkF`), `beginTurn` rolls dice, `act` resolves a move, `endFight` pays out and shows the camp or the result.
+- **Help for players:** first-time tips (`HINTS`, `hintTick`), Guide mode (`guideNext`), the Journal's Guide tab (`guideHTML`).
+
+### Common tasks
+
+| Task | How |
+|---|---|
+| Add an animal | Add a `Y('id',…)` entry, then run `python3 tools/generate_art.py` to make its sprite. It's appended to `CSP` automatically, so share codes stay valid. |
+| Add a mutation | Add it to `BMUT`. `CBM` (the share-code list) is written out by hand and picks up new `BMUT` keys at its end automatically; never reorder it. Run the tests: `codes` fails if any share-code list changes order. |
+| Change how creatures look | Edit `draw()`. Pure species use the pre-made PNGs in `art/`, so rerun `tools/generate_art.py` and commit the changed sprites. |
+| Add a route stop, secret or event | `RNODE`/`rollRNode`, `SECRET` + `rtSecret`, `TRAIL`. |
+| Add a first-time tip | Add an entry to `HINTS` (`sel` is what it points at; ids starting with `b_` only show in fights). |
+| Add a test | Add a `test_*.py` in `tools/tests/` with an `async def run(browser, url)` that returns a list of problems, and register it in `run.py`. |
+
+**A trap that has bitten us:** code that defines a `const` table near the bottom of the script and is used while the page starts up will crash the whole game (the tabs stop working and every page shows in one long scroll). Put new lookup tables before the code that first uses them. `start()` runs each step separately and shows a red banner with the error if one fails.
+
 ## How we work
 
 Several people and agents work on this repo at the same time, so nobody commits to `main` directly.
@@ -68,15 +104,23 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 
 ## Testing
 
-- **Syntax:** extract the last `<script>` block and run `node --check` on it. The deploy does the same.
-- **In a browser** (Playwright): the script's functions aren't global. In a test copy only, insert `window.T={E:x=>eval(x)};` before the `// ===… boot …===` line, then call `T.E('GS.money')`.
-- Check phone (390px) and desktop (1280px) widths, with no console errors, and play at least one fight and one expedition.
-- For balance changes, compare win rates over hundreds of fights before and after.
+`python3 tools/tests/run.py` runs the suite in `tools/tests/` (it starts its own local server and finds a browser):
+
+| Test | Checks |
+|---|---|
+| syntax | The script parses (the deploy runs the same check). |
+| `load` | The real `index.html` opens on a deep link with a played-in save and 12 older-style saves with missing fields: tabs work, no error banner, no page errors, no sideways scrolling at 360px. |
+| `codes` | Share-code lists only ever grow at the end (compared with `code_lists.json`), and every mutation survives a share-code round trip. If you add to a list on purpose, rerun with `--update-code-lists` and commit the snapshot. |
+| `route` | The world map picks a biome, route rules hold (steps 1 and 3 are fights, one secret), a full run plays through, and the Stalker catches you and can be beaten. |
+| `sweep` (`--full`) | Every tab, a solo expedition in each biome, party runs, breeding, PvP, 30 random creations, every dossier tab, and a save/reload, with zero page errors. |
+
+The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game.html`, git-ignored, deleted afterwards), so they can call game functions directly. Also look at your change by eye at 390px and 1280px. For balance changes, compare win rates over hundreds of fights before and after.
 
 ## Recent merges
 
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
+- **2026-12-24, test suite and quick start (`claude/agent-quickstart`):** `tools/tests/` (`python3 tools/tests/run.py`, `--full` for the long sweep), the quick start at the top of this file, and `.gitignore`. The `codes` test keeps `tools/tests/code_lists.json` as a snapshot of every share-code list and fails if one changes order.
 - **2026-12-24, bases, fusion odds, black market stock:** a base (`GS.base`, `BASE`) in a terrain whose boss you've beaten gives births a 10% chance of that terrain's adaptation (the `at_` mutations). Fusions form more often, and more so after each miss (`FUSE_CH`, `fuseCh`). The black market holds 1 or 2 of each design (`BMSTOCK`). Adapting after a fight was held back on purpose: it is saved on the branch `claude/base-camp`. Don't merge or delete that branch unless the owner asks.
 - **2026-12-24, share codes and tab icon:** codes carry every mutation in the right place again (`packC`, `unpackC`). The deploy copies the icon files: a new file at the top level of the repo reaches the site only if `deploy-pages.yml` copies it.
 - **2026-12-23, Stalker and fog of war:** a Stalker hunts you on route maps, fliers scout hidden stops, and some steps are always fights.

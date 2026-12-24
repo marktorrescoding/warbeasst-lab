@@ -1,0 +1,5 @@
+_test_game.html
+zz_*.html
+__pycache__/
+*.pyc
+.DS_Store
