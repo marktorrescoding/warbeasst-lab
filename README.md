@@ -203,7 +203,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Thick fog and the savanna dust storm are painted from tileable noise with light and shadow, and drift behind and in front of the fighters. The storm lasts for the round it blinds. Tune in `WXK` (colours) and `WXL`/`WXF` (layers).
 
 ### Simpler meals, cleaner builder, Breed tab
-- **Meals:** every creature holds up to 3 meals (🍖🍖🍖). Each expedition or single fight eats one, and with none left it stays home until fed. One Feed button refills it, and Feed all feeds everyone. No more food points, portions, diets or hunger penalties. Feeding still earns back trust.
+- **Meals:** every creature holds up to 3 meals (🍖🍖🍖). Each expedition eats one, and with none left it stays home until fed. One Feed button refills it, and Feed all feeds everyone. No more food points, portions, diets or hunger penalties. Feeding still earns back trust.
 - **Builder:** gene fine-tuning starts folded into a one-line bar. With it folded, the stats, moves, name and Create button sit beside the creature, so the builder fits a laptop screen. The parent lists scroll inside their own columns.
 - **Breed tab:** breeding has its own tab next to Beasts.
 
@@ -439,3 +439,6 @@ Attack is now a sword, Speed a fast-forward arrow, Dodge a sidestep (ghost and s
 
 ### Seamless necks
 Necks now melt into the body: the body's shading and pattern are blended over the base of the neck, so there's no crease or colour edge at the shoulder. The species sprites were regenerated.
+
+### Single fight removed
+The Hunt tab no longer has a Single fight button: hunting is done through expeditions.

@@ -365,7 +365,6 @@ section[data-hide]{display:none!important}
       <div id="rescues"></div><p class="msg inj" id="amsg" hidden></p>
       <button class="go big" id="exb">Expedition<small>Choose your route, then the boss<span id="exup"></span></small></button>
       <div class="ptip" id="ptip" hidden></div>
-      <button class="ghost" id="skb">Single fight<small id="skbs"></small></button>
       <details id="sparbox"><summary>Spar at home</summary><select id="s2" aria-label="Sparring partner"></select>
       <select id="c2" aria-label="Who controls the partner"><option value="cpu">vs computer</option><option value="you">vs player 2</option></select>
       <button class="ghost" id="spb">Spar<small>Nobody dies</small></button></details>
@@ -3717,9 +3716,8 @@ function renderPreviews(){
   // nudge towards a party: every boss has a minion with it and stays two levels above you, so levelling a lone beast doesn't close the gap
   {const n=GS.roster.filter(c=>!plantOnly(c)&&!c.capt).length,el=$('ptip');el.hidden=PARTY()||!n;
     el.innerHTML=el.hidden?'':`<p><b>Bring a party to the boss.</b> It has a minion with it and is always a higher level than you. Three beasts win far more often than one.</p>${n>2?'<button class="ghost" data-pm="party">Take a party of 3</button>':`<a class="ghost lk" href="#lab">Create another beast (${n} of 3)</a>`}`}
-  $('skbs').textContent=PARTY()?'Your three vs a pack':'Quick cash and DNA';
   if(PARTY()){$('p1').innerHTML=`<div class="pprev">${team.map((c,j)=>`<div>${cSvg(c,'pp'+j)}${esc(c.name)}<br><small>Lv ${c.lvl}${c.injured?' · injured':''}</small></div>`).join('')}</div>${team.length<3?'<p style="margin:0;color:#ffd166">Pick three beasts</p>':`<p style="margin:4px 0 0">${teamSynOf(team).map(tsynChip).join('')||'<small style="opacity:.8">No team synergy yet: two of the same class, three different classes, all killer jaws or all plant-eaters.</small>'}</p>`}`;fit($('p1'))}
-  $('exb').disabled=!tOK||busy;$('skb').disabled=!tOK||busy;$('spb').disabled=!me||!sp||sp===me||busy;
+  $('exb').disabled=!tOK||busy;$('spb').disabled=!me||!sp||sp===me||busy;
 }
 function trail(){
   const t=$('trail');
@@ -3858,7 +3856,7 @@ function validPlan(f,foe,p){if(!p||!f.dice[p.di]||!usable(f,f.dice[p.di]))return
 // ================= fighters =================
 function applyLost(t,keys){t={...t};for(const k of keys){if(!bodyMove(k,t));else if(k==='legs')t.legs={type:'stump',len:16};else if(k==='wings')t.wings='stump';else if(k==='tail')t.tail='stump';else if(k==='extra')t.extra='gone';else if(k==='snout')t.snout='gone';if(t.cy&&t.cy[k]){t.cy={...t.cy};delete t.cy[k];t.cyb--}}return t}
 // ================= meals =================
-// Simple: every creature has up to 3 meals. Each outing (an expedition or a single fight) eats one.
+// Simple: every creature has up to 3 meals. Each expedition eats one.
 // With none left it's hungry and stays home until you feed it. Feeding refills it.
 const MEALS=3,MEAL_PRICE=10;
 const mealsOf=c=>c.meals!=null?c.meals:c.food!=null?Math.max(0,Math.min(MEALS,Math.ceil(c.food/34))):MEALS;
@@ -5036,7 +5034,7 @@ $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
-$('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('[data-tourmain]')){GS.tut=GS.tut||{};tourStart(TOUR_MAIN,'main')}});document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('skb').onclick=startSkirmish;$('spb').onclick=startSpar;
+$('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('[data-tourmain]')){GS.tut=GS.tut||{};tourStart(TOUR_MAIN,'main')}});document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust, −${-REP.flee} reputation)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest('#ctl'))return;
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;const fo=BT.f[1-BT.turn];if(fo)fo.myTg=BT.tgt;controls();return}
@@ -5370,7 +5368,7 @@ const HINTS=[
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
   {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
   {id:'breed',tab:'breed',sel:'#brd,#breed',t:'Breeding',x:'Pair two of your creatures to get a baby that mixes both. Babies can pick up traits from their parents\' lives. Breeding close relatives is risky.'},
-  {id:'arena',tab:'arena',sel:'#exb',t:'Hunt',x:'Single fight: one quick battle for cash and DNA. Expedition: a route through the terrain that you choose stop by stop (fights, mutants, rivals, events, camps, caches and a hidden secret), ending with a boss. Icons on the trails show what you will meet on the way to a fight. Pick your creature on the left first.'},
+  {id:'arena',tab:'arena',sel:'#exb',t:'Hunt',x:'Expedition: a route through the terrain that you choose stop by stop (fights, mutants, rivals, events, camps, caches and a hidden secret), ending with a boss. Icons on the trails show what you will meet on the way to a fight. Pick your creature on the left first.'},
   {id:'shop',tab:'shop',sel:'#shop',t:'Shop',x:'Spend cash on food, healing and gear. Prices are shown on each button.'},
   {id:'journal',tab:'journal',sel:'#journal',t:'Journal',x:'The story so far, your current goal, Institute grants (finish them for cash and lab upgrades) and the Guide tab that explains every icon.'},
   {id:'pvp',tab:'pvp',sel:'#pvp',t:'PvP arena',x:'Fight a friend\'s creature. Copy your code and send it to them, or paste theirs to load their creature.'},
@@ -5420,7 +5418,7 @@ function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[hr
     if(tab!=='roster')return{sel:nav('roster'),x:`${hurt.name} is injured. Go to Beasts to heal it.`};return{sel:`#roster .rc`,x:`${hurt.name} is injured. Tap it, then press Heal.`}}
   if(vis($('jdot'))&&tab!=='journal')return{sel:nav('journal'),x:'The Journal has news (the dot). Open it.'};
   if(tab!=='arena')return{sel:nav('arena'),x:'Go hunting: fights earn cash and DNA to unlock new species.'};
-  return{sel:'#skb',x:'Press Single fight for a quick battle, or Expedition for a longer run that ends with a boss.'}}
+  return{sel:'#exb',x:'Press Expedition: pick your route stop by stop, and it ends with a boss.'}}
 let gdLast=null,gdEl=null;
 const gdMark=el=>{if(gdEl===el)return;if(gdEl)gdEl.classList.remove('gdhl');gdEl=el;if(el)el.classList.add('gdhl')};
 function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;
