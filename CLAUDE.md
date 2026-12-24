@@ -47,15 +47,15 @@ Several people and agents work on this repo at the same time, so nobody commits 
 **Making a change**
 
 1. `git fetch origin main`, then start a new branch from `origin/main`. One feature per branch, named for the feature (for example `claude/party-boss-note`).
-2. Commit and push the branch, then stop. Say what changed and what you tested. Do not merge.
+2. Commit and push the branch. Say what changed and what you tested.
 
-**Merging: only when the user asks for it, as a separate step**
+**Merging.** Mark (the owner) wants agents to merge their own finished branch straight into `main` and resolve any conflicts themselves; a pull request is optional. Follow every step below. If the user you're working with asks you to hold off or open a pull request instead, do that.
 
 1. Check `main` first: `git fetch origin main`, then `git log HEAD..origin/main`. Read what others added.
-2. If `main` has moved, merge it into the branch. Resolve conflicts by keeping both features. If two changes truly disagree, ask the user.
-3. Test again after that merge, including the features that came in from `main`.
+2. If `main` has moved, merge or rebase it into the branch. Resolve conflicts yourself, keeping both features. If two changes truly disagree (they can't both work), ask the user.
+3. Test again after that merge with `python3 tools/tests/run.py` (and `--full` for big changes), including the features that came in from `main`.
 4. Update this file: add an entry at the top of "Recent merges" and fix anything above it that is no longer true. Do it now, not earlier, so branches don't conflict here.
-5. Push, open a pull request, check `main` once more, and merge it. Never force-push `main`.
+5. Push the branch, check `main` once more (if it moved again, go back to step 2), then merge into `main` and push. Never force-push `main`.
 6. Merging publishes the website. Confirm the deploy succeeded and that `index.html` is identical on `origin/main` and `origin/gh-pages`.
 
 ## Where things are
@@ -120,6 +120,7 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
+- **2026-12-24, merge rule:** agents now merge their own finished branch into `main` themselves, after catching up with `main`, resolving conflicts and re-running the tests (Mark's call). Pull requests are optional.
 - **2026-12-24, test suite and quick start (`claude/agent-quickstart`):** `tools/tests/` (`python3 tools/tests/run.py`, `--full` for the long sweep), the quick start at the top of this file, and `.gitignore`. The `codes` test keeps `tools/tests/code_lists.json` as a snapshot of every share-code list and fails if one changes order.
 - **2026-12-24, bases, fusion odds, black market stock:** a base (`GS.base`, `BASE`) in a terrain whose boss you've beaten gives births a 10% chance of that terrain's adaptation (the `at_` mutations). Fusions form more often, and more so after each miss (`FUSE_CH`, `fuseCh`). The black market holds 1 or 2 of each design (`BMSTOCK`). Adapting after a fight was held back on purpose: it is saved on the branch `claude/base-camp`. Don't merge or delete that branch unless the owner asks.
 - **2026-12-24, share codes and tab icon:** codes carry every mutation in the right place again (`packC`, `unpackC`). The deploy copies the icon files: a new file at the top level of the repo reaches the site only if `deploy-pages.yml` copies it.
