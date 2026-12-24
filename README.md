@@ -97,7 +97,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 ### Fusion parts
 - When a creature is created in the lab (10%) or bred (16%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. Every matching birth that misses adds 1% to the next chance, up to 15%, until one forms. They never form from splicing spare limbs, drops or combining.
-- There are 25 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
+- There are 35 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
 - A fusion part stays with its limb: it can be swapped into the inventory, combined to Mk I and II, harvested and shared by code. Two hybrids always pass it on; a pure parent makes it an even chance. The chances are in `FUSE_CH`. Add recipes only at the end, because share codes store their order.
 
 ### Lizard tail
@@ -484,11 +484,16 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 
 ### Scribbled scraps
 - Someone tried this before you, and their notes are scattered around. You find ripped, clawed and bloodstained scraps after fights (more often when you lose), in caches and in secret places. The first one is guaranteed after your first fight on an expedition.
-- They hint at pairings and who should give what ("hare legs on a deer body"), good parts and bodies, animals worth hunting and where one was seen, underrated animals, and general advice. They favour animals you have DNA for.
+- They hint at pairings and who should give what ("hare legs on a deer body"), good parts and bodies, animals worth hunting and where one was seen, general advice and, after your first boss, odd couples that fuse. They favour animals you have DNA for.
 - The newest are pinned up in the Lab, and all of them are in Journal → Scraps. In the code: `findScrap`, `scrapPick`, `scrapHTML`, `SCR_CH`.
 
-### Every animal has a good part
-The weakest species (snail, earthworm, jellyfish, squid and others) each have one part with a strong attack of its own (the jellyfish has Stinging tentacles, the snail a Shell slam), so every ordinary animal has at least one part of B grade or better. It goes wherever the part goes. See `LIFT`.
+### Fusion pairings and odd couples
+- Each fusion now comes from two or three named animals a side (`FZBY`), instead of any animal with the right shape. Fusion parts you already own keep working.
+- Ten new fusions come from exactly one obscure pair each, such as jellyfish and anemone or starfish and octopus. Those animals are poor fighters, but the pair fuses 2 to 3 times as often as others (`ch` in `FUSE`), and two poor parts can become an S-grade one.
+- Weak animals stay weak, but every ordinary animal has at least one B-grade part (`LIFT`).
+
+### Synergy potion
+Sold in the shop with the description "???". Scraps explain it a piece at a time, and the last piece only turns up after your first boss. Add it in the Lab or the Breed tab: it doubles the fusion chance, up to 80%. It isn't used up if the parents have nothing that can fuse. See `SYNP`.
 
 ### Fusions are discovered, not handed out
 - The Journal's Fusions list now starts mostly locked. You learn recipes from research notes, which are rare and never turn up until you have beaten your first expedition boss. After that they sometimes appear in route caches, map secrets and boss lairs, or come from the lost field biologist when you answer his question (chances in `NOTE_CH`). A fusion that forms by luck in the lab is added too.

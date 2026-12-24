@@ -1036,6 +1036,7 @@ svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75
 .scrap.blood{background-image:radial-gradient(circle at 12% 88%,#7a0d14b0 0 3px,#0000 4px),radial-gradient(circle at 20% 78%,#7a0d1490 0 2px,#0000 3px),repeating-linear-gradient(#0000 0 25px,#5b7bb033 25px 26px)}
 .scrap.claw .cov:after{content:"";position:absolute;z-index:1;top:-9px;bottom:-32px;right:-13px;width:calc(100% + 22px);min-width:68px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 100' preserveAspectRatio='none'%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%23fff6dc' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%236b5534' stroke-width='.9' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 @media(max-width:700px){.lscr:not([hidden]){gap:4px 10px;margin-bottom:6px}.lscr .scrow{gap:6px;padding:0}.lscr .scrap{margin:2px;padding-top:8px;padding-bottom:10px;font-size:15px;line-height:21px;background-size:auto 21px}.lscr .scrap.blood{background-size:auto,auto,auto 21px}.lscr .scrap:nth-child(n+3){display:none}}
+.synb{margin:8px 0 0}.synb.on{background:#c9a7ff;color:#1b1517;border-color:#c9a7ff}
 .fznote{display:block;margin:8px 0;padding:8px 10px;border-radius:10px;background:#c9a7ff1f;border:1px solid #c9a7ff66}.jup.locked{opacity:.65;border-style:dashed}.jup em.fzn{color:#c9a7ff}
 .tier.t0,i.tier.t0,.tags i.tier.t0{background:linear-gradient(90deg,#ff3b5c,#ff9b2f,#ffe23b,#4cf07a,#3bd2ff,#7a5cff,#e44cff,#ff3b5c)!important;background-size:200% 100%!important;background-repeat:repeat-x!important;color:#fff!important;font-weight:900!important;letter-spacing:.04em;text-shadow:0 1px 2px #000a,0 0 6px #0006;border:1px solid #ffffffb0!important;box-shadow:0 0 10px #ff7ae6aa,0 0 18px #7ad8ff66,inset 0 0 4px #fff8;position:relative;overflow:hidden;isolation:isolate;animation:legrb 3.2s linear infinite,legglow 1.6s ease-in-out infinite alternate}
 .tier.t0::before{content:'✦ ';display:inline}
@@ -1382,7 +1383,7 @@ const GX={
  shield:'<path d="M20 3l14 6v9c0 9-6 16-14 19C12 34 6 27 6 18V9Z" fill="#1fb8cc" stroke="#e6fbff" stroke-width="2"/>',
  dodge:'<g transform="scale(2)"><circle cx="5.5" cy="13" r="4" fill="#7fe0ec" fill-opacity=".25" stroke="#7fe0ec" stroke-width="1.6" stroke-dasharray="2 1.7"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#0b1014" stroke-width="4.2" stroke-linecap="round"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#7fe0ec" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 1.6 18.4 5.4 12.4 8Z" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.1" stroke-linejoin="round"/><circle cx="14.6" cy="13.5" r="4.3" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.3"/><circle cx="13.4" cy="12.3" r="1.3" fill="#fff" opacity=".8"/></g>'
 };
-const GXM={'Shell slam':'impact','Iron shell slam':'impact','Spiral slam':'impact','Soil grinder':'bite','Rasping bite':'bite','Scalding bite':'bite','Vent blast':'blast','Web smother':'cloud','Stinging tentacles':'whip','Harpoon sting':'pierce','Five-arm crush':'impact','Hooked tentacles':'claw','Barbed cloak':'whip','Eight-arm squeeze':'whip','Steady stance':'aim','Lock on':'aim','Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Spore burst':'cloud','Glow burst':'cloud','Slime wave':'wave','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
+const GXM={'Steady stance':'aim','Lock on':'aim','Needle spit':'pierce','Seed shot':'pierce','Thorn lash':'whip','Acid spray':'cloud','Brine spray':'wave','Spore breath':'cloud','Spore burst':'cloud','Glow burst':'cloud','Slime wave':'wave','Mycelium web':'whip','Infecting bite':'bite','Mind control':'sonic','Glow lure':'sonic','Glow spores':'cloud','Engulf':'bite','Slime trail':'wave','Deep roots':'heal','Briar roots':'pierce','Spines':'pierce','Pollen petals':'cloud','Rose scent':'cloud','Sticky sap':'cloud','Acid sap':'cloud','Tangling fronds':'whip','Snap trap':'bite','Leaf slice':'claw','Death roll':'bite','Sabre stab':'pierce','Pounce bite':'bite','Snapping bite':'bite','Beak rip':'pierce','Trunk slam':'impact','Peck flurry':'pierce','Tongue lash':'whip','Nectar sip':'heal','Hidden beak':'bite','Gnaw':'bite','Dive strike':'dive','Sonar swoop':'sonic','Dust cloud':'cloud','Fin slash':'claw','Tail whip':'whip','Tidal rush':'wave','Tail flick':'whip','Feint':'dodge','Tail lash':'whip','Tail swat':'whip','Tail fan':'dodge','Swish':'whip','Flash tail':'dodge','Roar':'roar','Tusk gore':'pierce','Armour up':'shield','Blood frenzy':'buff','Headbutt':'impact','Antler charge':'pierce','Stampede':'impact','Hoof kick':'impact','Claw swipe':'claw','Hind kick':'impact','Stomp':'impact','Talon grab':'claw','Leap kick':'impact','Skitter':'dodge','Ink cloud':'cloud','Body slam':'impact','Brace':'shield','Venom bite':'bite','Thunder stomp':'impact','Acid spit':'cloud','Spike burst':'pierce','Sonic howl':'roar'};
 const CYGX={snout:'plasma',legs:'impact',wings:'blast',tail:'zap',extra:'laser'};
 const gxOf=m=>m.gx||m.cy&&CYGX[m.limb]||GXM[m.n.replace(' (grafted)','')]||'impact';
 const gx=(k,cls)=>`<svg class="${cls||'gx'}" viewBox="0 0 40 40" aria-hidden="true">${GX[k]}</svg>`;
@@ -2513,15 +2514,49 @@ const FUSE={
  bm_sting:{blk:1,k:'tail',n:'Puppeteer sting',a:['stinger'],b:['stinger'],mv:['Puppet sting',1.2,'charm'],st:{atk:6,spd:4},gx:'pierce',d:'A venom that makes enemies hesitate'},
  bm_ram:{blk:1,k:'extra',n:'Obsidian horns',a:['horns'],b:['horns'],mv:['Obsidian ram',1.45,'pierce'],st:{atk:8,def:6},gx:'impact',d:'Volcanic glass that ignores armour'},
  bm_ember:{blk:1,k:'wings',n:'Ember wings',a:['feather'],b:['feather'],mv:['Firestorm dive',1.4,'burn'],st:{spd:6,atk:6},gx:'blast',d:'Feathers that shed live sparks'},
- bm_shell:{blk:1,k:'extra',n:'Reaper pincers',a:['pincers'],b:['pincers'],mv:['Reaper crush',1.5,'poison'],st:{atk:6,def:8},gx:'claw',d:'Hollow claws that inject as they close'}};
+ bm_shell:{blk:1,k:'extra',n:'Reaper pincers',a:['pincers'],b:['pincers'],mv:['Reaper crush',1.5,'poison'],st:{atk:6,def:8},gx:'claw',d:'Hollow claws that inject as they close'},
+ // odd couples: exactly one species a side (#id), most of them poor on their own. ch multiplies the chance that the pair fuses
+ abyss:{ch:2.5,k:'snout',n:'Abyssal grinder',a:['#earthworm'],b:['#starfish'],mv:['Abyssal grind',1.6,'bleed'],st:{atk:34,hp:18},gx:'bite',d:'A ring of teeth that opens wider than the head'},
+ radula:{ch:2.5,k:'snout',n:'Radula drill',a:['#snail'],b:['#squid'],mv:['Radula drill',1.55,'pierce'],st:{atk:32,def:10},gx:'pierce',d:'Ten thousand teeth on a hooked beak'},
+ furnace:{ch:2.5,k:'snout',n:'Vent furnace',a:['#tubeworm'],b:['#pompeiiworm'],mv:['Furnace breath',1.55,'burn'],st:{atk:30,hp:22},gx:'blast',d:'Boiling water, held in a throat that cannot burn'},
+ medusa:{ch:3,k:'legs',n:'Medusa mantle',a:['#jellyfish'],b:['#anemone'],mv:['Medusa sting',1.5,'poison'],st:{atk:32,ev:6,hp:12},gx:'whip',d:'Two kinds of stinging cell, a million of each'},
+ hydra:{ch:3,k:'legs',n:'Hydra arms',a:['#starfish'],b:['#octopus'],mv:['Hydra crush',1.5,'snare'],st:{hp:40,atk:20,def:12},gx:'impact',d:'Tear one off and it keeps squeezing'},
+ dread:{ch:2,k:'legs',n:'Dread cloak',a:['#vampiresquid'],b:['#dumbo'],mv:['Dread cloak',1.45,'bleed'],st:{atk:16,ev:5,spd:10},gx:'whip',d:'A living net lined with hooks'},
+ moonshot:{ch:2,k:'legs',n:'Moonshot legs',a:['#hare'],b:['#rabbit'],mv:['Moonshot kick',1.5,'stun'],st:{atk:12,spd:8,ev:2},gx:'impact',d:'All spring and no brakes'},
+ extinct:{ch:2.5,k:'legs',n:'Extinction march',a:['#tardigrade'],b:['#cockroach'],mv:['Extinction march',1.4,'stun'],st:{hp:42,def:18,atk:12},gx:'impact',d:'Will still be walking when everything else is gone'},
+ cathedral:{ch:2,k:'extra',n:'Cathedral shell',a:['#scalysnail'],b:['#starfish'],mv:['Cathedral slam',1.4,'stun'],st:{def:26,hp:26,atk:16},gx:'impact',d:'Spires of spine on a spiral vault'},
+ siren:{ch:2,k:'tail',n:'Siren tail',a:['#axolotl'],b:['#squid'],mv:['Siren coil',1.45,'charm'],st:{atk:14,spd:10,ev:4},gx:'whip',d:'It ripples, and they forget to fight back'}};
+// Which animals can form a fusion: two or three a side, 'first side|second side'. The wide a and b lists above only decide whether a
+// fusion somebody already owns is still valid, so never narrow those. Odd couples aren't here: their #species are the whole list.
+const FZBY={armsting:'croc ankylosaurus firesal|scorpion honeybee', whipsting:'cobra chameleon tiger|scorpion honeybee', tidal:'orca shark mosasaurus|croc deinosuchus', mirage:'fox sheep mantisshrimp|chameleon zebra cat',
+ sabrejaw:'croc trex orca|smilodon tarantula gorgonops', maneater:'hippo frog gulper|shark piranha cobra', ripper:'eagle owl haast|lion pitbull velociraptor', hyena:'lion gorilla cavelion|wolf cavebear direwolf',
+ siegetrunk:'elephant mammoth|hippo gorilla woollyrhino', vampire:'butterfly honeybee|bat mantis hagfish', juggernaut:'elephant hippo mammoth|horse zebra giraffe', springclaw:'tiger cat fox|frog hare rabbit',
+ kraken:'octopus squid|crab mantis beetle', terror:'trex haast velociraptor|ostrich owl eagle', strider:'wolf gorilla horse|octopus squid starfish', storm:'eagle owl haast|bat pteranodon ghostbat',
+ prism:'owl bat quetzalcoatlus|butterfly meganeura', skyfin:'eagle butterfly pteranodon|penguin orca piranha', siegeshell:'tortoise armadillo snail|porcupine starfish arthropleura', warcrown:'deer irishelk|goat beetle triceratops',
+ warlord:'lion|elephant goat deer', siegehorn:'elephant mammoth|goat beetle woollyrhino', maiden:'crab scorpion mantisshrimp|tortoise armadillo porcupine', bloodfin:'shark piranha megalodon|porcupine goat anglerfish',
+ blight:'lion|porcupine tortoise chameleon'};
+const FZL={},fzSide=(f,i)=>(FZL[f]=FZL[f]||(FZBY[f]?FZBY[f].split('|').map(x=>x.split(' ')):[FUSE[f].a,FUSE[f].b].map(L=>L.filter(x=>x[0]==='#').map(x=>x.slice(1)))))[i];
 const isBlk=z=>!!(z&&FUSE[z.f]&&FUSE[z.f].blk);
 // Every birth that could have fused but didn't adds FUSE_CH.miss to the next chance, up to FUSE_CH.most; a fusion resets it (GS.fzm counts the misses).
 const FUSE_CH={lab:.1,breed:.16,miss:.01,most:.15};
+// chance that one of the matches in L forms, and the pick between them: recipes with a higher ch are likelier on both counts
+const fzCh=h=>FUSE[h.f].ch||1,fuseP=(L,ch,syn)=>Math.min(syn?SYNP.most:.6,ch*Math.max(1,...L.map(fzCh))*(syn?SYNP.x:1));
+// Synergy potion: added to the tank in the lab or for a breeding, it doubles the fusion chance. What it does is a mystery until scraps explain it:
+// GS.synk marks which of the three were found. It is only used up when the parents have something that can fuse.
+const SYNP={x:2,most:.8},SYNT=[['violet bottle goes in the tank','BEFORE you ','splice'],['violet bottle again','works for ','breeding'],['violet + two parts that match','now they ','FUSE']];
+let synOn=false;
+const synK=i=>!!(GS.synk||{})[i],synAll=()=>SYNT.every((_,i)=>synK(i));
+const synD=()=>[synK(0)?'Pour it in the tank before you splice.':'???',synK(1)?'Works for breeding too.':'???',synK(2)?'Doubles the chance that two matching parts fuse.':'???'].filter((x,i,A)=>x!=='???'||A[i-1]!=='???').join(' ');
+const synUse=()=>synOn&&(GS.inv.syn||0)>0;
+const synBtn=()=>(GS.inv.syn||0)>0?`<button class="ghost synb${synOn?' on':''}" data-syn="1" aria-pressed="${synOn}" data-tip="${esc(synD())}">🟣 ${synOn?'Synergy potion added':'Add Synergy potion'} (${GS.inv.syn})</button>`:'';
+// call before tryFuse: takes the potion if there is something to react with
+function synPour(L){if(!synUse())return{on:false,m:''};synOn=false;if(!L.length)return{on:false,m:' The violet potion just sat there. You fished it back out.'};GS.inv.syn--;return{on:true,m:' The violet potion fizzed.'}}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-syn]'))return;synOn=!synOn;if(document.body.dataset.tab==='breed')renderBreed();else renderLab()});
 const fuseCh=k=>FUSE_CH[k]+Math.min(FUSE_CH.most,(GS.fzm||0)*FUSE_CH.miss);
 const legClass=L=>L.roots?(L.myc?'myc':'roots'):L.type==='quad'?(L.thick?'heavy':L.hoof?'hoof':L.hop?'hop':'claw'):L.type==='biped'?(L.thick?'stomp':'talon'):L.type;
 const slotVal=(k,t)=>k==='legs'?legClass(t.legs):t[k];
 // can this species supply ingredient list L of slot k?
-const inFuse=(L,k,sp)=>!!BY[sp]&&!isFlo(sp)&&L.includes(slotVal(k,BY[sp]));
+const inFuse=(L,k,sp)=>!!BY[sp]&&!isFlo(sp)&&(L.includes(slotVal(k,BY[sp]))||L.includes('#'+sp));
 // the working fusion on a creature's limb, as {f: recipe, o: the second species}, or null
 const fzOk=(k,sp,z)=>!!(z&&FUSE[z.f]&&FUSE[z.f].k===k&&inFuse(FUSE[z.f].a,k,sp)&&inFuse(FUSE[z.f].b,k,z.o));
 const fzOf=(c,k)=>{const z=c.fz&&c.fz[k];return fzOk(k,srcSp(c,k),z)?z:null};
@@ -2541,7 +2576,7 @@ function fuseSt(k,sp,z){const key=[k,sp,z.f,z.o].join('|');if(FZS[key])return FZ
   return FZS[key]=o}
 // X and Y: slot -> the species each parent can give in that slot
 function fusionsFor(X,Y){const out=[];for(const f in FUSE){const F=FUSE[f],k=F.k;if(F.blk)continue;let hit=null;
-    for(const x of X(k))for(const y of Y(k))for(const[sp,o] of[[x,y],[y,x]])if(!hit&&x!==y&&inFuse(F.a,k,sp)&&inFuse(F.b,k,o))hit={k,f,sp,o};
+    for(const x of X(k))for(const y of Y(k))for(const[sp,o] of[[x,y],[y,x]])if(!hit&&x!==y&&fzSide(f,0).includes(sp)&&fzSide(f,1).includes(o))hit={k,f,sp,o};
     if(hit)out.push(hit)}return out}
 const labFusions=()=>fusionsFor(()=>[S.a],()=>[S.b]);
 const genesFor=z=>k=>[...new Set([...kinds(z),...(z.graft&&z.graft[k]&&!(z.lost||{})[k]?[z.graft[k]]:[])])];
@@ -2550,12 +2585,12 @@ function setPart(c,k,sp){const p=c.a===sp?'A':c.b===sp?'B':c.c3===sp?'C':'';if(p
 // fusion research notes (rare, and none until the first expedition boss is beaten): the Journal only lists fusions you've made or found a note for. Notes turn up in caches, secrets, boss lairs and from the lost biologist.
 const fzKnown=f=>!!((GS.fzd||{})[f]||(GS.fzn||{})[f]);
 function findNote(ch=1){if(!P_.bosses()||Math.random()>=ch)return '';const L=Object.keys(FUSE).filter(f=>!FUSE[f].blk&&!fzKnown(f));if(!L.length)return '';const f=pick(L),F=FUSE[f];GS.fzn={...(GS.fzn||{}),[f]:1};GS.fznNew=(GS.fznNew||0)+1;
-  const nm=L2=>AN.filter(a=>inFuse(L2,F.k,a.id)).slice(0,2).map(a=>a.n).join(' or ');alog(`📜 Research note: how to grow ⚛ ${F.n} (${LKN[F.k].toLowerCase()}). It's in the Journal.`);
-  return `📜 A research note! It describes <b>⚛ ${esc(F.n)}</b>: a ${esc(LKN[F.k].toLowerCase())} that grows when a ${esc(nm(F.a))} part meets a ${esc(nm(F.b))} part. Added to the Journal.`}
+  const nm=i=>fzSide(f,i).map(q=>BY[q].n).join(' or ');alog(`📜 Research note: how to grow ⚛ ${F.n} (${LKN[F.k].toLowerCase()}). It's in the Journal.`);
+  return `📜 A research note! It describes <b>⚛ ${esc(F.n)}</b>: a ${esc(LKN[F.k].toLowerCase())} that grows when a ${esc(nm(0))} part meets a ${esc(nm(1))} part. Added to the Journal.`}
 const NOTE_CH={cache:.12,secret:.3,boss:.25,quiz:.3};
 // ---- scribbled scraps: half-legible tips in someone's handwriting, picked to suit the DNA you own. GS.scr keeps what was found, newest first ----
 // each is ripped through a word (rip), or has blood or claw marks over it (c)
-// kinds: pair (two parents that work), want (a partner you lack, and where it lives), part, body, lift (an underrated part), tip (general)
+// kinds: pair (two parents that work), want (a partner you lack, and where it lives), part, body, odd (two poor animals that fuse well; only after the first boss, like the research notes), syn (what the Synergy potion does), tip (general)
 const SCOV=['rip','rip','rip','blood','claw'];
 const SCR_CH={cache:.4,win:.15,loss:.35},SCR_MAX=40;
 const SCTIP=[['legs first, then jaws','the rest can wait'],['for the crown bring three','NEVER go alone'],['small bites big, big flattens middling','middling eats small'],['red bottles?','keep the rage for the boss'],['before the crown','ALWAYS rest'],['bring one that flies','it sees the whole road'],['let it do what it wants','it listens better after']];
@@ -2571,38 +2606,42 @@ const SCB={},scBody=id=>SCB[id]??(SCB[id]=pw(stats(resolveC(mkC({a:id,b:'goat',p
 const SCP={},scPure=id=>SCP[id]??(SCP[id]=pw(cStats(mkC({a:id,b:id,p:{},sp:'x'},0))));
 function scrapPick(kind){
   const own=AN.filter(a=>has(a.id)&&!isFlo(a.id)).map(a=>a.id),got=new Set((GS.scr||[]).map(scKey)),used={},
-    fresh=L=>L.filter(x=>!got.has(scKey(x))&&(x.t==='tip'||(used[x.b]||0)<1+2*(x.t==='pair')&&(used[x.a]||0)<3));   // no animal hogs the notes
-  for(const x of GS.scr||[])if(x.t!=='tip')for(const q of [x.a,x.b])if(q)used[q]=(used[q]||0)+1;
+    fresh=L=>L.filter(x=>!got.has(scKey(x))&&(x.t==='tip'||x.t==='syn'||(used[x.b]||0)<1+2*(x.t==='pair')&&(used[x.a]||0)<3));   // no animal hogs the notes
+  for(const x of GS.scr||[])if(x.t!=='tip'&&x.t!=='syn')for(const q of [x.a,x.b])if(q)used[q]=(used[q]||0)+1;
   const best=(L,n)=>{const q=fresh(L.sort((x,y)=>y.s-x.s).slice(0,n));return q.length?pick(q.slice(0,4)):null};
   if(kind==='tip')return pick(fresh(SCTIP.map((_,i)=>({t:'tip',a:i}))))||null;
+  // the last piece says what the potion is for, so it waits for the first boss like every fusion note
+  if(kind==='syn')return pick([0,1,2].filter(i=>!synK(i)&&(i<2||P_.bosses())).map(a=>({t:'syn',a})))||null;
   if(own.length<2)return null;
   if(kind==='pair'){const T=own.sort((x,y)=>scPure(y)-scPure(x)).slice(0,12),L=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const q=scPair(T[i],T[j]);if(q.k)L.push({t:'pair',a:q.d,b:q.o,k:q.k,s:q.s})}   // only pairs where it matters who gives what
     return best(L,Math.max(3,Math.ceil(L.length/4)))}
   if(kind==='want'){const W=TERC().filter(T=>T.tier<=(GS.tier||0)+1).flatMap(T=>T.nat.filter(q=>!isFlo(q)&&!has(q)).map(b=>({b,w:T.id}))),A=own.sort((x,y)=>scPure(y)-scPure(x)).slice(0,5),L=W.flatMap(q=>A.map(a=>({t:'want',a,...q,s:scPair(a,q.b).s})));return best(L,8)}
   if(kind==='part'){const L=LIMB_KEYS.flatMap(k=>own.filter(q=>donorOK(k,q)&&['A','B'].includes(partGrade({k,sp:q}))).map(a=>({t:'part',a,k,s:partBase(k,a).sc})).sort((x,y)=>y.s-x.s).slice(0,2));return best(L,99)}
   if(kind==='body')return best(own.map(a=>({t:'body',a,s:scBody(a)})),Math.max(1,Math.ceil(own.length/4)));
-  return pick(fresh(own.filter(a=>LIFT[a]).map(a=>({t:'lift',a,k:LIFT[a].k}))))||null}
-function findScrap(){let x=null;const W=[['pair',.42],['want',.16],['part',.16],['body',.1],['lift',.06],['tip',.1]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
+  if(!P_.bosses())return null;
+  {const L=[];for(const f in FUSE){const F=FUSE[f];if(!F.ch||fzKnown(f))continue;const a=fzSide(f,0)[0],b=fzSide(f,1)[0];if(has(a)||has(b))L.push({t:'odd',a,b,s:has(a)+has(b)})}return best(shuffle(L),99)}}
+function findScrap(){let x=null;const W=[['pair',.36],['want',.16],['part',.16],['body',.1],['odd',.06],['syn',.06],['tip',.1]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
   for(const k of [W[i][0],...shuffle(W.map(w=>w[0]))])if(x=scrapPick(k))break;
-  if(!x)return '';delete x.s;x.v=rnd(6);x.c=pick(SCOV);GS.scr=[x,...(GS.scr||[])].slice(0,SCR_MAX);save();
+  if(!x)return '';if(x.t==='syn')GS.synk={...GS.synk,[x.a]:1};delete x.s;x.v=rnd(6);x.c=pick(SCOV);GS.scr=[x,...(GS.scr||[])].slice(0,SCR_MAX);save();
   alog('📝 You found a scribbled scrap. It is pinned up in the lab.');return `<span class="scfound">📝 A torn scrap of paper, in someone's hurried handwriting:</span>${scrapHTML(x)}`}
 // after a fight: the first one is certain, and losing turns up more of them than winning
 const scrapRoll=won=>!(GS.scr||[]).length||Math.random()<(won?SCR_CH.win:SCR_CH.loss)?findScrap():'';
 // main line: `lead` stays readable, `w` is the word that gets ripped off or covered. On a ripped note the rest of the word hangs past the torn edge.
 const scLine=(x,lead,w)=>{const n=Math.max(2,Math.ceil(w.length*.5));return `<span class="sl">${esc(lead)}${x.c==='rip'?`${esc(w.slice(0,n))}<b class="off" aria-hidden="true">${esc(w.slice(n))}</b>`:`${esc(w.slice(0,n-1))}<b class="cov">${esc(w.slice(n-1))}</b>`}</span>`};
-function scrapHTML(x){const A=x.t!=='tip'?scNm(x.a):'',an=q=>/^[aeiou]/.test(q)?'an':'a',v=x.v||0,sub=t=>`<span class="ss">${t}</span>`,L=(l,w)=>scLine(x,l,w);let h='';
+function scrapHTML(x){const A=x.t!=='tip'&&x.t!=='syn'?scNm(x.a):'',an=q=>/^[aeiou]/.test(q)?'an':'a',v=x.v||0,sub=t=>`<span class="ss">${t}</span>`,L=(l,w)=>scLine(x,l,w);let h='';
   if(x.t==='pair'){const B=scNm(x.b),q=scPart(x.k,x.a);h=[L(`${A} ${q} on ${an(B)} `,B)+sub('body. it WON'),L(`${B} body + ${A} `,q)+sub('best one yet <u>!!</u>'),L(`${A} gives the `,q)+sub(`${esc(B)} gives the body<br>NOT the other way round`)][v%3]}
   else if(x.t==='want'){const T=TALL.find(t=>t.id===x.w);h=L(`${A} needs ${an(scNm(x.b))} `,scNm(x.b))+sub(`saw one: ${esc(T?T.n.toLowerCase():'?')}`)}
   else if(x.t==='part'){const q=scPart(x.k,x.a);h=[L(`keep the ${A} `,q)+sub('goes on anything'),L(`best ${q}: `,A)+sub('tried them all'),L(`${A} `,q)+sub('<u>always</u>')][v%3]}
   else if(x.t==='body')h=[L(`use ${an(A)} ${A} `,'body')+sub('someone else\'s head'),L('BODY: ',A)+sub('the rest can be anything')][v%2];
-  else if(x.t==='lift')h=sub(`don't laugh at the ${esc(A)}`)+L('look at its ',scPart(x.k,x.a));
+  else if(x.t==='syn'){const t=SYNT[x.a]||SYNT[0];h=sub(t[0])+L(t[1],t[2])}
+  else if(x.t==='odd'){const B=scNm(x.b);h=sub('useless on their own')+L(`${A} x `,B)+sub(['something GREW','it FUSED. try again','keep trying. worth it'][v%3])}
   else{const t=SCTIP[x.a]||SCTIP[0],c=t[1].lastIndexOf(' ')+1;h=sub(esc(t[0]))+L(t[1].slice(0,c),t[1].slice(c))}
   return `<span class="scrap s${v} ${x.c||'rip'}">${h}</span>`}
 // the lab board: the newest scraps
 function renderScraps(){const el=$('lscr');if(!el)return;const L=(GS.scr||[]).slice(0,3);el.hidden=!L.length;el.innerHTML=L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>${GS.scr.length>3?`<button class="ghost" data-scall="1">All ${GS.scr.length} scraps</button>`:''}`:''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){JTAB='scraps';showTab('journal')}});
-function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=ch){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
-const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
+function tryFuse(c,L,ch,syn){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=fuseP(L,ch,syn)){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L.flatMap(h=>Array(Math.round(fzCh(h)*2)).fill(h)));setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
+const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss raises the chance until one forms`)}">⚛ ${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}%${synUse()&&!synAll()?' + ???':''} fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
 const BOSSUP=.12;let BSP=null;
 const bossSp=sp=>(BSP=BSP||new Set(TALL.flatMap(T=>[T.boss,T.boss2]).filter(Boolean))).has(sp);
@@ -2621,23 +2660,18 @@ const fzSig=(k,sp,z)=>({k,sp,n:FUSE[z.f].n,tier:isBlk(z)?'A':'S',st:fuseSt(k,sp,
 const BMI=`<svg class="bmi" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 3.2h20" stroke="#0b1014" stroke-width="1.6" stroke-linecap="round"/><path d="M1.6 3h7.6l-.6 4.2c-.3 2-1.6 3.3-3.3 3.3S2.4 9.2 2.1 7.2Z" fill="#141018" stroke="#0b1014" stroke-width="1.2" stroke-linejoin="round"/><path d="M12.8 3h7.6l-.5 4.2c-.3 2-1.6 3.3-3.3 3.3s-3-1.3-3.3-3.3Z" fill="#141018" stroke="#0b1014" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.4 4.4l2 3.2M14.6 4.4l2 3.2" stroke="#9fe8ff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/><path d="M9.2 4.2q1.8-1.3 3.6 0" fill="none" stroke="#0b1014" stroke-width="1.4"/></svg>`;
 const sigChip=g=>g.fz&&isBlk(g.fz)?`<i class="sig gr A" data-tip="${esc(`Black market design: ${g.d}`)}">${BMI} ${esc(g.n)}</i>`:g.fz?`<i class="sig gr S" data-tip="${esc(`S-grade fusion of ${BY[g.sp].n} and ${BY[g.fz.o].n}: ${g.d}. It has the best stats and every effect of both parts, and more`)}">⚛ ${esc(g.n)}</i>`:`<i class="sig gr ${g.tier}" data-tip="${esc(`${g.tier}-tier signature from the ${BY[g.sp].n.toLowerCase()}: ${g.d}. ${Object.entries(g.st).map(([s,v])=>`+${v}${s==='ev'?'%':''} ${SHORT[s]}`).join(', ')}`)}">★ ${esc(g.n)}</i>`;
 // meek starter stock is weaker; the penalty is shared out over a hybrid's parents
-// the last two lines narrow the gap between the best and worst parents (weights from the balance report's ranking)
+// the second line trims the strongest parents (weights from the balance report's ranking). The weakest species get no help: their worth is in the odd fusions below
 const BW={rabbit:.82,hare:.84,goat:.8,sheep:.8,deer:.8,
- piranha:.9,elephant:.92,croc:.95,owl:.96,
- snail:1.16,jellyfish:1.16,anemone:1.16,starfish:1.16,earthworm:1.14,squid:1.12,tardigrade:1.12,octopus:1.12,axolotl:1.08,ostrich:1.08,butterfly:1.08,porcupine:1.06,cockroach:1.06};
-// The weakest species each have one better-than-expected part (it goes wherever the part goes), so every ordinary animal has something of at least B grade.
-// st adds stats; mv is the part's own attack, because these shapes otherwise only get a feeble one.
-const LIFT={snail:{k:'extra',st:{def:14,hp:6,atk:8},mv:['Shell slam',1.15,'stun','defUp']},scalysnail:{k:'extra',st:{def:16,hp:6,atk:8},mv:['Iron shell slam',1.15,'stun','defUp']},ammonite:{k:'extra',st:{def:14,hp:6,atk:8},mv:['Spiral slam',1.15,'stun','defUp']},
- earthworm:{k:'snout',st:{hp:18,atk:10},mv:['Soil grinder',1.2,'bleed']},hagfish:{k:'snout',st:{atk:12},mv:['Rasping bite',1.2,'bleed']},pompeiiworm:{k:'snout',st:{hp:16,def:5,atk:6},mv:['Scalding bite',1.15,'burn']},tubeworm:{k:'snout',st:{hp:20,def:4,atk:6},mv:['Vent blast',1.15,'burn']},
- dumbo:{k:'legs',st:{def:8,ev:3,spd:6,atk:8},mv:['Web smother',1.1,'snare','blind']},jellyfish:{k:'legs',st:{atk:12,ev:2},mv:['Stinging tentacles',1.2,'poison']},anemone:{k:'legs',st:{atk:14,def:4},mv:['Harpoon sting',1.2,'poison']},starfish:{k:'legs',st:{hp:24,def:8,atk:8},mv:['Five-arm crush',1.15,'snare']},
- squid:{k:'legs',st:{atk:14,def:5},mv:['Hooked tentacles',1.2,'bleed','blind']},vampiresquid:{k:'legs',st:{ev:5,atk:8},mv:['Barbed cloak',1.15,'bleed','blind']},octopus:{k:'legs',st:{atk:6},mv:['Eight-arm squeeze',1.15,'snare','blind']}};
-let liftOff=false;   // on while working out grade cut-offs, so lifted parts don't push others down a grade
+ piranha:.9,elephant:.92,croc:.95,owl:.96};
+// Species that would otherwise have nothing above C get one part lifted to B. They stay weak fighters.
+const LIFT={snail:{k:'extra',st:{def:14,hp:6}},scalysnail:{k:'extra',st:{def:14,hp:6}},ammonite:{k:'extra',st:{def:14,hp:6}},earthworm:{k:'snout',st:{hp:18,atk:4}},
+ hagfish:{k:'snout',st:{atk:10}},pompeiiworm:{k:'snout',st:{hp:16,def:5}},tubeworm:{k:'snout',st:{hp:20,def:4}},dumbo:{k:'legs',st:{def:8,ev:3,spd:6}}};
 const bwOf=c=>{const K=[...new Set([c.a,c.b,c.c3])].filter(x=>BY[x]);return K.length?K.reduce((m,k)=>m+(BW[k]||1),0)/K.length:1};
 function cStats(c){
   const s=stats(resolveC(c)),rm=bwOf(c)*vig(c)*(RB[nOf(c)]||1),L=c.lvl||1,m=c.mut||{};
   const os=hasBM(c,'overspliced')?1.06:1,bb=hasBM(c,'battleborn')?1.05:1,hm=(hasBM(c,'heart')?1.2:1)*(hasBM(c,'sickly')?.9:1)*os*(hasBM(c,'revenant')?.88:1),dm2=(hasBM(c,'hide')?1.15:1)*(hasBM(c,'thinskin')?.9:1)*os*bb*(hasBM(c,'thickhide')?1.08:1),sm=(hasBM(c,'reflex')?1.15:1)*(hasBM(c,'sluggish')?.9:1)*os*(hasBM(c,'chromeborn')?1.1:1),am2=(hasBM(c,'mighty')?1.1:1)*(hasBM(c,'feeble')?.92:1)*os*bb*(hasBM(c,'roidbaby')?1.1:1)*(hasBM(c,'revenant')?1.08:1);
   const u={hp:0,atk:0,def:0,spd:0,ev:0};for(const g of sigsOf(c))for(const x in g.st)u[x]+=g.st[x];
-  for(const k of LIMB_KEYS){const F=!liftOff&&LIFT[srcSp(c,k)];if(F&&F.k===k&&!(c.lost||{})[k]&&!fzOf(c,k))for(const x in F.st)u[x]+=F.st[x]}
+  for(const k of LIMB_KEYS){const F=LIFT[srcSp(c,k)];if(F&&F.k===k&&!(c.lost||{})[k]&&!fzOf(c,k))for(const x in F.st)u[x]+=F.st[x]}
   for(const k of LIMB_KEYS){const sp=srcSp(c,k);if((c.lost||{})[k]||bssOff||!bossSp(sp)||fzOf(c,k))continue;const B=bossSt(k,sp);for(const x in B)u[x]+=B[x]}for(const k in c.up||{})if(c.up[k]&&!(c.lost||{})[k])for(const x in UPG[k].st)u[x]+=UPG[k].st[x]*(c.up[k]===2?2:1);
   const G=GEAR[c.gear];if(G&&G.st)for(const x in G.st)u[x]+=G.st[x];
   for(const k of augOn(c))for(const x in AUG[k].st||{})u[x]+=AUG[k].st[x];
@@ -2789,7 +2823,7 @@ function strikeBack(foe,me,dmg){let o='';
     if(P.chance&&Math.random()<P.chance*x.en)o+=` ${P.n}:${inflict(me,P.fx)}`}
   return o}
 function bodyMove(k,t){const m=shapeMove(k,t);if(!m)return m;const sp=t.from?t.from[k]:t.id,z=fzT(t,k);if(z)return fuseMove(k,sp,z);
-  let r=!liftOff&&LIFT[sp]&&LIFT[sp].k===k?LIFT[sp].mv:m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
+  let r=m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
 function shapeMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
 function limbMove(k,t){const m=bodyMove(k,t);if(!isCy(k,t))return m;const C=CYB[k];if(!m)return[C.mv[0],C.mv[1]*CYBARE,C.mv[2]];
@@ -2917,6 +2951,7 @@ const POT=[
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
   {id:'lazarus',n:'Lazarus serum',price:2000,col:'#9b7bff',d:'Graveyard: try to bring a creature back from the dead. 75% chance if you recovered its body, 40% if not. Bosses sometimes drop one.'},
   {id:'roid',n:'Anabolic serum',price:140,col:'#9a3a6a',lab:1,d:'Lab: bulks it up for good. Each dose gives +7% attack and +5% health but −3% speed, and visibly more muscle and veins. Up to 3 doses; each risks Roid rage (the Unstable trait): 25%, 40%, 55%.'},
+  {id:'syn',n:'Synergy potion',price:220,col:'#c9a7ff',d:'???'},
   {id:'muta',n:'Mutagen',price:250,col:'#39e6f5',lab:1,d:'Lab: permanently boosts a random stat by 10%. Up to 3 doses per creature; the risk of a scar and the Unstable trait grows each dose (30%, 50%, 70%).'}
 ];
 // ================= Lazarus protocol: bringing back the dead =================
@@ -3215,7 +3250,7 @@ function renderCost(){
   $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),fuseCh('lab'))}${baseHint()}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
-  <p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
+  ${synBtn()}<p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
   ${short?`<p class="msg inj">$${cost-GS.money} short. <a href="#quiz">Earn cash</a></p>`:''}${labMsg?`<p class="ok msg">${labMsg}</p>`:''}`;
   updFunds();
 }
@@ -3312,10 +3347,10 @@ function create(){
   GS.money-=cost;
   const nick=($('nk')?.value||'').trim()||S.nick||randName();
   const c=mkC({a:S.a,b:S.b,p:S.p,sp:S.name,nick,fs:rollOf().fs},GS.nid++);c.cost=cost;c.temp=$('tmp')?.value||'aggressive';S.temp=c.temp;
-  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const fz=tryFuse(c,labFusions(),fuseCh('lab'));rollShed(c);const bs=baseRoll(c,BASE.born),ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
+  const mu=rollMutation(nOf(c));c.bm=mu?[mu]:[];const sL=labFusions(),sy=synPour(sL),fz=tryFuse(c,sL,fuseCh('lab'),sy.on);rollShed(c);const bs=baseRoll(c,BASE.born),ab=rollAbo(c,ABO.lab);c.bio=bioOf(c);
   S.nick=randName([S.a,S.b]);if(GS.lr)delete GS.lr[pairK()];S.p={...rollOf().p};
   GS.roster.unshift(c);SEL=c.id;save();
-  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}${bs?` <span class="mgood">${esc(baseLine(c,bs))}</span>`:''}${ab?` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`:''}`;
+  labMsg=`${esc(c.name)} is alive! <a href="#roster">Go to your beasts</a>${sy.m}${mu?` <span class="${BMUT[mu].kind==='bad'?'mbad':'mgood'}">${BMUT[mu].kind==='bad'?'Defect':'Mutation'}: <b>${esc(BMUT[mu].n)}</b>, ${esc(BMUT[mu].d)}</span>`:''}${fz?` <span class="mgood">Fusion: <b>${esc(FUSE[fz].n)}</b>, ${esc(FUSE[fz].d.toLowerCase())}</span>`:''}${bs?` <span class="mgood">${esc(baseLine(c,bs))}</span>`:''}${ab?` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`:''}`;
   refresh();dishScene({a:c.a,b:c.b,ok:true,c,title:ab?'☣ Abomination!':fz?`⚛ Fusion! ${esc(c.name)} is alive!`:`${esc(c.name)} is alive!`,note:bornNote(c)});
 }
 
@@ -3554,11 +3589,11 @@ function breed(){
   if(e.c3){c.c3=e.c3;c.sp=join(join(BY[e.a].pre,BY[e.b].pre.toLowerCase()),BY[e.c3].suf)}
   // a plain cross has an even chance to keep each fusion part a parent carries
   if(!elite)for(const z of[x,y])for(const k of LIMB_KEYS){const q=fzOf(z,k);if(q&&!(z.lost||{})[k]&&Math.random()<.5){setPart(c,k,srcSp(z,k));c.fz={...c.fz,[k]:q}}}
-  const fz=tryFuse(c,fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'));
+  const sL=fusionsFor(genesFor(x),genesFor(y)),sy=synPour(sL),fz=tryFuse(c,sL,fuseCh('breed'),sy.on);
   c.par=[x.name,y.name];c.ped=[pedSnap(x,2),pedSnap(y,2)];c.cost=Q.total;c.temp=x.temp||c.temp;
   const mu=e.a===e.b?null:rollMutation(Math.max(0,nOf(c)-(elite?2:0)));c.bm=mu?[mu]:[];const sh1=rollShed(c,hasBM(x,'shed')||hasBM(y,'shed'));const inbN=[inbreedOutcome(c,Q.F),inheritLife(c,x,y)].filter(Boolean).join(' '),bs=baseRoll(c,BASE.born),ab=rollAbo(c,x.abo||y.abo?ABO.kin:ABO.breed);c.bio=bioOf(c);
   GS.roster.unshift(c);SEL=c.id;
-  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;if(bs)brdMsg+=` <span class="mgood">${esc(baseLine(c,bs))}</span>`;if(ab)brdMsg+=` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`;
+  brdMsg=`${elite?`<b class="genm g${genKey(c.gen)}">🧬 ${GENN[genKey(c.gen)]} generation ${c.gen}!</b> It kept the best part from each parent and has +${Math.round(vig(c)*100-100)}% hybrid vigour. `:''}${e.c3?'<b>A three-way combo!</b> ':''}${esc(x.name)} and ${esc(y.name)} have a young one: <b>${esc(c.name)}</b>, a ${esc(c.sp)}${e.a===e.b?'':` (${esc(mixN(c))})`}.${sy.m}${mu?` It was born with ${esc(BMUT[mu].n)}.`:''}${sh1?' It has the Lizard tail trait.':''}${fz?` <b class="fzn">⚛ Two parts fused into an S-grade ${esc(FUSE[fz].n.toLowerCase())}!</b>`:''}`;if(inbN)brdMsg+=' '+inbN;if(bs)brdMsg+=` <span class="mgood">${esc(baseLine(c,bs))}</span>`;if(ab)brdMsg+=` <span class="mbad">☣ <b>It is an abomination.</b> ${esc(aboD(c))}.</span>`;
   save();refresh();dishScene({a:x.a,b:y.a,ok:true,c,title:ab?'☣ Abomination!':fz?`⚛ Fusion! ${esc(c.name)} is born!`:`${esc(c.name)} is born!`,note:(e.c3?'Three-way combo! ':'')+(elite?`Generation ${c.gen} elite. `:'')+bornNote(c)});
 }
 function renderBreed(){
@@ -3576,7 +3611,7 @@ function renderBreed(){
     const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div>${relLine(x,y)}${inbW}<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
-    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'))}${baseHint()}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
+    <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'))}${synBtn()}${baseHint()}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
     <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
@@ -3748,7 +3783,7 @@ function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
 // ================= shop =================
 function renderShop(){
   renderRep();
-  $('shp').innerHTML=POT.map(p=>`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
+  $('shp').innerHTML=POT.map(p=>`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
 }
 
 // ================= expedition setup =================
@@ -4843,17 +4878,18 @@ const GRADES=['S','A','B','C','D'],GCOL={S:'#ffd75a',A:'#c39bff',B:'#8fb0ff',C:'
 const GSELL={S:80,A:45,B:25,C:12,D:6},FZ_SELL=200;   // S here is the best of the A grade
 let PSC=null;
 function partBase(k,sp,z){
-  PSC=PSC||{};const key=(liftOff?'-':'')+k+':'+sp+':'+fzKey(z);if(PSC[key])return PSC[key];
+  PSC=PSC||{};const key=k+':'+sp+':'+fzKey(z);if(PSC[key])return PSC[key];
   let d={},sc=0;
   if(k==='ears'){const g=SIG[sp];if(g&&g.k==='ears'){d={...g.st};sc=(d.ev||0)*2.5+(d.spd||0)*.6+(d.atk||0)}}
   else if(donorOK(k,sp)){const c=mkC({a:sp,b:sp,p:{},sp:'x'},0);if(z)c.fz={[k]:z};d=limbContrib(c,k)||{};const m=bodyMove(k,z?resolveC(c):BY[sp]);
     sc=(d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5+(m?m[1]*25+(m[2]?5:0)+(!m[1]&&m[2]==='accUp'?18:0):0)}
   return PSC[key]={d,sc};
 }
+const liftSc=(k,sp)=>{const F=LIFT[sp],d=F&&F.k===k?F.st:{};return (d.atk||0)+(d.def||0)*.8+(d.hp||0)*.3+(d.spd||0)*.6+(d.ev||0)*2.5};
 let GCUT=null;
 function gradeCuts(k){
   GCUT=GCUT||{};if(GCUT[k])return GCUT[k];
-  liftOff=true;const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc).sort((x,y)=>y-x);liftOff=false;
+  const v=AN.filter(a=>!a.ext&&(k==='ears'?SIG[a.id]&&SIG[a.id].k==='ears':donorOK(k,a.id))).map(a=>partBase(k,a.id).sc-liftSc(k,a.id)).sort((x,y)=>y-x);
   const at=f=>v[Math.min(v.length-1,Math.floor(v.length*f))]??0;
   return GCUT[k]=[at(.12),at(.35),at(.65),at(.87)];
 }
@@ -5719,9 +5755,9 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
     return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
-  if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(L,k)=>{const A=AN.filter(a=>inFuse(L,k,a.id)),K=A.filter(a=>has(a.id));return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
+  if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(f,i)=>{const A=fzSide(f,i).map(q=>BY[q]),K=A;return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
     GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
-    h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
+    h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss raises the chance until one forms.</p><p class="jint">Some odd couples fuse far more often than others, and most of them are animals nobody would pick for a fight.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(f,0)} <b>+</b> ${src(f,1)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}${F.ch?` <em class="fzn">${F.ch}× more likely</em>`:''}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
   if(JTAB==='scraps'){const L=GS.scr||[];h+=`<p class="jint">Scraps of someone else's lab notes. They turn up after fights (more often when you lose), in caches and in secret places, and they lean towards animals you have DNA for. Most are ripped, clawed or bled on, so work out the rest.</p>${L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>`:'<p class="jint">None yet. Go on a hunt.</p>'}`}
   if(JTAB==='guide')h+=guideHTML();
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
