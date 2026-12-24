@@ -1239,6 +1239,57 @@ const HKIND={lion:'bigcat',tiger:'bigcat',smilodon:'bigcat',cat:'cat',bat:'cat',
  BOUT.hare=BOUT.rabbit;BOUT.sheep=BOUT.goat;BOUT.orca=BOUT.shark;
 }
 AN.forEach(a=>{if(BOUT[a.id])a.body={...a.body,o:a.id};if(HKIND[a.id])a.head={...a.head,sh:HKIND[a.id],mk:a.id}});
+// ===== World sets II and III: their own species. Clones of existing body plans with their own looks (Z: base species, extinct?) =====
+{const Z=(id,base,ext,o)=>{const b=JSON.parse(JSON.stringify(AN.find(a=>a.id===base)));const s={...b,...o,id,body:{...b.body,...(o.body||{})},head:{...b.head,...(o.head||{})},legs:{...b.legs,...(o.legs||{})}};if(ext)s.ext=1;else delete s.ext;AN.push(s)};
+ const M=['Animalia','Chordata','Mammalia'],R=['Animalia','Chordata','Reptilia'],A=['Animalia','Chordata','Amphibia'],F=['Animalia','Chordata','Actinopterygii'];
+ // Set II: Primordial
+ Z('direwolf','wolf',1,{n:'Dire wolf',pre:'Dire',suf:'wolf',tax:[...M,'Carnivora','Canidae','Aenocyon','dirus'],colors:{main:'#4a4038',belly:'#8a7a68',acc:'#2a221c'},body:{w:64,h:36},head:{r:26}});
+ Z('irishelk','deer',1,{n:'Irish elk',pre:'Megalo',suf:'ceros',tax:[...M,'Artiodactyla','Cervidae','Megaloceros','giganteus'],colors:{main:'#8a5a34',belly:'#c9a37a',acc:'#4a2e18'},body:{w:74,h:42},legs:{len:66}});
+ Z('glyptodon','armadillo',1,{n:'Glyptodon',pre:'Glypto',suf:'odon',tax:[...M,'Cingulata','Chlamyphoridae','Glyptodon','clavipes'],colors:{main:'#7a6248',belly:'#a88f6a',acc:'#3e2f20'},body:{w:88,h:54},head:{r:22}});
+ Z('cavelion','lion',1,{n:'Cave lion',pre:'Spel',suf:'aea',tax:[...M,'Carnivora','Felidae','Panthera','spelaea'],colors:{main:'#cdb58a',belly:'#efe2c4',acc:'#8a7350'},extra:'none',pattern:'stripes'});
+ Z('pteranodon','quetzalcoatlus',1,{n:'Pteranodon',pre:'Ptera',suf:'nodon',tax:[...R,'Pterosauria','Pteranodontidae','Pteranodon','longiceps'],colors:{main:'#d8d0c0',belly:'#f4efe4',acc:'#3a3a4a'},neck:20});
+ Z('argentavis','eagle',1,{n:'Argentavis',pre:'Argent',suf:'avis',tax:['Animalia','Chordata','Aves','Cathartiformes','Teratornithidae','Argentavis','magnificens'],colors:{main:'#3a3430',belly:'#8a7a6a',acc:'#d8c8b0'},body:{w:72,h:40},head:{r:24}});
+ Z('archaeopteryx','eagle',1,{n:'Archaeopteryx',pre:'Archae',suf:'opteryx',tax:[...R,'Saurischia','Archaeopterygidae','Archaeopteryx','lithographica'],colors:{main:'#3a3a3a',belly:'#7a7a7a',acc:'#2a6a8a'},snout:'jaws',tail:'long',body:{w:34,h:22},head:{r:15}});
+ Z('dimetrodon','croc',1,{n:'Dimetrodon',pre:'Dimetro',suf:'odon',tax:['Animalia','Chordata','Synapsida','Pelycosauria','Sphenacodontidae','Dimetrodon','grandis'],colors:{main:'#8a5a3a',belly:'#d0a070',acc:'#c8402c'},extra:'dorsal',pattern:'stripes'});
+ Z('gorgonops','smilodon',1,{n:'Gorgonops',pre:'Gorgon',suf:'ops',tax:['Animalia','Chordata','Synapsida','Therapsida','Gorgonopsidae','Gorgonops','torvus'],colors:{main:'#6a5a48',belly:'#a89070',acc:'#3a2e22'},tex:'skin',ears:'none',pattern:'spots'});
+ Z('eryops','frog',1,{n:'Eryops',pre:'Ery',suf:'ops',tax:[...A,'Temnospondyli','Eryopidae','Eryops','megacephalus'],colors:{main:'#5a6a3a',belly:'#a8a870',acc:'#2e3a1c'},tail:'croc',body:{w:66,h:28},pattern:'spots'});
+ Z('diplocaulus','axolotl',1,{n:'Diplocaulus',pre:'Diplo',suf:'caulus',tax:[...A,'Nectridea','Diplocaulidae','Diplocaulus','magnicornis'],colors:{main:'#7a8a5a',belly:'#c8d0a0',acc:'#3a4a2a'},ears:'flap'});
+ Z('megatherium','cavebear',1,{n:'Megatherium',pre:'Mega',suf:'therium',tax:[...M,'Pilosa','Megatheriidae','Megatherium','americanum'],colors:{main:'#6a5a44',belly:'#8a7a60',acc:'#3a2e20'},body:{w:90,h:62},head:{r:34}});
+ Z('stegosaurus','megalania',1,{n:'Stegosaurus',pre:'Stego',suf:'saurus',tax:[...R,'Ornithischia','Stegosauridae','Stegosaurus','stenops'],colors:{main:'#7a8a4a',belly:'#c8c88a',acc:'#c8602c'},extra:'spikes',body:{w:90,h:50},head:{r:20},pattern:'spots'});
+ Z('velociraptor','trex',1,{n:'Velociraptor',pre:'Veloci',suf:'raptor',tax:[...R,'Saurischia','Dromaeosauridae','Velociraptor','mongoliensis'],colors:{main:'#8a6a4a',belly:'#d0b890',acc:'#3a6a8a'},tex:'feathers',body:{w:40,h:24},head:{r:18},legs:{len:42}});
+ Z('brachiosaurus','paraceratherium',1,{n:'Brachiosaurus',pre:'Brachio',suf:'saurus',tax:[...R,'Saurischia','Brachiosauridae','Brachiosaurus','altithorax'],colors:{main:'#7a8a72',belly:'#b8c0a8',acc:'#4a5a42'},tex:'scales',neck:60,tail:'croc',ears:'none'});
+ Z('allosaurus','trex',1,{n:'Allosaurus',pre:'Allo',suf:'saurus',tax:[...R,'Saurischia','Allosauridae','Allosaurus','fragilis'],colors:{main:'#8a6a3a',belly:'#d8c890',acc:'#6a2a1a'},body:{w:76,h:40}});
+ Z('triceratops','woollyrhino',1,{n:'Triceratops',pre:'Tricer',suf:'atops',tax:[...R,'Ornithischia','Ceratopsidae','Triceratops','horridus'],colors:{main:'#6a7a4a',belly:'#b8b890',acc:'#5a3a2a'},tex:'scales',ears:'flap'});
+ Z('ankylosaurus','armadillo',1,{n:'Ankylosaurus',pre:'Ankylo',suf:'saurus',tax:[...R,'Ornithischia','Ankylosauridae','Ankylosaurus','magniventris'],colors:{main:'#8a7a5a',belly:'#c0b088',acc:'#4a3a2a'},tex:'scales',tail:'croc',body:{w:90,h:48},head:{r:24}});
+ Z('mosasaurus','croc',1,{n:'Mosasaurus',pre:'Mosa',suf:'saurus',tax:[...R,'Squamata','Mosasauridae','Mosasaurus','hoffmannii'],colors:{main:'#3a5a6a',belly:'#c8d8d0',acc:'#1a2a3a'},tail:'fin',wings:'flipper',body:{w:100,h:36}});
+ Z('ammonite','octopus',1,{n:'Ammonite',pre:'Ammon',suf:'ite',tax:['Animalia','Mollusca','Cephalopoda','Ammonitida','Perisphinctidae','Perisphinctes','tiziani'],colors:{main:'#c8a878',belly:'#e8d8b8',acc:'#8a5a3a'},extra:'shell',pattern:'stripes'});
+ Z('trilobite','beetle',1,{n:'Trilobite',pre:'Trilo',suf:'bite',tax:['Animalia','Arthropoda','Trilobita','Phacopida','Phacopidae','Phacops','rana'],colors:{main:'#6a6a6a',belly:'#9a9a9a',acc:'#3a3a3a'},wings:'none',pattern:'stripes'});
+ Z('plesiosaurus','croc',1,{n:'Plesiosaurus',pre:'Plesio',suf:'saurus',tax:[...R,'Plesiosauria','Plesiosauridae','Plesiosaurus','dolichodeirus'],colors:{main:'#4a6a6a',belly:'#c8d8c8',acc:'#2a3a3a'},neck:40,tail:'fin',wings:'flipper',body:{w:70,h:34}});
+ // Set III: Deep earth and abyss (living animals, plus one fossil giant)
+ Z('blindfish','piranha',0,{n:'Blind cave fish',pre:'Blind',suf:'fin',tax:[...F,'Characiformes','Characidae','Astyanax','mexicanus'],colors:{main:'#e8c8c0',belly:'#f4e4de',acc:'#c89890'}});
+ Z('olm','axolotl',0,{n:'Olm',pre:'Ol',suf:'olm',tax:[...A,'Caudata','Proteidae','Proteus','anguinus'],colors:{main:'#f2d8cc',belly:'#fae8e0',acc:'#e0a8a0'},body:{w:56,h:16}});
+ Z('icewyrm','earthworm',0,{n:'Ice worm',pre:'Ice',suf:'wyrm',tax:['Animalia','Annelida','Clitellata','Enchytraeida','Enchytraeidae','Mesenchytraeus','solifugus'],colors:{main:'#cfe8f4',belly:'#eef8fc',acc:'#3a6a8a'}});
+ Z('ghostbat','bat',0,{n:'Ghost bat',pre:'Ghost',suf:'bat',tax:[...M,'Chiroptera','Megadermatidae','Macroderma','gigas'],colors:{main:'#e8eef4',belly:'#f8fbff',acc:'#9ab8d8'}});
+ Z('gembeetle','beetle',0,{n:'Jewel beetle',pre:'Jewel',suf:'tle',tax:['Animalia','Arthropoda','Insecta','Coleoptera','Buprestidae','Chrysochroa','fulgidissima'],colors:{main:'#2fb08a',belly:'#7fe8c8',acc:'#c8402c'},pattern:'stripes'});
+ Z('huntsman','tarantula',0,{n:'Giant huntsman spider',pre:'Hunts',suf:'man',tax:['Animalia','Arthropoda','Arachnida','Araneae','Sparassidae','Heteropoda','maxima'],colors:{main:'#8a6a4a',belly:'#b8986a',acc:'#4a3422'},body:{w:60,h:34}});
+ Z('pompeiiworm','earthworm',0,{n:'Pompeii worm',pre:'Pomp',suf:'eii',tax:['Animalia','Annelida','Polychaeta','Terebellida','Alvinellidae','Alvinella','pompejana'],colors:{main:'#e86a5a',belly:'#f4b0a0',acc:'#8a2a2a'}});
+ Z('scalysnail','snail',0,{n:'Scaly-foot snail',pre:'Scal',suf:'foot',tax:['Animalia','Mollusca','Gastropoda','Neomphalida','Peltospiridae','Chrysomallon','squamiferum'],colors:{main:'#3a3a40',belly:'#6a6a70',acc:'#c8a040'}});
+ Z('firesal','megalania',0,{n:'Fire salamander',pre:'Sala',suf:'mander',tax:[...A,'Caudata','Salamandridae','Salamandra','salamandra'],colors:{main:'#1a1a1c',belly:'#2a2a2c',acc:'#f4c020'},tex:'skin',pattern:'spots',body:{w:74,h:34}});
+ Z('yeticrab','crab',0,{n:'Yeti crab',pre:'Yeti',suf:'crab',tax:['Animalia','Arthropoda','Malacostraca','Decapoda','Kiwaidae','Kiwa','hirsuta'],colors:{main:'#f0ece0',belly:'#fbf8f0',acc:'#c8b890'},tex:'fur'});
+ Z('hagfish','earthworm',0,{n:'Hagfish',pre:'Hag',suf:'fish',tax:['Animalia','Chordata','Myxini','Myxiniformes','Myxinidae','Eptatretus','stoutii'],colors:{main:'#c89890',belly:'#e8c8c0',acc:'#6a3a3a'}});
+ Z('isopod','cockroach',0,{n:'Giant isopod',pre:'Iso',suf:'pod',tax:['Animalia','Arthropoda','Malacostraca','Isopoda','Cirolanidae','Bathynomus','giganteus'],colors:{main:'#c8c0b0',belly:'#e8e0d0',acc:'#7a7060'},wings:'none',body:{w:70,h:30},pattern:'stripes'});
+ Z('molerat','rabbit',0,{n:'Naked mole-rat',pre:'Mole',suf:'rat',tax:[...M,'Rodentia','Heterocephalidae','Heterocephalus','glaber'],colors:{main:'#e8b4a0',belly:'#f4cbb8',acc:'#c88a78'},ears:'none',tex:'skin'});
+ Z('whipspider','tarantula',0,{n:'Whip spider',pre:'Whip',suf:'pider',tax:['Animalia','Arthropoda','Arachnida','Amblypygi','Phrynidae','Phrynus','marginemaculatus'],colors:{main:'#5a4a3a',belly:'#8a7a5a',acc:'#2a2018'},extra:'pincers'});
+ Z('titanoboa','cobra',1,{n:'Titanoboa',pre:'Titano',suf:'boa',tax:[...R,'Squamata','Boidae','Titanoboa','cerrejonensis'],colors:{main:'#5a6a3a',belly:'#a8a870',acc:'#2e3519'},body:{w:110,h:34},head:{r:30},pattern:'patches'});
+ Z('firefly','beetle',0,{n:'Firefly',pre:'Fire',suf:'fly',tax:['Animalia','Arthropoda','Insecta','Coleoptera','Lampyridae','Photinus','pyralis'],colors:{main:'#3a3428',belly:'#f4e060',acc:'#e8402c'}});
+ Z('vampiresquid','squid',0,{n:'Vampire squid',pre:'Vampy',suf:'teuthis',tax:['Animalia','Mollusca','Cephalopoda','Vampyromorphida','Vampyroteuthidae','Vampyroteuthis','infernalis'],colors:{main:'#6a1a2a',belly:'#9a3a4a',acc:'#2a0a10'}});
+ Z('tubeworm','earthworm',0,{n:'Giant tube worm',pre:'Tube',suf:'worm',tax:['Animalia','Annelida','Polychaeta','Sabellida','Siboglinidae','Riftia','pachyptila'],colors:{main:'#f4f0e8',belly:'#ffffff',acc:'#e8402c'}});
+ Z('dumbo','octopus',0,{n:'Dumbo octopus',pre:'Dum',suf:'bo',tax:['Animalia','Mollusca','Cephalopoda','Octopoda','Opisthoteuthidae','Grimpoteuthis','bathynectes'],colors:{main:'#e8a8b8',belly:'#f8d8e0',acc:'#c86a8a'},ears:'flap'});
+ Z('frilledshark','shark',0,{n:'Frilled shark',pre:'Frill',suf:'shark',tax:['Animalia','Chordata','Chondrichthyes','Hexanchiformes','Chlamydoselachidae','Chlamydoselachus','anguineus'],colors:{main:'#5a4a48',belly:'#8a7a78',acc:'#2a2220'},body:{w:100,h:26}});
+ Z('goblinshark','shark',0,{n:'Goblin shark',pre:'Gob',suf:'lin',tax:['Animalia','Chordata','Chondrichthyes','Lamniformes','Mitsukurinidae','Mitsukurina','owstoni'],colors:{main:'#e8b8b8',belly:'#f4d8d8',acc:'#a87878'},snout:'long'});
+ Z('barreleye','piranha',0,{n:'Barreleye',pre:'Barrel',suf:'eye',tax:[...F,'Argentiniformes','Opisthoproctidae','Macropinna','microstoma'],colors:{main:'#4a5a6a',belly:'#8aa0b0',acc:'#7ff0a8'}});
+ Z('gulper','anglerfish',0,{n:'Gulper eel',pre:'Gulp',suf:'er',tax:[...F,'Saccopharyngiformes','Eurypharyngidae','Eurypharynx','pelecanoides'],colors:{main:'#1a1a22',belly:'#3a3a48',acc:'#ff6aa8'},snout:'wide'});
+ Z('colossalsquid','squid',0,{n:'Colossal squid',pre:'Colos',suf:'teuthis',tax:['Animalia','Mollusca','Cephalopoda','Oegopsida','Cranchiidae','Mesonychoteuthis','hamiltoni'],colors:{main:'#8a2a2a',belly:'#c86a5a',acc:'#3a0a0a'},body:{w:96,h:44},head:{r:30}})}
 const BY=Object.fromEntries(AN.map(a=>[a.id,a]));
 const STARTERS=['rabbit','hare','goat','sheep','deer'];
 const SLOTS=[['body','Body'],['pattern','Coat & skin'],['colors','Colours'],['neck','Neck'],['head','Head & eyes'],['ears','Ears & horns'],['snout','Snout'],['legs','Legs'],['tail','Tail'],['wings','Wings & fins'],['extra','Special']];
@@ -2452,7 +2503,7 @@ function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if
 const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
 const BOSSUP=.12;let BSP=null;
-const bossSp=sp=>(BSP=BSP||new Set(TER.flatMap(T=>[T.boss,T.boss2]))).has(sp);
+const bossSp=sp=>(BSP=BSP||new Set(TALL.flatMap(T=>[T.boss,T.boss2]).filter(Boolean))).has(sp);
 const BSS={};let bssOff=false;   // off while measuring what the part gives without the boost
 function bossSt(k,sp){const key=k+sp;if(BSS[key])return BSS[key];const o={};bssOff=true;let d;try{d=limbContrib(mkC({a:sp,b:sp,p:{},sp:'x'},0),k)||{}}finally{bssOff=false}
   for(const q in d)if(d[q]>0)o[q]=q==='ev'?Math.round(d[q]*BOSSUP):d[q]*BOSSUP;return BSS[key]=o}
@@ -2809,7 +2860,31 @@ const TER=[
   {id:'caves',tier:3,n:'Night caves',boss2:'andrewsarchus',boss:'cavebear',nat:['bat','owl','wolf','cordyceps','flyagaric','tarantula','anglerfish','earthworm','glowcap','slimemold','cockroach'],ic:'blind',ev:'Bat swarm: blinds everything that cannot see in the dark.',d:'Pitch dark. Big eyes and big ears find their prey; everyone else swings blind.',bg:'linear-gradient(#3b3552,#0e0c18)',rules:[[darkS,'Sees in the dark',{acc:.15,atk:1.1}],[t=>!darkS(t),'Fighting blind',{acc:-.12}]]},
   {id:'jungle',tier:1,n:'Jungle',boss2:'meganeura',boss:'dodo',nat:['tiger','butterfly','frog','cat','mantis','flytrap','gorilla','chameleon','tarantula','beetle','pitcher','piranha','pitbull'],ic:'snare',ev:'Strangling vines: the biggest creature without a home part is snared, halving speed and locking its legs.',d:'Dense and tangled. Patterned coats vanish; huge bodies get stuck in the vines.',bg:'linear-gradient(#5fae63,#173f24)',rules:[[t=>t.pattern!=='none','Camouflage',{ev:.12}],[t=>t.body.w*t.body.h>2600,'Too big for the trees',{spd:.8}],[t=>t.tail==='long'||t.tail==='bushy','Climber',{spd:1.1}]]}
 ];
-const TB=Object.fromEntries(TER.map(x=>[x.id,x]));
+// ===== World sets: each has its own biomes. Set I is TER above; Sets II and III reuse the eight map regions (reg) and their
+// terrain mechanics, but have their own names, natives, bosses, scenery, secrets and look.
+const TB1=Object.fromEntries(TER.map(x=>[x.id,x]));
+const mkT=(set,o)=>({...TB1[o.reg],boss2:undefined,...o,set,rules:TB1[o.reg].rules});
+const TER2=[
+  mkT(2,{id:'steppe',tint:'#f4f0e0',reg:'tundra',tier:2,n:'Ice-age steppe',boss:'mammoth',nat:['direwolf','irishelk','cavelion','glyptodon','woollyrhino','cavebear','smilodon'],ev:'Ice-age blizzard: cold-blooded creatures lose 8% health; everyone else 2%.',d:'An endless frozen grassland where giants graze. Fur keeps warm; cold blood slows to a crawl.'}),
+  mkT(2,{id:'peaks',tint:'#ffb08a',reg:'cliffs',tier:2,n:'Pterosaur peaks',boss:'quetzalcoatlus',nat:['pteranodon','argentavis','archaeopteryx','haast','meganeura'],ev:'Thermal gale: fliers ride the updraft and dodge; grounded creatures get slammed into rock.',d:'Needle peaks where flying reptiles nest. The wind favours wings.'}),
+  mkT(2,{id:'ashfields',tint:'#ff5a2a',reg:'volcano',tier:3,n:'Ash fields',boss:'gorgonops',nat:['dimetrodon','eryops','diplocaulus','cockroach','tardigrade','slimemold'],ev:'Pyroclastic burst: anything not braced is scorched for 9% (scales and shells half).',d:'A Permian wasteland of ash and lava. Armour and scales shrug off the heat.'}),
+  mkT(2,{id:'coalswamp',tint:'#7a9a2a',reg:'swamp',tier:2,n:'Coal swamp',boss:'arthropleura',nat:['meganeura','eryops','diplocaulus','deinosuchus','cockroach','earthworm','flyagaric','slimemold'],ev:'Giant leeches: anything without scales or a shell starts bleeding.',d:'A steaming Carboniferous forest of giant ferns and giant bugs. Thick air, thick mud.'}),
+  mkT(2,{id:'tarpits',tint:'#1a120a',reg:'caves',tier:3,n:'Tar pits',boss:'megatherium',nat:['smilodon','direwolf','andrewsarchus','glyptodon','argentavis','cavelion','mammoth'],ev:'Tar smoke: blinds everything that cannot see in the dark.',d:'Black pools that trapped everything that came to drink. Predators circle the stuck.'}),
+  mkT(2,{id:'fernforest',tint:'#2ad05a',reg:'jungle',tier:1,n:'Fern forest',boss:'allosaurus',nat:['brachiosaurus','stegosaurus','archaeopteryx','velociraptor','meganeura','pitcher','flytrap'],ev:'Cycad tangle: the biggest creature without a home part gets snared.',d:'A Jurassic forest of tree ferns and cycads, loud with dinosaurs. Small and quick does well.'}),
+  mkT(2,{id:'plains',tint:'#f0a840',reg:'savanna',tier:1,n:'Dino plains',boss:'trex',nat:['triceratops','ankylosaurus','velociraptor','paraceratherium','brachiosaurus','stegosaurus','sunflower'],ev:'Dust storm: blinds creatures with no pattern to hide in.',d:'Cretaceous floodplains where herds of horned dinosaurs graze, and something big hunts them.'}),
+  mkT(2,{id:'inlandsea',tint:'#2ad0c0',reg:'reef',tier:2,n:'Inland sea',boss:'mosasaurus',nat:['plesiosaurus','ammonite','trilobite','dunkleosteus','megalodon','kelp','anemone'],ev:'Tide shift: at high tide swimmers hit harder; at low tide land legs regain their footing.',d:'A warm shallow sea splitting a continent in two, ruled by marine reptiles.'})];
+const TER3=[
+  mkT(3,{id:'icecaverns',tint:'#bff0ff',reg:'tundra',tier:2,n:'Ice caverns',boss:'icewyrm',nat:['blindfish','olm','tardigrade','ghostbat','glowcap'],ev:'Ice-melt flood: cold-blooded creatures lose 8% health; everyone else 2%.',d:'Blue caves under a glacier, where meltwater lakes hide pale, eyeless life.'}),
+  mkT(3,{id:'crystalchasm',tint:'#c87aff',reg:'cliffs',tier:2,n:'Crystal chasm',boss:'huntsman',nat:['ghostbat','gembeetle','whipspider','tarantula','glowcap','firefly'],ev:'Crystal quake: fliers dodge the falling shards; grounded creatures get slammed into crystal.',d:'A chasm of giant crystals, some taller than trees. Spiders own the dark.'}),
+  mkT(3,{id:'magmasea',tint:'#ff4a1a',reg:'volcano',tier:3,n:'Magma sea',boss:'firesal',nat:['pompeiiworm','scalysnail','tardigrade','yeticrab','cockroach'],ev:'Magma surge: anything not braced is scorched for 9% (scales and shells half).',d:'A sea of molten rock deep underground. Only the toughest, best-armoured life survives.'}),
+  mkT(3,{id:'brinepools',tint:'#6ab0c8',reg:'swamp',tier:2,n:'Brine pools',boss:'isopod',nat:['hagfish','yeticrab','earthworm','slimemold','anglerfish'],ev:'Toxic brine: anything without scales or a shell starts bleeding.',d:'Underwater lakes of brine so salty they have shores. Anything that falls in pickles.'}),
+  mkT(3,{id:'hollowearth',tint:'#d8b060',reg:'caves',tier:3,n:'Hollow earth',boss:'titanoboa',nat:['molerat','whipspider','olm','cordyceps','flyagaric','earthworm','huntsman'],ev:'Cave swarm: blinds everything that cannot see in the dark.',d:'A vast cavern world under the crust, with its own weather, fungi forests and giants.'}),
+  mkT(3,{id:'glowgrotto',tint:'#3affd8',reg:'jungle',tier:1,n:'Glow grotto',boss:'frilledshark',nat:['firefly','olm','blindfish','glowcap','cordyceps','ghostbat'],ev:'Silk curtains: the biggest creature without a home part gets snared.',d:'Flooded caves lit by glowworm silk and luminous fungi. Beautiful, and full of traps.'}),
+  mkT(3,{id:'vents',tint:'#ff8a3a',reg:'savanna',tier:1,n:'Hydrothermal vents',boss:'goblinshark',nat:['tubeworm','yeticrab','scalysnail','dumbo','hagfish','pompeiiworm'],ev:'Black smoker plume: blinds creatures with no pattern to hide in.',d:'Chimneys pouring superheated water into the dark, ringed by life that eats chemicals, not sunlight.'}),
+  mkT(3,{id:'trench',tint:'#3a5aff',reg:'reef',tier:2,n:'Abyssal trench',boss:'colossalsquid',nat:['barreleye','gulper','vampiresquid','anglerfish','dumbo','jellyfish','isopod'],ev:'Pressure wave: swimmers ride it and hit harder; land legs struggle.',d:'The deepest water on Earth. No light, crushing pressure, and the strangest animals alive.'})];
+const TERS={1:TER,2:TER2,3:TER3},TALL=[...TER,...TER2,...TER3],regOf=T=>T&&(T.reg||T.id),TERC=()=>TERS[curSet()]||TER;
+const TB=Object.fromEntries(TALL.map(x=>[x.id,x]));
+
 // ================= home parts =================
 // Every native carries one real part that suits it to its biome: [limb, name]. While that limb works, the biome's
 // penalties and its event cannot hurt the creature. It stays with the limb, so splicing it on protects any creature.
@@ -2828,18 +2903,18 @@ for(const T in HOME)for(const k of FLO_IDS)delete HOME[T][k];   // plants carry 
 const HOMEB={savanna:{spd:1.1},reef:{spd:1.1},cliffs:{def:1.1},tundra:{def:1.1},swamp:{ev:.05},volcano:{def:1.1},caves:{acc:.1},jungle:{ev:.06}};
 const HOMEI={savanna:'🌾',reef:'🌊',cliffs:'⛰️',tundra:'❄️',swamp:'🐸',volcano:'🌋',caves:'🦇',jungle:'🌴'};
 const hasLimb=(t,k)=>{const v=k==='legs'?t.legs.type:t[k];return !!v&&!['none','stump','gone'].includes(v)};
-function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const z=fzT(t,k),sp=[t.from?t.from[k]:t.id,z&&z.o].find(q=>q&&H[q]&&H[q][0]===k);return sp&&hasLimb(t,k)?{k,sp,n:H[sp][1]}:null}).filter(Boolean).concat((t.bt||[]).filter(b=>BMUT[b].T===T.id).map(b=>({bt:b,n:BMUT[b].n})))}
+function homeOf(t,T){const H=HOME[T.id]||{};return ['snout','legs','wings','tail','extra'].map(k=>{const z=fzT(t,k),sp=[t.from?t.from[k]:t.id,z&&z.o].find(q=>q&&H[q]&&H[q][0]===k);return sp&&hasLimb(t,k)?{k,sp,n:H[sp][1]}:null}).filter(Boolean).concat((t.bt||[]).filter(b=>BMUT[b].T===regOf(T)).map(b=>({bt:b,n:BMUT[b].n})))}
 // in a fight: is a home part still working?
 const atEase=(f,T)=>homeOf(f.t,T).some(h=>h.bt||!(f.limbs[h.k]&&f.limbs[h.k].broken));
-const homeSp=(x,T)=>[x.sp,x.fz&&x.fz.o].find(q=>q&&HOME[T.id][q]&&HOME[T.id][q][0]===x.k),homeBiomes=x=>x.bare?[]:TER.filter(T=>homeSp(x,T));
+const homeSp=(x,T)=>[x.sp,x.fz&&x.fz.o].find(q=>q&&(HOME[T.id]||{})[q]&&HOME[T.id][q][0]===x.k),homeBiomes=x=>x.bare?[]:TALL.filter(T=>homeSp(x,T));
 const homeChip=(x,mini)=>homeBiomes(x).map(T=>`<i class="hmt" data-tip="${esc(`${HOME[T.id][homeSp(x,T)][1]}: no penalties or event damage in the ${T.n.toLowerCase()} while this part works`)}">${HOMEI[T.id]}${mini?'':` ${esc(T.n)}`}</i>`).join('');
-const FOUND={};TER.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});FOUND[T.boss]=['Boss of the '+T.n.toLowerCase()];FOUND[T.boss2]=['Primordial boss: '+T.n.toLowerCase()]});
+const FOUND={};TALL.forEach(T=>{T.nat.forEach(s=>{(FOUND[s]=FOUND[s]||[]).push(T.n)});if(!FOUND[T.boss]||!T.nat.includes(T.boss))(FOUND[T.boss]=FOUND[T.boss]||[]).push('Boss of the '+T.n.toLowerCase())});
 AN.forEach(a=>{if(!FOUND[a.id])FOUND[a.id]=['Starter specimen']});
 function envOf(t,T){
   const m={atk:1,def:1,spd:1,ev:0,acc:0,drain:0},tags=[];
   const good=e=>Object.entries(e).every(([k,v])=>k==='drain'?false:(k==='ev'||k==='acc')?v>0:v>1),home=homeOf(t,T)[0];
   const R=T.rules.filter(([f,l,e])=>f(t)&&(!home||good(e)));
-  if(home)R.unshift([0,home.n,R.length?{}:HOMEB[T.id],home]);
+  if(home)R.unshift([0,home.n,R.length?{}:HOMEB[regOf(T)],home]);
   for(const[,l,e,h] of R){for(const k in e){if(k==='atk'||k==='def'||k==='spd')m[k]*=e[k];else m[k]+=e[k]}
     tags.push({l,e,good:good(e),home:h})}
   return{m,tags};
@@ -2877,7 +2952,7 @@ const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{fseed:fsOf(c),lvl:c.lvl,mus:musO
 // have a small chance to be born with that terrain's adaptation. Those already at home there don't roll.
 const BASE={born:.1,cost:{1:150,2:250,3:400}};
 const baseT=()=>TB[GS.base]||null,baseBeat=id=>[1,2,3].some(n=>!!((GS.bossW||{})[n]||{})[id]);
-const baseMut=T=>Object.keys(BMUT).find(k=>BMUT[k].T===T.id);
+const baseMut=T=>Object.keys(BMUT).find(k=>BMUT[k].T===regOf(T));
 const baseCan=(c,T)=>!!T&&!plantOnly(c)&&!homeOf(resolveC(c),T).length;
 function baseRoll(c,ch){const T=baseT();if(!T||c.guest||!baseCan(c,T)||Math.random()>=ch)return null;const k=baseMut(T);c.bm=[...(c.bm||[]),k];return k}
 const baseLine=(c,k)=>`${HOMEI[BMUT[k].T]} ${c.name} adapted to life at your base: ${BMUT[k].n}. ${BMUT[k].d}.`;
@@ -3202,7 +3277,7 @@ function renderPvp(){
   const p1=$('pv1'),v1=p1.value;p1.innerHTML=GS.roster.map(c=>`<option value="${c.id}">${esc(c.name)} (Lv ${c.lvl})</option>`).join('')||'<option value="">No creatures</option>';if([...p1.options].some(o=>o.value===v1))p1.value=v1;
   const c1=GS.roster.find(c=>String(c.id)===p1.value);
   $('pvp1').innerHTML=c1?`${cSvg(c1,'pv1a',1)}<b>${esc(c1.name)}</b><small>Lv ${c1.lvl} · power ${pw(cStats(c1))} · PvP ${(c1.pvp||{w:0}).w||0}W ${(c1.pvp||{l:0}).l||0}L</small>`:'<small>Make a creature in the lab first.</small>';
-  const pt=$('pvt'),tv=pt.value||'rand';pt.innerHTML='<option value="rand">Random arena</option>'+TER.map(T=>`<option value="${T.id}">${T.n}</option>`).join('');pt.value=tv;
+  const pt=$('pvt'),tv=pt.value||'rand';pt.innerHTML='<option value="rand">Random arena</option>'+TALL.map(T=>`<option value="${T.id}">${T.n}</option>`).join('');pt.value=tv;
   document.querySelectorAll('#pvsrc button').forEach(b=>b.classList.toggle('on',b.dataset.src===PVSRC));$('pv2slot').hidden=PVSRC!=='slot';$('pv2code').hidden=PVSRC!=='code';
   if(PVSRC==='slot'){const os=otherSlots(),ss=$('pv2s'),sv=ss.value;ss.innerHTML=os.map(x=>`<option value="${x.n}" ${x.g&&x.g.roster.length?'':'disabled'}>Slot ${x.n}${x.g?` · ${x.g.roster.length} creatures`:' · empty'}</option>`).join('');
     if([...ss.options].some(o=>o.value===sv&&!o.disabled))ss.value=sv;else{const o=[...ss.options].find(o=>!o.disabled);if(o)ss.value=o.value}
@@ -3567,13 +3642,16 @@ function renderShop(){
 let EXP=null,BT=null,BID=0;
 const TERR=()=>TB[GS.terr];
 // ---- Expedition sets: unlocked by beating every boss of the set before ----
-const WSETS=[{n:'I',t:'Present day',d:'The world as it is',lv:0,pay:1},{n:'II',t:'Primordial',d:'Prehistoric giants rule every terrain',lv:4,pay:1.5},{n:'III',t:'Endless',d:'Loops forever; each clear makes it harder',lv:8,pay:2}];
+const WSETS=[{n:'I',t:'Present day',d:'The world as it is',lv:0,pay:1},{n:'II',t:'Primordial',d:'A prehistoric world: ice-age steppe, fern forests, dino plains and an inland sea',lv:4,pay:1.5},{n:'III',t:'Deep earth',d:'Under the crust and under the sea: vents, trenches, crystal chasms and a hollow earth. Loops forever; each clear makes it harder',lv:8,pay:2}];
 const bossW=n=>Object.keys((GS.bossW||{})[n]||{}).length;
 const bossBeat=(id,n)=>!!((GS.bossW||{})[n||curSet()]||{})[id];   // has this terrain's boss been beaten in that set?
-const setOpen=n=>n===1||bossW(n-1)>=TER.length;
+const setOpen=n=>n===1||bossW(n-1)>=TERS[n-1].length;
 const curSet=()=>{let n=GS.wset||1;if(!setOpen(n))n=1;return n};
+// keep the picked biome inside the current world set; old saves' Set II/III boss wins move to the new biomes on the same map region
+const tselFix=()=>{const L=TERC();if(GS.tsel!=='rand'&&!L.some(T=>T.id===GS.tsel))GS.tsel=L[0].id};
+const bossMigrate=()=>{const W=GS.bossW;if(!W)return;for(const n of [2,3]){const o=W[n];if(!o)continue;const by=Object.fromEntries(TERS[n].map(T=>[T.reg,T.id]));for(const k of Object.keys(o))if(TB1[k]&&by[k]){o[by[k]]=1;delete o[k]}}};
 const setLv=()=>{const n=curSet();return WSETS[n-1].lv+(n===3?2*(GS.endless||0):0)};
-function bossOf(T){const n=curSet();return n===1?T.boss:n===2?T.boss2:pick([T.boss,T.boss2])}
+function bossOf(T){return T.boss}
 // ---- Notoriety: easy wins make the wild adapt to you ----
 const ADAPT={thick:{n:'Thick hide',d:'Adapted to heavy hitters: +25% defence',def:1.25},clot:{n:'Clotting blood',d:'Adapted to bleeding attacks: bleeding only lasts one turn'},
  iron:{n:'Iron will',d:'Adapted to stuns: cannot be stunned'},net:{n:'Net thrower',d:'Adapted to fliers: +25% accuracy against flying creatures'},
@@ -3604,7 +3682,7 @@ const hazPay=()=>EXP&&EXP.haz?Object.keys(EXP.haz).filter(k=>EXP.haz[k]).reduce(
 const TPRICE={1:40,2:70,3:100};
 function pickDest(){
   const sel=GS.tsel||'rand';
-  if(sel==='rand'){const n=curTierN();GS.terr=pick(TER.filter(T=>T.tier<=n)).id;return true}
+  if(sel==='rand'){const n=curTierN();GS.terr=pick(TERC().filter(T=>T.tier<=n)).id;return true}
   const T=TB[sel],cost=TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
   GS.money-=cost;GS.terr=sel;save();updFunds();return true;
 }
@@ -3618,7 +3696,7 @@ function genWild(L,T,boss){
   if(boss){const B=bossOf(T),tl=EXP&&EXP.ids?teamLvl(EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean)):teamLvl(myTeam());const c=mkC({a:B,b:B,name:BY[B].n,lvl:Math.min(L+2,Math.max(1,tl)+2+(curSet()>1?1:0)),scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
   const N=T.nat.filter(x=>!isFlo(x)),fl=T.nat.filter(isFlo),a=wpick(N);let b=wpick(N);let g=0;while(b===a&&g++<20)b=wpick(N);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a&&!isFlo(x.id))).id;
   const lvl=Math.max(1,L+(rnd(3)===0&&curTierN()>1?1:0)+(T.tier===3&&curTierN()>1?1:0)),e={a,b,p:randPicks(),nv:0};
-  {const h=HOME[T.id][a];if(h){e.p[h[0]]='A';if(Object.values(e.p).every(v=>v==='A'))e.p.pattern='B'}}
+  {const h=(HOME[T.id]||{})[a];if(h){e.p[h[0]]='A';if(Object.values(e.p).every(v=>v==='A'))e.p.pattern='B'}}
   const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;if(fl.length&&Math.random()<(fl.some(x=>!has(x))?WILD_FLO*1.6:WILD_FLO))c.flora=wpick(fl);return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
 }
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
@@ -3647,20 +3725,20 @@ const WTINT={tundra:'#e8f6ff',cliffs:'#c8b6ff',volcano:'#ff6a3a',swamp:'#8fe07a'
 const wPts=d=>(d.match(/-?\d+(\.\d+)?/g)||[]).map(Number).reduce((a,v,i,A)=>i%2?a:[...a,[v,A[i+1]]],[]);
 // rounds an outline off by running the curve through the middle of each side
 const WCV={},wCurve=id=>WCV[id]=WCV[id]||(()=>{const P=wPts(WREG[id].p),n=P.length,m=k=>{const a=P[k%n],b=P[(k+1)%n];return `${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`};return `M${m(0)}`+P.map((_,k)=>`Q${P[(k+1)%n].join(' ')} ${m(k+1)}`).join('')+'Z'})();
-function worldMap(sel){const L=TER.filter(T=>WREG[T.id]),on=WREG[sel]?sel:'';
+function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.id===sel),on=onT?sel:'',onR=onT?regOf(onT):'';
   const hit=L.map(T=>{const beat=bossBeat(T.id),bn=BY[bossOf(T)].n,home=GS.base===T.id,o=T.id===on;
-    return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}${beat?', boss beaten':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(T.id)}"/></g>`}).join('');
-  const lab=L.map(T=>{const R=WREG[T.id],m=[bossBeat(T.id)?'👑':'',GS.base===T.id?'⛺':''].filter(Boolean);
+    return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}${beat?', boss beaten':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'boss beaten':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(regOf(T))}"/></g>`}).join('');
+  const lab=L.map(T=>{const R=WREG[regOf(T)],m=[bossBeat(T.id)?'👑':'',GS.base===T.id?'⛺':''].filter(Boolean);
     return `<g class="wlab${T.id===on?' on':''}" transform="translate(${R.lx} ${R.ly})"><text class="wn" text-anchor="middle">${esc(T.n)}</text><text class="wd" y="12.5" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</text>${m.map((e,k)=>`<g class="wmk" transform="translate(${(k-(m.length-1)/2)*20} -20)"><circle r="8.5"/><text y="3.8" text-anchor="middle">${e}</text></g>`).join('')}</g>`}).join('');
   return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><defs>
       <filter id="wsoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="wsoft1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
-      ${on?`<mask id="wdim"><rect width="400" height="250" fill="#fff"/><path d="${wCurve(on)}" fill="#000" filter="url(#wsoft)"/></mask>`:''}</defs>
-    <rect width="400" height="250" fill="#2b648f"/><image href="art/world-map.jpg" width="400" height="250" preserveAspectRatio="none"/>
-    <g pointer-events="none"><g filter="url(#wsoft)">${L.map(T=>`<path d="${wCurve(T.id)}" fill="${WTINT[T.id]}" opacity=".17"/>`).join('')}</g>
-      <g filter="url(#wsoft1)" fill="none">${L.map(T=>`<path d="${wCurve(T.id)}" class="wline"/>`).join('')}</g>
+      ${on?`<mask id="wdim"><rect width="400" height="250" fill="#fff"/><path d="${wCurve(onR)}" fill="#000" filter="url(#wsoft)"/></mask>`:''}</defs>
+    <rect width="400" height="250" fill="#2b648f"/><image href="art/world-map${curSet()>1?'-'+curSet():''}.jpg" width="400" height="250" preserveAspectRatio="none"/>
+    <g pointer-events="none"><g filter="url(#wsoft)">${L.map(T=>`<path d="${wCurve(regOf(T))}" fill="${T.tint||WTINT[regOf(T)]}" opacity="${T.set?.3:.17}"/>`).join('')}</g>
+      <g filter="url(#wsoft1)" fill="none">${L.map(T=>`<path d="${wCurve(regOf(T))}" class="wline"/>`).join('')}</g>
       ${on?`<rect width="400" height="250" fill="#06121c" opacity=".2" mask="url(#wdim)"/>`:''}</g>
     ${hit}
-    ${on?`<g class="wsel" pointer-events="none"><path class="wsg" d="${wCurve(on)}" filter="url(#wsoft)"/><path d="${wCurve(on)}"/></g>`:''}
+    ${on?`<g class="wsel" pointer-events="none"><path class="wsg" d="${wCurve(onR)}" filter="url(#wsoft)"/><path d="${wCurve(onR)}"/></g>`:''}
     <g pointer-events="none">${lab}</g></svg>
     <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
 const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path.'},mutant:{e:'☢️',n:'Mutant',d:'A stronger wild hybrid with two mutations, one of them an extra attack. Pays 75% more.'},rival:{e:'🥼',n:'Rival',d:'A rival scientist\'s creation, with a cybernetic limb and an implant. Pays triple, but if you lose, it may drag your creature away.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
@@ -3724,7 +3802,7 @@ function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
   el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
     <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>
-    <div class="rmap" style="--rbg:${(SCN[T.id]||SCN.savanna).sky[2]}">${routeSVG()}</div>
+    <div class="rmap" style="--rbg:${((SCN[T.id]||SCN[regOf(T)])||SCN.savanna).sky[2]}">${routeSVG()}</div>
     <div class="rleg">${['fight','mutant','rival','event','camp','cache','secret','boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
     <div class="rstop" id="rstop" hidden></div>
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
@@ -3769,7 +3847,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
   else if(id==='volcano'){GS.inv.rage=(GS.inv.rage||0)+2;GS.inv.iron=(GS.inv.iron||0)+1;out=`Forge-tempered brews: 2 <b>Rage serums</b>, an <b>Ironhide elixir</b>, and ${cash(150)}.`}
   else if(id==='caves'){out=`Vex's notes, and ${cash(450)} in equipment you can sell.`;if(Math.random()<.25){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out+=' Hidden in a drawer: a <b>Lazarus serum</b>.'}}
   else if(id==='jungle')out=`Temple offerings: ${cash(300)} and ${dnaN(T.nat)}.`;
-  else out=cash(250);
+  else{const S=SECRET[id]||{};out=`${esc(S.n||'A hidden place')}: ${dnaN(T.nat.concat([T.boss]))}, and ${cash(200+100*T.tier)} in rare finds.`}
   alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);const nt=findNote();if(nt)out+=`<span class="fznote">${nt}</span>`;return out}
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
@@ -3802,12 +3880,12 @@ function threat(team,TT,Ts){
   const row=(n,v,c)=>`<div><span>${n}</span><i><u style="width:${v/mx*100}%;background:${c}"></u></i><span>${Math.round(v)}</span></div>`;
   return `<div class="thr" data-tip="Average power of what you will meet"><b style="color:${col}">${w}</b>${row('You',you,'#1fb8cc')}${row('Wild',wild,col)}${row('Boss',boss,'#e2304a')}</div>`}
 function renderSets(){const n=curSet();
-  $('wsets').innerHTML=WSETS.map((w,i)=>{const k=i+1,open=setOpen(k);return `<button data-wset="${k}" class="${k===n?'on':''}" ${open?'':'disabled'} data-tip="${esc(open?`${w.d}. Bosses beaten: ${bossW(k)} of ${TER.length}${k===3?` · loop ${(GS.endless||0)+1}`:''}`:`Beat all ${TER.length} bosses of Set ${WSETS[i-1].n} to unlock`)}"><b>Set ${w.n}</b><small>${w.t}</small><i>${open?(k===3?`Loop ${(GS.endless||0)+1}`:`${bossW(k)}/${TER.length} bosses`):'🔒'}</i></button>`}).join('');
+  $('wsets').innerHTML=WSETS.map((w,i)=>{const k=i+1,open=setOpen(k);return `<button data-wset="${k}" class="${k===n?'on':''}" ${open?'':'disabled'} data-tip="${esc(open?`${w.d}. Bosses beaten: ${bossW(k)} of ${TERS[k].length}${k===3?` · loop ${(GS.endless||0)+1}`:''}`:`Beat all ${(TERS[k-1]||TER).length} bosses of Set ${(WSETS[i-1]||{}).n} to unlock`)}"><b>Set ${w.n}</b><small>${w.t}</small><i>${open?(k===3?`Loop ${(GS.endless||0)+1}`:`${bossW(k)}/${TERS[k].length} bosses`):'🔒'}</i></button>`}).join('');
   const N=GS.noto||0;$('noto').innerHTML=`<span data-tip="Notoriety rises when you win easily (70%+ health left) and falls when you lose. Every star makes wild animals tougher; from 3 they evolve counters to your team, and from 5 a rival scientist may hunt you.">Notoriety <b>${notoStars()}</b>${N>=3?` · the wild adapts: ${adaptFor(myTeam(),Math.floor(N/3)).map(k=>ADAPT[k].n).join(', ')||'—'}`:''}${N>=5?' · a rival is hunting you':''}</span>`;
   const H=GS.haz||{};$('haz').innerHTML=Object.entries(HAZ).map(([k,h])=>`<label><input type="checkbox" data-haz="${k}" ${H[k]?'checked':''}> <b>${h.n}</b> <small>${h.d} · +${Math.round(h.pay*100)}% pay</small></label>`).join('');
   const hp=Object.keys(H).filter(k=>H[k]).reduce((a,k)=>a+HAZ[k].pay,0);$('hazp').textContent=hp?`+${Math.round(hp*100)}% pay`:'';}
 function renderPreviews(){
-  renderSets();{const u=cyCost(myTeam().filter(Boolean));const ab=myTeam().filter(c=>c&&c.abo).reduce((a,c)=>a+aboBill(c),0);$('exup').textContent=(u?` · then $${u} cyber maintenance`:'')+(ab?` · ☣ containment from $${ab} after each fight`:'')}
+  bossMigrate();tselFix();renderSets();{const u=cyCost(myTeam().filter(Boolean));const ab=myTeam().filter(c=>c&&c.abo).reduce((a,c)=>a+aboBill(c),0);$('exup').textContent=(u?` · then $${u} cyber maintenance`:'')+(ab?` · ☣ containment from $${ab} after each fight`:'')}
   const sel=GS.tsel||'rand',rand=sel==='rand',me=myPick(),T=rand?TERR():TB[sel],team=myTeam(),TT=curTier(),L=teamLvl(team);
   $('tiers').innerHTML=TIERS.map((t,i)=>{const ok=!L||tierOK(t,L);return `<button data-tier="${i}" class="${t===TT?'on':''}" ${ok?'':'disabled'} data-tip="${esc(ok?t.t:L>t.max?`Too weak a challenge for level ${L}`:`Needs level ${t.min}`)}"><b>${t.n}</b><small>Lv ${t.min}${t.max>20?'+':'-'+t.max} · ×${t.pay} cash</small></button>`}).join('');
   // skull badge on every terrain: green tick once its boss is beaten in the chosen set
@@ -3819,14 +3897,14 @@ function renderPreviews(){
   fit($('p1'));
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='';$('terr').className='terr tcard';$('terr').innerHTML=`<div class="tban tban-rand"><div class="tbq" aria-hidden="true">🎲</div><div class="tbt"><b>Random</b><span>Free · any terrain that matches your tier's danger</span></div></div><div class="tbody"><p class="tplain">You find out where you landed when you set out. Good for a cheap run when you don't mind the surprise.</p>${nem}${dm}</div>`}
-  else{$('terr').style.background='';$('terr').className='terr tcard';const got=T.nat.filter(has).length,R=WREG[T.id]||{},bw=bossBeat(T.id);
+  else{$('terr').style.background='';$('terr').className='terr tcard';const got=T.nat.filter(has).length,R=WREG[regOf(T)]||{},bw=bossBeat(T.id);
     $('terr').innerHTML=`<div class="tban">${scenery(T).replace(/^<svg /,'<svg class="tbsc" ')}<div class="tbt"><b>${R.e?R.e+' ':''}${T.n}</b><span>${danger(T)} danger ${T.tier} of 3 · $${TPRICE[T.tier]} to go</span></div></div>
       <div class="tbody">${me?`<div class="tenv">${etags(envOf(resolveC(me),T))}</div>`:''}
         <div class="trow"><span class="tri">${ico(T.ic,'Terrain event')}</span><div><b>Terrain event</b> <small>every 3 rounds</small><p>${T.ev}</p></div></div>
         <div class="trow"><span class="tri">🏠</span><div><b>Home advantage</b><p>Natives carry a part that makes them immune here. Splice one onto your creature and it is too.</p></div></div>
         ${basePanel(T)}
         <div class="tnh"><b>Natives</b><span>${got} of ${T.nat.length} collected</span><i class="tbar"><u style="width:${Math.round(got/T.nat.length*100)}%"></u></i></div>
-        <div class="wild tgrid2">${T.nat.map(x=>`<div class="${has(x)?'got':'new'}" data-tip="${esc(`${has(x)?BY[x].n+'. ':'Unknown: beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${HOME[T.id][x][1]} (${LKN[HOME[T.id][x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}<small>${has(x)?esc(BY[x].n):'?'}</small></div>`).join('')}<div class="bs${bw?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bw?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}<small>${bw?'👑 Beaten':'Boss'}</small></div></div>${nem}${dm}</div>`;fit($('terr'))}
+        <div class="wild tgrid2">${T.nat.map(x=>`<div class="${has(x)?'got':'new'}" data-tip="${esc(`${has(x)?BY[x].n+'. ':'Unknown: beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${(HOME[T.id]||{})[x][1]} (${LKN[(HOME[T.id]||{})[x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}<small>${has(x)?esc(BY[x].n):'?'}</small></div>`).join('')}<div class="bs${bw?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bw?'beaten':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}<small>${bw?'👑 Beaten':'Boss'}</small></div></div>${nem}${dm}</div>`;fit($('terr'))}
   $('threat').innerHTML=threat(team,TT,rand?TER:[T]);
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
@@ -3857,7 +3935,52 @@ const SCN={
  volcano:{sky:['#2a0a08','#6b1a0e','#ff7a2f'],far:'#3a120c',mid:'#24100c',gnd:'#2e1410',pt:'ember',n:40,props:'volcano',lava:1},
  caves:{sky:['#2a2440','#141022','#05040a'],far:'#1c1830',mid:'#120f1f',gnd:'#1a1626',pt:'drip',n:16,props:'stalactites',eyes:1,fog:1,mist:'#4a4470'},
  jungle:{sky:['#9ed98a','#4f9a52','#1c4420'],far:'#3f7f44',mid:'#2a5f2f',gnd:'#2f5a25',pt:'leaf',n:24,props:'canopy'}};
-function scenery(T){const S=SCN[T.id]||SCN.savanna,W=320,H=180,g=140;let o='';
+Object.assign(HOME,{
+ steppe:{direwolf:['legs','Snow-running legs'],irishelk:['extra','Display antlers'],cavelion:['legs','Silent snow paws'],glyptodon:['extra','Frost-proof shell'],woollyrhino:['extra','Snow-plough horn'],cavebear:['legs','Digging claws'],smilodon:['snout','Ice-age sabres']},
+ peaks:{pteranodon:['wings','Soaring wings'],argentavis:['wings','Thermal wings'],archaeopteryx:['wings','Gliding feathers'],haast:['legs','Ledge talons'],meganeura:['wings','Updraft wings']},
+ ashfields:{dimetrodon:['extra','Heat-sink sail'],eryops:['legs','Ash-wading legs'],diplocaulus:['tail','Ash-swimming tail'],cockroach:['legs','Heat-proof legs'],tardigrade:['legs','Tun-state legs'],slimemold:['legs','Spore mat']},
+ coalswamp:{meganeura:['wings','Bog wings'],eryops:['legs','Mud-walking legs'],diplocaulus:['tail','Swamp tail'],deinosuchus:['tail','Ambush tail'],cockroach:['legs','Leaf-litter legs'],earthworm:['legs','Peat burrower'],flyagaric:['legs','Rot roots'],slimemold:['legs','Spore mat']},
+ tarpits:{smilodon:['snout','Carcass sabres'],direwolf:['snout','Bone-cracking jaws'],andrewsarchus:['snout','Scavenger jaws'],glyptodon:['extra','Tar-proof shell'],argentavis:['wings','Carrion wings'],cavelion:['legs','Sure-footed paws'],mammoth:['legs','Pillar legs']},
+ fernforest:{brachiosaurus:['snout','Treetop browser'],stegosaurus:['extra','Plated back'],archaeopteryx:['wings','Branch-hopping wings'],velociraptor:['legs','Sickle claws'],meganeura:['wings','Fern-skimming wings'],pitcher:['legs','Fern-floor roots'],flytrap:['legs','Bog roots']},
+ plains:{triceratops:['extra','Three-horn frill'],ankylosaurus:['tail','Club tail'],velociraptor:['legs','Pack-runner legs'],paraceratherium:['legs','Long-stride legs'],brachiosaurus:['legs','Pillar legs'],stegosaurus:['tail','Thagomizer'],sunflower:['extra','Sun-tracking petals']},
+ inlandsea:{plesiosaurus:['wings','Four-flipper stroke'],ammonite:['extra','Buoyant shell'],trilobite:['legs','Sea-floor legs'],dunkleosteus:['snout','Bone-blade jaws'],megalodon:['tail','Open-sea fin'],kelp:['legs','Holdfast'],anemone:['legs','Holdfast tentacles']},
+ icecaverns:{blindfish:['tail','Meltwater fin'],olm:['legs','Cave-crawling legs'],tardigrade:['legs','Freeze-proof legs'],ghostbat:['wings','Echo wings'],glowcap:['legs','Cold-glow roots']},
+ crystalchasm:{ghostbat:['wings','Echo wings'],gembeetle:['legs','Crystal-gripping legs'],whipspider:['extra','Sensing whips'],tarantula:['legs','Shard-climbing legs'],glowcap:['legs','Crystal roots'],firefly:['wings','Glow-signal wings']},
+ magmasea:{pompeiiworm:['legs','Heat-proof bristles'],scalysnail:['extra','Iron-scale shell'],tardigrade:['legs','Heat-proof legs'],yeticrab:['legs','Hairy vent legs'],cockroach:['legs','Heat-proof legs']},
+ brinepools:{hagfish:['tail','Slime-coat tail'],yeticrab:['legs','Brine-walking legs'],earthworm:['legs','Mud burrower'],slimemold:['legs','Brine mat'],anglerfish:['extra','Lure']},
+ hollowearth:{molerat:['snout','Digging teeth'],whipspider:['extra','Sensing whips'],olm:['legs','Cave-crawling legs'],cordyceps:['legs','Deep roots'],flyagaric:['legs','Fungus-forest roots'],earthworm:['legs','Deep burrower'],huntsman:['legs','Cave-running legs']},
+ glowgrotto:{firefly:['wings','Glow-signal wings'],olm:['legs','Flooded-cave legs'],blindfish:['tail','Cave-river fin'],glowcap:['legs','Glow roots'],cordyceps:['legs','Cave roots'],ghostbat:['wings','Echo wings']},
+ vents:{tubeworm:['legs','Vent anchor'],yeticrab:['legs','Hairy vent legs'],scalysnail:['extra','Iron-scale shell'],dumbo:['legs','Hovering web'],hagfish:['tail','Slime-coat tail'],pompeiiworm:['legs','Heat-proof bristles']},
+ trench:{barreleye:['tail','Pressure fin'],gulper:['snout','Gulping maw'],vampiresquid:['legs','Cloak webbing'],anglerfish:['extra','Lure'],dumbo:['legs','Hovering web'],jellyfish:['legs','Drifting tentacles'],isopod:['legs','Abyss-crawling legs']}});
+Object.assign(HOMEI,{steppe:'🦣',peaks:'🦅',ashfields:'🌋',coalswamp:'🪲',tarpits:'🕳️',fernforest:'🌿',plains:'🦖',inlandsea:'🐚',icecaverns:'🧊',crystalchasm:'💎',magmasea:'🔥',brinepools:'🧂',hollowearth:'🍄',glowgrotto:'✨',vents:'♨️',trench:'🦑'});
+Object.assign(SECRET,{
+ steppe:{n:'Frozen herd',need:null,d:'A whole mammoth herd frozen mid-stride in the ice.'},peaks:{n:'Pterosaur rookery',need:'fly',d:'A nest ledge no walker can reach.'},
+ ashfields:{n:'Fossil vent',need:null,d:'A steaming crack full of perfectly cooked fossils.'},coalswamp:{n:'Amber hollow',need:null,d:'A rotting tree trunk dripping with amber, insects trapped inside.'},
+ tarpits:{n:'The bone pit',need:null,d:'The oldest pool, where the biggest bones sank.'},fernforest:{n:'Nesting ground',need:null,d:'A clearing full of enormous eggs.'},
+ plains:{n:'Bonebed',need:null,d:'A riverbank where a whole herd was buried by a flood.'},inlandsea:{n:'Ammonite garden',need:'swim',d:'A sunken reef of giant spiral shells.'},
+ icecaverns:{n:'Subglacial lake',need:'swim',d:'A lake sealed under the ice for a million years.'},crystalchasm:{n:'Geode heart',need:null,d:'A crystal cave inside a crystal cave.'},
+ magmasea:{n:'Obsidian forge',need:null,d:'Something built this anvil out of volcanic glass.'},brinepools:{n:'Brine shore',need:null,d:'A beach of salt at the bottom of the sea.'},
+ hollowearth:{n:'Inner sun',need:null,d:'A glowing core of crystal lighting the hollow world.'},glowgrotto:{n:'Silk cathedral',need:null,d:'A cavern hung with a million glowing threads.'},
+ vents:{n:'Black smoker',need:'swim',d:'The hottest chimney, crusted with metal.'},trench:{n:'Challenger deep',need:'swim',d:'The deepest point of the deepest trench.'}});
+Object.assign(SCN,{
+ steppe:{sky:['#e8eef2','#b8c8d4','#7f98aa'],far:'#d8e0e4',mid:'#a8b8a0',gnd:'#d8dcc8',pt:'snow',n:40,props:'peaks'},
+ peaks:{sky:['#ffd8b8','#e89a7a','#6a4a6a'],far:'#a07a8a',mid:'#6a5060',gnd:'#8a7a70',pt:'wind',n:20,props:'rocks',clouds:1},
+ ashfields:{sky:['#4a3a3a','#8a4a2a','#d8783a'],far:'#5a3a2a',mid:'#3a2a22',gnd:'#4a3a30',pt:'ember',n:46,props:'volcano',lava:1},
+ coalswamp:{sky:['#a8b878','#5a6a30','#26300e'],far:'#4a5a24',mid:'#33401a',gnd:'#4a4a20',pt:'firefly',n:26,props:'canopy',fog:1,mist:'#d8e0b0'},
+ tarpits:{sky:['#d8b888','#8a6a48','#2a2018'],far:'#5a4a38',mid:'#2a2420',gnd:'#1a1614',pt:'dust',n:20,props:'deadtrees',fog:1,mist:'#8a7a60'},
+ fernforest:{sky:['#c8e898','#6aa850','#24501c'],far:'#4a8a3a',mid:'#2a6a26',gnd:'#3a6a22',pt:'leaf',n:28,props:'canopy'},
+ plains:{sky:['#ffe0a0','#f0a860','#b86a3a'],far:'#c8925a',mid:'#8a6a3a',gnd:'#a89048',pt:'dust',n:24,props:'acacia',sun:'#fff1b8'},
+ inlandsea:{sky:['#7fe0d8','#2a9aa0','#0a3a48'],far:'#2a7a80',mid:'#1a5a62',gnd:'#d8c890',pt:'bubble',n:34,props:'coral',rays:1},
+ icecaverns:{sky:['#a8e0f4','#4a90b8','#0e2a44'],far:'#5aa0c8',mid:'#2a6a90',gnd:'#d8f0f8',pt:'drip',n:20,props:'stalactites',fog:1,mist:'#c8f0ff'},
+ crystalchasm:{sky:['#3a2a5a','#1a1438','#08061a'],far:'#5a3a8a',mid:'#2a1a4a',gnd:'#2a2040',pt:'firefly',n:30,props:'stalactites',eyes:1},
+ magmasea:{sky:['#1a0806','#5a1408','#ff5a1a'],far:'#2a0c08',mid:'#1a0806',gnd:'#2a100c',pt:'ember',n:50,props:'volcano',lava:1},
+ brinepools:{sky:['#2a4a5a','#12303e','#04141c'],far:'#1a3a48',mid:'#0e2a36',gnd:'#c8d0c8',pt:'bubble',n:24,props:'deadtrees',fog:1,mist:'#6a90a0'},
+ hollowearth:{sky:['#5a4a30','#2a2214','#0a0804'],far:'#3a3020',mid:'#221c12',gnd:'#2a2418',pt:'drip',n:18,props:'stalactites',eyes:1,fog:1,mist:'#8a7a50'},
+ glowgrotto:{sky:['#0a2a3a','#061a26','#020a10'],far:'#0e3a4a',mid:'#082a36',gnd:'#0e2a2a',pt:'firefly',n:44,props:'stalactites',fog:1,mist:'#3affd8'},
+ vents:{sky:['#1a2a3a','#0a1622','#02060a'],far:'#2a3a48',mid:'#141e28',gnd:'#3a3a3a',pt:'bubble',n:30,props:'rocks',lava:1},
+ trench:{sky:['#0a1a3a','#040c22','#00020a'],far:'#0e1e3a',mid:'#06122a',gnd:'#1a2232',pt:'bubble',n:26,props:'coral',eyes:1}});
+
+function scenery(T){const S=SCN[T.id]||SCN[regOf(T)]||SCN.savanna,W=320,H=180,g=140;let o='';
   // low-res pixel scene: flat colour bands, stepped hills, a few chunky props. No animation, no overlays.
   const R=(x,y,w,h,c,op)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${op?` opacity="${op}"`:''}/>`;
   const mix=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
@@ -3914,7 +4037,7 @@ function wxSync(){document.querySelectorAll('.wx').forEach(w=>w.remove());return
   const put=(el,front)=>{const cls=front?'fr':'bk';let w=el.querySelector(`:scope>.wx.${cls}`);if(!w){if(!k)return;w=document.createElement('div');w.className='wx '+cls;w.setAttribute('aria-hidden','true');const fv=el.querySelector(':scope>.fv');if(front&&fv)fv.after(w);else if(front)return;else if(el===S)el.append(w);else el.prepend(w)}
     if(k&&w.dataset.k!==k){w.innerHTML=wxHTML(k,front?WXF[k]:WXL[k]);w.dataset.k=k;void w.offsetWidth}w.classList.toggle('on',!!k)};
   put(S,0);document.querySelectorAll(BT.team?'#bt .fm':'#bt .fc').forEach(el=>{put(el,0);put(el,1)})}
-function buildScene(T){const S=SCN[T.id]||SCN.savanna,el=$('scene');let pts='';
+function buildScene(T){const S=(SCN[T.id]||SCN[regOf(T)])||SCN.savanna,el=$('scene');let pts='';
   for(let i=0;i<S.n;i++)pts+=`<i class="ptc ${S.pt}" style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*100).toFixed(1)}%;--d:${(S.pt==='snow'?6:S.pt==='wind'?2.2:S.pt==='drip'?2.6:8)+Math.random()*6}s;--dl:${(-Math.random()*12).toFixed(2)}s;--s:${(.5+Math.random()).toFixed(2)}"></i>`;
   el.className='scene sc-'+T.id;el.innerHTML=scenery(T)+`<div class="evfx"></div>`;wxSync()}
 // big animated effect when a terrain event fires
@@ -4013,7 +4136,7 @@ function mkF(c,o){
   const max=Math.round(s.hp*(c.injured?.85:1)*B.hp);
   const LF={snout:.35,legs:.3,wings:.25,tail:.25,extra:.25},limbs={};
   const up=c.up||{};for(const k of limbsOf(t)){const cy=isCy(k,t),mx=Math.round(max*LF[k]*(up[k]?(k==='wings'?1.5:1.25):1)*(cy?1.1:1));limbs[k]={n:limbName(k,t),max:mx,hp:mx,broken:false,up:!!up[k],cy,val:limbContrib(c,k)}}
-  const sy=synOf(c,t),wet=['reef','swamp'].includes(TERR().id);
+  const sy=synOf(c,t),wet=['reef','swamp'].includes(regOf(TERR()));
   const HG=o.mine&&!c.guest&&!c.wild?hungerOf(c):{k:'',m:1,ctrl:0};
   const mu={hp:(c.injured?.85:1)*B.hp,atk:HG.m*am*E.m.atk*B.atk*(c.scars>=9?1.1:1)*(sy.includes('amphib')&&wet?1.1:1),def:HG.m*dm*E.m.def*B.def,spd:E.m.spd*B.spd,ev:ev+E.m.ev};
   const f={c,t,mu,hg:HG,name:c.name,lvl:c.lvl,mine:!!o.mine,wild:!!c.wild,boss:!!o.boss,cpu:!!o.cpu,max,hp:max,
@@ -4300,7 +4423,7 @@ function upd(){
     if(x.tnt>1)st.push(ico('enrage','Taunted: hits 15% harder, but misses more and its guard is down',x.tnt-1));
     if(x.enraged)st.push(ico('enrage',x.enraged===2?'Last stand: hits much harder and is harder to hit':'Enraged: hits 30% harder'));
     if(BT.tide&&swimmer(x.t))st.push(ico('tide','High tide: +20% attack'));
-    if(x.drain)st.push(ico(TERR().id==='volcano'?'burn':TERR().id==='reef'?'tide':'cold','Terrain: loses a little health each turn here'));
+    if(x.drain)st.push(ico(regOf(TERR())==='volcano'?'burn':regOf(TERR())==='reef'?'tide':'cold','Terrain: loses a little health each turn here'));
     c.querySelector('.sts').innerHTML=st.join('');
   });
 }
@@ -4790,7 +4913,7 @@ function expOver(won){
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
   if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7)GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-(foes.some(x=>x.c.rival&&!x.c.routeRival)?3:1))}
-    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');if(Math.random()<.5)findNote();if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
+    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');if(Math.random()<.5)findNote();if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER3.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
   else GS.noto=Math.max(0,(GS.noto||0)-1)}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
@@ -5359,7 +5482,7 @@ const allMine=()=>[...GS.roster,...(GS.grave||[])];
 const P_={
   wins:()=>allMine().reduce((a,c)=>a+(c.wins||0),0),
   dna:()=>Object.keys(GS.dna||{}).filter(k=>BY[k]).length,
-  bosses:()=>[1,2,3].reduce((a,n)=>a+bossW(n),0)+(GS.endless||0)*TER.length,
+  bosses:()=>[1,2,3].reduce((a,n)=>a+bossW(n),0)+(GS.endless||0)*TER3.length,
   orders:()=>new Set(Object.keys(GS.dna||{}).filter(k=>BY[k]&&BY[k].tax[2]==='Mammalia').map(k=>BY[k].tax[3])).size,
   classes:()=>new Set(Object.keys(GS.dna||{}).filter(k=>BY[k]).map(k=>BY[k].tax[2])).size,
   lvl:()=>Math.max(0,...allMine().map(c=>c.lvl||0)),
@@ -5381,7 +5504,7 @@ const GRANTS=[
   {id:'clear1',n:'Present day cleared',d:`Beat the boss of every terrain in the Present day.`,p:()=>[bossW(1),TER.length],r:{money:1000}},
   {id:'dna40',n:'Natural historian',d:'Collect DNA from 40 species.',p:()=>[P_.dna(),40],r:{money:800}},
   {id:'legend',n:'Legendary',d:'Own a Legendary hybrid.',p:()=>[P_.has(c=>kinds(c).length>1&&nOf(c)===0)?1:0,1],r:{money:1500}},
-  {id:'clear2',n:'Primordial cleared',d:'Beat the boss of every terrain in the Primordial world.',p:()=>[bossW(2),TER.length],r:{money:2500}}];
+  {id:'clear2',n:'Primordial cleared',d:'Beat the boss of every terrain in the Primordial world.',p:()=>[bossW(2),TER2.length],r:{money:2500}}];
 const gDone=g=>{const[a,b]=g.p();return a>=b};
 const gReady=()=>GRANTS.filter(g=>!(GS.gr||{})[g.id]&&gDone(g));
 const STORY=[
@@ -5402,7 +5525,7 @@ const STORY=[
   {id:'ext',ch:2,e:'🧊',t:'Fossil DNA',w:()=>Object.keys(GS.dna||{}).some(k=>BY[k]&&BY[k].ext),x:`You now have DNA from an extinct animal. You can splice it into your own creatures.`},
   {id:'pboss',ch:2,e:'🦈',t:'Thawed',w:()=>bossW(2)>=1,x:`Each Primordial boss carries a piece of something Vex is building. She's putting together one creature from the best parts.`},
   {id:'dna40',ch:2,e:'🌳',t:'The Root Sequence',w:()=>P_.dna()>=40,x:`Vex's real goal: collect DNA from across the tree of life to rebuild the genome of life's first ancestor, the <b>Root Sequence</b>. With it, she could create any creature.<br><br>If you finish the tree first, the Institute can stop the hybrids from breeding. <b>Complete the species book.</b>`},
-  {id:'clear2',ch:3,e:'🐉',t:'The Chimera',w:()=>bossW(2)>=TER.length,x:`The last Primordial boss falls. Vex radios one final time: she has built <b>the Chimera</b>, her best parts in one body, and Helix will mass-produce it if it wins.<br><br>Build a champion and face her from the <b>Journal</b>.`},
+  {id:'clear2',ch:3,e:'🐉',t:'The Chimera',w:()=>bossW(2)>=TER2.length,x:`The last Primordial boss falls. Vex radios one final time: she has built <b>the Chimera</b>, her best parts in one body, and Helix will mass-produce it if it wins.<br><br>Build a champion and face her from the <b>Journal</b>.`},
   {id:'vexwin',ch:3,e:'🎓',t:'Your name on the paper',w:()=>!!GS.vexBeat,x:`The Chimera falls. Vex gives up and hands you Helix's files. The Institute clears your name: the research was yours.<br><br>One Helix site is still running on its own: <b>the Endless</b>, where hybrids breed with no one in charge.`},
   {id:'endless',ch:4,e:'♾️',t:'The Endless',w:()=>bossW(3)>=1||(GS.endless||0)>0,x:`Nobody runs the Endless anymore, and its hybrids are stranger than anything Vex designed.<br><br>The last species you need are somewhere in here.`},
   {id:'root',ch:4,e:'🌱',t:'The stabilizer',w:()=>P_.dna()>=AN.length,x:`With every species catalogued, the Root Sequence is complete. The Institute releases a fix that stops the wild hybrids from breeding. The ones alive now will be the last.<br><br>Your own creatures are safe. <b>The end.</b> <i>(Keep playing as long as you like.)</i>`}];
@@ -5429,7 +5552,7 @@ const objective=()=>{const r=GS.roster.length+(GS.grave||[]).length;
   if(!r)return 'Splice your first creature in the Lab.';if(P_.wins()<1)return 'Win a fight from the Hunt tab.';
   if(P_.bosses()<1)return 'Go on an expedition and defeat an Apex unit.';
   if(bossW(1)<TER.length)return `Defeat every Apex unit in the Present day (${bossW(1)}/${TER.length}).`;
-  if(bossW(2)<TER.length)return `Clear the Lazarus II units in the Primordial (${bossW(2)}/${TER.length}).`;
+  if(bossW(2)<TER2.length)return `Clear the Lazarus II units in the Primordial (${bossW(2)}/${TER2.length}).`;
   if(!GS.vexBeat)return 'Build a champion and face Vex\'s Chimera, below.';
   if(P_.dna()<AN.length)return `Finish the tree of life: catalogue every species (${P_.dna()}/${AN.length}).`;
   return 'You did it. The wild is yours to explore.'};
@@ -5452,7 +5575,7 @@ let JMSG='',JTAB='story';
 function vexFoe(){const L=Math.max(12,P_.lvl()+3);const c=mkC({a:'trex',b:'megalodon',p:randPicks(),name:"Vex's Chimera",lvl:L,scars:8},0);c.c3='quetzalcoatlus';c.p={body:'A',pattern:'B',colors:'M',neck:'A',head:'A',ears:'C',snout:'A',legs:'A',tail:'B',wings:'C',extra:'B'};c.wild=1;c.boss=1;c.vex=1;c.aff=['alpha'];return c}
 function vexFight(){const me=GS.roster.find(c=>String(c.id)===($('vxsel')||{}).value);if(!me||plantOnly(me)||!atHome(me))return;
   EXP=null;showTab('arena');startBattle(me,vexFoe(),{mode:'sk',cpu2:true,tier:TIERS[2],enc:'normal'});if(BT)BT.vex=1}
-function spRow(k){const s=BY[k],got=has(k),home=TER.filter(T=>T.nat.includes(k)).map(T=>T.n);
+function spRow(k){const s=BY[k],got=has(k),home=TALL.filter(T=>T.nat.includes(k)).map(T=>T.n);
   return `<div class="jsp${got?'':' unk'}" data-tip="${esc(got?`${s.n} — ${s.tax.slice(0,5).join(' › ')}${s.tax[5]?` · ${s.tax[5]} ${s.tax[6]||''}`:''}`:home.length?'Wild in: '+home.join(', '):s.ext?'Extinct: revived in the Primordial world, or by rare DNA finds':'Found by foraging and in the shop')}">${svgOf(s,'jb'+k)}<span>${got?esc(s.n):'???'}</span></div>`}
 function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   document.querySelectorAll('#jtabs button').forEach(b=>b.classList.toggle('on',b.dataset.jt===JTAB));
@@ -5464,8 +5587,8 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
     if((GS.seen||{}).clear2&&!GS.vexBeat){const ok=GS.roster.filter(c=>!plantOnly(c)&&atHome(c));
       h+=`<div class="jvex"><div class="ste">🐉</div><div><h3>Confront Dr. Vex</h3><p>Her Chimera: tyrannosaur, megalodon and quetzalcoatlus in one body. Around level ${Math.max(12,P_.lvl()+3)}. A loss can be fatal.</p>${ok.length?`<select id="vxsel" aria-label="Champion">${ok.map(c=>`<option value="${c.id}">${esc(c.name)} (Lv ${c.lvl})</option>`).join('')}</select> <button class="go" id="vxgo">Face the Chimera</button>`:'<p>You need a creature at home that can fight.</p>'}</div></div>`}}
   if(JTAB==='files'){const beat=(n,id)=>!!((GS.bossW||{})[n]||{})[id];
-    h+=`<p class="jint">Vex's Apex units, one for each terrain. Beat one to open its file.</p>`+[[1,'boss','Project Lazarus: Apex series'],[2,'boss2','Lazarus II: deep-time series']].map(([n,key,ttl])=>`<div class="jbk"><h4>${ttl} <small>${TER.filter(T=>beat(n,T.id)).length}/${TER.length}</small></h4><div class="jfl">${TER.map(T=>{const k=T[key],L=BOSSLORE[k]||['Unit','No file'],ok=beat(n,T.id);
-      return `<div class="jfile${ok?'':' unk'}"><div class="jsp${ok?'':' unk'}">${svgOf(BY[k],'jf'+k)}</div><div><b>${ok?esc(L[0]):'Classified'}</b><small>${esc(T.n)}${ok?' · '+esc(BY[k].n):''}</small><p>${ok?esc(L[1]):'Defeat the boss of the '+esc(T.n.toLowerCase())+(n===2?' in the Primordial':'')+' to open this file.'}</p></div></div>`}).join('')}</div></div>`).join('')}
+    h+=`<p class="jint">Vex's Apex units, one for each terrain. Beat one to open its file.</p>`+[[1,'boss','Project Lazarus: Apex series'],[2,'boss','Lazarus II: deep-time series'],[3,'boss','Lazarus III: abyssal series']].map(([n,key,ttl])=>`<div class="jbk"><h4>${ttl} <small>${TERS[n].filter(T=>beat(n,T.id)).length}/${TERS[n].length}</small></h4><div class="jfl">${TERS[n].map(T=>{const k=T[key],L=BOSSLORE[k]||['Unit','No file'],ok=beat(n,T.id);
+      return `<div class="jfile${ok?'':' unk'}"><div class="jsp${ok?'':' unk'}">${svgOf(BY[k],'jf'+k)}</div><div><b>${ok?esc(L[0]):'Classified'}</b><small>${esc(T.n)}${ok?' · '+esc(BY[k].n):''}</small><p>${ok?esc(L[1]):'Defeat the boss of the '+esc(T.n.toLowerCase())+(n===2?' in the Primordial':n===3?' in the Deep earth':'')+' to open this file.'}</p></div></div>`}).join('')}</div></div>`).join('')}
   if(JTAB==='grants'){h+=`<p class="jint">The Institute funds proven results. Meet a goal, then claim it.</p><div class="jgr">${GRANTS.map(g=>{const[a,b]=g.p(),st=(GS.gr||{})[g.id],done=a>=b,rw=[g.r.money?`$${g.r.money}`:'',g.r.up?`${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''].filter(Boolean).join(' + ');
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);

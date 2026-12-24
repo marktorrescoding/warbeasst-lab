@@ -501,3 +501,10 @@ Black market parts now have proper art instead of blocky triangles and boxes: Vo
 
 ### Missing natives are easier to find
 In every biome, the animals and plants you haven't collected yet now turn up about three times as often as the ones you already have, in wild fights, sample jars and forage finds.
+
+### Three different worlds
+Each world set is now its own world with its own map, biomes and animals:
+- **Set I, Present day:** the original eight biomes.
+- **Set II, Primordial:** an ice-age steppe, pterosaur peaks, Permian ash fields, a Carboniferous coal swamp, tar pits, a Jurassic fern forest, Cretaceous dino plains and an inland sea. New animals include the dire wolf, Irish elk, glyptodon, cave lion, Pteranodon, Argentavis, Archaeopteryx, Dimetrodon, Gorgonops, Eryops, Diplocaulus, Megatherium, Stegosaurus, Velociraptor, Brachiosaurus, Allosaurus, Triceratops, Ankylosaurus, Mosasaurus, ammonites, trilobites and plesiosaurs.
+- **Set III, Deep earth:** ice caverns, a crystal chasm, a magma sea, brine pools, a hollow earth, a glow grotto, hydrothermal vents and an abyssal trench, home to real deep-earth and deep-sea animals: blind cave fish, olm, glacier ice worm, ghost bat, jewel beetle, giant huntsman spider, Pompeii worm, scaly-foot snail, fire salamander, yeti crab, hagfish, giant isopod, naked mole-rat, whip spider, Titanoboa, firefly, vampire squid, giant tube worm, dumbo octopus, frilled shark, goblin shark, barreleye, gulper eel and colossal squid.
+Every biome has its own scenery, boss, secret and home parts, and each set has its own map picture.
