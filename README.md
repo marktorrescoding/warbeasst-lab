@@ -460,3 +460,7 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 - Events between fights are much rarer: most trails go straight from fight to fight, and the ones you meet belong to that biome.
 - The family tree is rebuilt: proper connecting lines, each ancestor's power and stats, a bloodline summary (how this creature compares to its parents and the strongest in the line), and a stacked layout on phones.
 - When swapping a part, any spare that beats your current part in every stat it changes is marked ⭐ Best swap (hover the badge for why).
+
+### Boss fights on phones, potions in events
+- In boss fights and pack fights on a phone, each creature's attack, defence and speed now sit on one tidy line, and nothing is cut off at the bottom of the card.
+- Events have a Potions panel: heal up before a risky choice, or drink a Rage brew (strength tests) or Ironhide elixir (hide tests) to improve your odds. The brew still lasts into the next fight.

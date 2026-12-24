@@ -543,6 +543,7 @@ button.die{min-height:0}
 .hmt{font:700 11px/1.3 Barlow,sans-serif;background:#1f4d3a;color:#c9f5dc;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .cpbox{background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:6px 0}.cpbox p{margin:4px 0 0}.cpbox>small{opacity:.8}.cprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .cprow button{display:flex;align-items:center;gap:7px;background:#ffffff18;color:#fff;font-weight:700;text-align:left;padding:5px 10px;line-height:1.2;min-height:40px}.cprow button svg{height:24px;width:auto;flex:none}.cprow small{display:block;font-weight:600;font-size:12px;opacity:.85}.cprow button:disabled{opacity:.45}.cprow .fxw{white-space:nowrap;display:inline-block}@media(max-width:760px){.cpbox .cprow{display:grid;grid-template-columns:1fr 1fr}.cprow button{padding:5px 7px}}.cptgt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--haz)}
+.evpot{margin:10px 0 4px;background:#ffffff0d;border-radius:12px;padding:6px 10px}.evpot summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}.evpot summary::-webkit-details-marker{display:none}.evpot summary::after{content:"▸";margin-left:auto;opacity:.7}.evpot[open] summary::after{content:"▾"}.evpot summary small{font-weight:600;opacity:.75}.evpot p{margin:4px 0}
 .camp button.rt{background:#ffffff18}
 .result .go{justify-self:start;margin-top:6px}
 .log{list-style:none;padding:6px 10px;margin:0;display:grid;align-content:start;gap:3px;font-size:13px;color:#e3c7cc;max-height:3.6em;overflow:auto;background:#0009;border-radius:10px}
@@ -983,6 +984,12 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .bt:not(.multi) .fc>.limbs,.bt:not(.multi) .fc>.sts{min-height:0}.bt:not(.multi) .limbs .lb:not(.br) small{display:none}
 @media(min-width:901px){#bt{position:fixed}#bt #evb{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:56%;z-index:4}.fm{grid-template-columns:minmax(90px,46%) minmax(0,1fr)}.fm .fv .art{inset:-4px}}
 @media(max-width:900px){#bt #evb{height:52px}#bt:not(.multi) .fv .art svg{scale:1.03;translate:0 6%}.bt:not(.multi) .fv .art{inset:-46px -7px -6px}.fm{grid-template-columns:minmax(80px,50%) minmax(0,1fr);padding:4px}}
+/* phones, several fighters per side (boss fights, packs): keep each card's stats on one tidy line under the name */
+@media(max-width:600px){.bt.multi .fm{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:1px 6px;padding:5px 6px}.fm .fh{font-size:14px!important;line-height:1.1}.fm .fh>span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+ .fm .fh .szc{display:none}.fm .fh .aff,.fm .fh .adc{font-size:9px;padding:0 4px;line-height:14px}.fm .fh small{font-size:11px;white-space:nowrap}
+ .fm .hpl{gap:3px;font-size:11px}.fm .hpl .ic svg{width:13px;height:13px}.fm .hpl .bar{min-width:20px;height:7px}
+ .fm .stl{flex-wrap:nowrap;gap:5px;font-size:11px;white-space:nowrap;overflow:hidden;line-height:17px;min-height:17px;height:17px;margin:1px 0 3px;align-items:center}.fm .limbs{margin-top:1px}.fm .stl .ic{display:inline-flex;align-items:center;gap:1px}.fm .stl .ic svg{width:13px;height:13px}
+ .fm .limbs{display:flex;flex-wrap:wrap;gap:3px}.fm .lb{font-size:10px!important;padding:1px 4px!important}.fm .sts .ic{width:16px!important;height:16px!important}}
 .tags i.dis{background:#6b2140;color:#ffd9e6}.bar.ct{background:linear-gradient(90deg,#4a4f55 var(--cap,100%),#0000 0),repeating-linear-gradient(45deg,#e2304a 0 4px,#5a1420 4px 8px)}
 .fxw.pasv{background:#2f6b3a!important;color:#d8ffd9!important;font-style:normal}.sts .pasv{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}.dmg.toxin{color:#a6f06a}.dmg.charm{color:#ff9ad0;font-size:24px}
 #tg .bbt{margin-left:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:1px;font-style:normal;letter-spacing:0;border-radius:999px;padding:1px 3px;background:#0009;opacity:.55}#tg .bbt .ic{display:inline-flex}#tg .bbt svg{width:12px;height:12px;display:block}@media(max-width:700px){#tg button span{letter-spacing:0}}#tg .bbt b{font:800 12px/1 system-ui,sans-serif;color:#0b1014}#tg .bbt.won{opacity:1;background:#5fe08f;box-shadow:0 0 0 1.5px #0b1014}.wild .bs.won{outline:2px solid #5fe08f;color:#5fe08f}
@@ -3650,7 +3657,7 @@ function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
 function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('routeon')}
-function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;
+function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;EXP.potOpen=0;
   if(isRF(n)&&!leg){rtFight(n);return}
   routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove()); // finish this stop first
   if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const ev=leg===MYST?trPick():leg.k;if(leg!==MYST)EXP.trSeen.push(ev);EXP.trail[l]=ev;EXP.trQ=null;rtStopDraw();save();return}
@@ -3665,7 +3672,14 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   save();updFunds()}
 // the fight at a stop; mutant and rival stops tell nextEncounter which foe to send
 function rtFight(n){EXP.rt.leg=0;routeClose();EXP.foe=n.t==='mutant'||n.t==='rival'?n.t:'';if(n.t==='mutant')EXP.press=(EXP.press||1)*1.75;nextEncounter()}
-function rtStopDraw(){const st=$('rstop');if(!st)return;const done=EXP.trailDone&&EXP.trailDone[EXP.node];const n=EXP.rt.leg&&rnodeAt(...EXP.rt.cur);st.innerHTML=`<h4>${n?`On the way to the ${RNODE[n.t].n.toLowerCase()} ${RNODE[n.t].e}`:'❓ Event'}</h4>${trailEvent()||'<p>The trail is quiet.</p>'}${done||!trailEvent()?'<button class="go" data-rcont="1">'+(n?'On to the fight':'Continue')+'</button>':''}`}
+// potions can be used during an event too: heal up before a risky choice, or drink a Rage/Iron brew to improve the odds of a strength/hide test (and it still lasts into the next fight)
+function evPots(){if(!EXP||EXP.haz&&EXP.haz.nopot)return '';const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';const cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f;
+  const have=POT.filter(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0),st=x=>`<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${x.cc.broken.length?` · ${ico('broken','Crippled')}`:''}`;
+  const EVD={rage:'Attack ×1.35: better odds on strength tests, and next fight',iron:'Defence ×1.4: better odds on hide tests, and next fight'};
+  return `<details class="evpot"${EXP.potOpen?' open':''}><summary>🧪 Potions <small>${have.length?`${have.reduce((a,p)=>a+GS.inv[p.id],0)} on hand`:'none left'}</small></summary>
+    ${M.length>1?`<div class="cprow">${M.map(x=>`<button class="cptgt" data-cptgt="${x.c.id}" aria-pressed="${x===cur}"><span>${st(x)}</span></button>`).join('')}</div>`:`<p>${st(cur)}</p>`}
+    ${have.length?`<div class="cprow">${have.map(p=>{const no=campNo(cur,f,p.id);return `<button data-cpot="${p.id}" ${no?'disabled':''}>${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${no||EVD[p.id]||CAMPD[p.id]}</small></span></button>`}).join('')}</div>`:'<p>None left. Buy more in the shop between hunts.</p>'}</details>`}
+function rtStopDraw(){const st=$('rstop');if(!st)return;const done=EXP.trailDone&&EXP.trailDone[EXP.node];const n=EXP.rt.leg&&rnodeAt(...EXP.rt.cur);st.innerHTML=`<h4>${n?`On the way to the ${RNODE[n.t].n.toLowerCase()} ${RNODE[n.t].e}`:'❓ Event'}</h4>${trailEvent()||'<p>The trail is quiet.</p>'}${trailEvent()?evPots():''}${done||!trailEvent()?'<button class="go" data-rcont="1">'+(n?'On to the fight':'Continue')+'</button>':''}`}
 function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>BY[x]&&!has(x)));if(s){GS.dna[s]=1;EXP.dna.push(s);buildPickers();return `<b>${esc(BY[s].n)} DNA</b> (new species!)`}GS.money+=150;EXP.loot+=150;return '$150 of rare samples'};
   const cash=m=>{GS.money+=m;EXP.loot+=m;return `$${m}`};let out='';
   if(id==='savanna'){if(Math.random()<.5){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out='Among the bones: a vial of <b>Lazarus serum</b>.'}else out=`Ivory-white fossils worth ${cash(320)}.`}
@@ -3681,7 +3695,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
-document.addEventListener('click',e=>{if(!EXP)return;const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtStopDraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
   if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtFight(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
   const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
   if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
@@ -4839,8 +4853,8 @@ function trPick(){EXP.trSeen=EXP.trSeen||[];const T=TERR(),un=TRAIL.filter(x=>!E
 // natives' average stats, the bar a test is measured against
 const natAvgC={};function natAvg(){const T=TERR();if(natAvgC[T.id])return natAvgC[T.id];const v=T.nat.map(k=>{try{return cStats(mkC({a:k,b:k,p:randPicks()},-1))}catch(e){return null}}).filter(Boolean),o={};
   for(const s of ['hp','atk','def','spd','ev'])o[s]=Math.max(1,v.reduce((a,x)=>a+(x[s]||0),0)/(v.length||1));return natAvgC[T.id]=o}
-function trOdds(o){const M=trailMembers();let best=null,bv=-1;for(const{c} of M){const v=cStats(c)[o.st]||0;if(v>bv){bv=v;best=c}}
-  const r=bv/natAvg()[o.st],p=Math.max(.08,Math.min(.9,o.p+Math.max(-.2,Math.min(.2,.3*(r-1)))));return{p,who:best}}
+function trOdds(o){const M=trailMembers();let best=null,bv=-1,brew=0;for(const{c,cc} of M){const B=cc&&cc.boost||{},bw=o.st==='atk'&&B.rage||o.st==='def'&&B.iron?1:0,v=(cStats(c)[o.st]||0)*(bw?1.35:1);if(v>bv){bv=v;best=c;brew=bw}}
+  const r=bv/natAvg()[o.st],p=Math.max(.08,Math.min(.92,o.p+Math.max(-.2,Math.min(.2,.3*(r-1)))+(brew?.15:0)));return{p,who:best}}
 function trailMembers(){const L=EXP.party?Object.keys(EXP.carryMap).map(id=>({c:GS.roster.find(x=>x.id===+id),cc:EXP.carryMap[id]})):[{c:GS.roster.find(x=>x.id===EXP.cid),cc:EXP.carry}];return L.filter(x=>x.c&&x.cc)}
 const trLead=()=>(trailMembers()[0]||{}).c;
 function trQuiz(){if(EXP.trQ)return EXP.trQ;const ks=Object.keys(BY).filter(k=>BY[k].tax[0]==='Animalia'),k=pick(ks),cl=BY[k].tax[2];
@@ -4912,7 +4926,7 @@ function campPotion(id){
   else if(id==='adren')cc.ctrl=Math.min(f.cap,f.ctrl+35);
   else if(id==='spray')cc.ctrl=Math.min(f.cap,f.ctrl+ZERK.spray);
   else cc.boost={...cc.boost,[id]:1};
-  save();alog(`${x.c.name} is given a ${PB[id].n.toLowerCase()} at camp.`);campDraw();renderShop();const b=document.querySelector(`[data-cpot="${id}"]`);if(b&&!b.disabled)b.focus()}
+  save();alog(`${x.c.name} is given a ${PB[id].n.toLowerCase()}.`);campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtStopDraw()}renderShop();const b=document.querySelector(`[data-cpot="${id}"]`);if(b&&!b.disabled)b.focus()}
 function camp(kind){
   if(!EXP)return;if(kind==='parts'){const el=$('campparts');if(!el)return;campPartsMsg='';el.hidden=!el.hidden;if(!el.hidden){el.innerHTML=campParts();el.scrollIntoView({block:'nearest',behavior:'smooth'})}return}if(EXP.haz&&EXP.haz.iron&&(kind==='rest'||kind==='patch'))return;const c=EXP.carry,me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   const mx=Math.round(cStats(me).hp*(me.injured?.85:1));let note='';
@@ -5131,7 +5145,7 @@ $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest(
     if(x&&!me.cpu&&sd!==BT.turn&&up2(x)&&x!==BT.f[1-BT.turn]){BT.selT=x;BT.f[1-BT.turn]=x;BT.tgt='body';me.want=pickDie(me,x);controls();return}}
   const tgb=e.target.closest('[data-tag]');if(tgb&&BT&&!BT.over&&!BT.busy&&!BT.f[BT.turn].cpu){act(BT.turn,null,{tag:+tgb.dataset.tag});return}
   const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}
-  const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;campDraw();return}
+  const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;campDraw();if($('rstop')&&!$('rstop').hidden&&$('rstop').querySelector('.evpot')){EXP.potOpen=1;rtStopDraw()}return}
   const cp=e.target.closest('[data-camp]');if(cp){camp(cp.dataset.camp);return}
   if(!BT||BT.over||BT.busy)return;const i=BT.turn,me=BT.f[i];if(me.cpu)return;
   const rr=e.target.closest('[data-rr]');if(rr){BT.rr=rr.dataset.rr==='1';controls();return}
