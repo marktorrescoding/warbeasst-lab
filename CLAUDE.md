@@ -50,7 +50,7 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 ## Rules that are easy to break
 
 - **Old saves must keep loading.** Give every new `GS` or creature field a default.
-- **Creature share codes (`WB2-…`) store positions in lists.** `CSP`, `CTR`, `CAUG`, `CBM`, `FUSE`, `FLO_IDS`, `ABO_BM` and `ABO_TR` may only grow at the end. `CBM` is built from `BMUT`, so a new mutation must be placed after the existing ones in `CBM`. Fields also have a fixed number of bits: check the count still fits.
+- **Creature share codes (`WB2-…`) store positions in lists.** `CSP`, `CTR`, `CAUG`, `CBM`, `FUSE`, `FLO_IDS`, `ABO_BM` and `ABO_TR` may only grow at the end. `CBM` is written out by hand: add a new mutation at its end, wherever it sits in `BMUT`. Fields also have a fixed number of bits: check the count still fits. New fields go at the very end of the code, where older codes read as 0.
 - **The accuracy shown must be the accuracy used.** `preview` and the hit roll share `missOf`.
 - **Escape text** that players can type with `esc()`.
 - **Phones come first:** no sideways scrolling at 360px, and tap targets about 44px.
@@ -76,7 +76,9 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 
 Newest first. One entry per merge: what changed, and anything the next person must know. Keep about 15 and delete the oldest.
 
-- **2026-12-23, agent guide:** this file, and the branch-then-merge workflow above. Known bugs at this point: adding `revenant` to `BMUT` shifted `CBM`, so share codes for `chromeborn`, `shed` and `aim` load the wrong mutation; and the deploy doesn't copy the icon files, so the live site has no tab icon.
+- **2026-12-24, share codes and tab icon:** codes carry every mutation in the right place again (`packC`, `unpackC`). The deploy copies the icon files: a new file at the top level of the repo reaches the site only if `deploy-pages.yml` copies it.
+- **2026-12-23, Stalker and fog of war:** a Stalker hunts you on route maps, fliers scout hidden stops, and some steps are always fights.
+- **2026-12-23, agent guide:** this file, and the branch-then-merge workflow above.
 - **2026-12-23, world map and route maps:** the Hunt tab is a map, and an expedition is a branching path (fight, elite, event, camp, cache, secret) ending at the boss. Win rates measured before this used the old four-fights-then-boss format.
 - **2026-12-23, Taunt:** once per fight, enrages the foe for 2 turns (`TAUNT`). Wild animals can use it too.
 - **2026-12-23, Lazarus serum:** can revive the dead, who return with the `revenant` mutation.

@@ -406,3 +406,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
   - 👑 **Boss** – the last stop.
 - After each fight you camp as before, then return to the map. You can head home from the map at any point after the first fight.
 - Guide mode points at the map while it's open; on phones the map scrolls sideways so stops stay easy to tap.
+
+## Route maps: Stalker, fog, no fight-dodging, new look
+
+- **Can't dodge every fight**: steps 1 and 3 of every route are always fights or elites, so every run has at least two fights before the boss.
+- **The Stalker** trails you across the map (it starts 3 steps behind). Camps let it close 2 steps; events, caches and secrets 1; fights hold it; beating an elite pushes it back. If it catches you, you have to fight it. When it's 2 or fewer steps behind you can **turn and fight it** on purpose. It's an elite 3 levels above the natives, pays 2.2×, and drops a bonus sample. Beat it and it's gone for the rest of the run.
+- **Fog**: you only see one step ahead (the boss is always visible). A flier in your team scouts the whole route.
+- **New look**: the biome's pixel scenery behind the map, dirt trails, colour-coded stop badges with labels, a start flag, a YOU marker, and the Stalker's position.
