@@ -30,6 +30,10 @@ if "--first" in ONLY:
 # --weak: a party of three made only from the report's weakest animals
 if "--weak" in ONLY: PROBES = [("normal", 3, 3, 1, '{"weak":true}'), ("normal", 3, 6, 1, '{"weak":true}'), ("informed", 3, 5, 1, '{"weak":true}')]; N = 0
 
+# --farm: the Old farm with one fresh creature, made from starter animals or from any
+if "--farm" in ONLY:
+    PROBES = [("normal", 1, 1, 0, '{"terr":"yard","starter":true}'), ("normal", 1, 1, 0, '{"terr":"yard"}'), ("informed", 1, 1, 0, '{"terr":"yard","starter":true,"best":false,"pots":false}')]; N = 0
+
 async def page(b, url):
     for t in range(5):
         pg = await b.new_page()

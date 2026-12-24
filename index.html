@@ -258,7 +258,7 @@ section[data-hide]{display:none!important}
 .lrow .up{min-height:32px;padding:2px 10px;font-size:12px}.upg{font-style:normal;font-weight:700;font-size:12px;color:#5a6bd1}
 .ssp{font-size:12px;font-weight:700;background:#5a6bd122;color:#5a6bd1;border-radius:99px;padding:1px 8px}
 .sb.ev u{background:#9b6bff}.bio{font-style:italic;color:var(--soft);margin:4px 0 8px;line-height:1.4}.mgood{color:#8a3fd1;font-weight:600}.mbad{color:#c0521c;font-weight:600}
-.nem{color:#ff9aa6;font-weight:700}.basep{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35)}.basep p{margin:0;font-size:14px}.basep.on{outline:2px solid #ffd84a}.basep button{margin-top:8px;min-height:44px}.terr .basep b{display:inline;font:inherit;font-weight:700;color:#ffd84a}.destmsg{color:#ffd166;font-weight:700}
+.nem{color:#ff9aa6;font-weight:700}.basep{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.35)}.basep p{margin:0;font-size:14px}.basep.on{outline:2px solid #ffd84a}.basep button{margin-top:8px;min-height:44px}.terr .basep b{display:inline;font:inherit;font-weight:700;color:#ffd84a}.destmsg{color:#ffd166;font-weight:700}.basep.ydp{outline:2px solid #ffb14a}#arena.yd #pm,#arena.yd #wsets,#arena.yd #tiers,#arena.yd #noto,#arena.yd #hazb{display:none!important}.tgrid .wyard{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-bottom:8px;border:2px solid #ffb14a;border-radius:12px;background:#3a2a14}.tgrid .wyard.on{background:#ffb14a;color:#0b1014;text-shadow:none}.tgrid .wyard span{font-size:13px;letter-spacing:0;color:inherit;opacity:.85}.yardt{color:#ffe2a8!important}button.uplk{opacity:.75}
 #tg .rnd{background:linear-gradient(135deg,#3a2650,#1a0a0f)!important;color:#fff}
 #trail span.nm{outline:2px solid #ff4d5e;border-radius:50%}
 </style>
@@ -648,7 +648,7 @@ body.nvL1 .strip .lock~.lock~.lock~.lock~.lock{display:none}
 /* Hunt: party, sparring and contracts come after a couple of fights */
 body.nvH1 #arena #pm,body.nvH1 #arena #sparbox{display:none!important}
 body.nvH2 #arena #hazb{display:none!important}
-body.nvH1 #arena #wsets,body.nvH1 #arena #tiers,body.nvH1 #arena #noto,body.nvH1 #arena #ptip,body.nvH1 #arena .basep{display:none!important}
+body.nvH1 #arena #wsets,body.nvH1 #arena #tiers,body.nvH1 #arena #noto,body.nvH1 #arena #ptip,body.nvH1 #arena .basep:not(.ydp){display:none!important}
 body.nvE #arena .nvev{display:none!important}
 /* Battle: fight 1 = moves only; then potions, control + Let loose, limb aim, taunt/focus/events */
 body.nvA #bt .tools .pt{display:none}
@@ -1060,7 +1060,7 @@ i.gr{margin:0}.pc2{align-items:center}
 .ptpick{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ptpick select{flex:1 1 140px;min-width:0;width:auto;min-height:34px;font-size:13px;font-weight:600;padding:0 8px;background:#13283a;border-color:#2b4a66;color:#d4ecff}.ptpick select:disabled{opacity:.5}.ptpick .ice{margin:0;padding:3px 12px;min-height:34px;font-size:13px;font-weight:800;background:#1fb8c9;color:#06181c;border:0}.pkd{display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%}.pkd small{color:var(--soft)}
 svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75em!important;min-height:0!important;max-width:none!important;vertical-align:-.05em;display:inline-block!important;overflow:visible;position:static!important;flex:none!important;margin:0!important}.bmh svg.bmi{width:1.6em!important;height:.9em!important}
 .mshop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:6px 8px;border-radius:12px;background:#0b10144d;border:1px solid var(--line)}.mshop>b{font-size:13px;color:var(--soft);flex-basis:100%}
-.msb{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-height:40px;padding:4px 8px;border-radius:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:700;font-size:13px}.msb svg{height:22px;width:auto;flex:none}.msb span{flex:1;line-height:1.15}.msb small{display:block;font-weight:600;font-size:11px;color:var(--soft)}.msb em{font-style:normal;font-weight:800;color:#ffd84a;white-space:nowrap}.msb:disabled em{color:var(--soft)}
+.msb{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-height:40px;padding:4px 8px;border-radius:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:700;font-size:13px}.msb .msi{flex:none}.msb svg{height:22px;width:auto;flex:none}.msb span{flex:1;line-height:1.15}.msb small{display:block;font-weight:600;font-size:11px;color:var(--soft)}.msb em{font-style:normal;font-weight:800;color:#ffd84a;white-space:nowrap}.msb:disabled em{color:var(--soft)}
 .sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .scrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:4px 2px}.lscr:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}.scfound{display:block;font-size:14px}.scres{margin:10px 0;text-align:center}
 .hnote{position:relative;display:inline-flex;align-items:stretch;margin:8px 4px;max-width:100%;color:var(--ink);font:italic 700 17px/24px "Segoe Print","Bradley Hand","Chalkboard SE","Marker Felt","Comic Sans MS",cursive;text-align:left;transform:rotate(-1deg)}.hnote.s1,.hnote.s4{transform:rotate(1.2deg)}
@@ -2836,7 +2836,7 @@ function scrapPick(kind){
   if(kind==='want')return best(N.filter(q=>!has(q)).flatMap(b=>top.slice(0,5).map(a=>({t:'want',a,b,s:scPair(a,b).s}))),8);
   if(!P_.bosses())return null;
   {const L=[];for(const f in FUSE){const F=FUSE[f];if(!F.ch||fzKnown(f))continue;const a=fzSide(f,0)[0],b=fzSide(f,1)[0];if((has(a)||has(b))&&(N.includes(a)||N.includes(b)))L.push({t:'odd',a,b,s:has(a)+has(b)})}return best(shuffle(L),99)}}
-function findScrap(){const o=openHalf(GS.terr);if(o&&Math.random()<HALF.again)return joinHalf(o);let x=null;const W=[['pair',.34],['want',.18],['part',.18],['body',.1],['odd',.08],['syn',.06],['tip',.06]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
+function findScrap(){if(TERR().yard)return '';const o=openHalf(GS.terr);if(o&&Math.random()<HALF.again)return joinHalf(o);let x=null;const W=[['pair',.34],['want',.18],['part',.18],['body',.1],['odd',.08],['syn',.06],['tip',.06]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
   for(const k of [W[i][0],...shuffle(W.map(w=>w[0]))])if(x=scrapPick(k))break;
   if(!x)return '';if(x.t==='pair'||x.t==='odd')return o?joinHalf(o):addHalf(x);if(x.t==='syn')GS.synk={...GS.synk,[x.a]:1};delete x.s;x.w=GS.terr;x.v=rnd(6);x.c=pick(SCOV);GS.scr=scTrim([x,...(GS.scr||[])]);save();
   alog('📝 You found a scribbled scrap. It is pinned up in the lab.');return `<span class="scfound">📝 A torn scrap of paper${scBy(x)}:</span>${scrapHTML(x)}`}
@@ -3246,8 +3246,11 @@ const TER3=[
   mkT(3,{id:'glowgrotto',tint:'#3affd8',reg:'jungle',tier:1,n:'Glow grotto',boss:'frilledshark',nat:['firefly','olm','blindfish','glowcap','cordyceps','ghostbat'],ev:'Silk curtains: the biggest creature without a home part gets snared.',d:'Flooded caves lit by glowworm silk and luminous fungi. Beautiful, and full of traps.'}),
   mkT(3,{id:'vents',tint:'#ff8a3a',reg:'savanna',tier:1,n:'Hydrothermal vents',boss:'goblinshark',nat:['tubeworm','yeticrab','scalysnail','dumbo','hagfish','pompeiiworm'],ev:'Black smoker plume: blinds creatures with no pattern to hide in.',d:'Chimneys pouring superheated water into the dark, ringed by life that eats chemicals, not sunlight.'}),
   mkT(3,{id:'trench',tint:'#3a5aff',reg:'reef',tier:2,n:'Abyssal trench',boss:'colossalsquid',nat:['barreleye','gulper','vampiresquid','anglerfish','dumbo','jellyfish','isopod'],ev:'Pressure wave: swimmers ride it and hit harder; land legs struggle.',d:'The deepest water on Earth. No light, crushing pressure, and the strangest animals alive.'})];
+// The Old farm: a short first trip with weak animals, one gentle boss and nobody else's rules. It isn't in any world set, never counts as a
+// boss, can't be done with a party, and closes once you win it: it becomes your first base (GS.den), a shoddy one.
+const YARD=mkT(1,{id:'yard',yard:1,reg:'savanna',tier:1,n:'Old farm',boss:'pitbull',nat:['rabbit','hare','goat','sheep','cat'],d:'The farm where you and Vex built your first hybrid. The roof leaks and something is living in the barn. Weak animals, and a good place to learn.'});
 const TERS={1:TER,2:TER2,3:TER3},TALL=[...TER,...TER2,...TER3],regOf=T=>T&&(T.reg||T.id),TERC=()=>TERS[curSet()]||TER;
-const TB=Object.fromEntries(TALL.map(x=>[x.id,x]));
+const TB=Object.fromEntries([...TALL,YARD].map(x=>[x.id,x]));
 
 // ================= home parts =================
 // Every native carries one real part that suits it to its biome: [limb, name]. While that limb works, the biome's
@@ -3304,7 +3307,9 @@ if(!GS.ftFix){GS.ftFix=1;const uses=c=>c&&[c.a,c.b,c.c3,...Object.values(c.graft
 // graves from before the fix were missing the fight that killed them (abomination burnouts weren't a loss)
 if((GS.rep||0)<0)GS.rep=0;
 /* Gradual unlocks: a brand-new save starts with GS.nfx (fights finished) and GS.nmk (creatures made) at 0, and tabs, Lab options and battle controls appear as those grow. Older saves have neither and count as fully unlocked. GS.allOn shows everything at once. */
-if(GS.nfx==null&&!GS.at&&!GS.roster.length&&!(GS.grave||[]).length){GS.nfx=0;GS.nmk=0}
+if(GS.nfx==null&&!GS.at&&!GS.roster.length&&!(GS.grave||[]).length){GS.nfx=0;GS.nmk=0;if(GS.den==null){GS.den=0;GS.tsel='yard'}}
+// GS.den: 0 no base at all (a new save), 1 given to saves from before the Old farm, 2 won there
+if(GS.den==null)GS.den=1;
 (GS.grave||[]).forEach(g=>{if(!g.lf){if(g.by!=='its own body'&&g.by!=='your own team')g.losses=(g.losses||0)+1;g.wins=g.wins||0;g.lf=1}});
 GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
@@ -3325,10 +3330,14 @@ function baseRoll(c,ch){const T=baseT();if(!T||c.guest||!baseCan(c,T)||Math.rand
 const baseLine=(c,k)=>`${HOMEI[BMUT[k].T]} ${c.name} adapted to life at your base: ${BMUT[k].n}. ${BMUT[k].d}.`;
 const baseHint=()=>{const T=baseT();return T?`<span class="mut" data-tip="${esc(`Your base is in the ${T.n.toLowerCase()}. Chance to be born with ${BMUT[baseMut(T)].n}: ${BMUT[baseMut(T)].d}. Animals already at home there don't need it`)}">⛺ ${Math.round(BASE.born*100)}% adapted</span>`:''};
 function setBase(id){const T=TB[id];if(!T||GS.base===id||!baseBeat(id)||EXP||BT&&!BT.over)return;const p=deal(BASE.cost[T.tier]);if(GS.money<p)return;GS.money-=p;GS.base=id;save();refresh()}
-function basePanel(T){const k=baseMut(T),odds=`With your base here, each animal you make or breed has a ${Math.round(BASE.born*100)}% chance to be born with <b>${esc(BMUT[k].n)}</b>: no terrain penalties or event damage in the ${esc(T.n.toLowerCase())}.`;
+// what your base lets you build: nothing without one, Mk I in the shoddy farm, Mk II once a proper one is set up. Upgrades already fitted, and Mk II parts you find, always work
+const upCap=()=>baseT()?2:GS.den?1:0;
+const upWhy=lv=>lv>1?'Mk II needs a proper base: beat an area\'s boss, then set up a base there on the Hunt tab':'Upgrades need a base: win the Old farm on the Hunt tab first';
+const jerry=n=>'jerry-rigged '+n[0].toLowerCase()+n.slice(1),JERRY='Built from scrap, wire and tape in your shoddy base. It holds, and works just as well';
+function basePanel(T){if(T.yard)return `<div class="basep ydp"><p>🏚️ <b>Win here and the farm becomes your first base.</b> You need one to fit any limb upgrade. It's a shoddy base, so upgrades will be jerry-rigged Mk I only. Mk II has to wait for a proper base.</p></div>`;const k=baseMut(T),odds=`With your base here, each animal you make or breed has a ${Math.round(BASE.born*100)}% chance to be born with <b>${esc(BMUT[k].n)}</b>: no terrain penalties or event damage in the ${esc(T.n.toLowerCase())}.`;
   if(GS.base===T.id)return `<div class="basep on"><p><b>⛺ Your base is here.</b> ${odds}</p></div>`;
-  if(!baseBeat(T.id))return `<div class="basep"><p>⛺ Beat this terrain's boss to set up a base here.</p></div>`;
-  const p=deal(BASE.cost[T.tier]),o=baseT();return `<div class="basep"><p>⛺ ${odds}${o?` You can only have one base, so this moves it from the ${esc(o.n.toLowerCase())}.`:''}</p><button class="ghost" data-setbase="${T.id}" ${GS.money<p?'disabled':''}>${o?'Move base here':'Set up base here'} ($${p})</button></div>`}
+  if(!baseBeat(T.id))return `<div class="basep"><p>⛺ Beat this terrain's boss to set up a base here.${baseT()?'':' Your first proper base unlocks <b>Mk II</b> upgrades.'}</p></div>`;
+  const p=deal(BASE.cost[T.tier]),o=baseT();return `<div class="basep"><p>⛺ ${o?'':'A proper base unlocks <b>Mk II</b> upgrades. '}${odds}${o?` You can only have one base, so this moves it from the ${esc(o.n.toLowerCase())}.`:''}</p><button class="ghost" data-setbase="${T.id}" ${GS.money<p?'disabled':''}>${o?'Move base here':'Set up base here'} ($${p})</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-setbase]');if(b)setBase(b.dataset.setbase)});
 // ================= reputation =================
 // Beating bosses raises it, retreating lowers it. It sets shop prices and opens the black market.
@@ -3688,7 +3697,7 @@ const BREED={three:.1,three2:.4,cap:.95};
 const genOf=c=>c.gen||(kinds(c).length>1?1:0);
 const GENC={2:'#39e6f5',3:'#c46bff',4:'#ffd75a'},GENN={2:'Elite',3:'Paragon',4:'Apex'};
 const genKey=g=>Math.min(4,g);
-const genTag=c=>{const g=genOf(c);return g>=2?`<i class="gen g${genKey(g)}" data-tip="${esc(`Generation ${g} (${GENN[genKey(g)]}): bred from two hybrids. Hybrid vigour +${Math.round(vig(c)*100-100)}% to every stat, and it inherited the best parts of both parents`)}">🧬 ${GENN[genKey(g)]} G${g}</i>`:''};
+const genTag=c=>{const g=genOf(c);return g>=2?`<i class="gen g${genKey(g)}" data-tip="${esc(`Generation ${g} (${GENN[genKey(g)]}): bred from two hybrids. Hybrid vigour +${Math.round(vig(c)*100-100)}% to every stat, and it inherited the best parts of both parents. It obeys a little less: −${genCtl(c)} max control`)}">🧬 ${GENN[genKey(g)]} G${g}</i>`:''};
 const vig=c=>{const g=genOf(c);return (1+Math.min(.18,.06*Math.max(0,g-1)))*(1-(c.inb||0)*.6)};
 const SERUM=[['None',0,0],['Mild serum',.12,.3],['Strong serum',.24,.7],['Max serum',.36,1.2]];
 const VET='<i class="vet" data-tip="Veteran: finished an expedition. Veterans breed more easily">★ Vet</i>';
@@ -3697,20 +3706,21 @@ const closeN=(x,y)=>Math.max(...kinds(x).flatMap(k=>kinds(y).map(j=>k===j?7:htax
 const allN=(x,y)=>{const K=[...new Set([...kinds(x),...kinds(y)])];let n=7;for(const k of K)for(const j of K)if(k!==j)n=Math.min(n,htax(BY[k],BY[j]).n);return n};
 // ================= pedigree & inbreeding =================
 // Each bred creature keeps snapshots of its parents, grandparents and great-grandparents (as they were at the birth).
-const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,abo:z.abo||undefined,cyb:z.cyb&&Object.keys(z.cyb).length?z.cyb:undefined,fz:z.fz&&Object.keys(z.fz).length?z.fz:undefined,lvl:z.lvl||1,wins:z.wins||undefined,bm:z.bm&&z.bm.length?z.bm:undefined,
+const gid=q=>q.cl||q.id;   // the genetic individual: a clone shares it with its original
+const pedSnap=(z,d)=>({id:z.id,cl:z.cl||undefined,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,abo:z.abo||undefined,cyb:z.cyb&&Object.keys(z.cyb).length?z.cyb:undefined,fz:z.fz&&Object.keys(z.fz).length?z.fz:undefined,lvl:z.lvl||1,wins:z.wins||undefined,bm:z.bm&&z.bm.length?z.bm:undefined,
   par:d>0&&z.ped?z.ped.map(q=>pedTrim(q,d-1)):undefined,pn:!z.ped&&z.par?z.par:undefined});
 const pedTrim=(q,d)=>q?{...q,par:d>0&&q.par?q.par.map(r=>pedTrim(r,d-1)):undefined}:q;
 // every path back to an ancestor: [id, generations back, that ancestor's own inbreeding]
-function ancPaths(z){const out=[[z.id,0,z.inb||0]];const walk=(L,n)=>{for(const q of L||[])if(q){out.push([q.id,n,q.inb||0]);walk(q.par,n+1)}};walk(z.ped,1);return out}
+function ancPaths(z){const out=[[gid(z),0,z.inb||0]];const walk=(L,n)=>{for(const q of L||[])if(q){out.push([gid(q),n,q.inb||0]);walk(q.par,n+1)}};walk(z.ped,1);return out}
 // Wright's coefficient for the young of x and y: sum over shared ancestors of (1/2)^(n1+n2+1)(1+F_A)
 function inbF(x,y){const A=ancPaths(x),B=ancPaths(y);let F=0;for(const[i,n1,f] of A)for(const[j,n2] of B)if(i===j&&i!=null)F+=Math.pow(.5,n1+n2+1)*(1+f);return Math.min(.5,F)}
-function relName(x,y){if((y.ped||[]).some(q=>q&&q.id===x.id)||(x.ped||[]).some(q=>q&&q.id===y.id))return 'parent and young';
-  const px=(x.ped||[]).map(q=>q&&q.id),py=(y.ped||[]).map(q=>q&&q.id),sh=px.filter(i=>i!=null&&py.includes(i)).length;
+function relName(x,y){if(gid(x)===gid(y))return 'clones of the same animal';if((y.ped||[]).some(q=>q&&gid(q)===gid(x))||(x.ped||[]).some(q=>q&&gid(q)===gid(y)))return 'parent and young';
+  const px=(x.ped||[]).map(q=>q&&gid(q)),py=(y.ped||[]).map(q=>q&&gid(q)),sh=px.filter(i=>i!=null&&py.includes(i)).length;
   if(sh>=2)return 'full siblings';if(sh===1)return 'half siblings';
-  const gx=(x.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&q.id),gy=(y.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&q.id);
+  const gx=(x.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&gid(q)),gy=(y.ped||[]).flatMap(q=>q&&q.par||[]).map(q=>q&&gid(q));
   if(gx.some(i=>i!=null&&py.includes(i))||gy.some(i=>i!=null&&px.includes(i)))return 'grandparent and grandchild';
   // a parent of one is a sibling of the other (shares a parent with them)
-  const sibOf=(par,z)=>{const zp=(z.ped||[]).map(q=>q&&q.id).filter(i=>i!=null);return (par||[]).some(q=>q&&(q.par||[]).map(r=>r&&r.id).some(i=>i!=null&&zp.includes(i)))};
+  const sibOf=(par,z)=>{const zp=(z.ped||[]).map(q=>q&&gid(q)).filter(i=>i!=null);return (par||[]).some(q=>q&&(q.par||[]).map(r=>r&&gid(r)).some(i=>i!=null&&zp.includes(i)))};
   if(sibOf(x.ped,y)||sibOf(y.ped,x))return 'aunt or uncle and niece or nephew';
   if(gx.some(i=>i!=null&&gy.includes(i)))return 'cousins';return 'distant relatives'}
 // how two candidates are related, shown on the breeding screen whether or not it matters for inbreeding
@@ -3733,7 +3743,7 @@ function inbreedOutcome(c,F){if(F<=0)return '';c.inb=Math.round(F*1000)/1000;c.b
   if(Math.random()<Math.min(.85,F*2.6)){const k=pick(INB_BAD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);notes.push(`<span class="inj">Inbred: ${esc(BMUT[k].n)}</span>`)}}
   if(Math.random()<Math.min(.4,F*1.3)){const k=pick(INB_GOOD.filter(x=>!c.bm.includes(x)));if(k){c.bm.push(k);c.pure=1;notes.push(`<b class="prize">Pure line: ${esc(BMUT[k].n)}</b>`)}}
   return notes.join(' ')}
-const inbChip=c=>c.inb?`<i class="inbc${c.pure?' pure':''}" data-tip="Inbreeding ${Math.round(c.inb*100)}%: −${Math.round(c.inb*60)}% hybrid vigour${c.pure?'. Pure line: the close breeding concentrated a strength':''}">${c.pure?'💎 Pure line':'🧬 Inbred'} ${Math.round(c.inb*100)}%</i>`:'';
+const inbChip=c=>c.inb?`<i class="inbc${c.pure?' pure':''}" data-tip="Inbreeding ${Math.round(c.inb*100)}%: −${Math.round(c.inb*60)}% hybrid vigour, −${inbCtl(c)} max control${c.pure?'. Pure line: the close breeding concentrated a strength':''}">${c.pure?'💎 Pure line':'🧬 Inbred'} ${Math.round(c.inb*100)}%</i>`:'';
 // power: one number for how strong a creature is, from its stats
 const powOf=s=>pw(s); // same Power number as the creature's own panel
 // the real creature if it's still in the lab or the graveyard, otherwise its snapshot from when its young was born
@@ -3827,11 +3837,11 @@ function renderBreed(){
     const Q=breedQuote(x,y,brdS),ok=Math.round(Q.ok*100),three=new Set([...kinds(x),...kinds(y)]).size>2,busy=EXP||BT&&!BT.over,short=GS.money<Q.total;
     const tip=`Base ${Math.round(Q.parts.base*100)}% (closer relatives take more easily)${Q.parts.vet?` + ${Math.round(Q.parts.vet*100)}% veterans`:''}${Q.parts.serum?` + ${Math.round(Q.parts.serum*100)}% serum`:''}. Capped at ${BREED.cap*100}%. Each young a parent has makes its next breeding cost more.`;
     const card=(c,u)=>`<figure class="brc">${cSvg(c,u)}<figcaption><b>${esc(c.name)}</b><small>${esc(kinds(c).length>1?mixN(c):BY[c.a].n)} · Lv ${c.lvl}${c.vet?' · ★ Vet':''}</small>${sigsOf(c).map(sigChip).join('')}</figcaption></figure>`;
-    const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
+    const inbW=Q.F>0?`<p class="inbw">⚠ <b>${esc(x.name)} and ${esc(y.name)} are ${relName(x,y)}</b>: inbreeding ${Math.round(Q.F*100)}%. The young loses ${Math.round(Q.F*60)}% hybrid vigour and <b>${Math.round(Q.F*CTL.inb)} max control</b>, the odds of it taking drop ${Math.round(Q.F*100)}%, and there's a ${Math.round(Math.min(.85,Q.F*2.6)*100)}% chance of a defect. Sometimes (${Math.round(Math.min(.4,Q.F*1.3)*100)}%) it concentrates a strength instead.</p>`:'';
     body=`<div class="brpair">${card(x,'brA')}<span class="brx" aria-hidden="true">♥</span>${card(y,'brB')}</div>${relLine(x,y)}${inbW}<div class="sprow"><select id="bra" aria-label="First parent">${opt(brdA)}</select><select id="brb" aria-label="Second parent">${opt(brdB,brdA)}</select></div>
     <div class="serum" role="group" aria-label="Fertility serum">${SERUM.map((v,i)=>{const pr=Math.round(Q.fee*v[2]/10)*10;return `<button class="ghost${i===brdS?' on':''}" data-serum="${i}" aria-pressed="${i===brdS}" data-tip="${v[1]?`+${Math.round(v[1]*100)}% success for $${pr}`:'No serum'}">${v[0]}${v[1]?` <b>+${Math.round(v[1]*100)}%</b> <small>$${pr}</small>`:''}</button>`}).join('')}</div>
     <div class="odds" data-tip="${esc(tip)}"><div class="obar"><i style="width:${ok}%"></i></div><span><b class="ok">${ok}% success</b> · <b class="inj">${100-ok}% it fails</b> and the fee is lost</span>${fuseHint(fusionsFor(genesFor(x),genesFor(y)),fuseCh('breed'))}${synBtn()}${baseHint()}${new Set([...kinds(x),...kinds(y)]).size>1?aboHint(x.abo||y.abo?ABO.kin:ABO.breed):''}${hasBM(x,'shed')||hasBM(y,'shed')?`<span class="mut" data-tip="${esc(BMUT.shed.d)}">🦎 ${Math.round(SHED.kin*100)}% lizard tail</span>`:''}</div>
-    <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
+    <div class="sprow"><button class="feed" id="brgo"${busy||short?' disabled':''}>Breed $${Q.total}</button><small>${busy?'Not during an expedition or fight':short?`$${Q.total-GS.money} short`:`Fee $${Q.fee}${Q.sv?` + serum $${Q.sv}`:''}${genOf(x)>=1&&genOf(y)>=1?` · 🧬 two hybrids: makes a generation ${Math.max(genOf(x),genOf(y))+1} elite with the best parts of both, −${genCtl({gen:Math.max(genOf(x),genOf(y))+1})} max control`:three?` · ${Math.round(BREED.three*100)}% chance of a three-way combo`:''}`}</small></div>`;
   }
   $('brd').innerHTML=`<h3>Breed <button class="q" aria-label="Help" data-tip="Pair any two of your creatures, pure or hybrid. You pay a fee and it might not take. Close relatives and veterans breed more easily, and fertility serum raises the odds. The young mixes animals from both parents.">?</button></h3>${body}<p class="dmsg" role="status">${brdMsg}</p>`;
 }
@@ -3851,20 +3861,20 @@ const wornPart=(c,k)=>{const cyb=k!=='ears'&&c.cyb&&c.cyb[k]?1:0;if(cyb&&!bodyMo
 function limbCard(c,k,t,s){
   const lost=c.lost[k],m=limbMove(k,t),own=bodyMove(k,t),up=c.up&&c.up[k],cy=isCy(k,t),C=CYB[k];
   const mv=m?movesOf(t,c.up).find(x=>x.limb===k):null,btn=[];
-  if(own&&up!==2&&!lost){const nx=up?2:1,g=statDiff(cStats({...c,up:{...c.up,[k]:nx}}),s),pr=upPrice(k,c);btn.push(`<button data-upg="${k}" ${GS.money<pr?'disabled':''} data-tip="${esc(nx===2?`${upgName(k,t,1)}: doubles the upgrade's stat bonus and its move hits 45% harder instead of 25%`:`${upgName(k,t)}: ${UPG[k].d}. ${m&&m[5]?`Its passive works 25% better`:`Keeps the limb's move and effects`}`)}">⚙ <span class="un">${esc(upgName(k,t,nx===2))}</span> ${chips(g)} $${pr}</button>`)}
+  if(own&&up!==2&&!lost){const nx=up?2:1,g=statDiff(cStats({...c,up:{...c.up,[k]:nx}}),s),pr=upPrice(k,c),lk=nx>upCap(),jr=nx===1&&upCap()===1,un=upgName(k,t,nx===2);if(lk)btn.push(`<button class="uplk" disabled data-tip="${esc(upWhy(nx))}">🔒 <span class="un">${esc(un)}</span> <small>${nx===2?'needs a proper base':'needs a base'}</small></button>`);else btn.push(`<button data-upg="${k}" ${GS.money<pr?'disabled':''} data-tip="${esc(nx===2?`${upgName(k,t,1)}: doubles the upgrade's stat bonus and its move hits 45% harder instead of 25%`:`${upgName(k,t)}: ${UPG[k].d}. ${m&&m[5]?`Its passive works 25% better`:`Keeps the limb's move and effects`}${jr?`. ${JERRY}`:''}`)}">${jr?'🔧':'⚙'} <span class="un">${esc(jr?jerry(un).replace(/^j/,'J'):un)}</span> ${chips(g)} $${pr}</button>`)}
   const cinv=(GS.cyInv||{})[k]||0;
   if(!cy&&cinv>0)btn.push(`<button class="cb" data-cyb="${k}" ${GS.money<CY_FEE||!cyOK(c)?'disabled':''} data-tip="${esc(`${cyOK(c)?'':`Needs level ${cyNeed(c)} for robotic part ${cybOn(c).length+1}. `}${lost?'Rebuilds the lost limb as a machine. ':''}Keeps the limb's move and effects at +5% power, and adds: ${FX[C.mv[2]]}. Lasts ${CY_LIFE} fights and costs $${CY_UPKEEP} maintenance per expedition. You have ${cinv} salvaged`)}">${ico('cyb','Robotic limb')} Fit ${C.n} ×${cinv} ${chips(statDiff(cStats(withCyb(c,k)),s))} <i class="fxw w">${FXW[C.mv[2]]}</i> ${cyOK(c)?'$'+CY_FEE:`<i class="fxw no">Needs Lv ${cyNeed(c)}</i>`}</button>`);
   const sgk=sigsOf(c).find(g=>g.k===k);
-  if(sgk&&!sgk.fz)btn.push(`<button class="ext" data-ext="${k}" ${GS.money<sigFee(sgk)?'disabled':''} data-tip="${esc(`Moves the ${sgk.n.toLowerCase()} into your inventory so you can splice it on to another creature. This one keeps the limb but loses the signature bonus for good`)}">${extArm===k?'Click again to extract':`🧪 Extract ★ $${sigFee(sgk)}`}</button>`);
+  if(sgk&&!sgk.fz&&!c.cl)btn.push(`<button class="ext" data-ext="${k}" ${GS.money<sigFee(sgk)?'disabled':''} data-tip="${esc(`Moves the ${sgk.n.toLowerCase()} into your inventory so you can splice it on to another creature. This one keeps the limb but loses the signature bonus for good`)}">${extArm===k?'Click again to extract':`🧪 Extract ★ $${sigFee(sgk)}`}</button>`);
   const pk=partPick(c,k,s);
   if(lost)return `<div class="lim lost" data-lk="${k}"><h4>${ico('broken','Lost')} No ${PSHORT[k]} <small>back in ${lost} win${lost>1?'s':''}</small></h4><div class="val">${chips(statDiff(cStats({...c,lost:without(c.lost,k)}),s),1)}</div><div class="do">${btn.join('')}</div>${pk}</div>`;
   if(!m)return `<div class="lim none" data-lk="${k}"><h4><small>No ${PSHORT[k]}</small></h4><div class="val"></div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
-  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${gradeTag(wornPart(c,k))} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k),fz:fzOf(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc(upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
+  return `<div class="lim${cy?' cyb':''}"><h4>${gx(gxOf(mv),'ic2')} ${gradeTag(wornPart(c,k))} ${esc(mv.n)} ${mv.p?`<em>${Math.round(mv.p*100)}</em>`:''} ${fxTags(mv)}${sgk?sigChip(sgk):''}${homeChip({k,sp:srcSp(c,k),fz:fzOf(c,k)},1)}<small>${esc(limbName(k,t))}${cy&&own?' + '+C.n.toLowerCase():''}${cy?` <i class="cyl${cyLeft(c,k)<=5?' low':''}" data-tip="${esc(`Burns out after ${cyLeft(c,k)} more fight${cyLeft(c,k)===1?'':'s'}. Maintenance is $${CY_UPKEEP} per expedition; if you can't pay it wears ${CY_SKIP} fights faster`)}">${cyLeft(c,k)}/${CY_LIFE} fights left</i>`:''}${up?' + '+esc((up!==2&&upCap()<2?'jerry-rigged ':'')+upgName(k,t,up===2).toLowerCase()):''}${c.graft[k]?` · from ${c.heir&&c.heir[k]?esc(c.heir[k]):esc(BY[c.graft[k]].n.toLowerCase())}`:''}</small></h4><div class="val" data-tip="What it loses if this limb goes">${chips(limbContrib(c,k)||{})}</div>${btn.length?`<div class="do">${btn.join('')}</div>`:''}${pk}</div>`;
 }
 // what the 'ears' slot actually is on a species: antennae, ear tufts, gills, a hood or a lure are all worn in the same place
 const earWord=sp=>{const b=BY[sp];if(!b)return 'ears';const e=b.ears;return sp==='axolotl'?'gills':sp==='anglerfish'?'lure':sp==='cobra'?'hood':sp==='cordyceps'?'spore stalks':e==='antennae'?'antennae':e==='tufts'?'ear tufts':e==='ossicones'?'ossicones':'ears'};
 function earsCard(c,t,s){
-  const g=sigsOf(c).find(x=>x.k==='ears'),btn=g?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<sigFee(g)?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${sigFee(g)}`}</button></div>`:'';
+  const g=sigsOf(c).find(x=>x.k==='ears'),btn=g&&!c.cl?`<div class="do"><button class="ext" data-ext="ears" ${GS.money<sigFee(g)?'disabled':''} data-tip="Moves the signature into your inventory. This creature keeps its ears but loses the bonus for good">${extArm==='ears'?'Click again to extract':`🧪 Extract ★ $${sigFee(g)}`}</button></div>`:'';
   return `<div class="lim${g?'':' none'}"><h4>👂 ${fitsPart('ears',srcSp(c,'ears'))?gradeTag(wornPart(c,'ears'))+' ':''}Ears ${g?sigChip(g):''}<small>${esc(BY[srcSp(c,'ears')].n.toLowerCase())} ${earWord(srcSp(c,'ears'))}</small></h4><div class="val">${g?chips(g.st):''}</div>${btn}${partPick(c,'ears',s)}</div>`;
 }
 // The dropdown of spare parts that fit this slot, best tier first, each with what it would change
@@ -3906,7 +3916,7 @@ function renderDossier(msg){
   const feeds=POT.filter(p=>p.lab&&(GS.inv[p.id]||0)>0&&p.id!=='roid'&&p.id!=='muta');
   const info=()=>`<div class="inf"><div class="rnrow"><label class="nl2">Name<input id="rn" value="${esc(c.nick)}" maxlength="24"></label><button class="feed" id="rnb">Save</button></div>
     <p><b>${esc(c.sp)}</b>${brk(c)} · <em>${esc(X[5])} ${esc(X[6])}</em>${ss?` · <em>${esc(ss.lat)}</em> (${esc(ss.common)})`:''}</p>
-    ${c.par?`<p>Bred from ${esc(c.par[0])} and ${esc(c.par[1])}</p>`:''}<p class="bio">“${esc(c.bio||(c.bio=bioOf(c)))}”</p>
+    ${c.cl?'<p>🧫 A clone. Its parts don\'t keep once they are cut off.</p>':''}${c.par?`<p>Bred from ${esc(c.par[0])} and ${esc(c.par[1])}</p>`:''}<p class="bio">“${esc(c.bio||(c.bio=bioOf(c)))}”</p>
     <p><b>${c.wins}</b> wins · <b>${c.losses}</b> losses${c.temp?` · ${esc(TEMP[c.temp].n)}`:''}${c.gear?` · wears a ${esc(GEAR[c.gear].n.toLowerCase())}`:''}</p>
     ${(c.bm||[]).length?`<p>${c.bm.map(k=>`${mutChip(k)} <small>${esc(BMUT[k].d)}</small>`).join('<br>')}</p>`:''}
     ${augOn(c).length?`<p>${augOn(c).map(augChip).join(' ')}</p>`:''}
@@ -3934,10 +3944,29 @@ function cyborg(k){
 }
 $('cyo').addEventListener('click',()=>{$('cyo').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('cyo').hidden=true});
+// ---- cloning: unlocked by beating CLONE.need bosses. A clone has the same genes, at level 1 and without anything added by hand ----
+const CLONE={need:3,x:1.5},canClone=()=>P_.bosses()>=CLONE.need;
+// what is in its genes: species, parts, fusions, mutations, generation and inbreeding. Not upgrades, implants, robotics, gear, doses, grafted plants, traits or scars
+function cloneOf(c,id){const z=mkC({a:c.a,b:c.b,p:c.p,sp:c.sp,fs:fsOf(c),nick:cloneNick(c)},id),cp=v=>JSON.parse(JSON.stringify(v));
+  for(const k of ['c3','gen','inb','pure','ped','par','temp','shed'])if(c[k]!=null)z[k]=cp(c[k]);for(const k of ['graft','heir','fz','ext'])if(c[k]&&Object.keys(c[k]).length)z[k]=cp(c[k]);
+  z.bm=(c.bm||[]).filter(k=>k!=='revenant');z.cl=gid(c);return z}
+const ROM=['','','II','III','IV','V','VI','VII','VIII','IX','X'];
+function cloneNick(c){const o=String(c.name||'').replace(/ (II|III|IV|V|VI|VII|VIII|IX|X)$/,'').slice(0,19),used=new Set([...GS.roster,...(GS.grave||[])].map(q=>q.name));for(let i=2;i<=10;i++)if(!used.has(o+' '+ROM[i]))return o+' '+ROM[i];return o+' X'}
+// 1.5 times what the lab charges to make the same animal from its parents (pure animals, which the lab can't mix, are priced on their power)
+function clonePrice(c){const n=nOf(c),lab=costOf(c),base=lab?lab.total:Math.round((RC[n]||60)*.6/10)*10+Math.round(Math.max(0,pw(cStats(cloneOf(c,0)))-80)*3/10)*10;return Math.round(base*CLONE.x/5)*5}
+const cloneNo=c=>c.abo?'An abomination falls apart before the copy sets.':plantOnly(c)?'Plants can\'t be cloned here.':c.capt?'It isn\'t home.':EXP||BT&&!BT.over?'Not during an expedition or a fight.':'';
+let cloneArm=null;
+function clone(id){const c=GS.roster.find(x=>x.id===id);if(!c||!canClone()||cloneNo(c))return;const pr=clonePrice(c);if(GS.money<pr)return;
+  if(cloneArm!==id){cloneArm=id;renderDossier();setTimeout(()=>{if(cloneArm===id){cloneArm=null;if(SEL===id)renderDossier()}},4000);return}
+  cloneArm=null;GS.money-=pr;const z=cloneOf(c,GS.nid++);z.cost=pr;z.bio=bioOf(z);GS.roster.unshift(z);SEL=z.id;save();refresh(`${esc(z.name)} is a perfect copy of ${esc(c.name)}, back at level 1.`);
+  dishScene({a:z.a,b:z.b,ok:true,c:z,title:`${esc(z.name)} is alive!`,note:`A clone of ${esc(c.name)}: the same genes, starting again at level 1.`})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clone]');if(b&&!b.disabled)clone(+b.dataset.clone)});
+function cloneBtn(c){const n=P_.bosses();if(!n)return '';const ok=canClone(),no=ok?cloneNo(c):'',pr=ok?clonePrice(c):0;
+  return `<button class="msb" data-clone="${c.id}" ${!ok||no||GS.money<pr?'disabled':''} data-tip="${esc(!ok?`Beat ${CLONE.need} bosses to unlock cloning (${n} of ${CLONE.need})`:no||'Makes a level 1 copy with the same parts, fusions, mutations and generation. Upgrades, implants, robotics, gear and grafted plants are not copied, and parts cut from a clone don\'t keep. Costs 1.5× what this animal would cost to make. A clone and its original count as the closest possible relatives')}"><span class="msi" aria-hidden="true">🧫</span><span>Clone <small>${ok?'same genes, level 1':`beat ${CLONE.need} bosses (${n}/${CLONE.need})`}</small></span><em>${!ok?'🔒':no?'No':cloneArm===c.id?'Sure?':`$${pr}`}</em></button>`}
 // quick lab shop next to the creature: one click buys a dose (if none in stock) and gives it
 function miniShop(c){const L=[['roid',c.roid||0,'💪'],['muta',c.muts||0,'🧬']];
   return `<div class="mshop"><b>🛒 Lab shop</b>${L.map(([id,n,e])=>{const P=PB[id],own=GS.inv[id]||0,pr=deal(P.price),max=n>=3,poor=!own&&GS.money<pr;
-    return `<button class="msb" data-mshop="${id}" ${max||poor?'disabled':''} data-tip="${esc(`${P.d} ${max?'This one has had all 3 doses.':own?`Uses one from your stock (${own} left).`:`Buys one for $${pr} and gives it straight away.`}`)}">${flask(P.col)}<span>${e} ${esc(P.n)} <small>${n}/3 doses</small></span><em>${max?'Maxed':own?`Use ×${own}`:`$${pr}`}</em></button>`}).join('')}</div>`}
+    return `<button class="msb" data-mshop="${id}" ${max||poor?'disabled':''} data-tip="${esc(`${P.d} ${max?'This one has had all 3 doses.':own?`Uses one from your stock (${own} left).`:`Buys one for $${pr} and gives it straight away.`}`)}">${flask(P.col)}<span>${e} ${esc(P.n)} <small>${n}/3 doses</small></span><em>${max?'Maxed':own?`Use ×${own}`:`$${pr}`}</em></button>`}).join('')}${cloneBtn(c)}</div>`}
 function miniBuy(id){const c=GS.roster.find(x=>x.id===SEL),P=PB[id];if(!c||!P)return;const n=id==='roid'?c.roid||0:c.muts||0;if(n>=3)return;
   if(!(GS.inv[id]>0)){const pr=deal(P.price);if(GS.money<pr)return;GS.money-=pr;GS.inv[id]=1;updFunds()}feed(id)}
 function feed(id){
@@ -3952,8 +3981,8 @@ function feed(id){
     if(Math.random()<.3+.2*(c.muts-1)){c.scars=Math.min(12,c.scars+1);if(!c.traits.includes('unstable'))c.traits.push('unstable');msg+=' Side effect: a new scar and the Unstable trait.'}}
   GS.inv[id]--;save();refresh(msg);
 }
-function upgrade(k){const c=GS.roster.find(x=>x.id===SEL),u=UPG[k];if(!c||!u)return;const lv=c.up&&c.up[k]?(c.up[k]===2?3:2):1;if(lv>2)return;const pr=upPrice(k,c);if(GS.money<pr)return;
-  GS.money-=pr;c.up=c.up||{};c.up[k]=lv===2?2:1;save();refresh(lv===2?`Upgraded to ${esc(upgName(k,resolveC(c),1))}: double the stat bonus, its move now hits 45% harder.`:`Installed ${esc(upgName(k,resolveC(c)))} on ${esc(c.name)}. ${u.d}.`)}
+function upgrade(k){const c=GS.roster.find(x=>x.id===SEL),u=UPG[k];if(!c||!u)return;const lv=c.up&&c.up[k]?(c.up[k]===2?3:2):1;if(lv>2)return;if(lv>upCap())return renderDossier(`${upWhy(lv)}.`);const pr=upPrice(k,c);if(GS.money<pr)return;
+  GS.money-=pr;c.up=c.up||{};c.up[k]=lv===2?2:1;save();refresh(lv===2?`Upgraded to ${esc(upgName(k,resolveC(c),1))}: double the stat bonus, its move now hits 45% harder.`:`Installed ${esc(upCap()<2?jerry(upgName(k,resolveC(c))):upgName(k,resolveC(c)))} on ${esc(c.name)}. ${u.d}.`)}
 function customize(kind,v){const c=GS.roster.find(x=>x.id===SEL);if(!c)return;
   if(kind==='temp'){if(c.temp===v||GS.money<100||!TEMP[v])return;GS.money-=100;c.temp=v;save();return refresh(`${esc(c.name)} is retrained: now ${TEMP[v].n.toLowerCase()}.`)}
   if(kind==='dye'){if((c.dye||'natural')===v||GS.money<30||!DYE[v])return;GS.money-=30;c.dye=v==='natural'?'':v;save();return refresh(`${esc(c.name)} is dyed ${DYE[v].n.toLowerCase()}.`)}
@@ -3965,7 +3994,7 @@ function splice(i,cid){const atCamp=cid!=null;
   const done=m=>atCamp?campPartsDone(m):refresh(m),fail=m=>atCamp?campPartsDone(`<span class="inj">${m}</span>`):renderDossier(m);
   if(atCamp?!(EXP&&EXP.ids.includes(c.id)):!atHome(c))return fail('It is out on an expedition or in a fight.');
   if(k==='ears'){if(!fitsPart('ears',x.sp))return;const old=srcSp(c,'ears'),og=SIG[old];GS.money-=40;GS.ice.splice(i,1);
-    if(og&&og.k==='ears'&&!(c.ext||{}).ears)GS.ice.push({k:'ears',sp:old,from:c.nick||'',sig:1});
+    if(og&&og.k==='ears'&&!(c.ext||{}).ears&&!c.cl)GS.ice.push({k:'ears',sp:old,from:c.nick||'',sig:1});
     applyPart(c,x);save();return done(`${esc(c.name)}: spliced on ${partLabel(x)}.`)}
   if(!x.bare&&!donorOK(k,x.sp))return fail('That part does not fit.');
   const had=c.cyb[k]&&!c.lost[k],cw0=(c.cyw||{})[k]||0;
@@ -3973,7 +4002,7 @@ function splice(i,cid){const atCamp=cid!=null;
   if(x.bare&&had)return;
   GS.money-=40;GS.ice.splice(i,1);
   // a robotic part already on this limb moves over to the new one
-  if(!x.bare&&!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:upLv((c.up||{})[k]),cyb:had&&x.cyb?1:0,cw:had&&x.cyb?cw0:0,...(fzOf(c,k)?{fz:fzOf(c,k)}:{})});
+  if(!x.bare&&!c.cl&&!c.lost[k]&&bodyMove(k,resolveC(c))&&!(c.ext||{})[k])GS.ice.push({k,sp:partSp(c,k),from:c.nick||'',up:upLv((c.up||{})[k]),cyb:had&&x.cyb?1:0,cw:had&&x.cyb?cw0:0,...(fzOf(c,k)?{fz:fzOf(c,k)}:{})});
   applyPart(c,x);save();
   // at camp a freshly grafted limb starts whole
   if(atCamp){const cc=EXP.party?EXP.carryMap[c.id]:EXP.carry;if(cc&&cc.broken)cc.broken=cc.broken.filter(b=>b!==k)}
@@ -4015,7 +4044,8 @@ const bossBeat=(id,n)=>!!((GS.bossW||{})[n||curSet()]||{})[id];   // has this te
 const setOpen=n=>n===1||bossW(n-1)>=TERS[n-1].length;
 const curSet=()=>{let n=GS.wset||1;if(!setOpen(n))n=1;return n};
 // keep the picked biome inside the current world set; old saves' Set II/III boss wins move to the new biomes on the same map region
-const tselFix=()=>{const L=TERC();if(GS.tsel!=='rand'&&!L.some(T=>T.id===GS.tsel))GS.tsel=L[0].id};
+const inYard=()=>GS.tsel==='yard'&&!GS.den;   // picked on the Hunt tab, and still there to be won
+const tselFix=()=>{const L=TERC();if(inYard())return;if(GS.tsel!=='rand'&&!L.some(T=>T.id===GS.tsel))GS.tsel=L[0].id};
 const bossMigrate=()=>{const W=GS.bossW;if(!W)return;for(const n of [2,3]){const o=W[n];if(!o)continue;const by=Object.fromEntries(TERS[n].map(T=>[T.reg,T.id]));for(const k of Object.keys(o))if(TB1[k]&&by[k]){o[by[k]]=1;delete o[k]}}};
 const setLv=()=>{const n=curSet();return WSETS[n-1].lv+(n===3?2*(GS.endless||0):0)};
 function bossOf(T){return T.boss}
@@ -4041,6 +4071,10 @@ function rivalOf(team){const pool=AN.filter(a=>!isFlo(a.id)&&(!a.ext||Math.rando
 const MUT_ATK=['venom','thunder','acid','spurs','howl'],MUT_PAS=['hide','heart','regen','reflex','sense','mighty','ironbone'];
 function routeRival(team,L){const c=rivalOf(team);c.lvl=Math.max(c.lvl,L+1);c.routeRival=1;return c}
 function mutateWild(c){c.lvl=(c.lvl||1)+1;c.bm=[...new Set([...(c.bm||[]),pick(MUT_ATK),pick(MUT_PAS)])];c.name='Mutant '+String(c.name||'').replace(/^Wild /,'');c.mutant=1;return c}
+// the farm's boss is the first hybrid you and Vex ever made. It isn't `boss`, so it gives no boss rewards and counts for nothing
+function yardFoe(node){const L=1,strip=c=>{c.aff=[];c.adapt=[];c.scars=0;return c};if(node<4)return strip(genWild(L,YARD,false));
+  const c=mkC({a:'pitbull',b:'pitbull',name:'Duke',lvl:2},0);c.wild=1;c.chief=1;return c}
+function claimDen(lines){GS.den=2;if(GS.tsel==='yard')GS.tsel='savanna';lines.push('🏚️ The farm is yours: your first base. The roof leaks, but there is a workbench. You can now fit jerry-rigged Mk I upgrades in the Corral.')}
 const foeNote=L=>{const m=L.find(c=>c.mutant),r=L.find(c=>c.routeRival);if(m)alog(`☢️ ${m.name} has mutated: ${m.bm.map(k=>BMUT[k].n).join(' and ')}.`);if(r)alog(`🥼 ${r.rival} sent ${r.name} to test itself against you.`)};
 // ---- Hazard contracts: opt-in risk for more pay ----
 const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights or at camp',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
@@ -4049,12 +4083,13 @@ const TPRICE={1:40,2:70,3:100};
 function pickDest(){
   const sel=GS.tsel||'rand';
   if(sel==='rand'){const n=curTierN();GS.terr=pick(TERC().filter(T=>T.tier<=n)).id;return true}
-  const T=TB[sel],cost=TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
+  const T=TB[sel],cost=T.yard?0:TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
   GS.money-=cost;GS.terr=sel;save();updFunds();return true;
 }
 function alert0(msg){const n=$('destmsg');if(n){n.textContent=msg;n.hidden=false}}
 const TMULT={1:.75,2:.95,3:1.12};
 const LONE1=.88;   // Tier I wild animals met one-on-one are a little weaker: new players start with a single creature
+const YARDP={wild:.8,chief:1.1};   // how strong the Old farm's animals and its guard dog are, on top of that
 const danger=T=>`<span class="dg" title="Danger ${T.tier} of 3">${'●'.repeat(T.tier)}${'○'.repeat(3-T.tier)}</span>`;
 // species you haven't collected yet turn up 3x as often, so a biome's missing natives are easier to find
 const NEWW=3,wpick=L=>{if(!L.length)return undefined;const w=L.map(x=>has(x)?1:NEWW),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<L.length;i++){r-=w[i];if(r<0)return L[i]}return L[L.length-1]};
@@ -4069,7 +4104,7 @@ function genWild(L,T,boss){
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
 const curTierN=()=>{const t=(EXP&&EXP.tier)||(BT&&BT.tier)||TIERS[GS.tier||0];return t?TIERS.indexOf(t)+1:1};
 const TIERS=[{n:'I',t:'Backwoods',min:1,max:4,base:1,pay:1,d:'Levels 1-4. Rookie territory'},{n:'II',t:'Badlands',min:4,max:8,base:4,pay:1.5,d:'Levels 4-8. Pays 1.5×'},{n:'III',t:'Forbidden zone',min:8,max:99,base:8,pay:2,d:'Level 8+. Pays 2×'}];
-const PARTY=()=>GS.pmode==='party';
+const PARTY=()=>GS.pmode==='party'&&!inYard();
 function myTeam(){if(!PARTY()){const m=myPick();return m?[m]:[]}const ids=['s1','s1b','s1c'].map(k=>$(k).value),out=[];for(const v of ids){const c=GS.roster.find(x=>'c'+x.id===v);if(c&&!out.includes(c))out.push(c)}return out}
 const teamLvl=t=>t.length?Math.round(t.reduce((a,c)=>a+c.lvl,0)/t.length):0;
 const tierOK=(T,L)=>L>=T.min&&L<=T.max;
@@ -4097,7 +4132,7 @@ function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.
     return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}${beat?', boss gone':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'gone for good. Mutants have moved in':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(regOf(T))}"/></g>`}).join('');
   const lab=L.map(T=>{const R=WREG[regOf(T)],m=[wbAt(T.id)?'🏛️':'',bossBeat(T.id)?'👑':'',GS.base===T.id?'⛺':''].filter(Boolean);
     return `<g class="wlab${T.id===on?' on':''}" transform="translate(${R.lx} ${R.ly})"><text class="wn" text-anchor="middle">${esc(T.n)}</text><text class="wd" y="12.5" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</text>${m.map((e,k)=>`<g class="wmk" transform="translate(${(k-(m.length-1)/2)*20} -20)"><circle r="8.5"/><text y="3.8" text-anchor="middle">${e}</text></g>`).join('')}</g>`}).join('');
-  return `<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><defs>
+  return `${GS.den?'':`<button data-t="yard" class="wyard${sel==='yard'?' on':''}" aria-pressed="${sel==='yard'}" data-tip="Free. An easy first trip, one creature only. Win it for your first base, which you need for any limb upgrades">🏚️ Old farm <span>start here, free</span></button>`}<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><defs>
       <filter id="wsoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="wsoft1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
       ${on?`<mask id="wdim"><rect width="400" height="250" fill="#fff"/><path d="${wCurve(onR)}" fill="#000" filter="url(#wsoft)"/></mask>`:''}</defs>
     <rect width="400" height="250" fill="#2b648f"/><image href="art/world-map${curSet()>1?'-'+curSet():''}.jpg" width="400" height="250" preserveAspectRatio="none"/>
@@ -4109,7 +4144,7 @@ function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.
     <g pointer-events="none">${lab}</g></svg>
     <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
 const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path.'},mutant:{e:'☢️',n:'Mutant',d:'A stronger wild hybrid with two mutations, one of them an extra attack. Pays 75% more.'},rival:{e:'🥼',n:'Rival',d:'A rival scientist\'s creation, with a cybernetic limb and an implant. Pays 2.5×, but if you lose, it may drag your creature away.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
-  camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'},nest:{e:'☣️',n:'Mutant nest',d:'The boss is gone for good, and mutants have moved in. Clear them out to finish the expedition.'}};
+  camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'},chief:{e:'🐕',n:'Guard dog',d:'Duke still guards the barn. A lot weaker than a real boss. Beat him to claim the farm.'},nest:{e:'☣️',n:'Mutant nest',d:'The boss is gone for good, and mutants have moved in. Clear them out to finish the expedition.'}};
 const SECRET={savanna:{n:'Elephant graveyard',need:null,d:'Bones as far as you can see, and something still glowing among them.'},
   reef:{n:'Sunken submarine',need:'swim',d:'A wreck on the sea floor. Only a swimmer can reach the hatch.'},
   cliffs:{n:'Thunderbird nest',need:'fly',d:'A nest on a ledge no climber could reach.'},
@@ -4120,13 +4155,17 @@ const SECRET={savanna:{n:'Elephant graveyard',need:null,d:'Bones as far as you c
   jungle:{n:'Lost temple',need:'pred',d:'Carvings of hunting beasts. The door opens for a predator.'}};
 const rnodeAt=(l,k)=>EXP&&EXP.rt&&EXP.rt.L[l]&&EXP.rt.L[l][k];
 // steps 1 and 3 (layers 0 and 2) are combat steps: you can't route around every fight
-const RFIGHT=['fight','mutant','rival','boss','nest'],isRF=n=>RFIGHT.includes(n.t),rollTough=()=>Math.random()<.55?'mutant':'rival';
+const RFIGHT=['fight','mutant','rival','boss','nest','chief'],isRF=n=>RFIGHT.includes(n.t),rollTough=()=>Math.random()<.55?'mutant':'rival';
 // a beaten boss never comes back (EXP.clr, set in startExp): half of the plain fights there are mutants instead, and the route ends at a mutant nest
 const clr=()=>!!(EXP&&EXP.clr);
 function rollRNode(l){let t=rollRNode0(l);/* new players: no tough foes on the first two runs, no trail events on the first */const nf=NVF();if(nf<2&&t!=='fight'&&t!=='event'&&t!=='camp'&&t!=='cache')t='fight';if(nf<1&&t==='event')t='camp';return t==='fight'&&clr()&&Math.random()<.5?'mutant':t}
 function rollRNode0(l){const r=Math.random();if(l===0||l===2)return r<.7?'fight':rollTough();return r<.32?'fight':r<.46?rollTough():r<.62?'event':r<.82?'camp':'cache'}
 const MYST={k:'?',e:'❓',n:'something unknown',share:1/3};
-function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
+// the farm's route is the same every time: a fight, a choice, a fight, a choice, the guard dog
+const yardRoute=()=>({L:[['fight'],['camp','cache'],['fight'],['camp','event'],['chief']].map((R,l,A)=>R.map((t,k)=>({l,k,t,ev:{},nx:l<4?A[l+1].map((_,j)=>j):[]}))),cur:null,path:[]});
+// what each step of it teaches
+const YARDT=['This is a route. Each lit stop is somewhere you can go next, and most of them start a fight. Tap the first one.','Now you get a choice. A 🔥 camp heals your creature. A 💰 cache might hold money, potions or DNA. Hurt? Camp.','Another fight. Damage carries over from one stop to the next, so don\'t waste health.','Last choice before the end. A ❓ event is a gamble. A camp is safe.','The guard dog is the last stop. Win and the farm is yours. If it goes badly, flee: your creature lives, and you can try again for free.'];
+function genRoute(){if(EXP&&EXP.yard)return yardRoute();const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
     if(!row.some(isRF))row[rnd(n)].t='fight';L.push(row)}
   L.push([{l:4,k:0,t:clr()?'nest':'boss',nx:[]}]);
   for(let l=0;l<4;l++){const A=L[l],B=L[l+1];A.forEach((a,i)=>{const j=Math.round(i*(B.length-1)/Math.max(1,A.length-1));a.nx=[j];if(B.length>1&&Math.random()<.5){const j2=j+(Math.random()<.5?-1:1);if(j2>=0&&j2<B.length)a.nx.push(j2)}});
@@ -4149,7 +4188,7 @@ const rtShown=n=>n.t!=='secret'||n.seen||rtReach().includes(n);
 function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1),Y=(l,k,n)=>H/2-6+(k-(n-1)/2)*(Math.min(84,(H-100)/Math.max(1,n-1)));
   const reach=rtReach(),pos=n=>[X(n.l),Y(n.l,n.k,R.L[n.l].length)],fog=rtFog(),seenL=EXP.node;let edges='',nodes='',pips='';
   const known=n=>!fog||n.l===4||n.l<=seenL||R.path.some(p=>p[0]===n.l&&p[1]===n.k);
-  const COL={fight:'#e2304a',mutant:'#8fe04a',rival:'#c46bff',event:'#3aa7ff',camp:'#ff9a3a',cache:'#ffd84a',secret:'#c9a7ff',boss:'#ff4a5e',nest:'#8fe04a'};
+  const COL={fight:'#e2304a',mutant:'#8fe04a',rival:'#c46bff',event:'#3aa7ff',camp:'#ff9a3a',cache:'#ffd84a',secret:'#c9a7ff',boss:'#ff4a5e',chief:'#ffb14a',nest:'#8fe04a'};
   R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n);for(const k of n.nx){const m=R.L[n.l+1]&&R.L[n.l+1][k];if(!m||!rtShown(m))continue;const[x2,y2]=pos(m),walked=R.path.some(p=>p[0]===n.l&&p[1]===n.k)&&R.path.some(p=>p[0]===m.l&&p[1]===m.k),d=`M${F(x)} ${F(y)}C${F(x+44)} ${F(y)} ${F(x2-44)} ${F(y2)} ${F(x2)} ${F(y2)}`;
     edges+=`<path d="${d}" class="rt-dirt${walked?' walked':''}${!known(m)?' fogged':''}"/><path d="${d}" class="rt-mid${walked?' walked':''}${!known(m)?' fogged':''}"/>`;
     const ev=rtLeg(n,m);if(ev){const kn=known(m),go=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k&&reach.includes(m),t=.6,u=1-t,px=u*u*u*x+3*u*u*t*(x+44)+3*u*t*t*(x2-44)+t*t*t*x2,py=y+(y2-y)*(3*t*t-2*t*t*t);
@@ -4166,14 +4205,14 @@ function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1
   let you='';{const c=R.cur?R.L[R.cur[0]][R.cur[1]]:null;const[x,y]=c?pos(c):[44,H/2-6];you=`<g class="ryou" aria-hidden="true"><path d="M${F(x)} ${F(y-30)}l-7 -12h14z" fill="#fff"/><rect x="${F(x-18)}" y="${F(y-56)}" width="36" height="15" rx="7.5" fill="#fff"/><text x="${F(x)}" y="${F(y-45)}" text-anchor="middle" class="ryt">YOU</text></g>`}
   return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Expedition route"><g class="rbg" opacity=".38">${scenery(TERR()).replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="${W}" height="${H}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">`)}</g><rect width="${W}" height="${H}" fill="url(#rvig)"/><defs><radialGradient id="rvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>${edges}${startPt}${pips}${nodes}${you}</svg>`}
 
-const rtFog=()=>!rtCan('fly')&&!(EXP&&EXP.rt&&EXP.rt.scout);
+const rtFog=()=>!(EXP&&EXP.yard)&&!rtCan('fly')&&!(EXP&&EXP.rt&&EXP.rt.scout);
 function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
   el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
-    <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>${SCI[T.id]&&pgN(T.id)<3?`<p class="rint">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s notes, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
+    ${EXP.yard?`<p class="rint yardt">${YARDT[Math.min(4,EXP.node)]}</p>`:`<p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>`}${SCI[T.id]&&pgN(T.id)<3?`<p class="rint">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s notes, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
     <div class="rmap" style="--rbg:${((SCN[T.id]||SCN[regOf(T)])||SCN.savanna).sky[2]}">${routeSVG()}</div>
-    <div class="rleg">${['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
+    <div class="rleg">${(EXP.yard?['fight','camp','cache','event','chief']:['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss']).map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
     <div class="rstop" id="rstop" hidden></div>
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
@@ -4233,7 +4272,7 @@ function fillArena(){
   s1.innerHTML=GS.roster.length?GS.roster.map(c=>`<option value="c${c.id}">${plantOnly(c)?'🌱 ':''}${esc(c.name)}${c.nick?` the ${esc(c.sp)}`:''} (Lv ${c.lvl}${c.injured?', injured':''}${plantOnly(c)?', plant: can’t fight':''})</option>`).join(''):'<option value="">No creatures yet</option>';
   if(GS.roster.some(c=>'c'+c.id===c1))s1.value=c1;
   const used=[s1.value];for(const k of['s1b','s1c']){const el=$(k),v=el.value;el.innerHTML=s1.innerHTML;if(v&&!used.includes(v)&&[...el.options].some(o=>o.value===v))el.value=v;else{const o=[...el.options].find(o=>o.value&&!used.includes(o.value));if(o)el.value=o.value}used.push(el.value)}
-  document.querySelectorAll('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.pm===(GS.pmode||'solo')));$('arena').classList.toggle('party',PARTY());$('sparbox').hidden=PARTY();
+  document.querySelectorAll('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.pm===(GS.pmode||'solo')));$('arena').classList.toggle('party',PARTY());$('arena').classList.toggle('yd',inYard());$('sparbox').hidden=PARTY();
   $('tpick').innerHTML=GS.roster.map(c=>`<button data-sq="${c.id}" class="${c.injured?'bad':''}">${cSvg(c,'tk'+c.id)}<span>${esc(c.name)}</span></button>`).join('');fit($('tpick'));
   s2.innerHTML=GS.roster.map(c=>`<option value="c${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">No creatures</option>';
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
@@ -4245,10 +4284,10 @@ function fillArena(){
 // how your beast measures up against the natives and the boss
 function threat(team,TT,Ts){
   if(!team.length)return '';const L=wildLvl(team,TT,0),av=v=>v.reduce((x,y)=>x+y,0)/v.length,you=av(team.map(c=>pw(cStats(c))*(c.injured?.9:1)));
-  const wp=(e,T)=>pw(cStats(mkC({...e,p:{},sp:'x'},0)))*TMULT[T.tier],wild=av(Ts.map(T=>{const N=T.nat.filter(x=>!isFlo(x));return av(N.map((x,i)=>wp({a:x,b:N[(i+1)%N.length],lvl:L},T)))})),left=Ts.filter(T=>!bossBeat(T.id)),boss=left.length?av(left.map(T=>wp({a:T.boss,b:T.boss,lvl:L+4},T))):0;
+  const wp=(e,T)=>pw(cStats(mkC({...e,p:{},sp:'x'},0)))*TMULT[T.tier]*(T.yard?LONE1*(e.a===T.boss?YARDP.chief:YARDP.wild):1),wild=av(Ts.map(T=>{const N=T.nat.filter(x=>!isFlo(x));return av(N.map((x,i)=>wp({a:x,b:N[(i+1)%N.length],lvl:T.yard?1:L},T)))})),left=Ts.filter(T=>!bossBeat(T.id)),boss=left.length?av(left.map(T=>wp({a:T.boss,b:T.boss,lvl:T.yard?2:L+4},T))):0;
   const r=you/wild,[w,col]=r>1.3?['Easy','#5fd0a0']:r>1?['Fair','#ffcc1a']:r>.75?['Risky','#ff9a3c']:['Deadly','#ff4d63'],mx=Math.max(you,wild,boss);
   const row=(n,v,c)=>`<div><span>${n}</span><i><u style="width:${v/mx*100}%;background:${c}"></u></i><span>${Math.round(v)}</span></div>`;
-  return `<div class="thr" data-tip="Average power of what you will meet"><b style="color:${col}">${w}</b>${row('You',you,'#1fb8cc')}${row('Wild',wild,col)}${boss?row('Boss',boss,'#e2304a'):''}</div>`}
+  return `<div class="thr" data-tip="Average power of what you will meet"><b style="color:${col}">${w}</b>${row('You',you,'#1fb8cc')}${row('Wild',wild,col)}${boss?row(Ts[0].yard?'Guard dog':'Boss',boss,'#e2304a'):''}</div>`}
 function renderSets(){const n=curSet();
   $('wsets').innerHTML=WSETS.map((w,i)=>{const k=i+1,open=setOpen(k);return `<button data-wset="${k}" class="${k===n?'on':''}" ${open?'':'disabled'} data-tip="${esc(open?`${w.d}. Bosses beaten: ${bossW(k)} of ${TERS[k].length}`:`Beat all ${(TERS[k-1]||TER).length} bosses of Set ${(WSETS[i-1]||{}).n} to unlock`)}"><b>Set ${w.n}</b><small>${w.t}</small><i>${open?`${bossW(k)}/${TERS[k].length} bosses`:'🔒'}</i></button>`}).join('');
   const N=GS.noto||0;$('noto').innerHTML=`<span data-tip="Notoriety rises when you win easily (70%+ health left) and falls when you lose. Every star makes wild animals tougher; from 3 they evolve counters to your team, and from 5 a rival scientist may hunt you.">Notoriety <b>${notoStars()}</b>${N>=3?` · the wild adapts: ${adaptFor(myTeam(),Math.floor(N/3)).map(k=>ADAPT[k].n).join(', ')||'—'}`:''}${N>=5?' · a rival is hunting you':''}</span>`;
@@ -4259,7 +4298,7 @@ function renderPreviews(){
   const sel=GS.tsel||'rand',rand=sel==='rand',me=myPick(),T=rand?TERR():TB[sel],team=myTeam(),TT=curTier(),L=teamLvl(team);
   $('tiers').innerHTML=TIERS.map((t,i)=>{const ok=!L||tierOK(t,L);return `<button data-tier="${i}" class="${t===TT?'on':''}" ${ok?'':'disabled'} data-tip="${esc(ok?t.t:L>t.max?`Too weak a challenge for level ${L}`:`Needs level ${t.min}`)}"><b>${t.n}</b><small>Lv ${t.min}${t.max>20?'+':'-'+t.max} · ×${t.pay} cash</small></button>`}).join('');
   // skull badge on every terrain: green tick once its boss is beaten in the chosen set
-  $('tg').querySelectorAll('[data-t]').forEach(b=>{b.querySelector('.bbt')?.remove();const Z=TB[b.dataset.t];if(!Z||!b.querySelector('span'))return;const won=bossBeat(Z.id),tx=`${BY[bossOf(Z)].n}: ${won?'boss beaten':'boss not beaten yet'} in Set ${WSETS[curSet()-1].n}`;
+  $('tg').querySelectorAll('[data-t]').forEach(b=>{b.querySelector('.bbt')?.remove();const Z=TB[b.dataset.t];if(!Z||!b.querySelector('span'))return;if(Z.yard)return;const won=bossBeat(Z.id),tx=`${BY[bossOf(Z)].n}: ${won?'boss beaten':'boss not beaten yet'} in Set ${WSETS[curSet()-1].n}`;
     b.querySelector('span').insertAdjacentHTML('beforeend',`<i class="bbt${won?' won':''}" data-tip="${esc(tx)}">${ico('skull',tx)}${won?'<b>✓</b>':''}</i>`)});
   $('tpick').querySelectorAll('[data-sq]').forEach(b=>{const on=team.some(c=>c.id===+b.dataset.sq);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   if(me&&!PARTY()){const s=cStats(me),lost=Object.keys(me.lost);$('p1').innerHTML=`<div class="pbig">${cSvg(me,'pv1',1)}</div><b>${esc(me.name)}</b> <span class="tags" style="display:inline-flex">${sizeChip(resolveC(me))}${cyTag(me)}<i>Lv ${me.lvl}</i>${me.injured?'<i class="inj" data-tip="15% less health">Injured</i>':''}${lost.map(k=>`<i class="inj">No ${PSHORT[k]}</i>`).join('')}</span>${me.injured?careBtn(me,CARE[0],'ghost sm'):''}${lost.map(k=>`<button class="ghost sm carebtn" data-fitlimb="${k}:${me.id}">Fit a new ${esc(PSHORT[k])}</button>`).join('')}<div class="pst">${['hp','atk','def','spd'].map(k=>ico(k,SL[k],s[k])).join('')}</div>`}
@@ -4268,21 +4307,21 @@ function renderPreviews(){
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='';$('terr').className='terr tcard';$('terr').innerHTML=`<div class="tban tban-rand"><div class="tbq" aria-hidden="true">🎲</div><div class="tbt"><b>Random</b><span>Free · any terrain that matches your tier's danger</span></div></div><div class="tbody"><p class="tplain">You find out where you landed when you set out. Good for a cheap run when you don't mind the surprise.</p>${nem}${dm}</div>`}
   else{$('terr').style.background='';$('terr').className='terr tcard';const got=T.nat.filter(has).length,R=WREG[regOf(T)]||{},bw=bossBeat(T.id);
-    $('terr').innerHTML=`<div class="tban">${scenery(T).replace(/^<svg /,'<svg class="tbsc" ')}<div class="tbt"><b>${R.e?R.e+' ':''}${T.n}</b><span>${danger(T)} danger ${T.tier} of 3 · $${TPRICE[T.tier]} to go</span></div></div>
+    $('terr').innerHTML=`<div class="tban">${scenery(T).replace(/^<svg /,'<svg class="tbsc" ')}<div class="tbt"><b>${T.yard?'🏚️ ':R.e?R.e+' ':''}${T.n}</b><span>${T.yard?'':danger(T)+' '}${T.yard?'learn the ropes · free · one creature':`danger ${T.tier} of 3 · $${TPRICE[T.tier]} to go`}</span></div></div>
       <div class="tbody">${me?`<div class="tenv">${etags(envOf(resolveC(me),T))}</div>`:''}
-        <div class="trow nvev"><span class="tri">${ico(T.ic,'Terrain event')}</span><div><b>Terrain event</b> <small>every 3 rounds</small><p>${T.ev}</p></div></div>
+        ${T.yard?`<p class="tplain">${T.d}</p>`:''}<div class="trow nvev"><span class="tri">${ico(T.ic,'Terrain event')}</span><div><b>Terrain event</b> <small>every 3 rounds</small><p>${T.ev}</p></div></div>
         <div class="trow nvev"><span class="tri">🏠</span><div><b>Home advantage</b><p>Natives carry a part that makes them immune here. Splice one onto your creature and it is too.</p></div></div>
         ${bw?`<div class="trow"><span class="tri">☣️</span><div><b>Boss gone for good</b><p>Mutants have moved in. You'll meet more of them, and a nest waits at the end of the route. Mutants pay 75% more.</p></div></div>`:''}
         ${SCI[T.id]?`<div class="trow"><span class="tri">📓</span><div><b>${pgN(T.id)?`${esc(sciNm(T.id))}'s notes`:'Missing notes'}</b> <small>${pgN(T.id)} of 3 pages</small><p>${pgHint(T.id)}</p>${(GS.scr||[]).some(x=>x.h&&x.w===T.id)?'<p>🧩 You have half of a good note. The other half is still here.</p>':''}</div></div>`:''}
         ${basePanel(T)}
         <div class="tnh"><b>Natives</b><span>${got} of ${T.nat.length} collected</span><i class="tbar"><u style="width:${Math.round(got/T.nat.length*100)}%"></u></i></div>
-        <div class="wild tgrid2">${T.nat.map(x=>`<div class="${has(x)?'got':'new'}" data-tip="${esc(`${has(x)?BY[x].n+'. ':'Unknown: beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${(HOME[T.id]||{})[x][1]} (${LKN[(HOME[T.id]||{})[x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}<small>${has(x)?esc(BY[x].n):'?'}</small></div>`).join('')}<div class="bs${bw?' won':''}" data-tip="${esc(`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bw?'beaten, and gone for good':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}<small>${bw?'👑 Gone':'Boss'}</small></div></div>${nem}${dm}</div>`;fit($('terr'))}
+        <div class="wild tgrid2">${T.nat.map(x=>`<div class="${has(x)?'got':'new'}" data-tip="${esc(`${has(x)?BY[x].n+'. ':'Unknown: beat one to collect its DNA. '}${isFlo(x)?`Grows on some wild creatures here. As a graft: ${floN(x)}`:`Home part: ${(HOME[T.id]||{})[x][1]} (${LKN[(HOME[T.id]||{})[x][0]].toLowerCase()})`}`)}">${svgOf(BY[x],'wd'+x)}<small>${has(x)?esc(BY[x].n):'?'}</small></div>`).join('')}<div class="bs${bw?' won':''}" data-tip="${esc(T.yard?'Duke, the guard dog':`${BY[bossOf(T)].n}, boss of Set ${WSETS[curSet()-1].n}: ${bw?'beaten, and gone for good':'not beaten yet'}`)}">${svgOf(BY[bossOf(T)],'wdb')}<small>${T.yard?'Guard dog':bw?'👑 Gone':'Boss'}</small></div></div>${nem}${dm}</div>`;fit($('terr'))}
   $('threat').innerHTML=threat(team,TT,rand?TER:[T]);
   const busy=!!BT||!!EXP;
   const sp=GS.roster.find(c=>'c'+c.id===$('s2').value);
   const tOK=PARTY()?team.length===3:!!me;
   // nudge towards a party: every boss has a minion with it and stays two levels above you, so levelling a lone beast doesn't close the gap
-  {const n=GS.roster.filter(c=>!plantOnly(c)&&!c.capt).length,el=$('ptip');el.hidden=PARTY()||!n||(!rand&&bossBeat(T.id));$('exb').firstElementChild.firstChild.data=!rand&&bossBeat(T.id)?'Boss gone: mutants have moved in':'Choose your route, then the boss';
+  {const n=GS.roster.filter(c=>!plantOnly(c)&&!c.capt).length,el=$('ptip');el.hidden=PARTY()||T.yard||!n||(!rand&&bossBeat(T.id));$('exb').firstElementChild.firstChild.data=!rand&&bossBeat(T.id)?'Boss gone: mutants have moved in':T.yard?'Five short stops. No party needed':'Choose your route, then the boss';
     el.innerHTML=el.hidden?'':`<p><b>Bring a party to the boss.</b> It has a minion with it and is always a higher level than you. Three beasts win far more often than one.</p>${n>2?'<button class="ghost" data-pm="party">Take a party of 3</button>':`<a class="ghost lk" href="#lab">Create another beast (${n} of 3)</a>`}`}
   if(PARTY()){$('p1').innerHTML=`<div class="pprev">${team.map((c,j)=>`<div>${cSvg(c,'pp'+j)}${esc(c.name)}<br><small>Lv ${c.lvl}${c.injured?' · injured':''}</small></div>`).join('')}</div>${team.length<3?'<p style="margin:0;color:#ffd166">Pick three beasts</p>':`<p style="margin:4px 0 0">${teamSynOf(team).map(tsynChip).join('')||'<small style="opacity:.8">No team synergy yet: two of the same class, three different classes, all killer jaws or all plant-eaters.</small>'}</p>`}`;fit($('p1'))}
   $('exb').disabled=!tOK||busy;$('spb').disabled=!me||!sp||sp===me||busy;
@@ -4290,7 +4329,7 @@ function renderPreviews(){
 function trail(){
   const t=$('trail');
   if(!EXP){t.innerHTML=`<em>${esc(TERR().n)} · ${BT&&BT.mode==='spar'?'sparring match':BT&&BT.mode==='exp'?'expedition over':'skirmish'}</em>`;return}
-  t.innerHTML=[0,1,2,3,4].map(i=>`<span class="${i<EXP.node?'done':i===EXP.node?'now':''}${i===EXP.nem?' nm':''}" title="${i===4?(clr()?'Mutant nest':'Boss'):i===EXP.nem?'Nemesis':'Encounter '+(i+1)}${EXP.encs&&EXP.encs[i]!=='normal'&&i<=EXP.node?' · '+ENC[EXP.encs[i]].n:''}">${ico(i===4?'skull':i===EXP.nem?'enrage':'fight',i===4?(clr()?'Mutant nest':'Boss'):i===EXP.nem?'Nemesis':'Encounter '+(i+1))}</span>`).join('<i></i>')+`<em>${esc(TERR().n)} · loot $${EXP.loot}${EXP.dna.length?` · DNA: ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}</em>`;
+  t.innerHTML=[0,1,2,3,4].map(i=>`<span class="${i<EXP.node?'done':i===EXP.node?'now':''}${i===EXP.nem?' nm':''}" title="${i===4?(clr()?'Mutant nest':EXP.yard?'Guard dog':'Boss'):i===EXP.nem?'Nemesis':'Encounter '+(i+1)}${EXP.encs&&EXP.encs[i]!=='normal'&&i<=EXP.node?' · '+ENC[EXP.encs[i]].n:''}">${ico(i===4?'skull':i===EXP.nem?'enrage':'fight',i===4?(clr()?'Mutant nest':EXP.yard?'Guard dog':'Boss'):i===EXP.nem?'Nemesis':'Encounter '+(i+1))}</span>`).join('<i></i>')+`<em>${esc(TERR().n)} · loot $${EXP.loot}${EXP.dna.length?` · DNA: ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}</em>`;
 }
 
 // ================= full-screen battle =================
@@ -4324,7 +4363,9 @@ Object.assign(HOME,{
  glowgrotto:{firefly:['wings','Glow-signal wings'],olm:['legs','Flooded-cave legs'],blindfish:['tail','Cave-river fin'],glowcap:['legs','Glow roots'],cordyceps:['legs','Cave roots'],ghostbat:['wings','Echo wings']},
  vents:{tubeworm:['legs','Vent anchor'],yeticrab:['legs','Hairy vent legs'],scalysnail:['extra','Iron-scale shell'],dumbo:['legs','Hovering web'],hagfish:['tail','Slime-coat tail'],pompeiiworm:['legs','Heat-proof bristles']},
  trench:{barreleye:['tail','Pressure fin'],gulper:['snout','Gulping maw'],vampiresquid:['legs','Cloak webbing'],anglerfish:['extra','Lure'],dumbo:['legs','Hovering web'],jellyfish:['legs','Drifting tentacles'],isopod:['legs','Abyss-crawling legs']}});
-Object.assign(HOMEI,{steppe:'🦣',peaks:'🦅',ashfields:'🌋',coalswamp:'🪲',tarpits:'🕳️',fernforest:'🌿',plains:'🦖',inlandsea:'🐚',icecaverns:'🧊',crystalchasm:'💎',magmasea:'🔥',brinepools:'🧂',hollowearth:'🍄',glowgrotto:'✨',vents:'♨️',trench:'🦑'});
+SCN.yard={sky:['#cfe6ee','#a9cba0','#6f8f5a'],far:'#8aa572',mid:'#5f7d48',gnd:'#8f9a4e',pt:'dust',n:14,props:'acacia',sun:'#fff6d0'};
+HOME.yard={rabbit:['legs','Field-running feet'],hare:['legs','Field-running feet'],goat:['legs','Scrap-climbing hooves'],sheep:['legs','Muddy-field hooves'],cat:['tail','Barn-beam tail'],pitbull:['legs','Yard-worn pads']};
+Object.assign(HOMEI,{yard:'🏚️',steppe:'🦣',peaks:'🦅',ashfields:'🌋',coalswamp:'🪲',tarpits:'🕳️',fernforest:'🌿',plains:'🦖',inlandsea:'🐚',icecaverns:'🧊',crystalchasm:'💎',magmasea:'🔥',brinepools:'🧂',hollowearth:'🍄',glowgrotto:'✨',vents:'♨️',trench:'🦑'});
 Object.assign(SECRET,{
  steppe:{n:'Frozen herd',need:null,d:'A whole mammoth herd frozen mid-stride in the ice.'},peaks:{n:'Pterosaur rookery',need:'fly',d:'A nest ledge no walker can reach.'},
  ashfields:{n:'Fossil vent',need:null,d:'A steaming crack full of perfectly cooked fossils.'},coalswamp:{n:'Amber hollow',need:null,d:'A rotting tree trunk dripping with amber, insects trapped inside.'},
@@ -4481,9 +4522,10 @@ const foodTag=c=>{const m=mealsOf(c);return `<i class="food ${m?'fed':'hungry'}"
 // Neglect lowers the most control a creature can have. Fleeing and fighting hungry add distrust;
 // feeding it and winning well fed take it away again.
 const DISTRUST={max:60,flee:12,win:5,meal:5};
-const disOf=c=>Math.max(0,Math.min(DISTRUST.max,+c.dis||0)),capOf=c=>100-disOf(c);
+const disOf=c=>Math.max(0,Math.min(DISTRUST.max,+c.dis||0)),CTL={gen:3,genMax:15,inb:80,min:20},   // max control lost per generation after the first, and per 100% inbreeding
+ genCtl=c=>Math.min(CTL.genMax,CTL.gen*Math.max(0,genOf(c)-1)),inbCtl=c=>Math.round((c.inb||0)*CTL.inb),capOf=c=>Math.max(CTL.min,100-disOf(c)-genCtl(c)-inbCtl(c));
 function addDis(c,n){const a=disOf(c);c.dis=Math.max(0,Math.min(DISTRUST.max,a+n));return c.dis-a}
-const disTag=c=>disOf(c)?`<i class="dis" data-tip="${esc(`Distrust ${disOf(c)}: its control can't go above ${capOf(c)}. Fleeing a fight (+${DISTRUST.flee}) adds more. Feeding it and winning earn trust back.`)}">💔 Max control ${capOf(c)}</i>`:'';
+const disTag=c=>{const d=disOf(c),g=genCtl(c),n=inbCtl(c);return d+g+n?`<i class="dis" data-tip="${esc(`Its control can't go above ${capOf(c)}.${g?` Generation ${genOf(c)}: −${g}, every generation obeys a little less.`:''}${n?` Inbreeding: −${n}.`:''}${d?` Distrust: −${d}. Fleeing a fight (+${DISTRUST.flee}) adds more, feeding it and winning earn trust back.`:''}`)}">${d?'💔':'🎚️'} Max control ${capOf(c)}</i>`:''};
 function feedFood(id){const c=GS.roster.find(x=>x.id===id);if(!c)return;
   if(!atHome(c))return renderDossier('It is out on an expedition or in a fight.');
   const miss=MEALS-mealsOf(c),pr=feedPrice(c);if(!miss)return renderDossier(`${esc(c.name)} is already full.`);if(GS.money<pr)return;
@@ -4501,7 +4543,7 @@ function mkF(c,o){
   if(c.wild&&!o.mine){for(const k of ['atk','def','spd'])E.m[k]=Math.max(1,E.m[k]);E.m.ev=Math.max(0,E.m.ev);E.m.acc=Math.max(0,E.m.acc);E.m.drain=0;E.tags=E.tags.filter(g=>g.good)}
   let am=1,dm=1,ev=0,cun=false,nostun=false,fear=false,veng=false,unst=false;
   for(const k of tr){const x=TR[k];am*=x.atk||1;dm*=x.def||1;ev+=x.ev||0;cun=cun||!!x.cun;nostun=nostun||!!x.nostun;fear=fear||!!x.fear;veng=veng||!!x.veng;unst=unst||!!x.unst}
-  const w=c.wild&&!c.boss&&!c.wb?TMULT[TERR().tier]*(o.pack||c.rival||curTierN()>1?1:LONE1):1;
+  const w=c.wild&&!c.boss&&!c.wb?TMULT[TERR().tier]*(o.pack||c.rival||curTierN()>1?1:LONE1)*(TERR().yard?c.chief?YARDP.chief:YARDP.wild:1):1;
   const pk=o.pack&&!c.wb?.8:1,bt=Math.min(3,curTierN()),B=o.boss?{hp:1.3+.2*bt,atk:1.15+.03*bt,def:1.1+.03*bt}:{hp:w*pk,atk:w*(o.pack&&!c.wb?.85:1),def:w};
   B.spd=1;for(const k of c.aff||[]){const A=AFX[k];B.hp*=A.hp||1;B.atk*=A.atk||1;B.def*=A.def||1;B.spd*=A.spd||1}
   if(c.notoM){B.hp*=c.notoM;B.atk*=c.notoM}if(c.moon)B.atk*=1.25;if(c.wild&&EXP&&EXP.haz&&EXP.haz.horde&&!o.pack)B.hp*=1.3;for(const k of c.adapt||[])B.def*=ADAPT[k].def||1;
@@ -5015,7 +5057,7 @@ function act(i,plan,o){
         if(dmg>=foe.max*.22&&foe.hp>0){for(const k in foe.ch)foe.ch[k]=Math.min(6,foe.ch[k]+1);line+=` Adrenaline charges ${foe.name}'s moves.`}
         if(foe.veng&&dmg>=foe.max*.2&&foe.hp>0){foe.am=Math.min(1.6,foe.am*1.15);line+=` ${foe.name} is enraged!`}
         const g=gxOf(m),tgW=tg,frW=dmg/foe.max,over=foe.hp<=0?((tg==='body'?dmg:Math.round(dmg*.5))-hp0)/foe.max:0,foeRef=foe;
-        if(foe.hp<=0&&(over>=.2||(cr&&over>=.1))&&!rookieSave(foe)&&!shedK(foe)&&!foe.c.wb){line+=` ${foe.name} explodes!`;foe.decimated=true}
+        if(foe.hp<=0&&(over>=.2||(cr&&over>=.1))&&!rookieSave(foe)&&!shedK(foe)&&!foe.c.wb&&!foe.c.chief){line+=` ${foe.name} explodes!`;foe.decimated=true}
         setTimeout(()=>{anim(foeRef,'hit');hitfx(foeRef,g);pop(foeRef,cr?shown+'!':String(shown));woundFx(foeRef,wk,frW,cr,tgW);if(foeRef.decimated)decimate(foeRef,over)},180);
         if(hf(m,'stun')&&foe.hp>0){if(foe.nostun||foe.sImm)line+=` ${foe.name} shrugs off the stun.`;else if(v===6||Math.random()<.35*en){foe.stun=true;line+=` ${foe.name} is stunned!`}}
         if(hf(m,'burn')&&foe.hp>0){foe.burn=3;line+=` ${foe.name} is on fire!`}
@@ -5149,7 +5191,7 @@ const partWorth=x=>(x.bare?0:x.fz?FZ_SELL*(1+upLv(x.up)):GSELL[GRADES[partRank({
 // What two of these make: the next upgrade level, or for worn robotic parts, one with both lifetimes added
 function combineOf(q){if(q.n<2||q.k==='ears'||q.fresh)return null;const[a,b]=q.all.map(y=>y.x);
   if(q.x.bare){const w=q.all[q.n-1].x;return w.cw?{...a,cw:Math.max(0,CY_LIFE-lifeOf(a)-lifeOf(w)),with:w}:null}
-  const lv=upLv(a.up);return lv<2?{...a,up:lv+1,from:a.from===b.from?a.from:'',...(a.cyb?{cw:Math.max(0,CY_LIFE-lifeOf(a)-lifeOf(b))}:{}),with:b}:null}
+  const lv=upLv(a.up);return lv<2&&lv<upCap()?{...a,up:lv+1,from:a.from===b.from?a.from:'',...(a.cyb?{cw:Math.max(0,CY_LIFE-lifeOf(a)-lifeOf(b))}:{}),with:b}:null}
 function doCombine(q){const n=combineOf(q);if(!n)return null;const a=q.x,b=n.with;delete n.with;GS.ice=GS.ice.filter(x=>x!==a&&x!==b);GS.ice.push(n);return n}
 const combName=q=>q.x.bare?'Merge':`Combine → Mk ${upLv(q.x.up)?'II':'I'}`;
 const inView=q=>IVF==='all'||q.k===IVF;
@@ -5169,7 +5211,7 @@ function renderInv(){const S=partStacks(),cnt=k=>S.filter(q=>q.k===k).reduce((a,
   const row=q=>{const x=q.x,sg=partSig(x),cb=combineOf(q),pr=partPrice(q.fresh?x:q.all[q.n-1].x),who=[...new Set(q.all.map(y=>y.x.from).filter(Boolean))],mv=!x.bare&&x.k!=='ears'?bodyMove(x.k,x.fz?{...BY[x.sp],from:{[x.k]:x.sp},fz:{[x.k]:x.fz}}:BY[x.sp]):null,on=ivArm==='1'+q.key;
     return `<div class="ivrow"><div class="ph"><div class="pn">${gradeTag(x)}<b>${x.bare?CYB[x.k].n:esc(partNm(x))}</b>${x.up?`<i class="mklv">Mk ${upLv(x.up)===2?'II':'I'}</i>`:''}${roboP(x)?`<i class="cyl" data-tip="Robotic: fights left before it burns out">${lifeOf(x)}/${CY_LIFE}</i>`:''}${q.n>1?`<i class="pxn">×${q.n}</i>`:''}</div><button class="ghost${on?' arm':''}" data-ivs="${esc(q.key)}">${on?'Sure?':`Sell $${pr}`}</button></div>
       <div class="pc2">${homeChip(x)}${sg?sigChip({...sg,sp:x.sp}):''}${mv?`<i class="dc atk" data-tip="${esc(mv[0])}">${esc(mv[0])}${mv[1]?' '+Math.round(mv[1]*100):''}</i>`:''}${x.bare?'':chips(partBase(x.k,x.sp,x.fz).d)}${who.length?`<small>from ${esc(who.join(', '))}</small>`:''}</div>
-      ${cb?`<div class="ivcomb"><button class="feed" data-ivc="${esc(q.key)}">${combName(q)}</button></div>`:''}</div>`};
+      ${cb?`<div class="ivcomb"><button class="feed" data-ivc="${esc(q.key)}">${combName(q)}</button></div>`:q.n>1&&!x.bare&&x.k!=='ears'&&!q.fresh&&upLv(x.up)<2&&upLv(x.up)>=upCap()?`<div class="ivcomb"><small data-tip="${esc(upWhy(upLv(x.up)+1))}">🔒 Combining these into Mk ${upLv(x.up)?'II needs a proper base':'I needs a base'}</small></div>`:''}</div>`};
   const ks=IVF==='all'?FZK:[IVF],g=$('ivg');g.className='ivg'+(IVF==='all'?'':' one');
   g.innerHTML=S.length?ks.map(k=>{const L=V.filter(q=>q.k===k);return `<div class="ivc"><h3>${FZN[k]} <small>${cnt(k)}</small></h3><div class="ivl" tabindex="0" aria-label="${FZN[k]}">${L.map(row).join('')||'<p class="ive">None yet</p>'}</div></div>`}).join(''):'<p class="ive">No parts yet. Salvage them from wild fights, harvest fallen creatures, or extract a signature in the Corral.</p>'}
 const fitsPart=(k,sp)=>k==='ears'?BY[sp].ears!=='none':donorOK(k,sp);
@@ -5237,7 +5279,7 @@ function counterTick(wi,lines){const me=BT&&BT.f[0];if(!me||!me.mine||BT.mode===
 function counterBeaten(f,lines){const c=GS.roster.find(x=>x.id===f.c.counter);GS.counter=null;if(c)c.dom=0;const bonus=150+40*(f.c.lvl||1);GS.money+=bonus;
   lines.push(`🏆 You broke ${f.c.rival}'s counter-beast! +$${bonus}. ${c?c.name+"'s legend grows. ":''}${f.c.rival} will be back.`)}
 // capture instead of death: rivals and counter-beasts drag their prize away, Helix poachers occasionally too
-function tryCapture(f,w){const c=f.c,wc=w.c||{};if(BT.mode==='spar'||BT.vex)return false;
+function tryCapture(f,w){const c=f.c,wc=w.c||{};if(BT.mode==='spar'||BT.vex||EXP&&EXP.yard)return false;
   const sci=wc.rival||(EXP&&wc.wild&&!wc.boss&&Math.random()<.08?'Helix poachers':null);if(!sci)return false;
   if(wc.rival&&Math.random()>=(wc.counter?.6:.3))return false;
   if(wc.counter){GS.counter=null;c.dom=0}
@@ -5302,9 +5344,9 @@ function startRescue(cid){const c=GS.roster.find(x=>x.id===cid),sel=document.que
   EXP=null;showTab('arena');startBattle(me,f,{mode:'sk',cpu2:true,tier:curTier(),enc:'normal'});if(BT){BT.rescue=cid;alog(`You break into ${c.capt.sci}'s holding pens. ${c.name} is in a cage at the back.`)}}
 function recordDeath(f,w){const c=f.c;if(tryCapture(f,w))return;GS.roster=GS.roster.filter(x=>x.id!==c.id);GS.grave=GS.grave||[];GS.gid=(GS.gid||0)+1;
   const g={gid:GS.gid,fs:c.fs,name:c.name,sp:c.sp,a:c.a,b:c.b,c3:c.c3,flora:c.flora,abo:c.abo,p:c.p,up:{...(c.up||{})},lvl:c.lvl,wins:c.wins||0,losses:(c.losses||0)+1,lf:1,scars:c.scars,lost:{...c.lost},graft:{...c.graft},fz:{...c.fz},cyb:{...c.cyb},cyw:{...(c.cyw||{})},muts:c.muts,bm:c.bm||[],cost:c.cost,bio:c.bio,
-    by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss&&!w.c.wb&&w.c.looseId==null?'lost':'gone'};
+    by:w.name,bySp:w.c.sp||w.name,move:BT.koMove||'a final blow',terr:TERR().n,when:new Date().toLocaleDateString(),status:w.wild&&!w.boss&&!w.c.wb&&w.c.looseId==null&&!(EXP&&EXP.yard)?'lost':'gone'};
   GS.grave.unshift(g);GS.grave=GS.grave.slice(0,40);if(SEL===c.id)SEL=null;alog(`${c.name} has died.`);f.dead=true;
-  if(w.wild&&!w.boss&&!w.c.wb&&w.c.looseId==null)GS.nemesis={gid:g.gid,killer:{a:w.c.a,b:w.c.b,p:w.c.p,sp:w.c.sp,name:w.c.name,lvl:w.c.lvl,scars:w.c.scars}}}
+  if(w.wild&&!w.boss&&!w.c.wb&&w.c.looseId==null&&!(EXP&&EXP.yard))GS.nemesis={gid:g.gid,killer:{a:w.c.a,b:w.c.b,p:w.c.p,sp:w.c.sp,name:w.c.name,lvl:w.c.lvl,scars:w.c.scars}}}
 // Lizard tail: the limb this fighter can drop to survive, or null. Real fights only, once per fight, and not again until that limb is back.
 function shedK(f){const c=f&&f.c;if(!f||!f.mine||!c||c.guest||f.shed||!BT||BT.fled||BT.mode==='spar'||BT.mode==='pvp'||!hasBM(c,'shed')||c.shed&&(c.lost||{})[c.shed])return null;
   return SHED_K.find(k=>f.limbs[k]&&!f.limbs[k].broken&&bodyMove(k,f.t))||null}
@@ -5366,6 +5408,7 @@ function endFight(wi){
   const aboOut=mode==='exp'&&wi===0&&EXP.node<4&&!pool.some(f=>f.mine&&!f.dead);
   if(bs0){const rl=thinkNew(GS.terr);if(rl)extra.push(rl)}
   {const n=vx0?REP.vex:bs0?bs0:BT.fled&&!BT.slip&&!spar?REP.flee:0,t=n&&repLine(addRep(n),n>0?'boss beaten':'you fled');if(t)extra.push(t)}
+  if(mode==='exp'&&EXP&&EXP.yard&&wi===0&&EXP.node===4)claimDen(extra);
   try{if(wi===0){for(const f of (BT.team?BT.team[1]:[l]))if(f&&f.c){if(f.c.counter)counterBeaten(f,extra);if(f.c.turnedId)recoverTurned(f,extra);if(f.c.looseId!=null)looseBeaten(f,extra)}
     if(BT.rescue){const rc=GS.roster.find(x=>x.id===BT.rescue);if(rc&&rc.capt){delete rc.capt;rc.injured=true;addDis(rc,-15);extra.push(`🔓 ${rc.name} is free! It limps out of the cage and presses against you. It trusts you more now.`)}}}
     counterTick(wi,extra)}catch(e){console.error(e)}
@@ -5385,7 +5428,7 @@ function endFight(wi){
         html+=`<div class="recov" id="recov"><h3 class="camph">${wbG?'🕯️':`${ico('enrage','Nemesis')} Nemesis defeated.`} You recover ${esc(nemG.name)}'s body.</h3><p>Choose what to do with it:</p><div class="camp"><button data-rec="bury">${ico('heal','Bury')}<span>Bury with honours<small>+$${Math.round((nemG.cost||200)*.4)} insurance, and ${esc(meF.name)} becomes an Avenger (+8% attack)</small></span></button>${ls.map(k=>`<button data-rec="harv:${k}">${ico('graft','Harvest')}<span>Harvest its ${esc(limbName(k,lt).toLowerCase())}<small>Kept on ice: splice onto any creature for free</small></span></button>`).join('')}</div></div>`}
       html+=`<div id="campbox"${nemG?' hidden':''}>${campHTML()}</div>`;
     }else{
-      html+=aboOut?`<p class="prize">With nobody left to lead, the expedition ends here. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`:wi===0?`<p class="prize">Expedition complete! You defeated ${esc(l.name)} and brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':dead.some(f=>f.captured)?'Your creature was captured':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
+      html+=aboOut?`<p class="prize">With nobody left to lead, the expedition ends here. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`:wi===0?`<p class="prize">Expedition complete! ${EXP.yard?`${esc(l.name)} sits down, looks at you, and moves over to let you in. You`:`You defeated ${esc(l.name)} and`} brought home $${EXP.loot}${EXP.dna.length?` and DNA from ${EXP.dna.map(s=>esc(BY[s].n)).join(', ')}`:''}.</p>`:`<p class="prize" style="color:#f3dfe2">${BT.fled?'You fled home':dead.some(f=>f.captured)?'Your creature was captured':'Your creature is dead'}. You keep $${EXP.loot}${EXP.dna.length?' and the DNA you collected':''}.</p>`;
       expOver(wi===0&&!aboOut);EXP=null;html+=`<button class="go" id="again">Return to the lab</button>`;
     }
   }else html+=`<button class="go" id="again">Return to the lab</button>`;
@@ -5499,7 +5542,7 @@ const TRAIL=[
 const NEED={swim:'🐟 Swimmer',pred:'🍖 Predator',ram:'🦏 Horns',fungus:'🍄 Fungus blood',fly:'🦅 Flier',big:'🐘 Giant',ext:'🦖 Extinct blood'};
 const TST={hp:['❤️','toughness'],atk:['⚔️','strength'],def:['🛡️','hide'],spd:['💨','speed'],ev:['🌀','agility']};
 // pick an event for this run: this biome's own event first if unseen, otherwise any unseen general one
-function trPick(){EXP.trSeen=EXP.trSeen||[];const T=TERR(),un=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)&&!(x.k==='vex'&&(GS.vexBeat||clr()))),mine=un.filter(x=>x.bio===T.id),gen=un.filter(x=>!x.bio);
+function trPick(){EXP.trSeen=EXP.trSeen||[];const T=TERR(),un=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)&&!(EXP.yard&&['vex','crate'].includes(x.k))&&!(x.k==='vex'&&(GS.vexBeat||clr()))),mine=un.filter(x=>x.bio===T.id),gen=un.filter(x=>!x.bio);
   const e=mine.length&&Math.random()<.65?pick(mine):gen.length?pick(gen):pick(TRAIL.filter(x=>!x.bio||x.bio===T.id));EXP.trSeen.push(e.k);return e.k}
 // natives' average stats, the bar a test is measured against
 const natAvgC={};function natAvg(){const T=TERR();if(natAvgC[T.id])return natAvgC[T.id];const v=T.nat.map(k=>{try{return cStats(mkC({a:k,b:k,p:randPicks()},-1))}catch(e){return null}}).filter(Boolean),o={};
@@ -5613,7 +5656,8 @@ function camp(kind){
   if(kind==='retreat'){const lines=[repLine(addRep(REP.home),'you went home early')].filter(Boolean);settleLimbs(me,c.broken,lines);lines.push(...cyReturn(me,true));save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}
   save();alog(note);if(EXP.rt)routeOpen();else nextEncounter();
 }
-function nextEncounter(){if(wbHere())EXP.foe='';const foe=EXP.foe||'';EXP.foe='';
+function nextEncounter(){if(EXP.yard){const me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}startBattle(me,yardFoe(EXP.node),{mode:'exp',cpu2:true,carry:EXP.carry,tier:EXP.tier,enc:'normal'});if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}return}
+  if(wbHere())EXP.foe='';const foe=EXP.foe||'';EXP.foe='';
   if(EXP.party){const team=EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean);if(!team.length){closeBT();return}
     const enc=(EXP.encs||[])[EXP.node]||'normal';let ops=EXP.node===4&&clr()?pack(team,EXP.tier,3,false).map((o,i)=>i?mutateWild(o):o):EXP.node===4?pack(team,EXP.tier,2,true).map((o,i,A)=>{if(i<A.length-1){o.minion=1;o.name='Minion '+o.name.replace(/^Wild /,'')}return o}):pack(team,EXP.tier,2+rnd(2)+(enc==='stampede'?1:0)+(EXP.haz&&EXP.haz.horde?1:0),false);
     if(foe==='rival')ops[0]=routeRival(team,wildLvl(team,EXP.tier,0));else if(EXP.node===EXP.rivalAt&&foe!=='mutant')ops[0]=rivalOf(team);
@@ -5645,7 +5689,7 @@ function eatForOuting(team){const m=$('amsg'),cp=team.filter(c=>c.capt);if(cp.le
   if(m)m.hidden=true;for(const c of team){c.meals=mealsOf(c)-1;delete c.food}save();return true}
 function startExp(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;
   if(!eatForOuting(team))return;const TT=curTier();
-  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1,cbAt:GS.counter&&GS.counter.armed&&team.includes(cbTarget())?1:-1,turnAt:(GS.turned||[]).some(x=>!x.capt||!x.capt.wb)&&Math.random()<.5?3:-1};GS.outN=(GS.outN||0)+1;{const wb=wbAt(GS.terr);if(wb){EXP.wbId=wb.id;EXP.turnAt=EXP.nem===2?0:2;if(EXP.rivalAt===EXP.turnAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.turnAt)EXP.cbAt=1}}if(EXP.rivalAt===EXP.nem||EXP.rivalAt===EXP.cbAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.nem)EXP.cbAt=0;{const fr=[1,2,3].filter(n=>![EXP.nem,EXP.rivalAt,EXP.cbAt,EXP.turnAt].includes(n));EXP.looseAt=(GS.loose||[]).length&&fr.length&&Math.random()<ABO.meet?pick(fr):-1}EXP.clr=bossBeat(GS.terr);EXP.rt=genRoute();routeOpen()}
+  EXP={t0:Date.now(),cid:team[0].id,ids:team.map(c=>c.id),party:PARTY(),tier:TT,node:0,loot:0,dna:[],carry:null,carryMap:{},nem:GS.nemesis?2:-1,encs:[0,1,2,3].map(rollEnc).concat('normal'),haz:{...(GS.haz||{})},set:curSet(),rivalAt:(GS.noto||0)>=5&&Math.random()<.45?1+rnd(3):-1,cbAt:GS.counter&&GS.counter.armed&&team.includes(cbTarget())?1:-1,turnAt:(GS.turned||[]).some(x=>!x.capt||!x.capt.wb)&&Math.random()<.5?3:-1};GS.outN=(GS.outN||0)+1;{const wb=wbAt(GS.terr);if(wb){EXP.wbId=wb.id;EXP.turnAt=EXP.nem===2?0:2;if(EXP.rivalAt===EXP.turnAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.turnAt)EXP.cbAt=1}}if(EXP.rivalAt===EXP.nem||EXP.rivalAt===EXP.cbAt)EXP.rivalAt=-1;if(EXP.cbAt===EXP.nem)EXP.cbAt=0;{const fr=[1,2,3].filter(n=>![EXP.nem,EXP.rivalAt,EXP.cbAt,EXP.turnAt].includes(n));EXP.looseAt=(GS.loose||[]).length&&fr.length&&Math.random()<ABO.meet?pick(fr):-1}EXP.clr=bossBeat(GS.terr);if(TERR().yard){Object.assign(EXP,{yard:1,tier:TIERS[0],haz:{},encs:Array(5).fill('normal'),nem:-1,rivalAt:-1,cbAt:-1,turnAt:-1,looseAt:-1});delete EXP.wbId}EXP.rt=genRoute();routeOpen()}
 const wildLvl=(team,TT,bump)=>Math.max(teamLvl(team),TT.base)+bump+setLv()+Math.floor((GS.noto||0)/2);
 function pack(team,TT,n,boss){const L=Math.max(1,wildLvl(team,TT,0)-1),out=[];for(let k=0;k<n;k++)out.push(genWild(L+(k===n-1&&n>2?1:0),TERR(),false));if(boss)out.push(genWild(L,TERR(),true));return out}
 function startSkirmish(){const team=myTeam();if(!team.length||(PARTY()&&team.length<3)||!pickDest())return;if(!eatForOuting(team))return;EXP=null;const TT=curTier();
@@ -5979,6 +6023,7 @@ const gReady=()=>GRANTS.filter(g=>!(GS.gr||{})[g.id]&&gDone(g));
 const STORY=[
   {id:'intro',ch:0,e:'📉',t:'The numbers',w:()=>1,x:`You and Dr. Vex worked it out together, in one small lab. Every generation of hybrids is <b>stronger</b> than the last, and every generation <b>obeys a little less</b>. Breed them far enough and nobody can control them at all. You called that point <b>the Singularity</b>. After it, chaos.<br><br><b>The Institute</b> read your research and saw weapons. Now it runs a contest: huge prizes for whoever builds the strongest hybrid. Scientists came from everywhere. You begged Vex not to enter. She looked at the prize money, and she entered.<br><br>DNA from every species could stop this, and DNA costs money. So you've entered too. <b>Take their money. Don't tell them why.</b><br><br>Start by splicing your first hybrid. More of the lab opens up as you go.`},
   {id:'first',ch:0,e:'💭',t:'A name',w:()=>GS.roster.length+(GS.grave||[]).length>0,nm:()=>newest(),x:n=>`The contest form has a box for a number. There's no box for a name. You gave it one anyway: <b>${n}</b>.<br><br>It looks up when you say it. It comes when you call.<br><br>You realise this is the first generation, and it's the best behaved any of them will ever be.`},
+  {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,x:`This is where you and Vex built Duke. He was the first one, years ago: <b>first generation</b>. He still sits when he's told to. Nobody has been here to tell him.<br><br>There's a workbench, a roll of tape and a roof that leaks in four places. You realise it's the best lab you've got.<br><br>You can now fit <b>jerry-rigged Mk I upgrades</b> to a creature's limbs in the Corral. Anything better needs a <b>proper base</b>: beat the boss of an area, then set up there.`},
   {id:'win1',ch:1,e:'🏆',t:'An impressive kill',w:()=>P_.wins()>=1,x:`The Institute pays within the hour. The note says <i>"Impressive. More like this."</i> They think you're building them a weapon.<br><br>Every wild creature you beat pays a bounty and gives you its DNA. New DNA unlocks new species in the Lab. You realise you were pleased with the note. You'll have to watch that. <b>The DNA is what you're here for.</b>`},
   {id:'cyber',ch:1,e:'⚙️',t:'Helix Dynamics',w:()=>!!GS.metCyb||GS.roster.some(c=>Object.values(c.cyb||{}).some(Boolean)),x:`The robot parts on these creatures all carry one logo: <b>Helix Dynamics</b>. You look it up. It's the Institute's own factory.<br><br>The project is called <b>WARBEAST</b>: living weapons, for sale to anyone who can pay.`},
   {id:'death',ch:1,e:'🪦',t:'You\'ll have to be more careful',w:()=>(GS.grave||[]).length>=1,nm:()=>((GS.grave||[])[0]||{}).name,x:n=>`You keep going over it on the way home. There was no time to go back. You had to run, and leave your beloved <b>${n}</b> behind.<br><br>Its bowl is still by the door. You realise you'll have to be more careful. The next one is trusting you to be.<br><br>Losing a fight can be permanent. Rest injured creatures and don't push your luck.`},
@@ -5989,6 +6034,7 @@ const STORY=[
   {id:'boss1',ch:1,e:'🏷️',t:'First place',w:()=>P_.bosses()>=1,x:`You beat a boss: an extinct predator, brought back to life. There's a contest tag on its collar. <i>Project Lazarus. Entered by Dr. Vex. First place.</i> On the back is a warning in her handwriting: <i>"Ninth generation. Doesn't answer to its name."</i><br><br>You realise nobody let it out. <b>It just stopped listening, and walked.</b><br><br>There is one in every area. Each one you beat opens a case file in the Journal.`},
   {id:'prices',ch:1,e:'💵',t:'The price list',nw:1,w:()=>P_.bosses()>=2,x:`The second collar has a memory chip, and the chip has a catalogue on it. Warbeasts, by the crate. The buyers are on both sides of three different wars.<br><br>On the last page: <i>"Coming soon: our contest winners."</i> Under it is a photo of your lab.`},
   {id:'dna15',ch:1,e:'🧬',t:'Nobody is calling them',w:()=>P_.dna()>=15,x:`You sort your DNA samples by family, and the family trees are far too tall. The wild hybrids are breeding on their own. Fourth generation. Sixth. One is an eighth.<br><br>Each one is stronger than the last. None of them has ever had an owner to disobey.<br><br>You realise the Singularity isn't coming. <b>It has started.</b>`},
+  {id:'clone',ch:1,e:'🧫',t:'The same again',nw:1,w:()=>P_.bosses()>=CLONE.need,nm:()=>topBeast(),x:n=>`You've salvaged enough from three of Vex's bosses to build a <b>cloning vat</b>. You look at it, then at <b>${n}</b>.<br><br>A copy has the same parts and the same blood, and none of the memories. It costs half as much again as making the animal the first time. Pick a creature in the <b>Corral</b> and press Clone.<br><br>You realise you've already worked out what you'd name it.`},
   {id:'boss4',ch:1,e:'📁',t:'An audit',w:()=>P_.bosses()>=4,x:`An inspector from the Institute goes through your receipts. <i>"You buy a lot of DNA for someone building one weapon."</i><br><br>"The best weapon needs the best parts," you say.<br><br>He writes that down. He smiles the whole time.`},
   {id:'names',ch:1,e:'📓',t:'The other contestants\' notes',w:()=>pgFull(1)>=3,x:`You lay three sets of field notes side by side. Three areas, three contestants, and they all stop <b>in the same week</b>: the week their animals stopped doing as they were told. You ring the numbers on the paper. Nobody answers.<br><br>Their creatures are still being entered in the contest, though. They're still getting better.<br><br><b>So who is building them?</b>`},
   {id:'left',ch:1,e:'☎️',t:'A wrong number',w:()=>pgFull(1)>=5,nm:()=>{const T=TERS[1].filter(T=>pgN(T.id)>=3).pop();return T?sciNm(T.id):'Dr. Mbeki'},x:n=>`At two in the morning, <b>${n}</b> rings you back.<br><br>"We all quit," says the voice. "Everyone but Vex. We came for the prize money, and then our animals stopped listening to us." You ask who still sends in entries under their names. There's a long silence.<br><br>"You're collecting DNA to stop it, aren't you? Good. <b>Don't let the Institute read your notes.</b>"`},
@@ -6068,6 +6114,7 @@ const BOSSLORE={
   meganeura:['LAZARUS II-08 "Hawkwing"','A dragonfly with a 70 cm wingspan. Fast enough that Helix\'s drones couldn\'t tag it, so they tagged the pond instead.']};
 const objective=()=>{const r=GS.roster.length+(GS.grave||[]).length;
   if(!r)return 'Splice your first creature in the Lab.';if(P_.wins()<1)return 'Win a fight from the Hunt tab.';
+  if(!GS.den&&P_.bosses()<1)return 'Win the Old farm on the Hunt tab: it will be your first base.';
   if(P_.bosses()<1)return `Go on an expedition and beat the boss, to finish ${pgN(GS.terr)?sciNm(GS.terr)+'\'s':'the scientist\'s'} notes.`;
   if(bossW(1)<TER.length)return `Find out what happened to the eight contestants: beat the boss in each area of the Present day (${bossW(1)}/${TER.length}).`;
   if(bossW(2)<TER2.length)return `Find out what Vex is building in the Primordial: beat the boss in each area (${bossW(2)}/${TER2.length}).`;
@@ -6129,7 +6176,7 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   if(JTAB==='grants'){h+=`<p class="jint">The Institute pays for proven results. It thinks it's buying a weapon. Meet a goal, then claim the money.</p><div class="jgr">${GRANTS.map(g=>{const[a,b]=g.p(),st=(GS.gr||{})[g.id],done=a>=b,rw=[g.r.money?`$${g.r.money}`:'',g.r.up?`${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''].filter(Boolean).join(' + ');
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
-    return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
+    return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}<div class="jup${canClone()?' own':''}"><div class="ste">🧫</div><div><b>Cloning vat</b><small>Copy a creature from the Corral, back at level 1, for 1.5× what it would cost to make.</small>${canClone()?'<em>Installed</em>':`<small class="jor">Beat ${CLONE.need} bosses to unlock (${P_.bosses()} of ${CLONE.need})</small>`}</div></div><div class="jup${upCap()?' own':''}"><div class="ste">${upCap()>1?'⛺':'🏚️'}</div><div><b>Limb upgrades</b><small>${['Need a base. Win the Old farm on the Hunt tab.','Jerry-rigged Mk I only, built in the farm. Set up a proper base in an area whose boss you\'ve beaten for Mk II.','Mk I and Mk II, built in your base.'][upCap()]}</small></div></div></div>`}
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(f,i)=>{const A=fzSide(f,i).map(q=>BY[q]),K=A;return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
     GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
     h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss raises the chance until one forms.</p><p class="jint">Some odd couples fuse far more often than others, and most of them are animals nobody would pick for a fight.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(f,0)} <b>+</b> ${src(f,1)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}${F.ch?` <em class="fzn">${F.ch}× more likely</em>`:''}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
@@ -6285,6 +6332,7 @@ function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[hr
     if(tab!=='roster')return{sel:nav('roster'),x:`${hurt.name} is injured. Go to the Corral to heal it.`};return{sel:`#roster .rc`,x:`${hurt.name} is injured. Tap it, then press Heal.`}}
   if(vis($('jdot'))&&tab!=='journal')return{sel:nav('journal'),x:'The Journal has news (the dot). Open it.'};
   if(tab!=='arena')return{sel:nav('arena'),x:'Go hunting: fights earn cash and DNA to unlock new species.'};
+  if(!GS.den&&!P_.bosses())return inYard()?{sel:'#exb',x:'Set out for the Old farm. It\'s free and easy, and winning it gives you a base, which you need for upgrades.'}:{sel:'.wyard',x:'Start with the Old farm: it\'s free and easy, and it gives you your first base.'};
   return{sel:'#exb',x:'Press Expedition: pick your route stop by stop, and it ends with a boss.'}}
 let gdLast=null,gdEl=null;
 const gdMark=el=>{if(gdEl===el)return;if(gdEl)gdEl.classList.remove('gdhl');gdEl=el;if(el)el.classList.add('gdhl')};

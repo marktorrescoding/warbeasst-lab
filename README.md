@@ -538,3 +538,17 @@ The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a
 
 ### Easier first steps
 New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
+
+### Your first base: the Old farm
+A new game starts at the Old farm, a free, five-stop trip that explains itself as you go. You take one creature, the animals are weak, and the last stop is Duke, a guard dog who is much weaker than a real boss and doesn't count as one. Win and the farm becomes your first base, a shoddy one. The rest of the map is open the whole time. Automated players who made one creature from the starter animals won it about 77-87% of the time.
+
+- **No base:** no limb upgrades.
+- **The farm:** Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.
+- **A proper base** (beat an area's boss, then set up there): Mk II upgrades. Combining spare parts follows the same rule.
+- Existing saves already have the farm. Upgrades you've already fitted, and Mk II parts you find, always work.
+
+### Control and bloodlines
+Each generation after the first lowers a creature's highest possible control by 3 (15 at most). Inbreeding lowers it much more: 20 for a child of siblings, 40 at worst. Distrust still comes on top, and it never goes below 20. Tap "Max control" on a creature to see why, and the Breed tab shows the cost before you pay.
+
+### Cloning
+Beat three bosses and the cloning vat opens. Press Clone on a creature in the Corral: it costs 1.5 times what the lab charges to make that animal. The clone has the same parts, fusions, mutations, generation and inbreeding, at level 1. Upgrades, implants, robotics, gear and grafted plants aren't copied, parts cut from a clone don't keep, and abominations can't be cloned. A clone and its original count as the closest possible relatives when you breed.

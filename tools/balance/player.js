@@ -45,7 +45,7 @@ function event(){const E=TRAIL.find(x=>x.k===EXP.trail[EXP.node]);if(!E)return;L
   const M=members(),ok=E.opts.map((o,i)=>[o,i]).filter(([o])=>(!o.need||M.some(x=>abil(x.c)[o.need]))&&!(o.cost&&GS.money<o.cost));if(!ok.length)return trailChoose('skip');
   let[o,i]=pick(ok);if(who==='informed'){const sc=o=>o.need?1:o.st?trOdds(o).p*.62+.4:.55;[o,i]=ok.reduce((a,x)=>sc(x[0])>sc(a[0])?x:a)}
   if(o.st){const z=Math.min(.95,trOdds(o).p*.62+(who==='informed'?.3:.15));trailChoose(String(i),{ok:Math.random()<z,perfect:Math.random()<.15})}else trailChoose(String(i),{})}
-const VAL=(n,h)=>{const s=who==='informed';if(!s)return Math.random();const t=n.t;return({secret:3,cache:2.5,camp:h<.8?3.2:1.4,event:1.6,fight:1,mutant:h>.8&&L.strong?1.1:.4,rival:h>.8&&L.strong?1.2:.2,boss:1})[t]+Math.random()*.1};
+const VAL=(n,h)=>{const s=who==='informed';if(!s)return Math.random();const t=n.t;return({secret:3,cache:2.5,camp:h<.8?3.2:1.4,event:1.6,fight:1,mutant:h>.8&&L.strong?1.1:.4,rival:h>.8&&L.strong?1.2:.2,boss:1,chief:1})[t]+Math.random()*.1};
 function expedition(){startExp();if(!EXP)return 'none';const m0=GS.money;let g=0;
   while(EXP&&g++<14){const R=rtReach().filter(n=>n.t!=='secret'||rtCan(n.need));if(!R.length){errs.push('no reach');break}
     const x=lowest(),h=x?hpF(x):1;
@@ -57,7 +57,7 @@ function expedition(){startExp();if(!EXP)return 'none';const m0=GS.money;let g=0
     if(EXP.rt.leg)event();
     if(isRF(n)){if(n.t==='boss'){L.boss++;if(who==='informed')for(const y of members())for(const p of ['rage','iron'])if(have(p)){EXP.pt=y.c.id;campPotion(p)}}
       rtFight(n);if(!runFight())return 'stuck';const res=L.f[L.f.length-1][1],won=res===1;Q=[];
-      if(!EXP){BT=null;return won&&n.t==='boss'?'clear':res<0?'fled':'dead'}
+      if(!EXP){BT=null;return won&&(n.t==='boss'||n.t==='chief')?'clear':res<0?'fled':'dead'}
       const lo=lowest(),lh=lo?hpF(lo):1,br=members().some(y=>y.cc.broken.length);const k=br&&lh>.6?'patch':lh<.85?'rest':who==='informed'?'forage':pick(['forage','press','rest']);
       camp(k);BT=null;Q=[]}
     else{if(n.t==='event')event();if(n.t==='camp')rtCamp(h<.8?'rest':'patch');EXP.node=Math.min(4,EXP.node+1)}
@@ -87,19 +87,21 @@ const base=JSON.stringify(GS);
 window.career=(w,outs,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;
   GS=JSON.parse(base);L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,out:[],tm:[]};
   for(let n=0;n<outs;n++){try{home(n);let R=GS.roster.filter(c=>cap3(c)&&mealsOf(c)>0);if(!R.length){L.out.push('idle');continue}
-      R=R.sort((a,b)=>pw(cStats(b))-pw(cStats(a)));const T=R.length>=3?R.slice(0,3):[R[0]];myTeam=()=>T;GS.pmode=T.length>2?'party':'solo';
+      R=R.sort((a,b)=>pw(cStats(b))-pw(cStats(a)));const T=R.length>=3&&GS.den?R.slice(0,3):[R[0]];myTeam=()=>T;GS.pmode=T.length>2?'party':'solo';
+      if(!GS.den)L.farm=(L.farm||0)+1;   // trips to the Old farm it took
       L.strong=T.length>2&&T.every(c=>Object.values(c.up||{}).filter(Boolean).length>=2);
       GS.tier=Math.max(0,TIERS.findIndex(t=>tierOK(t,teamLvl(T))));
-      const bw=(GS.bossW||{})[1]||{};const tn=GS.tier+1;GS.tsel=who==='informed'&&GS.money>=TPRICE[1]+20?(EASY.find(t=>TB[t].tier<=tn&&!bw[t]&&GS.money>=TPRICE[TB[t].tier])||'savanna'):'rand';
+      const bw=(GS.bossW||{})[1]||{};const tn=GS.tier+1;{const b=EASY.find(t=>bw[t]);if(b&&!GS.base&&GS.money>=300+deal(BASE.cost[TB[b].tier]))setBase(b)}   // a proper base, for Mk II
+      GS.tsel=!GS.den?'yard':who==='informed'&&GS.money>=TPRICE[1]+20?(EASY.find(t=>TB[t].tier<=tn&&!bw[t]&&GS.money>=TPRICE[TB[t].tier])||'savanna'):'rand';
       const r=expedition();L.out.push(r);L.tm.push([T.length,teamLvl(T),r,GS.terr])}catch(e){errs.push(String(e.stack).slice(0,400));BT=null;EXP=null;L.out.push('err')}
     L.tm.length&&(L.tm[L.tm.length-1][4]=GS.money)}
   window.setTimeout=realST;L.money=GS.money;L.lvl=Math.max(0,...GS.roster.map(c=>c.lvl));L.bosses=Object.keys((GS.bossW||{})[1]||{}).length;L.dna=own().length;L.scr=(GS.scr||[]).length;L.fzn=Object.keys(GS.fzn||{}).length;return L};
 window.simErrs=()=>errs.splice(0);
 // fixed match-ups: a team of n at a given level and upgrade rank sent on one full expedition
-window.probe=(w,n,lvl,up,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;GS=JSON.parse(base);L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,strong:n>2&&up>0};
+window.probe=(w,n,lvl,up,opt)=>{who=w;opt=opt||{};window.setTimeout=fakeST;Q=[];BT=null;EXP=null;GS=JSON.parse(base);GS.den=opt.terr==='yard'?0:1;L={f:[],deaths:0,made:0,ups:0,broke:0,rab:0,boss:0,ev:0,fled:0,turns:0,stuck:0,strong:n>2&&up>0};
   const ids=AN.filter(a=>!isFlo(a.id)&&!a.ext).map(a=>a.id),good=[['piranha','croc'],['piranha','elephant'],['elephant','anglerfish'],['elephant','owl'],['piranha','owl'],['elephant','croc']];
   GS.dna=Object.fromEntries(AN.map(a=>[a.id,1]));GS.money=2000;GS.roster=[];const gp=shuffle(good);
-  for(let i=0;i<n;i++){const[a,b]=opt.weak?[pick(WEAK),pick(WEAK)]:(opt.best??w==='informed')?gp[i%gp.length]:[pick(ids),pick(ids)],c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=lvl;c.temp='aggressive';c.cost=400;c.wins=lvl*2;c.fights=lvl*2;c.meals=3;c.up={};for(const k of limbsOf(resolveC(c)))if(up)c.up[k]=up;if(opt.abo){c.abo={n:0,v:0}}GS.roster.push(c)}
+  for(let i=0;i<n;i++){const[a,b]=opt.starter?(()=>{const Q=shuffle(STARTERS);return[Q[0],Q[1]]})():opt.weak?[pick(WEAK),pick(WEAK)]:(opt.best??w==='informed')?gp[i%gp.length]:[pick(ids),pick(ids)],c=mkC({a,b,p:randPicks()},GS.nid++);c.lvl=lvl;c.temp='aggressive';c.cost=400;c.wins=lvl*2;c.fights=lvl*2;c.meals=3;c.up={};for(const k of limbsOf(resolveC(c)))if(up)c.up[k]=up;if(opt.abo){c.abo={n:0,v:0}}GS.roster.push(c)}
   GS.inv=(opt.pots??w==='informed')?{tonic:3,rage:3,iron:3,spray:1}:{tonic:1};const T=GS.roster.slice();myTeam=()=>T.filter(c=>GS.roster.includes(c));GS.pmode=n>2?'party':'solo';GS.tier=lvl<=3?0:lvl<=7?1:2;GS.tsel=opt.terr||'rand';
   const m0=GS.money;let r='err';try{r=expedition()}catch(e){errs.push(String(e.stack).slice(0,400))}window.setTimeout=realST;BT=null;EXP=null;L.r=r;L.pay=GS.money-m0;return L};
 })();
