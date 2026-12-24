@@ -22,6 +22,11 @@ WHY = [("normal", 3, 5, 1, "{}"), ("normal", 3, 5, 1, '{"best":true}'), ("normal
        ("informed", 3, 5, 0, '{"pots":false}'), ("informed", 3, 5, 1, '{"pots":false}'), ("informed", 3, 5, 1, '{"best":false}'), ("informed", 3, 5, 1, "{}")]
 if "--why" in ONLY: PROBES = WHY; N = 0
 
+# --first: the first boss, as in the report's table (savanna, levels 1-3, average parents, no potions)
+if "--first" in ONLY:
+    T = '{"terr":"savanna","best":false,"pots":false}'
+    PROBES = [("informed", n, l, u, T) for n in (1, 3) for l in (1, 3) for u in (0, 1, 2)]; N = 0
+
 async def page(b, url):
     for t in range(5):
         pg = await b.new_page()
