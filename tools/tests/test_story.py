@@ -13,6 +13,18 @@ GS.roster[0].name='Zed';if(!stText(STORY.find(s=>s.id==='first')).includes('Bo')
 GS.vexBeat=1;await show('vexwin');let b=$('stm').querySelectorAll('[data-stpick]');if(b.length!==2||$('stok'))bad.push('choice card buttons');
 b[1].click();if((GS.stc||{}).vexwin!=='jail'||!$('stok'))bad.push('choice not kept');stPick('vexwin:ally');if(GS.stc.vexwin!=='jail')bad.push('a choice was made twice');storyClose();await zz(300);
 JTAB='story';GS.labUp=GS.labUp||{};GS.seen.root=1;renderJournal();if(!$('jbody').querySelector('[data-stpick^="root"]'))bad.push('a skipped choice is missing from the Journal');if(junk.test($('jbody').textContent))bad.push('journal text');
+// the short versions: one for every card, on the card itself and always in the Journal's Case files, whether the card was read or skipped
+for(const q of STORY){const t=stTl(q);if(!t||junk.test(t)||t.includes('{n}')||t.length>300||t.length>=stText(q).length)bad.push('short version of '+q.id+': '+t)}
+GS.tldr=0;GS.stc={};GS.seen={};const open1=id=>{const q=STORY.find(x=>x.id===id);stQ=q;stShow(q,stText(q),q.pick&&!stPicked(q))};GS.stn={first:'<i id=x9>Bo'};for(const id of ['intro','clear2']){open1(id);const m=$('stm');if(!m.querySelector('.env')||m.textContent.includes('TL;DR'))bad.push(id+' should arrive sealed');
+  m.querySelector('[data-sts=short]').click();if(m.querySelector('.env')||!m.textContent.includes('TL;DR')||m.querySelector('.lpap')||!$('stok'))bad.push(id+': skip');m.querySelector('[data-sts=full]').click();if(!m.querySelector('.lpap')||!$('stok'))bad.push(id+': changed your mind');storyClose()}
+open1('intro');envOpen();if($('stm').querySelector('.lpap'))bad.push('the envelope should take a moment to open');await zz(1700);if(!$('stm').querySelector('.lpap'))bad.push('the envelope never opened');storyClose();
+open1('intro');envOpen();storyClose();await zz(1700);if($('stm').querySelector('.unf')&&vis()&&stQ&&stQ.id==='intro')bad.push('a closed letter came back');
+open1('gen2');if(!$('stm').querySelector('.tld'))bad.push('no TL;DR on an ordinary card');$('sttd').click();if(!GS.tldr)bad.push('short-first setting');storyClose();
+open1('vexwin');if(!$('stm').querySelector('.tld')||$('stm').querySelectorAll('[data-stpick]').length!==2||$('stok'))bad.push('a skipped card must still ask its question');
+$('stm').querySelector('[data-stpick$=ally]').click();if(!$('stm').textContent.includes('lab coat'))bad.push('what your choice led to is hidden');storyClose();await zz(300);$('stm').hidden=true;GS.tldr=0;
+GS.seen={};for(const q of STORY)GS.seen[q.id]=1;JTAB='files';renderJournal();{const R=[...document.querySelectorAll('.jtl .jtr')];if(R.length!==STORY.length||document.getElementById('x9')||junk.test($('jbody').textContent))bad.push('story in short: '+R.length+' of '+STORY.length);
+  for(const q of STORY){document.querySelector(`[data-stread="${q.id}"]`).click();if(!vis()||!$('stm').textContent.includes(q.t)||$('stm').querySelector('.env'))bad.push('read again: '+q.id);$('stm').hidden=true;stQ=null}}
+GS.stc={vexwin:'jail'};
 // goals, all the way through
 const W=(n,k)=>{GS.bossW=GS.bossW||{};GS.bossW[n]=Object.fromEntries(TERS[n].slice(0,k).map(T=>[T.id,1]))},O=[];GS.vexBeat=0;GS.stc={};GS.roster[0].wins=1;
 for(const f of [()=>W(1,0),()=>W(1,1),()=>W(1,8),()=>W(2,8),()=>GS.vexBeat=1,()=>GS.endless=1,()=>{for(const a of AN)GS.dna[a.id]=1},()=>GS.stc.root='cure']){f();O.push(objective())}
