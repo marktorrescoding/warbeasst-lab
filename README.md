@@ -498,3 +498,6 @@ Ears are a real part, but you could only ever find signature ones. Now any foe w
 
 ### Black market parts look the part
 Black market parts now have proper art instead of blocky triangles and boxes: Voltaic sabres crackle with electricity, Phantom paws leave ghostly afterimages, Ember wings burn with flame tongues and sparks, Obsidian horns are black glass with glowing cracks, the Puppeteer sting glows violet and trails puppet strings, and Reaper pincers are dark purple and drip venom. Other fusion parts got smoother, shaded overlays too, and the neck frill implant is smaller.
+
+### Missing natives are easier to find
+In every biome, the animals and plants you haven't collected yet now turn up about three times as often as the ones you already have, in wild fights, sample jars and forage finds.

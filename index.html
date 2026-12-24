@@ -3611,13 +3611,15 @@ function pickDest(){
 function alert0(msg){const n=$('destmsg');if(n){n.textContent=msg;n.hidden=false}}
 const TMULT={1:.75,2:.95,3:1.12};
 const danger=T=>`<span class="dg" title="Danger ${T.tier} of 3">${'●'.repeat(T.tier)}${'○'.repeat(3-T.tier)}</span>`;
+// species you haven't collected yet turn up 3x as often, so a biome's missing natives are easier to find
+const NEWW=3,wpick=L=>{if(!L.length)return undefined;const w=L.map(x=>has(x)?1:NEWW),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<L.length;i++){r-=w[i];if(r<0)return L[i]}return L[L.length-1]};
 const WILD_FLO=.25;   // share of wild creatures that carry a local plant or fungus: the way to win its DNA
 function genWild(L,T,boss){
   if(boss){const B=bossOf(T),tl=EXP&&EXP.ids?teamLvl(EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean)):teamLvl(myTeam());const c=mkC({a:B,b:B,name:BY[B].n,lvl:Math.min(L+2,Math.max(1,tl)+2+(curSet()>1?1:0)),scars:2+rnd(4)},0);c.wild=1;c.boss=1;if(curSet()===3&&!(c.aff||[]).length)c.aff=['alpha'];return stampWild(rollAff(c,curTierN()))}
-  const N=T.nat.filter(x=>!isFlo(x)),fl=T.nat.filter(isFlo),a=pick(N);let b=pick(N);let g=0;while(b===a&&g++<20)b=pick(N);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a&&!isFlo(x.id))).id;
+  const N=T.nat.filter(x=>!isFlo(x)),fl=T.nat.filter(isFlo),a=wpick(N);let b=wpick(N);let g=0;while(b===a&&g++<20)b=wpick(N);if(b===a)b=pick(AN.filter(x=>!x.ext&&x.id!==a&&!isFlo(x.id))).id;
   const lvl=Math.max(1,L+(rnd(3)===0&&curTierN()>1?1:0)+(T.tier===3&&curTierN()>1?1:0)),e={a,b,p:randPicks(),nv:0};
   {const h=HOME[T.id][a];if(h){e.p[h[0]]='A';if(Object.values(e.p).every(v=>v==='A'))e.p.pattern='B'}}
-  const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;if(fl.length&&Math.random()<WILD_FLO)c.flora=pick(fl);return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
+  const c=mkC({...e,name:'Wild '+genName(e),lvl,scars:rnd(lvl+1)},0);c.wild=1;if(fl.length&&Math.random()<(fl.some(x=>!has(x))?WILD_FLO*1.6:WILD_FLO))c.flora=wpick(fl);return stampWild(rollAff(c,Math.min(3,curTierN()+(curSet()>1?1:0))));
 }
 const myPick=()=>GS.roster.find(c=>'c'+c.id===$('s1').value);
 const curTierN=()=>{const t=(EXP&&EXP.tier)||(BT&&BT.tier)||TIERS[GS.tier||0];return t?TIERS.indexOf(t)+1:1};
@@ -3737,7 +3739,7 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   let msg='';
   if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
     else if(r<.85){const a=pick(POT.filter(x=>x.bat)),b=pick(POT.filter(x=>x.bat));GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
-    else{const s=pick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
+    else{const s=wpick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
     const nt=Math.random()<.35?findNote():'';st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p>${nt?`<p class="fznote">${nt}</p>`:''}<button class="go" data-rcont="1">Continue</button>`;save()}
   if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
   save();updFunds()}
@@ -5038,7 +5040,7 @@ function camp(kind){
   if(kind==='forage'){const r=Math.random();
     if(r<.4){const p=pick(POT.filter(x=>x.bat));GS.inv[p.id]=(GS.inv[p.id]||0)+1;note=`You find a ${p.n.toLowerCase()}.`}
     else if(r<.7){const m=50+rnd(60);GS.money+=m;EXP.loot+=m;note=`You find $${m} of salvage.`}
-    else{const s=pick(TERR().nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find ${BY[s].n} hair, feathers or scales. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
+    else{const s=wpick(TERR().nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find ${BY[s].n} hair, feathers or scales. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
   if(kind==='press'){EXP.press=1.25;note='You push deeper without resting.'}
   if(kind==='retreat'){const lines=[repLine(addRep(REP.home),'you went home early')].filter(Boolean);settleLimbs(me,c.broken,lines);lines.push(...cyReturn(me,true));save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}
   save();alog(note);if(EXP.rt)routeOpen();else nextEncounter();
