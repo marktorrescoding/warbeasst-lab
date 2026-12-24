@@ -51,7 +51,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Every terrain has a layered, animated battle background (savanna sun and acacias, reef light rays, coral and bubbles, drifting cliff clouds, tundra snowfall, swamp fog and fireflies, volcano lava and embers, cave stalactites and glowing eyes, jungle canopy and falling leaves).
 - Terrain events play a full-screen effect: dust wall, tide surge, gale, whiteout, leeches, eruption with falling rocks, bat swarm, vines.
 - Wounds match the attack: bite rings, claw slashes, bruises (with dizzy stars), punctures, scorch marks and electric burns, placed on the part that was hit. Each creature reacts in its own way when hit.
-- Overkill hits **decimate** the loser: gibs, a blood explosion and a red flash.
+- Overkill hits make the loser **explode**: a killing blow at least 20% of its max health beyond what was needed (10% on a critical) bursts its picture into chunks (`blowUp`).
 - Mutagen is capped at 3 doses per creature, and each dose is riskier than the last. The Venus flytrap is a starter specimen.
 
 ## Keeping it hard, new sets, PvP
@@ -492,7 +492,7 @@ Ears are a real part, but you could only ever find signature ones. Now any foe w
 ### Potions before every fight, and fixes
 - When you pick a fight on the route and you're carrying potions, a "Before the fight" panel lets you heal up or drink a Rage brew or Ironhide elixir first.
 - Picking a spare part in one slot no longer clears the part you'd picked in another slot.
-- The gorilla has a proper hunched ape shape: heavy shoulders, a silver saddle and knuckle fists.
+- The gorilla stands upright: a barrel chest, a silver back, and long jointed arms ending in fists. On a hybrid with another body, the same arms walk on their knuckles.
 - Status icons in fights (bleeding, poison, attack up…) no longer overlap their numbers.
 - The "ears" slot is named for what it is: antennae, gills, a hood, a lure or ear tufts.
 
