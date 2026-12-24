@@ -2950,19 +2950,23 @@ const slim=c=>{const K=['a','b','c3','flora','abo','p','sp','nick','name','lvl',
 const CSP=['lion','tiger','cat','wolf','fox','horse','zebra','elephant','giraffe','bat','eagle','owl','penguin','croc','frog','shark','octopus','butterfly','rabbit','goat','deer','scorpion','mantis','crab','jellyfish','snail','starfish','flytrap','cactus','sunflower','flyagaric','cordyceps','smilodon','megalodon','haast','mammoth','megalania','trex','cavebear','dodo','paraceratherium','dunkleosteus','quetzalcoatlus','woollyrhino','deinosuchus','arthropleura','andrewsarchus','meganeura','hare','sheep','hippo','gorilla','porcupine','armadillo','platypus','orca','ostrich','chameleon','tortoise','cobra','axolotl','piranha','anglerfish','seahorse','tarantula','beetle','honeybee','squid','mantisshrimp','earthworm','tardigrade','anemone','pitcher','rose','kelp','glowcap','slimemold'];
 AN.forEach(a=>{if(!CSP.includes(a.id))CSP.push(a.id)});
 const CTR=['bloodthirsty','hardened','fearless','vengeful','avenger','cunning','skittish','broken','unstable'],CTEMP=['','aggressive','stoic','skittish','loyal','feral'],CDYE=['','crimson','ash','gold','midnight','toxic','bone','ember'],CGEAR=['','collar','charm','harness','cloak','banner','muzzle'],
- CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=[...Object.keys(BMUT).filter(k=>k!=='shed'&&k!=='aim'),'shed','aim'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+ CAUG=['crest','spines','eye','plates','frills','venom','crown','glow'],CBM=['venom','thunder','acid','spurs','howl','regen','hide','heart','reflex','sense','gills','glide','coat','night','brittle','twitchy','sickly','clumsy','sluggish','feeble','thinskin','mighty','calm','ironbone','roidbaby','overspliced','battleborn','thickhide','unstable','chromeborn','shed','aim','revenant'],CPK=['A','B','M'],NCH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -';
+// CBM is written out because codes store positions in it: add new mutations at its end, wherever they sit in BMUT.
+Object.keys(BMUT).forEach(k=>{if(!CBM.includes(k))CBM.push(k)});
 function packC(c){const bits=[];const w=(v,n)=>{v=Math.max(0,Math.min((1<<n)-1,v|0));for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
   w(1,3);w(CSP.indexOf(c.a),7);w(CSP.indexOf(c.b),7);w(c.c3?CSP.indexOf(c.c3)+1:0,7);
   for(const[k] of SLOTS)w(CPK.indexOf((c.p||{})[k]||'A'),2);
   w((c.lvl||1)-1,5);w(c.scars||0,4);w(CTEMP.indexOf(c.temp||''),3);w(Math.max(0,CDYE.indexOf(c.dye||'')),3);w(Math.max(0,CGEAR.indexOf(c.gear||'')),3);
-  w(CTR.reduce((m,k,i)=>m|((c.traits||[]).includes(k)?1<<i:0),0),9);w((c.bm||[]).length?CBM.indexOf(c.bm[0])+1:0,5);
+  w(CTR.reduce((m,k,i)=>m|((c.traits||[]).includes(k)?1<<i:0),0),9);const b0=(c.bm||[]).length?CBM.indexOf(c.bm[0])+1:0,b0ok=b0<32;w(b0ok?b0:0,5);// 5 bits hold the first 31; the rest go in the tail
   for(const k of LIMB_KEYS){w((c.up||{})[k]===2?2:(c.up||{})[k]?1:0,2);w((c.cyb||{})[k]?1:0,1);const gs=(c.graft||{})[k]||(fzOf(c,k)&&(c.p||{})[k]==='C'?c.c3:'');w(gs?CSP.indexOf(gs)+1:0,7)}
   const ag=(c.aug||[]).filter(k=>CAUG.includes(k)).slice(0,2);w(ag[0]!=null?CAUG.indexOf(ag[0])+1:0,4);w(ag[1]!=null?CAUG.indexOf(ag[1])+1:0,4);
   const m=c.mut||{};for(const k of['hp','atk','def','spd'])w(Math.round(m[k]||0),7);w(c.muts||0,2);
   const nm=String(c.nick||'').split('').filter(ch=>NCH.includes(ch)).join('').slice(0,20);w(nm.length,5);for(const ch of nm)w(NCH.indexOf(ch),6);
   w(c.gen||0,3);w((c.graft||{}).ears?CSP.indexOf(c.graft.ears)+1:0,7);w([...LIMB_KEYS,'ears'].reduce((m,k,i)=>m|((c.ext||{})[k]?1<<i:0),0),6);w(c.roid||0,2);w(c.fs!=null?c.fs+1:0,11);
+  // every other mutation goes in a tail at the very end: a count, then 8 bits each. Codes without one read as 0
+  const tail=(c.bm||[]).filter((k,i)=>CBM.includes(k)&&!(i===0&&b0ok)&&!(k==='shed'&&i>0)&&!(c.abo&&ABO_BM.includes(k))).slice(0,15);
   // fusion parts and Lizard tail, only when there are any, so other codes stay short
-  const fzl=LIMB_KEYS.map(k=>fzOf(c,k)),sh2=(c.bm||[]).indexOf('shed')>0;const fi=FLO_IDS.indexOf(c.flora)+1;if(c.abo||fi||sh2||fzl.some(Boolean)){for(const z of fzl){w(z?Object.keys(FUSE).indexOf(z.f)+1:0,6);w(z?CSP.indexOf(z.o)+1:0,7)}w(sh2?1:0,1);w(fi,4);if(c.abo){w(1,1);w(c.abo.n||0,4);w(ABO_BM.reduce((m,k,i)=>m|((c.bm||[]).includes(k)?1<<i:0),0),7)}}
+  const fzl=LIMB_KEYS.map(k=>fzOf(c,k)),sh2=(c.bm||[]).indexOf('shed')>0;const fi=FLO_IDS.indexOf(c.flora)+1;if(c.abo||fi||sh2||tail.length||fzl.some(Boolean)){for(const z of fzl){w(z?Object.keys(FUSE).indexOf(z.f)+1:0,6);w(z?CSP.indexOf(z.o)+1:0,7)}w(sh2?1:0,1);w(fi,4);if(c.abo){w(1,1);w(c.abo.n||0,4);w(ABO_BM.reduce((m,k,i)=>m|((c.bm||[]).includes(k)?1<<i:0),0),7)}else if(tail.length)w(0,1);if(tail.length){w(tail.length,4);for(const k of tail)w(CBM.indexOf(k),8)}}
   while(bits.length%8)bits.push(0);const by=[];for(let i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
   by.push(by.reduce((a,v,i)=>(a*31+v+i)&255,7));
   return btoa(String.fromCharCode(...by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2977,7 +2981,7 @@ function unpackC(str){let b64=str.replace(/-/g,'+').replace(/_/g,'/');while(b64.
   o.aug=[r(4),r(4)].filter(Boolean).map(i=>CAUG[i-1]).filter(Boolean);o.mut={hp:r(7),atk:r(7),def:r(7),spd:r(7)};o.muts=r(2);
   const L=r(5);let nm='';for(let i=0;i<L;i++)nm+=NCH[r(6)]||'';o.nick=nm.trim();
   const gn=r(3);if(gn)o.gen=gn;const ge=r(7);if(ge&&sp(ge-1))o.graft.ears=sp(ge-1);const ex=r(6);if(ex){o.ext={};[...LIMB_KEYS,'ears'].forEach((k,i)=>{if(ex&1<<i)o.ext[k]=1})}const rd=r(2);if(rd)o.roid=rd;const fz=r(11);if(fz)o.fs=fz-1;
-  for(const k of LIMB_KEYS){const f=Object.keys(FUSE)[r(6)-1],z=sp(r(7)-1);if(f&&z)o.fz={...o.fz,[k]:{f,o:z}}}if(r(1))o.bm.push('shed');const fi=r(4);if(fi&&FLO_IDS[fi-1])o.flora=FLO_IDS[fi-1];if(r(1)){o.abo={n:r(4)};const am=r(7);ABO_BM.forEach((k,i)=>{if(am&1<<i&&!o.bm.includes(k))o.bm.push(k)})}return o}
+  for(const k of LIMB_KEYS){const f=Object.keys(FUSE)[r(6)-1],z=sp(r(7)-1);if(f&&z)o.fz={...o.fz,[k]:{f,o:z}}}if(r(1))o.bm.push('shed');const fi=r(4);if(fi&&FLO_IDS[fi-1])o.flora=FLO_IDS[fi-1];if(r(1)){o.abo={n:r(4)};const am=r(7);ABO_BM.forEach((k,i)=>{if(am&1<<i&&!o.bm.includes(k))o.bm.push(k)})}for(let n=r(4);n>0;n--){const k=CBM[r(8)];if(k&&!o.bm.includes(k))o.bm.push(k)}return o}
 const codeOf=c=>'WB2-'+packC(c);
 function fromCode(txt){const clean=String(txt||'').replace(/\s+/g,'');let o;
   const m2=/WB2-([A-Za-z0-9_-]+)/i.exec(clean);
