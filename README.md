@@ -485,3 +485,6 @@ Surgery implants now look like real body parts instead of blocks: curved armour 
 ### Fusions are discovered, not handed out
 - The Journal's Fusions list now starts mostly locked. You learn recipes from research notes found in route caches, map secrets and boss lairs, or from the lost field biologist when you answer his question. A fusion that forms by luck in the lab is added too.
 - Abominations now look like abominations in the family tree (with a ☣ tag) instead of normal hybrids.
+
+### Spare ears
+Ears are a real part, but you could only ever find signature ones. Now any foe with ears can drop them after a fight (about 1 win in 10, more often from bosses), and you can splice them on from the creature's Ears card.

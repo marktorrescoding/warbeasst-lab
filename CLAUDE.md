@@ -119,6 +119,7 @@ The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game
 
 ## Recent merges
 
+- **Ear drops** (claude/ear-drops): `dropPart` only rolled limbs (`f.limbs`), and ears aren't a limb, so ordinary ears never dropped (only signature ears, 20%). Any foe with ears now drops them 10% of the time (30% for bosses).
 - **Fusion research notes + abominations in the family tree** (claude/fusion-notes): the Journal's Fusions tab lists only fusions made (`GS.fzd`) or noted (`GS.fzn`), others as a locked "N undiscovered" card. `findNote()` reveals a random unknown recipe: 35% of route caches, every secret (`rtSecret`), 50% of boss wins, and the biologist quiz (fx `note`). `pedSnap` now keeps `abo`/`cyb`/`fz`; `famPanel` draws an ancestor from the live creature when it's still in the roster (falls back to the snapshot) and tags ☣ Abomination.
 - **Implant art** (claude/implant-art): surgery implants in `draw()` (`if(t.aug)`) redrawn with `put`/`form`/`tube` like limbs: curved bolted scutes along the back (`backY`), banded swept quills, ridged crest, curved horn crown, scalloped ribbed frill, glossy venom glands, haloed glow photophores, lidded gold third eye. Frill and venom fills sit in `<g class="eye">` so the pixel palette pass keeps their colours.
 - **Huge black-market icons** (claude/bm-fix): the `BMI` sunglasses svg in tags was caught by the dossier's creature-picture rules and blew up to full size; `svg.bmi` now has locked, !important sizing. Any new inline svg inside `.dv`/`.dhd`/`.tags` needs the same.
