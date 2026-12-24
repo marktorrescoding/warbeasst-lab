@@ -96,7 +96,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Stock is limited to 1 or 2 of each design. A delivery refills it after every 3 expedition bosses beaten (`BMSTOCK`).
 
 ### Fusion parts
-- When a creature is created in the lab (6%) or bred (10%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. They never form from splicing spare limbs, drops or combining.
+- When a creature is created in the lab (10%) or bred (16%), two matching parts from its parents can merge into one S-grade part, such as a crocodile tail and a scorpion stinger into an Armoured stinger. At most one forms per birth. Every matching birth that misses adds 1% to the next chance, up to 15%, until one forms. They never form from splicing spare limbs, drops or combining.
 - There are 25 recipes in `FUSE`, listed under Journal → Fusions. A fusion has the best of each stat from both parts plus a bonus, every effect of both moves, and at least 12% more power than either. It also keeps both parts' home biomes.
 - A fusion part stays with its limb: it can be swapped into the inventory, combined to Mk I and II, harvested and shared by code. Two hybrids always pass it on; a pure parent makes it an even chance. The chances are in `FUSE_CH`. Add recipes only at the end, because share codes store their order.
 
