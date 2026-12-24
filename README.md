@@ -244,12 +244,13 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - The No potions contract also blocks potions at camp.
 
 ### Story: Dr. Vex
-- **Setup:** eighteen months ago every cage in Dr. Vex's lab opened in one night (the Bloom). The door log blames your keycard. Build hybrids, stop the wild ones, and find out who opened the doors.
-- **Chapter 1, The Bloom:** Vex let them out herself, the night before Helix Dynamics was due to ship them to weapons buyers, and used your card.
-- **Chapter 2, Lazarus:** her plan backfired. The hybrids are replacing real wildlife, and she is building something from the best part of each Primordial boss.
-- **Chapter 3, The Chimera:** built to destroy Helix, it stopped obeying her. Beat it from the Journal, then **choose**: hide Vex in your lab or hand her over.
-- **Chapter 4, The Endless (Deep earth):** Helix's last site is run by a recording. Everyone left, and the machines were never told to stop. Clear it to shut it off.
-- **Ending:** with every species found you hold the Root Sequence, and **choose**: end the Bloom, or let the hybrids live.
+- **Setup:** you found **the Singularity**: splice enough and hybrids start improving themselves until all life, people included, is raw material. Your old boss, Dr. Vex, kept splicing anyway. You take prize money from **the Institute**, which wants hybrids to sell as weapons, and secretly spend it on the DNA that can stop all of it.
+- **Chapter 1, The Institute:** Helix is the Institute's factory, and its catalogue sells to every side. The hybrids have started gathering DNA by themselves. The Institute demands your creatures (below).
+- **Chapter 2, Lazarus:** Vex's own sums show she can't control it. You learn the Root Sequence is the off switch.
+- **Chapter 3, The Chimera:** it is improving itself, and Vex asks you to stop it. Then **choose**: hide her, or hand her to the Institute and keep your cover.
+- **Chapter 4, The Endless (Deep earth):** nobody runs the Institute any more. Its people got rich and left; the machines have been sending the letters, the money and the demands.
+- **Ending:** with every species found, **choose**: release the Root Sequence and end splicing, or lock it away and stand guard.
+- **The Institute's demands (`WBN`, `WB`, `GS.dem`):** after 2, 7 and 13 bosses it wants one creature with at least 70% of your best one's Power. It pays $600, $1,800 and $4,000. After 3 outings, fights pay half until you deliver. It never asks while you have fewer than two creatures at home. The creature becomes a warbeast: it keeps everything it had, gains a level and a robotic part, and is never scaled down (`wbFoe`). `wbArea` stations it in an area that suits its body, and it's marked on the map after 2 outings. It always fights, but on about one turn in five (`WB.calm`) it can't bring itself to attack. Below 30% health a **Bring it back** button takes it home alive; kill it and you recover its body to bury or harvest.
 - Cards use your own creatures' names. Choices change the text only (after the first, Vex comments on the Endless by radio or through her notebook), never stats. A radio line plays the first time each of the 24 bosses falls, and is kept in its case file. In the code: `STORY` (`x`, `nm`, `pick`, `nw`), `BOSSLORE`, `RADIO`, `CRANE`, `DEEP`, `storyTick`, `stPick`. State: `GS.stc` choices, `GS.stn` names, `GS.rad` radio lines heard, `GS.story2`.
 
 ### Field journal (new tab)
