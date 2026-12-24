@@ -464,3 +464,8 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 ### Boss fights on phones, potions in events
 - In boss fights and pack fights on a phone, each creature's attack, defence and speed now sit on one tidy line, and nothing is cut off at the bottom of the card.
 - Events have a Potions panel: heal up before a risky choice, or drink a Rage brew (strength tests) or Ironhide elixir (hide tests) to improve your odds. The brew still lasts into the next fight.
+
+### Lab shop on the creature, G labels, lab-made founders
+- Next to your creature there's a small Lab shop: one click buys and gives a dose of Anabolic serum or Mutagen (or uses one you already have), showing doses taken out of 3.
+- Generations are labelled G1, G2, G3… everywhere (no more F). In the family tree, creatures made from scratch are marked 🧪 Lab-made.
+- Black market part tags now use a drawn sunglasses icon that shows on every device.
