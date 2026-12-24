@@ -10,9 +10,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 TEST_PAGE = ROOT / "_test_game.html"
 # setTimeout(0) everywhere: fights and animations run instantly in the long sweeps
 FAST = "const _st=window.setTimeout;window.setTimeout=(f,ms,...a)=>_st(f,0,...a);"
-# common setup for a quiet test session: no story cards, tours, tips or guide mode
+# common setup for a quiet test session: past the tutorial with every potion on sale, and no story cards, tours, tips or guide mode
 QUIET = """()=>{try{storyClose()}catch(e){};storyTick=()=>{};const m=document.getElementById('stm');if(m)m.hidden=true;noSave=true;stQ=null;
-  GS.tut={main:1,battle:1};for(const h of HINTS)GS.tut['h_'+h.id]=1;GS.guide=false}"""
+  GS.tut={main:1,battle:1};for(const h of HINTS)GS.tut['h_'+h.id]=1;GS.guide=false;
+  GS.nfx=Math.max(1,GS.nfx||0);GS.nex=9;GS.tt=9;GS.rep=Math.max(12,GS.rep||0);novSync();tutGrey();fillArena()}"""
 
 def make_test_copy():
     s = (ROOT / "index.html").read_text(encoding="utf-8")

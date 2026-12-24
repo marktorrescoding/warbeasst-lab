@@ -635,7 +635,7 @@ header nav a.nvh{display:none!important}
 header nav a.nvnew{animation:nvpulse 1.4s ease-in-out 5;position:relative}
 header nav a.nvnew::after{content:"NEW";position:absolute;top:-4px;right:-6px;background:var(--haz,#ffd23f);color:#111;font:800 9px/1 "Saira Condensed",sans-serif;padding:2px 4px;border-radius:5px;letter-spacing:.04em}
 @keyframes nvpulse{50%{box-shadow:0 0 0 3px #ffd23f99;background:#ffd23f22}}
-.nvt{position:fixed;left:50%;top:70px;transform:translate(-50%,-8px);opacity:0;z-index:95;background:#13202bf2;border:1.5px solid var(--haz,#ffd23f);color:#fff;border-radius:12px;padding:9px 16px;font-size:14px;box-shadow:0 10px 30px #000a;max-width:min(92vw,470px);display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;cursor:pointer;transition:opacity .35s,transform .35s}
+.nvt{width:max-content;position:fixed;left:50%;top:70px;transform:translate(-50%,-8px);opacity:0;z-index:95;background:#13202bf2;border:1.5px solid var(--haz,#ffd23f);color:#fff;border-radius:12px;padding:9px 16px;font-size:14px;box-shadow:0 10px 30px #000a;max-width:min(92vw,470px);display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;cursor:pointer;transition:opacity .35s,transform .35s}
 .nvt.in{opacity:1;transform:translate(-50%,0)}.nvt.out{opacity:0}
 .nvt>b{color:var(--haz,#ffd23f);width:100%;text-align:center}
 @media(prefers-reduced-motion:reduce){header nav a.nvnew{animation:none}.nvt{transition:none}}
@@ -650,11 +650,21 @@ body.nvH1 #arena #pm,body.nvH1 #arena #sparbox{display:none!important}
 body.nvH2 #arena #hazb{display:none!important}
 body.nvH1 #arena #wsets,body.nvH1 #arena #tiers,body.nvH1 #arena #noto,body.nvH1 #arena #ptip,body.nvH1 #arena .basep{display:none!important}
 body.nvE #arena .nvev{display:none!important}
-/* Battle: fight 1 = moves only; then potions, control + Let loose, limb aim, taunt/focus/events */
+/* Battle: fight 1 = moves only, fight 2 = control + Let loose; limb aim and potions after the first expedition; then taunt/focus/events */
 body.nvA #bt .tools .pt{display:none}
 body.nvB #bt .tools [data-p="spray"]{display:none}
 body.nvB #bt .tools .ls,body.nvB #bt .ctl2,body.nvB #bt .ctls,body.nvB #bt .trh .cband{display:none!important}
 body.nvC #bt .limbs,body.nvC #bt .tgs,body.nvC #bt .tools .gf{display:none!important}
+body.nvA #bt .cpbox{display:none}
+/* the tutorial (tutStep): only the tab it is asking for works, the rest are greyed out */
+header nav a.nvg,#jtabs button.nvg{opacity:.3!important;filter:grayscale(1);cursor:not-allowed}
+header nav a.nvg.nvnew{animation:none}header nav a.nvg.nvnew::after{display:none}
+body.nvT .wmap .wdm{opacity:.62}body.nvT .wlab:not(.on){opacity:.35}body.nvT .wreg:not(.on){pointer-events:none}body.nvT .wrand{display:none}
+.wfirst{margin:8px 0 0;font-size:14px}
+.pc.plk{opacity:.6}.pc.plk .pr{justify-content:flex-start}
+.scw{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px}
+.scw.own{border:2px solid #5fd0a0;border-radius:12px;background:#5fd0a01f}
+.scw>em{font:700 13px Barlow,sans-serif;color:#7fe6ba;padding:2px 6px 0}
 body.nvD #bt .tools .taunt,body.nvD #bt .tools [data-rr],body.nvD #bt .encb{display:none!important}
 .nvall{display:flex;gap:10px;align-items:center;margin:16px 0 0;font-weight:600}
 .nvall input{width:20px;height:20px}
@@ -885,11 +895,11 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 @media(max-width:700px){.jwrap,.jwrap.jshut{grid-template-columns:44px minmax(0,1fr);gap:10px}.jwrap:not(.jshut) .jtabs{width:196px;padding:8px;margin:-8px;border-radius:14px;background:var(--bg,#0d1114);border:1px solid var(--line);box-shadow:0 8px 30px #000a}}
 .gask .gab{display:flex;gap:10px;justify-content:center}.gask p{text-align:center}
 .gdb{white-space:nowrap;flex:none;font:800 14px "Saira Condensed",sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:2px solid var(--haz);background:transparent;color:var(--haz);cursor:pointer;min-height:34px}.gdb.on{background:var(--haz);color:#0b1014}
-.gdhl{outline:3px solid var(--haz)!important;outline-offset:2px;animation:gdp 1.6s ease-in-out infinite}@keyframes gdp{0%,100%{outline-color:#ffd84a}50%{outline-color:#ffd84a55}}
-.gdbar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.35}.gdbar[hidden]{display:none}.gdbar #gdn{font-weight:800;padding:0 14px}@keyframes gdfl{0%,100%{box-shadow:0 0 0 0 #ffd84a00}40%{box-shadow:0 0 0 6px #ffd84acc}}.gdflash{animation:gdfl .7s ease 2!important;border-radius:10px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
+:root{--gd:#ff4fd8}.gdhl{outline:4px solid var(--gd)!important;outline-offset:2px;box-shadow:0 0 18px 3px #ff4fd88c!important;animation:gdp 1.4s ease-in-out infinite}@keyframes gdp{0%,100%{outline-color:#ff4fd8}50%{outline-color:#ff4fd866}}
+.gdbar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:2px solid var(--gd);box-shadow:0 10px 30px #000a;font-size:15px;line-height:1.35}.gdbar[hidden]{display:none}.gdbar #gdn{font-weight:800;padding:0 14px}@keyframes gdfl{0%,100%{box-shadow:0 0 0 0 #ff4fd800}40%{box-shadow:0 0 0 7px #ff4fd8dd}}.gdflash{animation:gdfl .7s ease 2!important;border-radius:10px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
 @media(prefers-reduced-motion:reduce){.gdhl{animation:none!important}}
 @media(max-width:1240px){.gdb span{display:none}.gdb{padding:0;width:34px;height:34px;min-height:34px;font-size:18px}}
-@media(max-width:760px){.gdbar{bottom:calc(76px + env(safe-area-inset-bottom));font-size:14px;padding:8px 10px}header h1{min-width:0}section .q{min-width:32px;min-height:32px}section summary{min-height:36px;display:flex;align-items:center}section input[type=checkbox]{width:20px;height:20px}}
+@media(max-width:760px){.gdbar{flex-wrap:wrap;gap:8px;justify-content:space-between}.gdbar:not([hidden]) span{order:-1;flex:1 0 100%}.gdbar{bottom:calc(76px + env(safe-area-inset-bottom));font-size:14px;padding:8px 10px}header h1{min-width:0}section .q{min-width:32px;min-height:32px}section summary{min-height:36px;display:flex;align-items:center}section input[type=checkbox]{width:20px;height:20px}}
 @media(max-width:400px){header h1{font-size:20px}}
 body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:140px}}
 .brk{display:inline-block}
@@ -948,9 +958,9 @@ body.gdon{padding-bottom:72px}@media(max-width:760px){body.gdon{padding-bottom:1
 .tgrid2 svg{width:52px!important;height:38px!important}.tgrid2 small{font:700 10.5px/1.15 Barlow,sans-serif;color:#dfe9ec;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .tgrid2 .new svg{filter:brightness(0) opacity(.55)}.tgrid2 .new small{color:var(--haz);font-size:12px}.tgrid2 .bs{background:#4a1420!important;border-color:#e2304a88}.tgrid2 .bs.won{border-color:#5fe08f;outline:none}.tgrid2 .bs small{color:#ffb3bf}.tgrid2 .bs.won small{color:#9ff0b5}
 .tour{position:fixed;inset:0;z-index:9600;pointer-events:none}.tour[hidden]{display:none}
-.tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:3px solid var(--haz);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
-.tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:1px solid var(--haz);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
-.tour .ttip small{color:var(--haz);font-weight:800;letter-spacing:.08em}.tour .ttip h4{margin:2px 0 6px;font-size:20px}.tour .ttip p{margin:0 0 12px;line-height:1.45;font-size:15px}.tour .tbtn{display:flex;gap:8px;justify-content:flex-end}.tour .tbtn button{min-height:38px;padding:0 14px}
+.tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,10,16,.68);outline:4px solid var(--gd);outline-offset:2px;transition:all .25s ease;pointer-events:none}.tour .hole.none{left:50%;top:50%;width:0;height:0;outline:none}
+.tour .ttip{position:fixed;pointer-events:auto;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:2px solid var(--gd);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:trin .25s ease-out}
+.tour .ttip small{color:#ff9be8;font-weight:800;letter-spacing:.08em}.tour .ttip h4{margin:2px 0 6px;font-size:20px}.tour .ttip p{margin:0 0 12px;line-height:1.45;font-size:15px}.tour .tbtn{display:flex;gap:8px;justify-content:flex-end}.tour .tbtn button{min-height:38px;padding:0 14px}
 .gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px}.gi{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 .gi b{grid-column:auto}.gi>span:last-child{grid-column:1/-1;color:var(--soft);font-size:14px;line-height:1.35}.gi .gic{grid-row:span 1;width:22px;height:22px;display:inline-grid;place-items:center}.gi .gic svg{width:20px;height:20px}.gi:not(:has(.gic)) b{grid-column:1/-1}
 .gsteps{margin:0;padding-left:20px;line-height:1.55}.gsteps li{margin:3px 0}
@@ -2836,10 +2846,10 @@ function scrapPick(kind){
   if(kind==='want')return best(N.filter(q=>!has(q)).flatMap(b=>top.slice(0,5).map(a=>({t:'want',a,b,s:scPair(a,b).s}))),8);
   if(!P_.bosses())return null;
   {const L=[];for(const f in FUSE){const F=FUSE[f];if(!F.ch||fzKnown(f))continue;const a=fzSide(f,0)[0],b=fzSide(f,1)[0];if((has(a)||has(b))&&(N.includes(a)||N.includes(b)))L.push({t:'odd',a,b,s:has(a)+has(b)})}return best(shuffle(L),99)}}
-function findScrap(){const o=openHalf(GS.terr);if(o&&Math.random()<HALF.again)return joinHalf(o);let x=null;const W=[['pair',.34],['want',.18],['part',.18],['body',.1],['odd',.08],['syn',.06],['tip',.06]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
-  for(const k of [W[i][0],...shuffle(W.map(w=>w[0]))])if(x=scrapPick(k))break;
+function findScrap(first){const o=openHalf(GS.terr);if(o&&Math.random()<HALF.again)return joinHalf(o);let x=null;const W=[['pair',.34],['want',.18],['part',.18],['body',.1],['odd',.08],['syn',.06],['tip',.06]];let r=Math.random(),i=0;while(i<W.length-1&&(r-=W[i][1])>0)i++;
+  for(const k of first?['want','part','body','tip']:[W[i][0],...shuffle(W.map(w=>w[0]))])if(x=scrapPick(k))break;   // the first note is a whole one
   if(!x)return '';if(x.t==='pair'||x.t==='odd')return o?joinHalf(o):addHalf(x);if(x.t==='syn')GS.synk={...GS.synk,[x.a]:1};delete x.s;x.w=GS.terr;x.v=rnd(6);x.c=pick(SCOV);GS.scr=scTrim([x,...(GS.scr||[])]);save();
-  alog('📝 You found a scribbled scrap. It is pinned up in the lab.');return `<span class="scfound">📝 A torn scrap of paper${scBy(x)}:</span>${scrapHTML(x)}`}
+  alog('📝 You found a scribbled scrap. It goes in your Journal.');return `<span class="scfound">📝 A torn scrap of paper${scBy(x)}:</span>${scrapHTML(x)}`}
 // after a fight: the first one is certain, and losing turns up more of them than winning
 const scrapRoll=won=>!(GS.scr||[]).length||Math.random()<(won?SCR_CH.win:SCR_CH.loss)?findScrap():'';
 // main line: `lead` stays readable, `w` is the word that gets ripped off or covered. On a ripped note the rest of the word hangs past the torn edge.
@@ -2853,9 +2863,15 @@ function scrapHTML(x){if(x.h||x.j)return halfHTML(x);const A=x.t!=='tip'&&x.t!==
   else if(x.t==='odd'){const B=scNm(x.b);h=sub('useless on their own')+L(`${A} x `,B)+sub(['something GREW','it FUSED. try again','keep trying. worth it'][v%3])}
   else{const t=SCTIP[x.a]||SCTIP[0],c=t[1].lastIndexOf(' ')+1;h=sub((x.n?`the ${esc(scNm(x.n))} taught me: `:'')+esc(t[0]))+L(t[1].slice(0,c),t[1].slice(c))}
   return `<span class="scrap s${v} ${x.c||'rip'}"${SCI[x.w]?` style="color:${SCI[x.w].ink}"`:''}>${h}${sgn(x.w)}</span>`}
-// the lab board: the newest scraps
-function renderScraps(){const el=$('lscr');if(!el)return;const L=(GS.scr||[]).slice(0,3);el.hidden=!L.length;el.innerHTML=L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>${GS.scr.length>3?`<button class="ghost" data-scall="1">All ${GS.scr.length} scraps</button>`:''}`:''}
-document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){JTAB='scraps';showTab('journal')}});
+// how many of the animals on a note you have DNA for: [have, named]
+const scOwn=x=>{const L=x.t==='tip'||x.t==='syn'?[]:[...new Set([x.a,x.b])].filter(q=>BY[q]);return[L.filter(has).length,L.length]};
+const scLab=x=>{const[h,n]=scOwn(x);return !h?'':n<2?'🧬 You have this DNA':h===n?'🧬 You have DNA for both':'🧬 You have DNA for one of these'};
+// the Journal's Scraps page: notes you can use first, highlighted
+function scrapWall(){const L=(GS.scr||[]).map((x,i)=>({x,i,o:scOwn(x)})),f=q=>q.o[0]?q.o[0]/q.o[1]+1:0;L.sort((a,b)=>f(b)-f(a)||a.i-b.i);
+  return `<div class="scrow">${L.map(q=>`<div class="scw${q.o[0]?' own':''}">${q.o[0]?`<em>${scLab(q.x)}</em>`:''}${scrapHTML(q.x)}</div>`).join('')}</div>`}
+// the lab only has a button that opens them
+function renderScraps(){const el=$('lscr');if(!el)return;const L=GS.scr||[],n=L.filter(x=>scOwn(x)[0]).length;el.hidden=!L.length;el.innerHTML=L.length?`<button class="ghost" data-scall="1">📝 Review notes <small>${L.length} found${n?`, ${n} about DNA you have`:''}</small></button>`:''}
+document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){if(tutNo('journal'))return;JTAB='scraps';showTab('journal')}});
 function tryFuse(c,L,ch,syn){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=fuseP(L,ch,syn)){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L.flatMap(h=>Array(Math.round(fzCh(h)*2)).fill(h)));setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
 const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss raises the chance until one forms`)}">⚛ ${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}%${synUse()&&!synAll()?' + ???':''} fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
@@ -3193,6 +3209,9 @@ function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i
   dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is ALIVE!`,note:`It came back from the dead. Lv ${c.lvl}, injured, and marked <b>Revenant</b> (−12% health, +8% attack).${x.harvK?` Its ${esc(LKN[x.harvK].toLowerCase())} is still missing.`:''}`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
+// New players start with the health and control potions. The rest join the shop (and the loot) once they have this many species' DNA or this much reputation: [species, reputation]
+const POTAT={splint:[7,4],salts:[8,6],adren:[8,6],regrow:[8,6],rage:[9,8],iron:[9,8],calm:[10,10],lazarus:[10,10],roid:[12,12],syn:[12,12],muta:[14,12]};
+const potOK=id=>{const q=POTAT[id];return !q||NVF()===99||Object.keys(GS.dna).length>=q[0]||repOf()>=q[1]},potLoot=()=>pick(POT.filter(x=>x.bat&&potOK(x.id)));
 // what a creature needs before its next outing, and a one-press fix: use the item if you have it, otherwise buy and use it
 const CARE=[{k:'tonic',ok:c=>c.injured,ic:'🩹',t:'Injured',x:'It fights with 15% less health until healed.',v:'Heal'},
   {k:'regrow',ok:c=>Object.keys(c.lost||{}).length>0,ic:'🦴',t:'Missing limbs',x:'',v:'Regrow all'}];
@@ -3304,12 +3323,14 @@ if(!GS.ftFix){GS.ftFix=1;const uses=c=>c&&[c.a,c.b,c.c3,...Object.values(c.graft
 // graves from before the fix were missing the fight that killed them (abomination burnouts weren't a loss)
 if((GS.rep||0)<0)GS.rep=0;
 /* Gradual unlocks: a brand-new save starts with GS.nfx (fights finished) and GS.nmk (creatures made) at 0, and tabs, Lab options and battle controls appear as those grow. Older saves have neither and count as fully unlocked. GS.allOn shows everything at once. */
-if(GS.nfx==null&&!GS.at&&!GS.roster.length&&!(GS.grave||[]).length){GS.nfx=0;GS.nmk=0}
+if(GS.nfx==null&&!GS.at&&!GS.roster.length&&!(GS.grave||[]).length){GS.nfx=0;GS.nmk=0;GS.inv.splint=0}
+/* GS.nex: expeditions ended (won, lost or fled). GS.tt: tutorial step, see tutStep; 9 = finished or skipped */
+if(GS.nfx!=null&&GS.nex==null){GS.nex=GS.nfx>0?1:0;GS.tt=GS.nfx>0?9:0}
 (GS.grave||[]).forEach(g=>{if(!g.lf){if(g.by!=='its own body'&&g.by!=='your own team')g.losses=(g.losses||0)+1;g.wins=g.wins||0;g.lf=1}});
 GS.roster.forEach(c=>{c.sp=c.sp||c.name;c.nick=c.nick||'';c.lost=c.lost||{};c.graft=c.graft||{};c.cyb=c.cyb||{};c.traits=c.traits||[];c.mut=c.mut||{hp:0,atk:0,def:0,spd:0}});
 if(!TB[GS.terr])GS.terr='savanna';
 const has=id=>!!GS.dna[id];
-const NVF=()=>GS.allOn||GS.nfx==null?99:GS.nfx,NVM=()=>GS.allOn||GS.nmk==null?99:GS.nmk;
+const NVF=()=>GS.allOn||GS.nfx==null?99:GS.nfx,NVM=()=>GS.allOn||GS.nmk==null?99:GS.nmk,NVX=()=>GS.allOn||GS.nex==null?99:GS.nex,TUT=()=>!GS.allOn&&GS.tt!=null&&GS.tt<9;
 function save(){if(noSave)return;GS.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(GS))}catch(e){}}
 const musOf=c=>Math.min(1,Math.min(.6,((c.lvl||1)-1)*.07)+(c.roid||0)*.22+Object.values(c.up||{}).filter(Boolean).length*.07);
 const fsOf=c=>c.fs!=null?c.fs:((c.id||0)*37)%1024;
@@ -3935,7 +3956,7 @@ function cyborg(k){
 $('cyo').addEventListener('click',()=>{$('cyo').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('cyo').hidden=true});
 // quick lab shop next to the creature: one click buys a dose (if none in stock) and gives it
-function miniShop(c){const L=[['roid',c.roid||0,'💪'],['muta',c.muts||0,'🧬']];
+function miniShop(c){const L=[['roid',c.roid||0,'💪'],['muta',c.muts||0,'🧬']].filter(x=>potOK(x[0])||GS.inv[x[0]]>0);if(!L.length)return '';
   return `<div class="mshop"><b>🛒 Lab shop</b>${L.map(([id,n,e])=>{const P=PB[id],own=GS.inv[id]||0,pr=deal(P.price),max=n>=3,poor=!own&&GS.money<pr;
     return `<button class="msb" data-mshop="${id}" ${max||poor?'disabled':''} data-tip="${esc(`${P.d} ${max?'This one has had all 3 doses.':own?`Uses one from your stock (${own} left).`:`Buys one for $${pr} and gives it straight away.`}`)}">${flask(P.col)}<span>${e} ${esc(P.n)} <small>${n}/3 doses</small></span><em>${max?'Maxed':own?`Use ×${own}`:`$${pr}`}</em></button>`}).join('')}</div>`}
 function miniBuy(id){const c=GS.roster.find(x=>x.id===SEL),P=PB[id];if(!c||!P)return;const n=id==='roid'?c.roid||0:c.muts||0;if(n>=3)return;
@@ -4002,7 +4023,7 @@ function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
 // ================= shop =================
 function renderShop(){
   renderRep();
-  $('shp').innerHTML=POT.map(p=>`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
+  $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length}) or ${POTAT[p.id][1]} reputation (you have ${repOf()}).</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
 }
 
 // ================= expedition setup =================
@@ -4015,7 +4036,7 @@ const bossBeat=(id,n)=>!!((GS.bossW||{})[n||curSet()]||{})[id];   // has this te
 const setOpen=n=>n===1||bossW(n-1)>=TERS[n-1].length;
 const curSet=()=>{let n=GS.wset||1;if(!setOpen(n))n=1;return n};
 // keep the picked biome inside the current world set; old saves' Set II/III boss wins move to the new biomes on the same map region
-const tselFix=()=>{const L=TERC();if(GS.tsel!=='rand'&&!L.some(T=>T.id===GS.tsel))GS.tsel=L[0].id};
+const tselFix=()=>{if(NVX()<1){GS.wset=1;GS.tsel='savanna';return}const L=TERC();if(GS.tsel!=='rand'&&!L.some(T=>T.id===GS.tsel))GS.tsel=L[0].id};
 const bossMigrate=()=>{const W=GS.bossW;if(!W)return;for(const n of [2,3]){const o=W[n];if(!o)continue;const by=Object.fromEntries(TERS[n].map(T=>[T.reg,T.id]));for(const k of Object.keys(o))if(TB1[k]&&by[k]){o[by[k]]=1;delete o[k]}}};
 const setLv=()=>{const n=curSet();return WSETS[n-1].lv+(n===3?2*(GS.endless||0):0)};
 function bossOf(T){return T.boss}
@@ -4047,6 +4068,7 @@ const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n
 const hazPay=()=>EXP&&EXP.haz?Object.keys(EXP.haz).filter(k=>EXP.haz[k]).reduce((a,k)=>a+HAZ[k].pay,0):0;
 const TPRICE={1:40,2:70,3:100};
 function pickDest(){
+  tselFix();
   const sel=GS.tsel||'rand';
   if(sel==='rand'){const n=curTierN();GS.terr=pick(TERC().filter(T=>T.tier<=n)).id;return true}
   const T=TB[sel],cost=TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
@@ -4103,7 +4125,7 @@ function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.
     <rect width="400" height="250" fill="#2b648f"/><image href="art/world-map${curSet()>1?'-'+curSet():''}.jpg" width="400" height="250" preserveAspectRatio="none"/>
     <g pointer-events="none"><g filter="url(#wsoft)">${L.map(T=>`<path d="${wCurve(regOf(T))}" fill="${T.tint||WTINT[regOf(T)]}" opacity="${T.set?.3:.17}"/>`).join('')}</g>
       <g filter="url(#wsoft1)" fill="none">${L.map(T=>`<path d="${wCurve(regOf(T))}" class="wline"/>`).join('')}</g>
-      ${on?`<rect width="400" height="250" fill="#06121c" opacity=".2" mask="url(#wdim)"/>`:''}</g>
+      ${on?`<rect width="400" height="250" class="wdm" fill="#06121c" opacity=".2" mask="url(#wdim)"/>`:''}</g>
     ${hit}
     ${on?`<g class="wsel" pointer-events="none"><path class="wsg" d="${wCurve(onR)}" filter="url(#wsoft)"/><path d="${wCurve(onR)}"/></g>`:''}
     <g pointer-events="none">${lab}</g></svg>
@@ -4132,6 +4154,7 @@ function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(
   for(let l=0;l<4;l++){const A=L[l],B=L[l+1];A.forEach((a,i)=>{const j=Math.round(i*(B.length-1)/Math.max(1,A.length-1));a.nx=[j];if(B.length>1&&Math.random()<.5){const j2=j+(Math.random()<.5?-1:1);if(j2>=0&&j2<B.length)a.nx.push(j2)}});
     B.forEach((b,j)=>{if(!A.some(a=>a.nx.includes(j)))A[Math.min(A.length-1,Math.round(j*(A.length-1)/Math.max(1,B.length-1)))].nx.push(j)})}
   // one hidden secret per map, off the beaten path
+  if(NVX()<1)return{L,cur:null,path:[]};   // the first expedition has no secret and nothing on the trails
   const sl=pick([1,3]),prev=L[sl-1],sk=L[sl].length,S=SECRET[TERR().id]||SECRET.savanna;L[sl].push({l:sl,k:sk,t:'secret',need:S.need,nx:[rnd(L[sl+1].length)]});pick(prev).nx.push(sk);
   // trail events sit on only some of the lines that lead to a fight (about a quarter, so most trips are fight to fight),
   // drawn from this biome's own events plus the general ones; one of them may be a mystery ('?'), rolled when you take it (routeGo)
@@ -4171,9 +4194,9 @@ function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
   el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
-    <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>${SCI[T.id]&&pgN(T.id)<3?`<p class="rint">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s notes, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
+    <p class="rint">Pick where to go next. Lit stops are within reach. ${NVX()<1?'Win fights, rest at camps, and reach the boss at the end, or head home when you\'ve had enough.</p><p class="rint" hidden>':''}An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>${SCI[T.id]&&pgN(T.id)<3?`<p class="rint">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s notes, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
     <div class="rmap" style="--rbg:${((SCN[T.id]||SCN[regOf(T)])||SCN.savanna).sky[2]}">${routeSVG()}</div>
-    <div class="rleg">${['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
+    <div class="rleg">${(NVX()<1?['fight','camp','cache','boss']:['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss']).map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
     <div class="rstop" id="rstop" hidden></div>
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
@@ -4186,21 +4209,21 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   if(n.t==='camp'){st.innerHTML=`<h4>🔥 Camp</h4><p>A sheltered spot with a view of the trail. Pick one:</p><div class="camp"><button data-rcamp="rest">${ico('heal','Rest')}<span>Rest well<small>Heal 50%, +30 control</small></span></button><button data-rcamp="patch">${ico('broken','Patch')}<span>Patch every limb<small>Fix all crippled limbs</small></span></button></div>`;return}
   let msg='';
   if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
-    else if(r<.85){const a=pick(POT.filter(x=>x.bat)),b=pick(POT.filter(x=>x.bat));GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
+    else if(r<.85){const a=potLoot(),b=potLoot();GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
     else{const s=wpick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
     const nt=findPage('cache')||findNote(NOTE_CH.cache)||(Math.random()<SCR_CH.cache?findScrap():'');st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p>${nt?`<div class="fznote">${nt}</div>`:''}<button class="go" data-rcont="1">Continue</button>`;save()}
   if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
   save();updFunds()}
 // the fight at a stop; mutant and rival stops tell nextEncounter which foe to send
 // before every route fight: a moment to drink potions (heal, control, Rage, Ironhide…) if you carry any
-const potsUsable=()=>!(EXP.haz&&EXP.haz.nopot)&&POT.some(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0);
+const potsUsable=()=>NVX()>=1&&!(EXP.haz&&EXP.haz.nopot)&&POT.some(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0);
 function rtPrep(n){if(!potsUsable())return rtFight(n);EXP.prep=1;routeOpen();const st=$('rstop');if(!st)return rtFight(n);st.hidden=false;document.querySelector('#route .rmap')?.classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove());EXP.potOpen=1;rtPrepDraw()}
 function rtPrepDraw(){const st=$('rstop'),n=EXP&&EXP.rt&&EXP.rt.cur&&rnodeAt(...EXP.rt.cur);if(!st||!n)return;const I=RNODE[n.t]||RNODE.fight;
   st.innerHTML=`<h4>${I.e} Before the fight: ${esc(I.n)}</h4><p class="prepd">${esc(I.d)} Drink anything you need now: boosts last for this fight.</p>${evPots()}<button class="go" data-rfight="1">⚔️ Fight!</button>`}
 const rtRedraw=()=>EXP&&EXP.prep?rtPrepDraw():rtStopDraw();
 function rtFight(n){EXP.prep=0;EXP.rt.leg=0;routeClose();EXP.foe=n.t==='mutant'||n.t==='rival'?n.t:'';if(n.t==='mutant'||n.t==='nest')EXP.press=(EXP.press||1)*1.75;nextEncounter()}
 // potions can be used during an event too: heal up before a risky choice, or drink a Rage/Iron brew to improve the odds of a strength/hide test (and it still lasts into the next fight)
-function evPots(){if(!EXP||EXP.haz&&EXP.haz.nopot)return '';const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';const cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f;
+function evPots(){if(!EXP||NVX()<1||EXP.haz&&EXP.haz.nopot)return '';const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';const cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f;
   const have=POT.filter(p=>p.bat&&CAMPD[p.id]&&(GS.inv[p.id]||0)>0),st=x=>`<b>${esc(x.c.name)}</b> ${ico('hp','Health')} ${x.f.hp}/${x.f.max} · ${ico('ctrl','Control')} ${x.f.ctrl}${x.cc.broken.length?` · ${ico('broken','Crippled')}`:''}`;
   const EVD={rage:'Attack ×1.35: better odds on strength tests, and next fight',iron:'Defence ×1.4: better odds on hide tests, and next fight'};
   return `<details class="evpot"${EXP.potOpen?' open':''}><summary>🧪 Potions <small>${have.length?`${have.reduce((a,p)=>a+GS.inv[p.id],0)} on hand`:'none left'}</small></summary>
@@ -4239,7 +4262,7 @@ function fillArena(){
   if([...s2.options].some(o=>o.value===c2))s2.value=c2;
   if(s2.value===s1.value){const o=[...s2.options].find(o=>o.value!==s1.value);if(o)s2.value=o.value}
   bossMigrate();tselFix();const sel=GS.tsel||'rand';
-  $('tg').className='wmapbox';$('tg').innerHTML=worldMap(sel);
+  $('tg').className='wmapbox';$('tg').innerHTML=worldMap(sel)+(NVX()<1?'<p class="wfirst">🔒 Your first trip is to the <b>Savanna</b>. The other areas open up when you get back.</p>':'');
   renderPreviews();
 }
 // how your beast measures up against the natives and the boss
@@ -4505,6 +4528,7 @@ function mkF(c,o){
   const pk=o.pack&&!c.wb?.8:1,bt=Math.min(3,curTierN()),B=o.boss?{hp:1.3+.2*bt,atk:1.15+.03*bt,def:1.1+.03*bt}:{hp:w*pk,atk:w*(o.pack&&!c.wb?.85:1),def:w};
   B.spd=1;for(const k of c.aff||[]){const A=AFX[k];B.hp*=A.hp||1;B.atk*=A.atk||1;B.def*=A.def||1;B.spd*=A.spd||1}
   if(c.notoM){B.hp*=c.notoM;B.atk*=c.notoM}if(c.moon)B.atk*=1.25;if(c.wild&&EXP&&EXP.haz&&EXP.haz.horde&&!o.pack)B.hp*=1.3;for(const k of c.adapt||[])B.def*=ADAPT[k].def||1;
+  if(c.tutb){B.hp*=BUNNY.hp;B.atk*=BUNNY.atk;B.def*=BUNNY.def}
   const max=Math.round(s.hp*(c.injured?.85:1)*B.hp);
   const LF={snout:.35,legs:.3,wings:.25,tail:.25,extra:.25},limbs={};
   const up=c.up||{};for(const k of limbsOf(t)){const cy=isCy(k,t),mx=Math.round(max*LF[k]*(up[k]?(k==='wings'?1.5:1.25):1)*(cy?1.1:1));limbs[k]={n:limbName(k,t),max:mx,hp:mx,broken:false,up:!!up[k],cy,val:limbContrib(c,k)}}
@@ -4895,7 +4919,7 @@ function dieCard(me,foe,d,j,w){
 }
 function controls(){setTimeout(maybeBattleTour,0);
   const i=BT.turn,me=BT.f[i],foe=BT.f[1-i],w=me.want;
-  const pots=me.mine&&BT.mode!=='pvp'&&!(EXP&&EXP.haz&&EXP.haz.nopot)?POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0):[];
+  const pots=me.mine&&(BT.mode==='pvp'||NVX()>=1)&&BT.mode!=='pvp'&&!(EXP&&EXP.haz&&EXP.haz.nopot)?POT.filter(p=>p.bat&&(GS.inv[p.id]||0)>0):[];
   const graftable=me.mine&&!me.grafted?Object.entries(foe.limbs).filter(([k,L])=>L.broken&&!me.mv.some(m=>m.limb===k&&!me.limbs[k]?.broken)).map(([k])=>k):[];
   const wm=dieAct(me.dice[w.di],w.mode);
   $('ctl').innerHTML=`<div class="trh"><b>${BT.f.every(x=>!x.cpu)?`Player ${i+1} · `:''}${esc(me.name)}</b> <span class="ctls" data-tip="Control: your hold over it. Moves against its instinct cost ${Math.round(me.conf*bandOf(me).cost)}. Run low and it may ignore you">${ico('ctrl','Control')} <b>${me.ctrl}</b></span> ${bandChip(me)} ${edgeChip(me.t,foe.t)} <span class="tgs">${ico('target','Target')} <b>${BT.team?esc(foe.name.replace(/^Wild /,''))+' · ':''}${BT.tgt==='body'?'Body':esc(foe.limbs[BT.tgt].n)}</b>${me.flow?` ×${me.flow} combo`:''}</span>${BT.team?' <small class="tph">Tap an enemy to switch target</small>':''} ${BT.team?orderStrip():''}</div>
@@ -4950,7 +4974,7 @@ function order(di,mode){
   const i=BT.turn,me=BT.f[i],w=me.want,d=me.dice[di];if(!d||!usable(me,d))return;
   const plan={di,mode:d.k==='core'?mode:'use',tgt:BT.tgt};
   if(di===w.di&&(d.k!=='core'||plan.mode===w.mode)){me.ctrl=Math.min(me.cap,me.ctrl+5);return act(i,plan,{bonus:1.15,note:'in sync',cmd:1})}
-  const cost=BT.nv<2?0:Math.round(me.conf*bandOf(me).cost);
+  const cost=BT.nv<1?0:Math.round(me.conf*bandOf(me).cost);
   if(me.ctrl>=cost){drainCtrl(me,cost,'orders');return act(i,plan,{cmd:1})}
   const ok=Math.random()<me.ctrl/cost;drainCtrl(me,me.ctrl,'orders');
   if(ok)return act(i,plan,{note:'barely obeys'});
@@ -5186,7 +5210,7 @@ const partLabel=x=>x.bare?CYB[x.k].n:`${x.from?esc(x.from)+"'s ":''}${x.fz?esc(p
 function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k]);let k=null;
   if(own.length&&((c.aff||[]).includes('cyborg')||c.rival)){if(Math.random()<(c.rival?.5:.35))k=pick(own)}else if(c.boss&&Math.random()<.1)k=pick(LIMB_KEYS);else if(c.wild&&Math.random()<.005)k=pick(LIMB_KEYS);
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
-function dropPart(f,lines){if(!f||!f.limbs||f.c.wb)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}
+function dropPart(f,lines){if(!f||!f.limbs||f.c.wb||f.c.tutb)return;dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}
     // ordinary ears: ears aren't a limb, so they never came up in the roll below. Any foe with ears can now drop them.
     else{const es=srcSp(f.c,'ears');if(BY[es]&&fitsPart('ears',es)&&Math.random()<(f.c.boss?.3:.1)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:es,from:'',fr:EXP&&EXP.t0});const px={k:'ears',sp:es};lines.push(`Salvaged ${partGrade(px)}-grade ${BY[es].n} ${earWord(es)} for your inventory`)}}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
   let k=null;if(br.length&&Math.random()<.6)k=pick(br);else if(c.boss||Math.random()<.22)k=pick(all);if(!k)return;
@@ -5337,12 +5361,13 @@ function koOrEnd(wi){
 // An expedition is over. Creatures that beat the boss become veterans, which breed more easily.
 //
 function expOver(won){
+  if(GS.nex!=null&&GS.nex<9)GS.nex++;
   if(won)for(const id of EXP.ids){const c=GS.roster.find(x=>x.id===id);if(c)c.vet=true}
 
   brdMsg='';save();
 }
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
-  if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7)GS.noto=Math.min(10,(GS.noto||0)+1);
+  if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7&&!foes.some(x=>x.c.tutb))GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-(foes.some(x=>x.c.rival&&!x.c.routeRival)?3:1))}
     const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');findNote(NOTE_CH.boss);if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER3.length&&!GS.endless)GS.endless=1}}
   else GS.noto=Math.max(0,(GS.noto||0)-1);
@@ -5371,7 +5396,7 @@ function endFight(wi){
     counterTick(wi,extra)}catch(e){console.error(e)}
   if(wi===0&&l.wild&&!BT.team){prize=Math.round(prizeOf(l.c,mode)*(BT.pressBonus||1)*tierPay()*(BT.team?.6:1));GS.money+=prize;dropPart(l,extra);const got=dropDNA(l.c,extra);if(EXP){EXP.loot+=prize;EXP.dna.push(...got)}}
   save();
-  const pgs=mode==='exp'&&wi===0?findPage(bs0?'boss':'win'):'',scr=pgs||(mode==='exp'?scrapRoll(wi===0):'');
+  const n1=mode==='exp'&&GS.nfx===1&&NVX()<1&&!(GS.scr||[]).length,pgs=!n1&&mode==='exp'&&wi===0?findPage(bs0?'boss':'win'):'',scr=pgs||(n1?findScrap(1):mode==='exp'?scrapRoll(wi===0):'');
   let html=`<div class="result"><p class="win">${BT.fled?`${esc(l.name)} fled`:esc(w.name)+' wins!'}</p>${prize||BT.packPrize?`<p class="prize">Prize money +$${prize+(BT.packPrize||0)}${BT.team?' for the whole pack':''}</p>`:''}${mind?`<p class="res mind">💭 ${mind}</p>`:''}${extra.map(x=>`<p class="res${x.startsWith('💭')?' mind':''}">${esc(x)}</p>`).join('')}${scr?`<div class="scres">${scr}</div>`:''}${spared.map(f=>{const left=Math.max(0,ROOKIE-fightsOf(f.c));return `<p class="res rooksave">🛟 <b>${esc(f.c.name)} was knocked out, not killed.</b> Rookies can't die in their first ${ROOKIE} fights, so it was dragged home alive. ${left?`${left} protected fight${left>1?'s':''} left.`:`That was its last protected fight: next time a knockout is fatal.`}</p>`}).join('')}<div class="rcards">${(BT.team?BT.deadList:dead).filter(f=>f.captured).map(f=>`<div class="rcard dead capt"><div class="rart">${cSvg(f.c,'cap'+f.c.id)}</div><div><b>⛓ ${esc(f.c.name)} was captured</b><ul><li>Dragged away by ${esc(f.c.capt.sci)}</li><li>Rescue it from the Hunt tab within 3 fights</li></ul></div></div>`).join('')}${(BT.team?BT.deadList:dead).filter(f=>!f.captured).map(f=>`<div class="rcard dead"><div class="rart">${TOMB}</div><div><b>R.I.P. ${esc(f.c.name)}</b><ul><li>Level ${f.c.lvl}, ${f.c.wins} win${f.c.wins===1?'':'s'}</li><li>Killed by ${esc(f.killedBy||w.name)} with ${esc(BT.koMove||'a final blow')} in the ${esc(TERR().n.toLowerCase())}</li>${w.wild&&!w.boss?`<li>${esc(w.name)} is now your nemesis. It will hunt you on your next expedition: beat it to recover the body.</li>`:''}</ul></div></div>`).join('')}${res.map(resCard).join('')}</div>`;
   if(mode==='exp'){
     if(wi===0&&EXP.node<4&&!aboOut){
@@ -5392,7 +5417,7 @@ function endFight(wi){
   // let the killing blow, KO fall and any decimation finish before the results slide up
   const dec=allF().some(x=>x.decimated),wait=BT.fled?300:dec?2300:1600,bid=BT.id;
   $('ctl').innerHTML=`<p class="wait">${esc(BT.fled?'Fleeing…':rookieSave(l)?l.name+' is knocked out cold…':l.name+' falls…')}</p>`;refresh();
-  setTimeout(()=>{if(!BT||BT.id!==bid)return;$('ctl').innerHTML=html+'</div>';$('ctl').classList.remove('slideup');void $('ctl').offsetWidth;$('ctl').classList.add('slideup');fit($('ctl'));trail();refresh()},wait);
+  setTimeout(()=>{if(!BT||BT.id!==bid)return;$('ctl').innerHTML=html+'</div>';$('ctl').classList.remove('slideup');void $('ctl').offsetWidth;$('ctl').classList.add('slideup');fit($('ctl'));trail();refresh();if(n1&&scr&&!GS.tskip)setTimeout(()=>{if(BT&&BT.id===bid&&BT.over)tourStart([{one:1,sel:'#ctl .scres',t:'Your first note',x:'Somebody worked out here before you, and left notes. This one is torn, but it could still help you splice. You fold it into your field guide: the Journal. You can look at it when you get home.'}],'note1')},500)},wait);
 }
 // a short thought after something goes wrong: how it reads depends on who fell and whether you won. `ran` is the creature you fled with.
 const MIND={
@@ -5551,7 +5576,7 @@ function trailApply(fx){const chips=[];let scr="";const L=trailMembers();
   if(fx.foe){EXP.trailFoe=Math.min(EXP.trailFoe||1,fx.foe);chips.push(['ok',`🎯 Next foe starts at ${Math.round(fx.foe*100)}% health`])}
   if(fx.note){const nt=findNote(NOTE_CH.quiz);if(nt)chips.push(['ok','📜 Fusion research note']);scr=nt||findScrap()}
   if(fx.boss){EXP.bossHurt=Math.min(EXP.bossHurt||1,fx.boss);chips.push(['ok',`${clr()?'☣️ The nest starts':'👑 Boss starts'} at ${Math.round(fx.boss*100)}% health`])}
-  let pn='';if(fx.potion){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
+  let pn='';if(fx.potion){const pp=potLoot();GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
   if(fx.money){const m=fx.money[0]+rnd(fx.money[1]-fx.money[0]);GS.money+=m;EXP.loot+=m;chips.push(['ok',`💰 +$${m}`])}
   if(fx.cost){GS.money-=fx.cost;chips.push(['bad',`💰 −$${fx.cost}`])}
   return{chips,pn,scr}}
@@ -5606,13 +5631,16 @@ function camp(kind){
   if(kind==='rest'){c.hp=Math.min(mx,c.hp+Math.round(mx*.3));c.ctrl=Math.min(capOf(me),c.ctrl+20);note=EXP.party?'Your party rests by the fire.':'You rest by the fire.'}
   if(kind==='patch'){c.broken.shift();note='You splint the injured limb.'}
   if(kind==='forage'){const r=Math.random();
-    if(r<.4){const p=pick(POT.filter(x=>x.bat));GS.inv[p.id]=(GS.inv[p.id]||0)+1;note=`You find a ${p.n.toLowerCase()}.`}
+    if(r<.4){const p=potLoot();GS.inv[p.id]=(GS.inv[p.id]||0)+1;note=`You find a ${p.n.toLowerCase()}.`}
     else if(r<.7){const m=50+rnd(60);GS.money+=m;EXP.loot+=m;note=`You find $${m} of salvage.`}
     else{const s=wpick(TERR().nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();note=`You find ${BY[s].n} hair, feathers or scales. New DNA!`}else{GS.money+=20;EXP.loot+=20;note=`You find ${BY[s].n} DNA you already have and sell it for $20.`}}}
   if(kind==='press'){EXP.press=1.25;note='You push deeper without resting.'}
   if(kind==='retreat'){const lines=[repLine(addRep(REP.home),'you went home early')].filter(Boolean);settleLimbs(me,c.broken,lines);lines.push(...cyReturn(me,true));save();$('ctl').innerHTML=`<div class="result"><p class="prize">You head home with $${EXP.loot}.</p>${lines.map(x=>`<p class="res">${esc(x)}</p>`).join('')}<button class="go" id="again">Return to the lab</button></div>`;expOver(false);EXP=null;trail();refresh();return}
   save();alog(note);if(EXP.rt)routeOpen();else nextEncounter();
 }
+// the very first fight: a plain rabbit, much weaker than anything else out there
+const BUNNY={hp:.6,atk:.35,def:.8};
+function tutBunny(){const c=mkC({a:'rabbit',b:'rabbit',p:{},name:'Wild rabbit',lvl:1,scars:0},0);c.wild=1;c.tutb=1;c.bm=[];c.aff=[];return c}
 function nextEncounter(){if(wbHere())EXP.foe='';const foe=EXP.foe||'';EXP.foe='';
   if(EXP.party){const team=EXP.ids.map(id=>GS.roster.find(x=>x.id===id)).filter(Boolean);if(!team.length){closeBT();return}
     const enc=(EXP.encs||[])[EXP.node]||'normal';let ops=EXP.node===4&&clr()?pack(team,EXP.tier,3,false).map((o,i)=>i?mutateWild(o):o):EXP.node===4?pack(team,EXP.tier,2,true).map((o,i,A)=>{if(i<A.length-1){o.minion=1;o.name='Minion '+o.name.replace(/^Wild /,'')}return o}):pack(team,EXP.tier,2+rnd(2)+(enc==='stampede'?1:0)+(EXP.haz&&EXP.haz.horde?1:0),false);
@@ -5626,7 +5654,8 @@ function nextEncounter(){if(wbHere())EXP.foe='';const foe=EXP.foe||'';EXP.foe=''
     if(EXP.press){BT.pressBonus=EXP.press;EXP.press=0}return}
   const me=GS.roster.find(x=>x.id===EXP.cid);if(!me){closeBT();return}
   let op;const soloL=wildLvl([me],EXP.tier,EXP.tier===TIERS[0]?0:Math.floor(EXP.node/2)),spc=foe!=='mutant';
-  if(EXP.node===EXP.nem&&GS.nemesis&&foe!=='rival'){const k=GS.nemesis.killer;op=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);op.wild=1;op.nemesis=GS.nemesis.gid}
+  if(NVF()<1)op=tutBunny();
+  else if(EXP.node===EXP.nem&&GS.nemesis&&foe!=='rival'){const k=GS.nemesis.killer;op=mkC({a:k.a,b:k.b,p:k.p,sp:k.sp,name:k.name,lvl:k.lvl+1,scars:(k.scars||0)+1},0);op.wild=1;op.nemesis=GS.nemesis.gid}
   else if(spc&&EXP.node===EXP.cbAt&&GS.counter&&GS.counter.armed&&cbTarget()===me)op=counterFoe(me);
   else if(spc&&EXP.node===EXP.turnAt&&(GS.turned||[]).length&&(op=turnedFoe()));
   else if(foe==='rival')op=routeRival([me],soloL);
@@ -5750,25 +5779,52 @@ $('pvp').addEventListener('click',e=>{
   if(e.target.closest('#pvcode')){const c=GS.roster.find(c=>String(c.id)===$('pv1').value),t=$('pvout');if(!c)return;t.value=codeOf(c);t.hidden=false;t.select();try{navigator.clipboard.writeText(t.value);$('pvmsg').textContent='Code copied. Send it to a friend.'}catch(err){$('pvmsg').textContent='Copy the code and send it to a friend.'}return}
   if(e.target.closest('#pvload')){try{PV2=fromCode($('pvin').value);$('pvmsg').textContent=`${PV2.name} has entered the arena.`}catch(err){PV2=null;$('pvmsg').textContent=err.message}renderPvp()}});
 ['pv1','pv2s','pv2','pvt'].forEach(id=>$(id).addEventListener('change',renderPvp));
-const NVTABS={roster:()=>NVM()>=1,arena:()=>NVM()>=1,shop:()=>NVF()>=1,journal:()=>NVF()>=1,notes:()=>NVF()>=1,art:()=>NVM()>=3,cem:()=>NVF()>=3||(GS.grave||[]).length>0,pvp:()=>NVF()>=4};
+const NVTABS={roster:()=>NVM()>=1,arena:()=>NVM()>=1,shop:()=>NVX()>=1,journal:()=>NVX()>=1,notes:()=>NVF()>=1,art:()=>NVM()>=3,cem:()=>NVF()>=3||(GS.grave||[]).length>0,pvp:()=>NVF()>=4};
+// ---- the tutorial: one tab at a time, in order. GS.tt is the step; the others are greyed out until it's done ----
+// 0 make a creature · 1 meet it in the Corral · 2 first expedition · 3 read the first note in the Journal · 4 open Grants · 5 claim one · 6 Shop · 7 heal, then hunt again · 9 done
+const tutHurt=()=>GS.roster.find(c=>c.injured&&!c.capt);
+function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:tutHurt()?['roster']:['arena']}
+const tutJ=()=>GS.tt===3?'scraps':'grants';
+const tutNo=id=>TUT()&&id!=='saves'&&id!==document.body.dataset.tab&&!tutTabs().includes(id);
+function tutStep(){if(!TUT())return;const t0=GS.tt,tab=document.body.dataset.tab,on=k=>tab==='journal'&&JTAB===k;let t=t0;
+  if(t===0&&GS.roster.length)t=1;if(t===1&&tab==='roster')t=2;if(t<=2&&NVX()>=1&&!BT&&!EXP)t=(GS.scr||[]).length?3:4;
+  if(t===3&&on('scraps'))t=4;
+  if(t===4&&on('grants')&&!stQ){t=5;instCard()}
+  if(t===5&&(!gReady().length||GRANTS.some(g=>(GS.gr||{})[g.id]===1)))t=6;
+  if(t===6&&tab==='shop')t=7;
+  if(t===7&&GS.roster.length&&!tutHurt()&&tab==='arena')t=9;
+  if(t!==t0){GS.tt=t;if(t===9)tutDone();save()}
+  tutGrey()}
+function tutGrey(){const on=TUT(),ok=on?tutTabs():[],j=on&&GS.tt>=3&&GS.tt<6;
+  document.querySelectorAll('header nav a').forEach(a=>{const id=a.getAttribute('href').slice(1),g=on&&id!=='saves'&&!ok.includes(id)&&id!==document.body.dataset.tab;a.classList.toggle('nvg',g);if(g)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled')});
+  document.querySelectorAll('#jtabs [data-jt]').forEach(b=>b.classList.toggle('nvg',j&&b.dataset.jt!==tutJ()&&b.dataset.jt!==JTAB))}
+function tutDone(){GS.tut=GS.tut||{};for(const k of ['parents','create','roster','shop','journal','scraps','arena'])GS.tut['h_'+k]=1;nvSay('<b>Tutorial done</b><span>Every tab is open now. New things will explain themselves as they turn up.</span>')}
+function tutSkip(){GS.tskip=1;GS.tt=9;GS.nex=Math.max(1,GS.nex||0);save();novSync();nvBattle();tutGrey();fillArena()}
+// a letter the first time you open Grants
+function instCard(){const D={ch:0,e:'🏛️',t:'A letter from the Institute'};stQ=D;stShow(D,`<i>"Welcome, contestant. The Institute funds promising work. Meet a goal on this list and the money is yours the same day. Some goals pay in lab equipment instead. We ask only for results."</i><br><br>They run the contest, they own the prize money, and they think you're building them a weapon. Let them. <b>Every grant buys more DNA.</b>`)}
+// a click on a greyed-out tab: say what comes first
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],#jtabs [data-jt]');if(!a||!TUT())return;const jt=a.dataset.jt,id=jt?'':a.getAttribute('href').slice(1);
+  if(jt?!(GS.tt>=3&&GS.tt<6&&jt!==tutJ()):!TABS.includes(id)||!tutNo(id))return;e.preventDefault();e.stopPropagation();guideTick();const b=$('gdbar');if(b){b.classList.remove('gdflash');void b.offsetWidth;b.classList.add('gdflash')}},true);
 const NVN={roster:'Corral',arena:'Hunt',shop:'Shop',journal:'Journal',notes:'Codex',art:'Your art',cem:'Graveyard',pvp:'PvP arena'};
 const NVWHY={roster:'your creatures live here',arena:'go fight for cash and DNA',shop:'potions and food',journal:'your goals and story',notes:'animal facts',art:'draw your beasts',cem:'the fallen',pvp:'fight a friend'};
 let nvQ=[],nvTm=0;
 function novSync(){const b=document.body,m=NVM(),f=NVF(),hunt=document.body.dataset.tab==='arena';
   b.classList.toggle('nvL1',m<1);b.classList.toggle('nvL2',m<2);b.classList.toggle('nvH1',f<2);b.classList.toggle('nvH2',f<3);b.classList.toggle('nvE',f<4);
+  b.classList.toggle('nvT',NVX()<1);
   const tell=GS.nfx!=null&&!GS.allOn;GS.nvT=GS.nvT||{};let nw=0;
   for(const[t,ok]of Object.entries(NVTABS)){const on=ok();document.querySelectorAll(`header nav a[href="#${t}"]`).forEach(a=>a.classList.toggle('nvh',!on));
-    if(on&&!GS.nvT[t]){GS.nvT[t]=1;nw=1;if(tell){nvQ.push(t);document.querySelectorAll(`header nav a[href="#${t}"]`).forEach(a=>a.classList.add('nvnew'))}}}
+    if(on&&!GS.nvT[t]){GS.nvT[t]=1;nw=1;if(tell){if(!TUT())nvQ.push(t);document.querySelectorAll(`header nav a[href="#${t}"]`).forEach(a=>a.classList.add('nvnew'))}}}
   if(nw)save();if(nvQ.length&&!nvTm)nvTm=setInterval(nvShow,700)}
+function nvSay(h){let el=$('nvt');if(!el){el=document.createElement('div');el.id='nvt';el.className='nvt';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=h;el.hidden=false;el.classList.remove('out');void el.offsetWidth;el.classList.add('in');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');setTimeout(()=>{el.hidden=true},400)},6500)}
 function nvShow(){if(!nvQ.length){clearInterval(nvTm);nvTm=0;return}if(BT||!$('dish').hidden||!$('stm').hidden||(typeof tourOn!=='undefined'&&tourOn))return;
-  const ts=nvQ.splice(0),inMore=t=>['notes','art','cem','pvp'].includes(t);let el=$('nvt');if(!el){el=document.createElement('div');el.id='nvt';el.className='nvt';el.setAttribute('role','status');document.body.appendChild(el)}
-  el.innerHTML=`<b>🔓 New ${ts.length>1?'tabs':'tab'}</b> ${ts.map(t=>`<span><b>${NVN[t]}</b>${inMore(t)?' (under More)':''}: ${NVWHY[t]}</span>`).join('')}`;el.hidden=false;el.classList.remove('out');void el.offsetWidth;el.classList.add('in');
-  clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');setTimeout(()=>{el.hidden=true},400)},6500)}
+  const ts=nvQ.splice(0),inMore=t=>['notes','art','cem','pvp'].includes(t);
+  nvSay(`<b>🔓 New ${ts.length>1?'tabs':'tab'}</b> ${ts.map(t=>`<span><b>${NVN[t]}</b>${inMore(t)?' (under More)':''}: ${NVWHY[t]}</span>`).join('')}`)}
 document.addEventListener('click',e=>{const t=e.target.closest('#nvt');if(t){t.hidden=true}});
-function nvBattle(){const b=document.body,v=BT?BT.nv:99;b.classList.toggle('nvA',v<1);b.classList.toggle('nvB',v<2);b.classList.toggle('nvC',v<3);b.classList.toggle('nvD',v<4)}
+function nvBattle(){const b=document.body,v=BT?BT.nv:99;const x=NVX()<1&&v<99;b.classList.toggle('nvA',x);b.classList.toggle('nvB',v<1);b.classList.toggle('nvC',x);b.classList.toggle('nvD',v<4)}
 function refresh(msg){
   if(checkGrant())msg=(msg?msg+' ':'')+'The funding board sent an emergency grant of $200.';
-  for(const f of [updFunds,renderCost,renderRoster,()=>{if(msg)renderDossier(msg)},renderShop,fillArena,renderInv,()=>{const rq=$('rescues');if(rq){rq.innerHTML=looseCard()+demCard()+rescueCard();fit(rq)}}])safeRun(f);safeRun(novSync);try{progTick()}catch(e){console.error(e)}
+  for(const f of [updFunds,renderScraps,renderCost,renderRoster,()=>{if(msg)renderDossier(msg)},renderShop,fillArena,renderInv,()=>{const rq=$('rescues');if(rq){rq.innerHTML=looseCard()+demCard()+rescueCard();fit(rq)}}])safeRun(f);safeRun(novSync);try{progTick()}catch(e){console.error(e)}
 }
 function setParent(side,id){if(!has(id))return;S[side]=id;S.p={...rollOf().p};labMsg='';renderLab()}
 $('lab').addEventListener('click',e=>{
@@ -5811,7 +5867,7 @@ $('inv').addEventListener('click',e=>{const f=e.target.closest('[data-ivf]');if(
   const b=e.target.closest('[data-ivbelow]');if(b){sellBelow(b.dataset.ivbelow);return}
   const o=e.target.closest('[data-ivs]');if(o)sellOne(o.dataset.ivs)});
 $('dos').addEventListener('change',e=>{const q=e.target.closest('[data-pick]');if(!q)return;const k=q.dataset.pick;SPK=SPK.id===SEL?{...SPK,[k]:q.value}:{id:SEL,[k]:q.value};/* each slot keeps its own pick */renderDossier();$('dos').querySelector(`[data-pick="${k}"]`)?.focus()});
-$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
+$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(!potOK(p.id)||GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
 $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
 $('s2').addEventListener('change',renderPreviews);
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;const v='c'+b.dataset.sq;
@@ -5821,7 +5877,7 @@ for(const id of['pm','ptip'])$(id).addEventListener('click',e=>{const b=e.target
 $('wsets').addEventListener('click',e=>{const b=e.target.closest('[data-wset]');if(!b||b.disabled||BT||EXP)return;GS.wset=+b.dataset.wset;tselFix();save();fillArena()});
 $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return;GS.haz=GS.haz||{};GS.haz[k]=e.target.checked;save();renderPreviews()});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
-$('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP)return;GS.tsel=b.dataset.t;save();fillArena()});
+$('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP||NVX()<1)return;GS.tsel=b.dataset.t;save();fillArena()});
 $('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('[data-tourmain]')){GS.tut=GS.tut||{};tourStart(TOUR_MAIN,'main')}});document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('spb').onclick=startSpar;
 $('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust, −${-REP.flee} reputation)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest('#ctl'))return;
@@ -6133,7 +6189,7 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(f,i)=>{const A=fzSide(f,i).map(q=>BY[q]),K=A;return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
     GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
     h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss raises the chance until one forms.</p><p class="jint">Some odd couples fuse far more often than others, and most of them are animals nobody would pick for a fight.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(f,0)} <b>+</b> ${src(f,1)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}${F.ch?` <em class="fzn">${F.ch}× more likely</em>`:''}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
-  if(JTAB==='scraps'){const L=GS.scr||[];h+=`<p class="jint">Scraps of someone else's lab notes. They turn up after fights (more often when you lose), in caches and in secret places, and each one is about an animal from the area you found it in, signed by the scientist who worked there. Most are ripped, clawed or bled on, so work out the rest. The best ones were ripped in half: go back to the same area to find the other half.</p>${L.length?`<div class="scrow">${L.map(scrapHTML).join('')}</div>`:'<p class="jint">None yet. Go on a hunt.</p>'}`}
+  if(JTAB==='scraps'){const L=GS.scr||[];h+=`<p class="jint">Scraps of someone else's lab notes. They turn up after fights (more often when you lose), in caches and in secret places, and each one is about an animal from the area you found it in, signed by the scientist who worked there. Most are ripped, clawed or bled on, so work out the rest. The best ones were ripped in half: go back to the same area to find the other half.</p>${L.length?`<p class="jint">🧬 <b>Highlighted</b> notes are about animals you have DNA for, so you can use them now.</p>${scrapWall()}`:'<p class="jint">None yet. Go on a hunt.</p>'}`}
   if(JTAB==='guide')h+=guideHTML();
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
     const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
@@ -6152,12 +6208,17 @@ const TOUR_MAIN=[
   {sel:'header nav a[href="#arena"]',t:'Hunt',x:'Send a creature out to fight wild hybrids for cash and DNA. An expedition is a run of fights that ends with a boss.'},
   {sel:'header nav a[href="#journal"]',t:'Journal',x:'The story, your current goal, Institute grants (they pay cash and unlock lab upgrades), and the full icon guide.'},
   {t:'You\'re ready',x:'Hover or tap any icon or tag to see what it means. You can replay this tour any time from Journal › Guide. Go make something strange.'}];
-const TOUR_BATTLE=[
-  {sel:'#f0 .hpl',t:'Health and control',x:'The red bar is health: at 0 your creature is knocked out, and it might not survive. The bar below is control: how well it listens to you.'},
-  {sel:'#ctl .dice',t:'Pick a move',x:'Each working limb rolls a die every turn. That number is the move\'s charge: higher hits harder, and a 6 makes its effect certain. The paw marks the move its instinct wants; picking it costs no control.'},
-  {sel:'#f1 .limbs',t:'Aim',x:'Hit the body for full damage, or aim at a limb: hits there do extra damage to it, and breaking it takes that move away from the foe.'},
-  {sel:'#ctl .ls',t:'Let it loose',x:'Not sure what to do? Let your creature act on instinct. It picks its own move and you gain control.'},
-  {sel:'#f1 .sts',t:'Status icons',x:'Effects like bleeding, stun or charm appear here. Hover any icon to see exactly what it does. Good luck!'}];
+// Fight lessons for new players: fight 1 (the rabbit), fight 2 (control), and the first fight after the first expedition (aiming, potions)
+const LESSON={
+  bt1:[{sel:'#f1',t:'A wild rabbit',x:'An easy one to start with. Knock its health down to 0 and you win.'},
+    {sel:'#f0 .hpl',t:'Your health',x:'If yours runs out, your creature can die for good. Losing badly? Press Flee at the top, twice, to get it home.'},
+    {sel:'#ctl .dice',t:'Pick a move',x:'You take turns. Each card is a move your creature can make right now, and the big number is the damage. Brace blocks instead. Pick one!'}],
+  bt2:[{sel:'#f0 .ctl2',t:'New: control',x:'This one is a real fight, and your creature has a mind of its own. This bar is how well it listens to you.'},
+    {sel:'#ctl .dice .inst,#ctl .dice',t:'What it wants',x:'The glowing move is the one it wants. That one is free and wins back some control. Any other move costs control.'},
+    {sel:'#ctl .ls',t:'Let loose',x:'Running low? Let it loose: it picks its own move, and you win back a lot of control. At 0 it stops listening.'}],
+  bt3:[{sel:'#f1 .limbs',t:'New: aim at a body part',x:'You can choose where to hit now. Tap a part here to aim at it, or tap Body to go back.'},
+    {sel:'#f1 .limbs',t:'Why aim?',x:'Hits on the body do full damage. Break a part instead and the foe loses that part\'s move for the rest of the fight. Break its best weapon first.'},
+    {sel:'#ctl .tools .pt',t:'New: potions',x:'Healing tonic heals 35%. Calming spray gives 40 control and doesn\'t use up your turn. Buy more in the Shop.'}]};
 let tourOn=null;
 function tourStart(steps,key){if(tourOn)return;tourOn={steps,key,i:0};let el=$('tour');if(!el){el=document.createElement('div');el.id='tour';el.className='tour';document.body.appendChild(el)}el.hidden=false;tourShow()}
 function tourEnd(){if(!tourOn)return;GS.tut=GS.tut||{};GS.tut[tourOn.key]=1;save();tourOn=null;const el=$('tour');if(el){el.hidden=true;el.innerHTML=''}setTimeout(()=>{try{storyTick()}catch(e){}},300)}
@@ -6166,13 +6227,14 @@ function tourShow(){const T=tourOn;if(!T)return;const S=T.steps[T.i];if(S.tab&&d
     if(r&&(r.bottom<0||r.top>innerHeight)){tg.scrollIntoView({block:'center'});return setTimeout(tourShow,250)}
     const pad=6,last=T.i===T.steps.length-1;
     const hole=r?`<div class="hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>`:'<div class="hole none"></div>';
-    el.innerHTML=`${hole}<div class="ttip" role="dialog" aria-live="polite" aria-labelledby="tourt"><small>${S.one?'New':`${T.i+1} / ${T.steps.length}`}</small><h4 id="tourt">${esc(S.t)}</h4><p>${esc(S.x)}</p><div class="tbtn">${S.one?'':`<button class="ghost" data-tour="skip">${last?'Close':'Skip tour'}</button>`}${T.i?'<button class="ghost" data-tour="back">Back</button>':''}<button class="go" data-tour="next">${S.one?'Got it':last?'Done':'Next'}</button></div></div>`;
-    const tip=el.querySelector('.ttip'),tw=Math.min(360,innerWidth-24),th=tip.offsetHeight;let x,y;
+    el.innerHTML=`${hole}<div class="ttip" role="dialog" aria-live="polite" aria-labelledby="tourt"><small>${S.one?'New':`${T.i+1} / ${T.steps.length}`}</small><h4 id="tourt">${esc(S.t)}</h4><p>${esc(S.x)}</p><div class="tbtn">${S.one?'':`<button class="ghost" data-tour="skip">${last?'Close':'Skip'}</button>`}${T.i?'<button class="ghost" data-tour="back">Back</button>':''}<button class="go" data-tour="next">${S.one?'Got it':last?'Done':'Next'}</button></div></div>`;
+    const tip=el.querySelector('.ttip'),tw=Math.min(360,innerWidth-24);tip.style.width=tw+'px';const th=tip.offsetHeight;let x,y;
     if(!r){x=(innerWidth-tw)/2;y=(innerHeight-th)/2}else{x=Math.max(12,Math.min(innerWidth-tw-12,r.left+r.width/2-tw/2));y=r.bottom+pad+12;
       if(y+th>innerHeight-12){y=r.top-pad-12-th;if(y<12){y=Math.max(12,Math.min(innerHeight-th-12,r.top));x=r.right+16+tw<innerWidth?r.right+16:Math.max(12,r.left-16-tw)}}}
     tip.style.width=tw+'px';tip.style.left=x+'px';tip.style.top=y+'px';el.querySelector('[data-tour="next"]').focus()},S.tab?120:10)}
-function maybeTours(){if(!GS.tut){const vet=GS.roster.length||(GS.grave||[]).length||Object.keys(GS.bossW||{}).length;GS.tut=vet?{main:1,battle:1,h_parents:1,h_create:1,h_b_hp:1,h_b_moves:1,h_b_aim:1,h_b_loose:1,h_b_sts:1,h_b_ctl:1}:{};save()}GS.tut.main=GS.tut.battle=1}
-function maybeBattleTour(){return;if(!GS.tut||GS.tut.battle||tourOn||stQ||!$('stm').hidden||!BT||BT.over||(BT.f[BT.turn]&&BT.f[BT.turn].cpu))return;setTimeout(()=>{if(BT&&!BT.over&&!tourOn&&$('stm').hidden&&document.querySelector('#ctl .dice'))tourStart(TOUR_BATTLE,'battle')},700)}
+function maybeTours(){if(!GS.tut){const vet=GS.roster.length||(GS.grave||[]).length||Object.keys(GS.bossW||{}).length;GS.tut=vet||(GS.nfx||0)>0?{main:1,battle:1,bt1:1,bt2:1,bt3:1,h_parents:1,h_create:1,h_b_hp:1,h_b_moves:1,h_b_aim:1,h_b_loose:1,h_b_sts:1,h_b_ctl:1}:{};save()}GS.tut.main=GS.tut.battle=1}
+const lessonNow=()=>{if(!BT||BT.over||BT.nv>=99||GS.tskip||BT.mode==='pvp'||!GS.tut||!document.querySelector('#ctl .dice')||BT.f[BT.turn].cpu)return '';const T=GS.tut;return BT.nv<1?(T.bt1?'':'bt1'):!T.bt2?'bt2':NVX()>=1&&!T.bt3?'bt3':''};
+function maybeBattleTour(){if(!lessonNow())return;setTimeout(()=>{const k=lessonNow();if(k&&!tourOn&&!stQ&&$('stm').hidden&&!BT.busy)tourStart(LESSON[k].filter(x=>vis(document.querySelector(x.sel))),k)},500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b||!tourOn)return;const a=b.dataset.tour;
   if(a==='skip')return tourEnd();if(a==='back'){tourOn.i=Math.max(0,tourOn.i-1);return tourShow()}if(tourOn.i>=tourOn.steps.length-1)return tourEnd();tourOn.i++;tourShow()});
 document.addEventListener('keydown',e=>{if(!tourOn)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();document.querySelector('[data-tour="next"]').click()}else if(e.key==='ArrowLeft'&&tourOn.i)document.querySelector('[data-tour="back"]').click()});
@@ -6203,7 +6265,7 @@ function start(d){
   if(d&&BY[d.a]&&BY[d.b]&&has(d.a)&&has(d.b)&&d.p)S={...S,...d};
   if(!(has(S.a)&&has(S.b))||isFlo(S.a)||isFlo(S.b)){const u=AN.filter(x=>has(x.id)&&!isFlo(x.id));S.p={};S.name='';S.a=u[0].id;S.b=u[1].id}
   {GS.lr=GS.lr||{};const k=pairK();if(!GS.lr[k])GS.lr[k]={p:{...(S.p&&Object.keys(S.p).length?S.p:randPicks())},rr:0};if(!S.p||!Object.keys(S.p).length||editsUsed()>GENE_EDITS)S.p={...GS.lr[k].p}}
-  safeRun(()=>{const ab=settleAbandoned();if(ab)labMsg=`<span class="mbad">${esc(ab)}</span>`});
+  safeRun(()=>{const ab=settleAbandoned();if(ab)labMsg=`<span class="mbad">${esc(ab)}</span>`;if(GS.nex===0&&GS.nfx>0)GS.nex=1});
   for(const f of [progInit,buildPickers,renderLab,grIntro,refresh])safeRun(f);
   try{showTab((location.hash||'#lab').slice(1),true)}catch(e){bootErr(e);document.body.dataset.tab='lab';TABS.forEach(t=>{const el=$(t);if(el){if(t==='lab')el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}})}
   safeRun(renderArt);safeRun(loadArt);
@@ -6220,14 +6282,6 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 const HINTS=[
   {id:'parents',tab:'lab',sel:'.pk.pa',t:'Pick two parents',x:'Choose a species on each side. Dark silhouettes are locked: beat wild creatures to collect their DNA.',ntab:1},
   {id:'create',tab:'lab',sel:'#mk',t:'Create it',x:'The middle shows your hybrid, its stats and moves. Press Create to bring it to life.',ntab:1},
-  {id:'b_hp',when:()=>myTurn(),sel:'#f0 .hpl',t:'Health',x:'This bar is health: at 0 your creature is knocked out and might die. Flee (press twice) saves it.'},
-  {id:'b_ctl',when:()=>myTurn()&&BT.nv>=2,sel:'#f0 .ctl2',t:'Control',x:'New: the bar under health is control, how well it listens to you. Moves it wants (glowing) are free; others cost control. Let loose lets it choose and wins control back.'},
-  {id:'b_moves',when:()=>myTurn(),sel:'#ctl .dice',t:'Pick a move',x:'Each card is a move. The big number is how hard it hits. The paw marks the move its instinct wants, which costs no control.'},
-  {id:'b_aim',when:()=>myTurn()&&BT.rnd>=2,sel:'#f1 .limbs',t:'Aim at a limb',x:'Hit the body for full damage, or aim at a limb. Breaking a limb takes that move away from the foe.'},
-  {id:'b_loose',when:()=>myTurn()&&BT.rnd>=3,sel:'#ctl .ls',t:'Let it loose',x:'Not sure? Let your creature act on instinct. It picks its own move and you gain control.'},
-  {id:'b_focus',when:()=>myTurn()&&!!document.querySelector('#ctl [data-rr]:not([disabled])')&&GS.roster.reduce((n,c)=>n+(c.wins||0)+(c.losses||0),0)+(GS.grave||[]).length>=2,sel:'#ctl [data-rr]',t:'Focus',x:'Press Focus, then a move: it gets +2 charge for 10 control. Turn a 4 into a 6 to make its effect certain, or squeeze out a bigger hit when it counts.'},
-  {id:'b_taunt',when:()=>myTurn()&&!!document.querySelector('#ctl [data-taunt]')&&GS.roster.reduce((n,c)=>n+(c.wins||0)+(c.losses||0),0)+(GS.grave||[]).length>=3,sel:'#ctl [data-taunt]',t:'Taunt',x:'Once a fight, spend your turn insulting the foe: it hits harder for 2 turns, but misses more and takes extra damage. Great against slow, tanky foes.'},
-  {id:'b_pot',when:()=>myTurn()&&BT.rnd>=2&&!!document.querySelector('#ctl [data-p]'),sel:'#ctl [data-p]',t:'Potions',x:'Tap a potion to use it in the fight: Healing tonic heals, Field splint fixes a broken limb, Calming spray restores control. Buy more in the Shop.'},
   {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less and your reputation drops.'},
   {id:'b_sts',when:()=>myTurn()&&document.querySelector('#f1 .sts i,#f0 .sts i'),sel:'#f1 .sts,#f0 .sts',t:'Status icons',x:'Effects like bleeding or stun show here. Hover or tap an icon to see what it does.'},
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
@@ -6241,7 +6295,7 @@ const HINTS=[
   {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
   {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
   {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
-  {id:'scraps',tab:'lab',sel:'#lscr .scrap',t:'Scribbled scraps',x:'Tips from someone who did this before you. They are ripped, clawed and bled on, but they favour animals you already have DNA for. All of them are kept in the Journal.'},
+  {id:'scraps',tab:'lab',sel:'#lscr button',t:'Review notes',x:'Every note you find is kept in the Journal. The ones about animals you have DNA for are highlighted.'},
   {id:'genes',sel:'.gene',t:'Gene edits',x:'Each gene shows which parent gives that trait. Tap one to swap it to the other parent before you create.'},
   {id:'trail',sel:'#trev .trb',t:'Trail encounter',x:'Something on the path. Pick what to do: each choice says what it costs and what it might give. You can always leave it.'},
   {id:'camp',sel:'[data-camp="rest"]',t:'Camp',x:'A break between fights. Rest to heal, patch a broken limb, swap parts in field surgery, or keep going to the next fight. Going home keeps your loot.'},
@@ -6257,7 +6311,7 @@ const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibilit
 const quiet=()=>tipOn||tourOn||stQ||($('stm')&&!$('stm').hidden)||($('dish')&&!$('dish').hidden);
 let hintLast=0;
 function hintTick(){if(tipOn){if(Date.now()>tipOn.until)tipClose();else tipPos();return}if(tourOn){hintLast=Date.now();return}if(Date.now()-hintLast<12000)return;if(!GS.tut||quiet())return;
-  const inBT=BT&&!BT.over;
+  const inBT=BT&&!BT.over;if(TUT()&&!BT&&!EXP)return;   // the tutorial bar is already talking
   for(const H of HINTS){if(GS.tut['h_'+H.id])continue;if(inBT!==!!(H.id.startsWith('b_')||H.bt))continue;if(H.tab&&document.body.dataset.tab!==H.tab)continue;if(H.when&&!H.when())continue;
     const el=[...document.querySelectorAll(H.sel)].find(vis);if(!el)continue;
     tipShow(H.ntab?{...H,tab:null}:H);return}}
@@ -6265,15 +6319,16 @@ function hintTick(){if(tipOn){if(Date.now()>tipOn.until)tipClose();else tipPos()
 function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[href="#${t}"]`,me=GS.roster.filter(c=>!c.capt);
   if(!$('stm').hidden&&$('stm').querySelector('.stpk'))return{sel:'#stm .stpk',x:'This one is up to you. Escape closes the card, and you can still decide later in the Journal.'};
   if(!$('stm').hidden)return{sel:'#stm button.go,#stm button',x:'Read the story card, then close it.'};
-  if($('route')&&!$('route').hidden)return $('rstop')&&!$('rstop').hidden?{sel:'#rstop button',x:'Deal with this stop, then press Continue.'}:{sel:'#route [data-rn]',x:'Pick where to go next. Fights earn cash and DNA, events and caches are gambles, camps heal.'};
+  if($('route')&&!$('route').hidden)return $('rstop')&&!$('rstop').hidden?{sel:'#rstop button',x:'Deal with this stop, then press Continue.'}:{sel:'#route [data-rn]',x:NVX()<1&&!(EXP&&EXP.rt&&EXP.rt.cur)?'Pick your first stop. It\'s a fight, but an easy one.':'Pick where to go next. Fights earn cash and DNA, events and caches are gambles, camps heal.'};
   if(BT&&!BT.over){const f=BT.f&&BT.f[BT.turn];if(f&&f.cpu)return{x:'The other side is moving. Watch what it does.'};
     const hpf=f?f.hp/Math.max(1,f.max||f.hp):1,ton=document.querySelector('#ctl [data-p="tonic"]:not([disabled])');
-    if(f&&hpf<.35&&ton)return{sel:'#ctl [data-p="tonic"]',x:'Health is low. Use a Healing tonic to heal 35%.'};
+    if(f&&hpf<.35&&vis(ton))return{sel:'#ctl [data-p="tonic"]',x:'Health is low. Use a Healing tonic to heal 35%.'};
     if(f&&hpf<.2&&!BT.boss)return{sel:'#flee',x:'Health is very low. Flee (press twice) to save your creature, or keep fighting and risk its life.'};
-    return{sel:'#ctl .dice button:not([disabled]),#ctl .dice',x:BT.nv<2?'Your turn. Pick a move card: the numbers are the damage it can do. Brace blocks instead.':'Your turn. Pick one of the move cards: higher numbers hit harder. Not sure? Press Let it loose.'}}
+    return{sel:'#ctl .dice button:not([disabled]),#ctl .dice',x:BT.nv<1?'Your turn. Pick a move card: the numbers are the damage it can do. Brace blocks instead.':'Your turn. Pick one of the move cards: higher numbers hit harder. Not sure? Press Let it loose.'}}
   if(BT&&BT.over){if(vis(document.querySelector('[data-camp="rest"]')))return{sel:'[data-camp]',x:'Camp: rest to heal, or press the button to go to the next fight.'};
     return{sel:'#ctl .result button.go,#again,#ctl button.go',x:'The fight is over. Continue.'}}
   if(vis($('trev'))&&$('trev').querySelector('.trb'))return{sel:'#trev .trb button',x:'Choose how to handle the trail encounter.'};
+  if(TUT()){const G=tutNext(tab,nav,me);if(G)return G}
   if(!me.length){if(tab!=='lab')return{sel:nav('lab'),x:'You have no creatures yet. Go to the Lab to make one.'};
     if($('mk')&&$('mk').disabled)return{sel:'header .more summary',x:'Not enough cash to create. Earn some under More › Earn cash.'};
     return{sel:'#mk',x:'Pick two parents, then press Create to bring your hybrid to life.'}}
@@ -6286,20 +6341,30 @@ function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[hr
   if(vis($('jdot'))&&tab!=='journal')return{sel:nav('journal'),x:'The Journal has news (the dot). Open it.'};
   if(tab!=='arena')return{sel:nav('arena'),x:'Go hunting: fights earn cash and DNA to unlock new species.'};
   return{sel:'#exb',x:'Press Expedition: pick your route stop by stop, and it ends with a boss.'}}
+function tutNext(tab,nav,me){const t=GS.tt,jt=k=>`#jtabs [data-jt="${k}"]`,c=me[0],J=(k,x)=>tab==='journal'?{sel:jt(k),x}:{sel:nav('journal'),x};if(!c&&(t<3||t>6))return null;
+  if(t<=1)return{sel:nav('roster'),x:`${c.name} is alive! It lives in the Corral. Go and meet it.`};
+  if(t===2){if(!me.some(q=>mealsOf(q)>0)||me.every(plantOnly))return null;return tab==='arena'?{sel:'#exb',x:'Your first trip is to the Savanna. Press Expedition to set out.'}:{sel:nav('arena'),x:`This is where you look after ${c.name}. Each trip uses one meal 🍖, and you can feed it here. Now open Hunt.`}}
+  if(t===3)return J('scraps',tab==='journal'?'This is your field guide. Notes you find are kept under Scraps. Open it.':'You brought a note home. Put it in your field guide: open the Journal.');
+  if(t===4)return J('grants',tab==='journal'&&JTAB==='scraps'?'Highlighted notes are about animals you have DNA for. Check them before you splice. Next, open Grants.':'Next, open Grants, to see who is paying for all this.');
+  if(t===5)return tab==='journal'&&JTAB==='grants'?{sel:'#jbody [data-claim]',x:'The Institute pays when you reach a goal. You have one ready: press Claim.'}:J('grants','The Institute has money for you. Open Grants.');
+  if(t===6)return{sel:nav('shop'),x:'Now you can afford supplies. Open the Shop.'};
+  const h=tutHurt();if(h){const sel=`[data-care="tonic:${h.id}"]`,p=tab==='shop'?'Healing tonic heals in a fight and cures injuries at home. Calming spray gives control back. ':'';
+    return tab!=='roster'?{sel:nav('roster'),x:`${p}${h.name} is hurt: open the Corral to heal it.`}:vis(document.querySelector(sel))?{sel,x:`${h.name} is hurt, and fights with less health. Press Heal.`}:{sel:'#roster .rc',x:`${h.name} is hurt. Tap it, then press Heal.`}}
+  return{sel:nav('arena'),x:(tab==='shop'?'Healing tonic heals in a fight. Calming spray gives control back. More potions unlock as you collect DNA. ':'')+'Ready for a real hunt? Open Hunt: every area is open now.'}}
 let gdLast=null,gdEl=null;
 const gdMark=el=>{if(gdEl===el)return;if(gdEl)gdEl.classList.remove('gdhl');gdEl=el;if(el)el.classList.add('gdhl')};
-function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;
-  if(!GS.guide||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
+function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;tutStep();const T=TUT();$('gdx').textContent=T?'Skip tutorial':'Turn off';
+  if(!(GS.guide||T)||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
   const G=guideNext();let el=null;if(G.sel)el=[...document.querySelectorAll(G.sel)].find(vis);gdMark(el||null);
   bar.hidden=false;document.body.classList.add('gdon');if(gdLast!==G.x){bar.querySelector('span').textContent=G.x;gdLast=G.x}}
 // Next: go to the highlighted thing. Tabs and menu links are opened; anything else is scrolled into view and flashed, so nothing is spent without you pressing it.
 function guideGo(){const G=guideNext();const el=G.sel&&[...document.querySelectorAll(G.sel)].find(vis);if(!el){gdLast=null;return guideTick()}
-  if(el.matches('header nav a, a[href^="#"], [data-go], summary')){el.click();setTimeout(guideTick,150);return}
+  if(el.matches('#jtabs [data-jt], header nav a, a[href^="#"], [data-go], summary')){el.click();setTimeout(guideTick,150);return}
   el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('gdflash');void el.offsetWidth;el.classList.add('gdflash');setTimeout(()=>el.classList.remove('gdflash'),1400);try{el.focus({preventScroll:true})}catch(e){}}
 function guideSet(on){GS.guide=!!on;save();const b=$('gdb');if(b){b.classList.toggle('on',GS.guide);b.setAttribute('aria-pressed',GS.guide)}gdLast=null;guideTick()}
 (()=>{const w=document.querySelector('header .wallet');if(w&&!$('gdb')){w.insertAdjacentHTML('beforebegin',`<button class="gdb" id="gdb" aria-pressed="false" data-tip="Guide mode: shows what to click next" aria-label="Guide mode"><b>?</b><span> Guide</span></button>`)}
   document.body.insertAdjacentHTML('beforeend',`<div class="gdbar" id="gdbar" hidden role="status"><button class="go" id="gdn" data-tip="Take me there">Next ›</button><span></span><button class="ghost" id="gdx" aria-label="Turn off guide mode">Turn off</button></div>`);
-  $('gdb').onclick=()=>guideSet(!GS.guide);$('gdx').onclick=()=>guideSet(false);$('gdn').onclick=guideGo;
+  $('gdb').onclick=()=>{if(!TUT())guideSet(!GS.guide)};$('gdx').onclick=()=>{if(TUT())tutSkip();guideSet(false)};$('gdn').onclick=guideGo;
   if(GS.guide===undefined&&!GS.roster.length&&!(GS.grave||[]).length)GS.guide=true;guideSet(GS.guide);
   setInterval(()=>{try{hintTick()}catch(e){}try{guideTick()}catch(e){}},700)})();
 
