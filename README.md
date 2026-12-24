@@ -433,7 +433,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ## Base
 
 - Once you've beaten a terrain's boss (in any set), its panel on the Hunt tab lets you set up a base there for $150, $250 or $400 by danger. You have one base; setting up another moves it. The map marks it with ⛺.
-- While you have a base, animals made or bred have a 10% chance to be born adapted to its terrain.
+- While you have a base, animals made or bred have a one in three chance to be born adapted to its terrain.
 - There is one adaptation per terrain, such as Reef lungs or Ember hide. It works like a home part that can't be broken: no terrain penalties, no event damage, and the home bonus if the animal has no other bonus there. Animals already at home there don't roll.
 - Tune it in `BASE`. The mutations are the `at_` entries in `BMUT`; they never appear as ordinary birth mutations.
 
@@ -543,6 +543,8 @@ The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a
 New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
 
 ### Your first base: the Old farm
+While the farm is your base, the map shows it as a green-grey patch in the Savanna. You can't go back there. Reputation stays hidden, and doesn't change, until you beat your first boss. The tutorial's Shop step has you buy one Healing tonic and one Field splint.
+
 The first trip only has animals graded C or lower in the balance guide, and gives no better DNA.
 
 A new game's first trip is to the Savanna, as part of the tutorial, and it ends at the Old farm. You take one creature. The animals are your level, already hurt, and never much stronger than what you made, and the last stop is Duke, an old hybrid who guards the barn. He isn't a real boss and doesn't count as one. Win and the farm becomes your first base, and the creature that won it gets used to the savanna: no terrain penalties or event damage there. If you flee or lose, the farm stays on the map as a free trip until you win it. Automated players who made one creature from the starter animals cleared the first trip about 97-100% of the time, and about three times in four with the weakest animals in the game.
@@ -550,7 +552,7 @@ A new game's first trip is to the Savanna, as part of the tutorial, and it ends 
 After your first real expedition you can build a **workbench** at the farm, in the Corral. Parties of three open up when you first come face to face with an area's boss, and slipping away that once costs nothing.
 
 - **No base:** no limb upgrades.
-- **The farm:** animals made there have a 10% chance to be born adapted to the savanna. With a workbench it also fits Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.
+- **The farm:** animals made there have a one in three chance to be born adapted to the savanna. Animals you already had, including the one that won it, don't adapt. With a workbench it also fits Mk I upgrades, which are now described as jerry-rigged. They work just as well as before.
 - **A proper base** (beat an area's boss, then set up there): Mk II upgrades. Combining spare parts follows the same rule.
 - Existing saves already have the farm. Upgrades you've already fitted, and Mk II parts you find, always work.
 

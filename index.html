@@ -664,7 +664,7 @@ body.nvC #bt .limbs,body.nvC #bt .tgs,body.nvC #bt .tools .gf{display:none!impor
 /* the tutorial (tutStep): only the tab it is asking for works, the rest are greyed out */
 header nav a.nvg,#jtabs button.nvg{opacity:.3!important;filter:grayscale(1);cursor:not-allowed}
 header nav a.nvg.nvnew{animation:none}header nav a.nvg.nvnew::after{display:none}
-body.nvT .wmap .wdm{opacity:.62}body.nvT .wlab:not(.on){opacity:.35}body.nvT .wreg:not(.on){pointer-events:none}body.nvT .wrand,body.nvT .wyard{display:none}
+#repb:empty,#bmk:empty{display:none!important}body.nvT .wmap .wdm{opacity:.62}body.nvT .wlab:not(.on){opacity:.35}body.nvT .wreg:not(.on){pointer-events:none}body.nvT .wrand,body.nvT .wyard{display:none}
 .wfirst{margin:8px 0 0;font-size:16px}@media(max-width:760px){.tcard .tbody p,.trow{font-size:16px!important}.trow small{font-size:14px}}
 .pc.plk{opacity:.6}.pc.plk .pr{justify-content:flex-start}
 .scw{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px}
@@ -3241,9 +3241,9 @@ function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i
   dishScene({a:c.a,b:c.b,ok:true,c,title:`${esc(c.name)} is ALIVE!`,note:`It came back from the dead. Lv ${c.lvl}, injured, and marked <b>Revenant</b> (−12% health, +8% attack).${x.harvK?` Its ${esc(LKN[x.harvK].toLowerCase())} is still missing.`:''}`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
-// New players start with the health and control potions. The rest join the shop (and the loot) once they have this many species' DNA or this much reputation: [species, reputation]
+// New players start with the health and control potions, and the splint after the first trip. The rest join the shop (and the loot) once they have this many species' DNA or this much reputation: [species, reputation]
 const POTAT={splint:[9,4],salts:[10,6],adren:[10,6],regrow:[10,6],rage:[11,8],iron:[11,8],calm:[12,10],lazarus:[12,10],roid:[13,12],syn:[13,12],muta:[15,12]};
-const potOK=id=>{const q=POTAT[id];return !q||NVF()===99||Object.keys(GS.dna).length>=q[0]||repOf()>=q[1]},potLoot=()=>pick(POT.filter(x=>x.bat&&potOK(x.id)));
+const potOK=id=>{if(id==='splint')return NVX()>=1;const q=POTAT[id];return !q||NVF()===99||Object.keys(GS.dna).length>=q[0]||repOf()>=q[1]},potLoot=()=>pick(POT.filter(x=>x.bat&&potOK(x.id)));
 // what a creature needs before its next outing, and a one-press fix: use the item if you have it, otherwise buy and use it
 const CARE=[{k:'tonic',ok:c=>c.injured,ic:'🩹',t:'Injured',x:'It fights with 15% less health until healed.',v:'Heal'},
   {k:'regrow',ok:c=>Object.keys(c.lost||{}).length>0,ic:'🦴',t:'Missing limbs',x:'',v:'Regrow all'}];
@@ -3378,13 +3378,13 @@ const fsOf=c=>c.fs!=null?c.fs:((c.id||0)*37)%1024;
 const cSvg=(c,uid,prop)=>svgOf(resolveC(c),uid,{fseed:fsOf(c),lvl:c.lvl,mus:musOf(c),roid:c.roid||0,sc:c.scars,mut:c.muts>0||(c.bm||[]).some(k=>BMUT[k]&&BMUT[k].kind!=='bad'),prop:!!prop});
 // ================= base =================
 // Set up a base in any terrain whose boss you've beaten (GS.base = terrain id). Creatures made or bred while it's there
-// have a small chance to be born with that terrain's adaptation. Those already at home there don't roll.
-const BASE={born:.1,cost:{1:150,2:250,3:400}};
+// have a one in three chance to be born with that terrain's adaptation. Animals you already had never adapt. Those already at home there don't roll.
+const BASE={born:1/3,cost:{1:150,2:250,3:400}};
 const baseT=()=>TB[GS.base]||null,baseBeat=id=>[1,2,3].some(n=>!!((GS.bossW||{})[n]||{})[id]);
 const baseMut=T=>Object.keys(BMUT).find(k=>BMUT[k].T===regOf(T));
 const baseCan=(c,T)=>!!T&&!plantOnly(c)&&!homeOf(resolveC(c),T).length;
 function baseRoll(c,ch){const T=homeT();if(!T||c.guest||!baseCan(c,T)||Math.random()>=ch)return null;const k=baseMut(T);c.bm=[...(c.bm||[]),k];return k}
-const baseLine=(c,k)=>`${HOMEI[BMUT[k].T]} ${c.name} adapted to life at your base: ${BMUT[k].n}. ${BMUT[k].d}.`;
+const baseLine=(c,k)=>`${HOMEI[BMUT[k].T]} ${c.name} was born adapted to life at your base: ${BMUT[k].n}. ${BMUT[k].d}.`;
 const baseHint=()=>{const T=homeT();return T?`<span class="mut" data-tip="${esc(`Your base is in the ${T.n.toLowerCase()}. Chance to be born with ${BMUT[baseMut(T)].n}: ${BMUT[baseMut(T)].d}. Animals already at home there don't need it`)}">⛺ ${Math.round(BASE.born*100)}% adapted</span>`:''};
 function setBase(id){const T=TB[id];if(!T||GS.base===id||!baseBeat(id)||EXP||BT&&!BT.over)return;const p=deal(BASE.cost[T.tier]);if(GS.money<p)return;GS.money-=p;GS.base=id;save();refresh()}
 // what your base lets you build: nothing without one, Mk I in the shoddy farm, Mk II once a proper one is set up. Upgrades already fitted, and Mk II parts you find, always work
@@ -3409,7 +3409,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-setbase]')
 const REP={min:0,max:100,first:12,again:6,vex:15,flee:-6,home:-4,step:.0025,ranks:[[-50,'Runaway'],[0,'Unknown'],[15,'Known'],[30,'Respected'],[50,'Feared'],[75,'Legend']]};
 const repOf=()=>{if(!Number.isFinite(GS.rep))GS.rep=Math.min(60,6*[1,2,3].reduce((a,n)=>a+Object.keys((GS.bossW||{})[n]||{}).length,0));return GS.rep};
 const repRank=()=>REP.ranks.filter(x=>repOf()>=x[0]).pop()[1];
-function addRep(n){const a=repOf();GS.rep=Math.max(REP.min,Math.min(REP.max,a+n));return GS.rep-a}
+// hidden, and frozen, until the first boss falls. Old saves already know it
+const repOn=()=>NVX()===99||bossW(1)+bossW(2)+bossW(3)>0;
+function addRep(n){if(!repOn())return 0;const a=repOf();GS.rep=Math.max(REP.min,Math.min(REP.max,a+n));return GS.rep-a}
 const repLine=(d,why)=>d?`${d>0?'🏅':'🐔'} Reputation ${d>0?'+':'−'}${Math.abs(d)} (${why}): now ${repOf()}, ${repRank()}`:'';
 const dealM=()=>1-repOf()*REP.step,deal=n=>Math.max(1,Math.round(n*dealM()/5)*5),dealSell=n=>Math.max(1,Math.round(n*(1+repOf()*REP.step)));
 const pct=()=>Math.round(Math.abs(repOf()*REP.step*100));
@@ -3422,7 +3424,7 @@ function bmStock(){const q=GS.bmk=GS.bmk||{s:{},n:0};q.s=q.s||{};for(const x of 
 function bmBoss(){const q=bmStock();q.n=(q.n||0)+1;if(q.n<BMSTOCK.every)return false;GS.bmk=null;bmStock();return repOf()>=BMKT[0].need}
 let bmMsg='';
 function bmBuy(i){const x=BMKT[i];if(!x||repOf()<x.need||GS.money<deal(x.price)||GS.labUp&&!hasUp('ice')||bmStock().s[x.f]<1)return;GS.money-=deal(x.price);GS.bmk.s[x.f]--;GS.ice=GS.ice||[];GS.ice.push({...bmPart(x),from:''});bmMsg=`${FUSE[x.f].n} is in your inventory. Splice it on from the Corral.`;save();refresh()}
-function renderRep(){const r=repOf(),up=REP.ranks.find(x=>x[0]>r),w=(r-REP.min)/(REP.max-REP.min)*100,ice=!GS.labUp||hasUp('ice'),stk=bmStock(),nxt=BMSTOCK.every-(stk.n||0);
+function renderRep(){if(!repOn()){$('repb').innerHTML=$('bmk').innerHTML='';return}const r=repOf(),up=REP.ranks.find(x=>x[0]>r),w=(r-REP.min)/(REP.max-REP.min)*100,ice=!GS.labUp||hasUp('ice'),stk=bmStock(),nxt=BMSTOCK.every-(stk.n||0);
   $('repb').innerHTML=`<div class="rph"><b>🏅 ${esc(repRank())}</b><span>Reputation ${r}${up?` · ${esc(up[1])} at ${up[0]}`:''}</span><em class="${r<0?'bad':''}">${r?`Prices ${r>0?'−':'+'}${pct()}% · parts sell for ${pct()}% ${r>0?'more':'less'}`:'Normal prices'}</em></div><i class="rpt"><u style="width:${w}%"></u><s style="left:${(0-REP.min)/(REP.max-REP.min)*100}%"></s></i><small>Beating a boss: +${REP.first}. Fleeing a fight: −${-REP.flee}. Going home early from camp: −${-REP.home}.</small>`;
   const open=r>=BMKT[0].need;$('bmk').innerHTML=`<h3 class="bmh">${BMI} Black market</h3>${!open?`<p class="bml">🔒 Nobody will deal with you until your reputation reaches ${BMKT[0].need}. You have ${r}.</p>`:`<p class="bml">${bmMsg?`<b>${esc(bmMsg)}</b>`:`Designs you can't find anywhere else.${ice?'':' You need the Cryo freezer lab upgrade to store them.'}`}</p><p class="bml">📦 Stock is limited. Next delivery after you beat <b>${nxt} more boss${nxt>1?'es':''} or mutant nest${nxt>1?'s':''}</b>.</p><div class="shop">${BMKT.map((x,i)=>{const F=FUSE[x.f],p=bmPart(x),ok=r>=x.need,left=stk.s[x.f],m=fuseMove(p.k,p.sp,p.fz),d=partBase(p.k,p.sp,p.fz).d;
     return `<div class="pc bmc${ok?'':' lock'}"><span class="bmi">${gx(F.gx)}</span><h3>${gradeTag(p)} ${esc(F.n)}</h3><p>${esc(FZN[p.k])}. ${esc(F.d)}.</p><div class="bmt"><i class="dc atk">${esc(m[0])}${m[1]?' '+Math.round(m[1]*100):''}</i>${[m[2],...[m[3]].flat()].filter(Boolean).map(q=>`<i class="fxw" data-tip="${esc(FX[q]||q)}">${FXW[q]||q}${(q==='dodge'||q==='blind')&&LONG_FZ.includes(x.f)?` ${LONG_R} ROUNDS`:''}</i>`).join('')}${chips(d)}</div><div class="pr"><b>$${deal(x.price)}</b>${ok?`<small class="bmq${left?'':' out'}">${left?`${left} left`:'None left'}</small>`:''}<button data-bmb="${i}" ${ok&&ice&&left&&GS.money>=deal(x.price)?'':'disabled'}>${!ok?`🔒 ${x.need} reputation`:left?'Buy':'Sold out'}</button></div></div>`}).join('')}</div>`}`;bmMsg=''}
@@ -4105,7 +4107,7 @@ function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
 // ================= shop =================
 function renderShop(){
   renderRep();
-  $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length}) or ${POTAT[p.id][1]} reputation (you have ${repOf()}).</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
+  $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length})${repOn()?` or ${POTAT[p.id][1]} reputation (you have ${repOf()})`:''}.</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
 }
 
 // ================= expedition setup =================
@@ -4146,8 +4148,8 @@ const MUT_ATK=['venom','thunder','acid','spurs','howl'],MUT_PAS=['hide','heart',
 function routeRival(team,L){const c=rivalOf(team);c.lvl=Math.max(c.lvl,L+1);c.routeRival=1;return c}
 function mutateWild(c){c.lvl=(c.lvl||1)+1;c.bm=[...new Set([...(c.bm||[]),pick(MUT_ATK),pick(MUT_PAS)])];c.name='Mutant '+String(c.name||'').replace(/^Wild /,'');c.mutant=1;return c}
 // the farm's boss is the first hybrid you and Vex ever made. It isn't `boss`, so it gives no boss rewards and counts for nothing
-// Tutorial and farm foes are your level, arrive hurt, and are never stronger than a set share of the creature they face (EASYF), so almost any hybrid can win
-const EASYF={wild:{k:.55,hp:.75},chief:{k:.62,hp:.8}};
+// Tutorial and farm foes are your level, arrive hurt, and are never stronger than a set share of the creature they face (EASYF, tuned so starter animals clear the trip about 90% of the time)
+const EASYF={wild:{k:.78,hp:.88},chief:{k:.87,hp:.93}};
 function easyFoe(c,me,kind){const E=EASYF[kind];Object.assign(c,{aff:[],adapt:[],bm:[],scars:0,wild:1,injured:true,hurt:E.hp});delete c.flora;
   c.tw=E.k*(me?Math.min(1.1,(pw(cStats(me))/Math.max(1,pw(cStats(c))))**1.5):1);return c}
 // The easy trips only hold, and only give DNA from, animals graded C or D as parents in the balance guide (win rate as a parent under 48.5%)
@@ -4155,7 +4157,7 @@ const LOWG=new Set('meganeura deer zebra hippo wolf crab tortoise gorilla fox pl
 const natE=T=>EZ()?T.nat.filter(x=>LOWG.has(x)):T.nat;
 function yardFoe(node,me,T){const L=me?me.lvl:1;T=T||YARD;if(node<4){const c=genWild(L,{...T,nat:T.nat.filter(x=>LOWG.has(x))},false);c.lvl=L;return easyFoe(c,me,'wild')}
   const c=mkC({a:'pitbull',b:'goat',name:'Duke',lvl:L},0);c.chief=1;return easyFoe(c,me,'chief')}
-function claimDen(lines,c){GS.den=2;const k=baseMut(YARD);if(c&&baseCan(c,TB.savanna)&&!(c.bm||[]).includes(k)){c.bm=[...(c.bm||[]),k];lines.push(baseLine(c,k))}if(GS.tsel==='yard')GS.tsel='savanna';lines.push('🏚️ The farm is yours: your first base. The roof leaks, but it is somewhere to come home to.')}
+function claimDen(lines){GS.den=2;if(GS.tsel==='yard')GS.tsel='savanna';lines.push('🏚️ The farm is yours: your first base. The roof leaks, but it is somewhere to come home to.')}
 const foeNote=L=>{const m=L.find(c=>c.mutant),r=L.find(c=>c.routeRival);if(m)alog(`☢️ ${m.name} has mutated: ${m.bm.map(k=>BMUT[k].n).join(' and ')}.`);if(r)alog(`🥼 ${r.rival} sent ${r.name} to test itself against you.`)};
 // ---- Hazard contracts: opt-in risk for more pay ----
 const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights or at camp',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
@@ -4210,6 +4212,8 @@ const WTINT={tundra:'#e8f6ff',cliffs:'#c8b6ff',volcano:'#ff6a3a',swamp:'#8fe07a'
 const wPts=d=>(d.match(/-?\d+(\.\d+)?/g)||[]).map(Number).reduce((a,v,i,A)=>i%2?a:[...a,[v,A[i+1]]],[]);
 // rounds an outline off by running the curve through the middle of each side
 const WCV={},wCurve=id=>WCV[id]=WCV[id]||(()=>{const P=wPts(WREG[id].p),n=P.length,m=k=>{const a=P[k%n],b=P[(k+1)%n];return `${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`};return `M${m(0)}`+P.map((_,k)=>`Q${P[(k+1)%n].join(' ')} ${m(k+1)}`).join('')+'Z'})();
+// The Old farm while it is your base: a green-grey patch of the savanna with a marker. Only a picture: it can't be picked, and it goes when you set up a proper base
+const farmMark=()=>GS.den===2&&!baseT()&&curSet()===1?`<g class="wfarm" role="img" aria-label="The Old farm, your base" pointer-events="none"><g transform="translate(243 176) scale(1.3) translate(-243 -183)"><path d="M222 183Q220 172 231 169Q243 163 253 169Q264 172 263 182Q264 193 252 196Q240 202 230 196Q221 193 222 183Z" fill="#7d8f74" opacity=".95" filter="url(#wsoft1)"/><path d="M228 182Q229 174 238 173Q250 170 256 177Q260 186 250 191Q237 196 230 190Z" fill="#93a387" opacity=".7" filter="url(#wsoft1)"/><path d="M227 189l1.500-3 1.500 3M255 190l1.500-3 1.500 3M233 174l1.300-2.600 1.300 2.600M252 174l1.300-2.600 1.300 2.600M229 180h5M251 184h6" fill="none" stroke="#53634c" stroke-width="1" stroke-linecap="round"/></g><g class="wmk" transform="translate(242.500 172)"><circle r="8.500"/><text y="3.800" text-anchor="middle">🏚️</text></g><text class="wd" x="242.500" y="190.500" text-anchor="middle">Your base</text></g>`:'';
 function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.id===sel),on=onT?sel:'',onR=onT?regOf(onT):'';
   const hit=L.map(T=>{const beat=bossBeat(T.id),bn=BY[bossOf(T)].n,home=GS.base===T.id,o=T.id===on;
     return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}${beat?', boss gone':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'gone for good. Mutants have moved in':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(regOf(T))}"/></g>`}).join('');
@@ -4224,7 +4228,7 @@ function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.
       ${on?`<rect width="400" height="250" class="wdm" fill="#06121c" opacity=".2" mask="url(#wdim)"/>`:''}</g>
     ${hit}
     ${on?`<g class="wsel" pointer-events="none"><path class="wsg" d="${wCurve(onR)}" filter="url(#wsoft)"/><path d="${wCurve(onR)}"/></g>`:''}
-    <g pointer-events="none">${lab}</g></svg>
+    <g pointer-events="none">${farmMark()}${lab}</g></svg>
     <button data-t="rand" class="wrand${sel==='rand'?' on':''}" aria-pressed="${sel==='rand'}" data-tip="Free: you're dropped somewhere random that matches your tier's danger, revealed when you set out">🎲 Random <span>free</span></button></div>`}
 const RNODE={fight:{e:'⚔️',n:'Fight',d:'A wild hybrid blocks the path.'},mutant:{e:'☢️',n:'Mutant',d:'A stronger wild hybrid with two mutations, one of them an extra attack. Pays 75% more.'},rival:{e:'🥼',n:'Rival',d:'A rival scientist\'s creation, with a cybernetic limb and an implant. Pays 2.5×, but if you lose, it may drag your creature away.'},event:{e:'❓',n:'Event',d:'Something odd on the trail. Your choices decide how it goes.'},
   camp:{e:'🔥',n:'Camp',d:'Rest well (heal 50%, +30 control) or patch every limb.'},cache:{e:'💰',n:'Cache',d:'An abandoned supply cache: cash, potions or DNA.'},secret:{e:'✦',n:'Secret',d:''},boss:{e:'👑',n:'Boss',d:'The biome\'s boss. Win to finish the expedition.'},chief:{e:'🐕',n:'Guard dog',d:'Duke, an old hybrid, still guards the barn. He is your level and nowhere near a real boss. Beat him to claim the farm.'},nest:{e:'☣️',n:'Mutant nest',d:'The boss is gone for good, and mutants have moved in. Clear them out to finish the expedition.'}};
@@ -5515,7 +5519,7 @@ function endFight(wi){
   const aboOut=mode==='exp'&&wi===0&&EXP.node<4&&!pool.some(f=>f.mine&&!f.dead);
   if(bs0){const rl=thinkNew(GS.terr);if(rl)extra.push(rl)}
   {const n=vx0?REP.vex:bs0?bs0:BT.fled&&!BT.slip&&!spar?REP.flee:0,t=n&&repLine(addRep(n),n>0?'boss beaten':'you fled');if(t)extra.push(t)}
-  if(mode==='exp'&&EZ()&&wi===0&&EXP.node===4)claimDen(extra,meF.c);
+  if(mode==='exp'&&EZ()&&wi===0&&EXP.node===4)claimDen(extra);
   try{if(wi===0){for(const f of (BT.team?BT.team[1]:[l]))if(f&&f.c){if(f.c.counter)counterBeaten(f,extra);if(f.c.turnedId)recoverTurned(f,extra);if(f.c.looseId!=null)looseBeaten(f,extra)}
     if(BT.rescue){const rc=GS.roster.find(x=>x.id===BT.rescue);if(rc&&rc.capt){delete rc.capt;rc.injured=true;addDis(rc,-15);extra.push(`🔓 ${rc.name} is free! It limps out of the cage and presses against you. It trusts you more now.`)}}}
     counterTick(wi,extra)}catch(e){console.error(e)}
@@ -5918,12 +5922,14 @@ const tutHurt=()=>GS.roster.find(c=>c.injured&&!c.capt);
 function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:tutHurt()?['roster']:['arena']}
 const tutJ=()=>GS.tt===3?'scraps':'grants';
 const tutNo=id=>TUT()&&id!=='saves'&&id!==document.body.dataset.tab&&!tutTabs().includes(id);
+// what the Shop step still wants you to buy: one Healing tonic and one Field splint (skipped if you can't afford it)
+const tutBuy=()=>['tonic','splint'].find(k=>!(GS.tb||{})[k]&&GS.money>=deal(PB[k].price));
 function tutStep(){if(!TUT())return;const t0=GS.tt,tab=document.body.dataset.tab,on=k=>tab==='journal'&&JTAB===k;let t=t0;
   if(t===0&&GS.roster.length)t=1;if(t===1&&tab==='roster')t=2;if(t<=2&&NVX()>=1&&!BT&&!EXP)t=(GS.scr||[]).length?3:4;
   if(t===3&&on('scraps'))t=4;
   if(t===4&&on('grants')&&!stQ){t=5;instCard()}
   if(t===5&&(!gReady().length||GRANTS.some(g=>(GS.gr||{})[g.id]===1)))t=6;
-  if(t===6&&tab==='shop')t=7;
+  if(t===6&&tab==='shop'&&!tutBuy())t=7;
   if(t===7&&GS.roster.length&&!tutHurt()&&tab==='arena')t=9;
   if(t!==t0){GS.tt=t;if(t===9)tutDone();save()}
   tutGrey()}
@@ -5999,7 +6005,7 @@ $('inv').addEventListener('click',e=>{const f=e.target.closest('[data-ivf]');if(
   const b=e.target.closest('[data-ivbelow]');if(b){sellBelow(b.dataset.ivbelow);return}
   const o=e.target.closest('[data-ivs]');if(o)sellOne(o.dataset.ivs)});
 $('dos').addEventListener('change',e=>{const q=e.target.closest('[data-pick]');if(!q)return;const k=q.dataset.pick;SPK=SPK.id===SEL?{...SPK,[k]:q.value}:{id:SEL,[k]:q.value};/* each slot keeps its own pick */renderDossier();$('dos').querySelector(`[data-pick="${k}"]`)?.focus()});
-$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(!potOK(p.id)||GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;save();refresh()});
+$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(!potOK(p.id)||GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;if(TUT())GS.tb={...GS.tb,[p.id]:1};save();refresh();try{guideTick()}catch(e){}});
 $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
 $('s2').addEventListener('change',renderPreviews);
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;const v='c'+b.dataset.sq;
@@ -6011,7 +6017,7 @@ $('haz').addEventListener('change',e=>{const k=e.target.dataset.haz;if(!k)return
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b||b.disabled)return;GS.tier=+b.dataset.tier;save();renderPreviews()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||BT||EXP||NVX()<1)return;GS.tsel=b.dataset.t;save();fillArena()});
 $('fall').onclick=feedAll;document.addEventListener('click',e=>{if(e.target.closest('[data-tourmain]')){GS.tut=GS.tut||{};tourStart(TOUR_MAIN,'main')}});document.addEventListener('click',e=>{const rb=e.target.closest('[data-rescue]');if(rb)startRescue(+rb.dataset.rescue)});document.addEventListener('click',e=>{if(e.target.closest('#stok'))return storyClose();const jt=e.target.closest('[data-jt]');if(jt){JTAB=jt.dataset.jt;renderJournal();return}const cl=e.target.closest('[data-claim]');if(cl)return claimGrant(cl.dataset.claim);const lu=e.target.closest('[data-lup]');if(lu)return buyUp(lu.dataset.lup);if(e.target.closest('#vxgo'))vexFight()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stm').hidden)storyClose()});document.addEventListener('click',e=>{const cp=e.target.closest('[data-cpart]');if(cp)splice(+cp.dataset.cpart,+cp.dataset.cfor)});document.addEventListener('click',e=>{const tb=e.target.closest('[data-trail]');if(tb)trailChoose(tb.dataset.trail)});document.addEventListener('click',e=>{if(e.target.closest('#amfeed')){const st=myTeam().filter(c=>mealsOf(c)<1);for(const c of st)feedFood(c.id);if(!myTeam().some(c=>mealsOf(c)<1))$('amsg').hidden=true}});$('exb').onclick=startExp;$('spb').onclick=startSpar;
-$('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust, −${-REP.flee} reputation)`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
+$('flee').onclick=()=>{if(!BT||BT.over||BT.busy||BT.f[BT.turn].cpu)return;if(!BT.flee){BT.flee=true;$('flee').textContent=BT.mode==='spar'||BT.mode==='pvp'?'Click again to flee':`Click again to flee (+${DISTRUST.flee} distrust${repOn()?`, −${-REP.flee} reputation`:''})`;return}BT.fled=true;alog(`${BT.f[0].name} flees the fight.`);endFight(1)};
 $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest('#ctl'))return;
   const tg=e.target.closest('[data-tg]');if(tg&&BT&&!BT.over&&!BT.busy){BT.tgt=tg.dataset.tg;const fo=BT.f[1-BT.turn];if(fo)fo.myTg=BT.tgt;controls();return}
   if(e.target.closest('#again')){closeBT();return}
@@ -6172,8 +6178,8 @@ const STORY=[
     x:`Years ago, in a leaky old barn, Dr. Vex and I spliced our first hybrid, and it sat when we told it to. Its young were stronger but slower to listen, and theirs were stronger still, until we worked out where it was heading: a generation so powerful that nobody could control it. We called it <b>the Singularity</b>.<br><br>We published it as a warning, but <b>the Institute</b> read it as a way to make weapons, and soon it was offering a fortune to whoever could build the strongest hybrid. Scientists came from all over the world to compete. I begged Vex to stay out of it, but the prize kept growing, and one morning her desk was empty.<br><br>She's the best there is, so if anyone takes this too far, it will be her. Stopping it will take DNA from every species, which costs far more than I have, so I've entered the contest too. <b>I'll take the Institute's money, and I won't tell them what it's for.</b><br><br>It starts with one more hybrid, and this time I'm building it alone.`},
   {id:'first',ch:0,e:'💭',t:'A name',w:()=>GS.roster.length+(GS.grave||[]).length>0,nm:()=>newest(),tl:'First-generation hybrids like {n} are the best behaved you\'ll ever have. Every generation after this listens a little less.',
     x:n=>`The contest form has a box for a number and nothing for a name, so you write <b>${n}</b> in the margin and press hard enough that they'll have to read it.<br><br>It looks up when you say it out loud, and when you try again from the far side of the room, it comes. You're halfway through being proud of yourself when you remember the numbers: this is the first generation, and it's the best behaved any of them will ever be.`},
-  {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,tl:'The Old farm is your first base. The creature that won it is used to the savanna now, and it\'s time to go after the boss there.',
-    x:`This is the barn where you and Vex built Duke, the first one, and after all these years alone he still sits when he's told to, because nobody ever came back to tell him he could stop. You tell him now. He stays by the door anyway.<br><br>The roof leaks in four places, but there's one dry corner and a roll of tape in the drawer, which makes it the best lab you've got, and <b>your first base</b>. It stands in the savanna, so the animals that live here get used to the place, and the one that won it already has.<br><br>It will do better out there now, and you're ready to go after whatever is running the savanna.`},
+  {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,tl:'The Old farm is your first base. One in three animals you make there is born adapted to the savanna. It\'s time to go after the boss out there.',
+    x:`This is the barn where you and Vex built Duke, the first one, and after all these years alone he still sits when he's told to, because nobody ever came back to tell him he could stop. You tell him now. He stays by the door anyway.<br><br>The roof leaks in four places, but there's one dry corner and a roll of tape in the drawer, which makes it the best lab you've got, and <b>your first base</b>. It stands in the savanna, so <b>about one in three of the animals you make here will be born used to the place</b>, and do better out there than anything you brought with you.<br><br>You're ready to go after whatever is running the savanna.`},
   {id:'bench',ch:0,e:'🔧',t:'Something to build on',w:()=>GS.den===2&&GS.rx>=1,tl:'Build a workbench in the Corral to upgrade your creatures\' limbs. For better upgrades you need a proper base: beat an area\'s boss, then set up there.',
     x:`You sit in the barn and go over the trip. The animals out there were tougher than yours, and training alone won't close the gap, but there's that dry corner by the door, and you still remember how the two of you used to set up a bench.<br><br><b>Build a workbench</b> in the <b>Corral</b>, and you can upgrade your creatures' limbs. It will all be held together with tape, so for anything better you'll need a <b>proper base</b>: beat the boss of an area, then set up there.`},
   {id:'win1',ch:1,e:'🏆',t:'An impressive kill',w:()=>P_.wins()>=1,tl:'The Institute pays for every win, and each win brings DNA that unlocks new species. The DNA is what you\'re really here for.',
@@ -6512,7 +6518,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 const HINTS=[
   {id:'parents',tab:'lab',sel:'.pk.pa',t:'Pick two parents',x:'Choose a species on each side. Dark silhouettes are locked: beat wild creatures to collect their DNA.',ntab:1},
   {id:'create',tab:'lab',sel:'#mk',t:'Create it',x:'The middle shows your hybrid, its stats and moves. Press Create to bring it to life.',ntab:1},
-  {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less and your reputation drops.'},
+  {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less.'},
   {id:'b_sts',when:()=>myTurn()&&document.querySelector('#f1 .sts i,#f0 .sts i'),sel:'#f1 .sts,#f0 .sts',t:'Status icons',x:'Effects like bleeding or stun show here. Hover or tap an icon to see what it does.'},
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
   {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
@@ -6581,7 +6587,7 @@ function tutNext(tab,nav,me){const t=GS.tt,jt=k=>`#jtabs [data-jt="${k}"]`,c=me[
   if(t===3)return J('scraps',tab==='journal'?'This is your field guide. Notes you find are kept under Scraps. Open it.':'You brought a note home. Put it in your field guide: open the Journal.');
   if(t===4)return J('grants',tab==='journal'&&JTAB==='scraps'?'Highlighted notes are about animals you have DNA for. Check them before you splice. Next, open Grants.':'Next, open Grants, to see who is paying for all this.');
   if(t===5)return tab==='journal'&&JTAB==='grants'?{sel:'#jbody [data-claim]',x:'The Institute pays when you reach a goal. You have one ready: press Claim.'}:J('grants','The Institute has money for you. Open Grants.');
-  if(t===6)return{sel:nav('shop'),x:'Now you can afford supplies. Open the Shop.'};
+  if(t===6)return tab!=='shop'?{sel:nav('shop'),x:'Now you can afford supplies. Open the Shop.'}:tutBuy()==='tonic'?{sel:'[data-buy="tonic"]',x:'Buy a Healing tonic. It heals 35% in a fight, and cures an injury at home.'}:{sel:'[data-buy="splint"]',x:'Now buy a Field splint. If a foe breaks a body part, the splint fixes it so you get that move back.'};
   const h=tutHurt();if(h){const sel=`[data-care="tonic:${h.id}"]`,p=tab==='shop'?'Healing tonic heals in a fight and cures injuries at home. Calming spray gives control back. ':'';
     return tab!=='roster'?{sel:nav('roster'),x:`${p}${h.name} is hurt: open the Corral to heal it.`}:vis(document.querySelector(sel))?{sel,x:`${h.name} is hurt, and fights with less health. Press Heal.`}:{sel:'#roster .rc',x:`${h.name} is hurt. Tap it, then press Heal.`}}
   return{sel:nav('arena'),x:(tab==='shop'?'Healing tonic heals in a fight. Calming spray gives control back. More potions unlock as you collect DNA. ':'')+(GS.den?'The farm is yours, and now you can clear the Savanna for real. Open Hunt.':'Next: win your first base. Open Hunt and go to the Old farm. The other areas are open too.')}}

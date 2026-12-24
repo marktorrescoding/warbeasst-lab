@@ -103,7 +103,10 @@ async def play(browser, url, w, h, bad, errs, lose=False):
         await ev(FIGHT, True); await ok("$('stm').hidden", "a story card covers the first note"); await lesson("note1", "note")
         await ok("GS.scr.length===1&&!GS.scr[0].h", "the first note should be a whole one")
         await ok("GS.den===2&&GS.bench===0&&GS.tsel==='savanna'&&P_.bosses()===0", "winning should give the farm, and count as no boss")
-        await ok("!baseCan(GS.roster[0],TB.savanna)||GS.roster[0].bm.includes('at_sav')", "the winner should settle in")
+        await ok("!(GS.roster[0].bm||[]).includes('at_sav')", "the winner should not adapt")
+        await ok("(()=>{let n=0;for(let k=0;k<900;k++){const c=mkC({a:'goat',b:'deer',p:{}},0);c.bm=[];if(baseRoll(c,BASE.born))n++}return n>240&&n<360})()", "one in three new animals should be born adapted")
+        await ok("(()=>{const m=worldMap('savanna'),h=GS.base;GS.base='swamp';const n=worldMap('savanna');GS.base=h;return m.includes('wfarm')&&!m.includes('wyard')&&!n.includes('wfarm')&&!inYard()})()", "the farm should be on the map as a picture only, until the base moves")
+        await ok("!repOn()&&addRep(-6)===0&&!$('repb').innerHTML&&!$('bmk').innerHTML&&!$('shp').textContent.includes('reputation')", "reputation should be hidden before the first boss")
     await ok("GS.nex===1", "that should end the first expedition")
     if lose:
         await click("#again"); await closecards(); await ev("guideTick()")
@@ -120,7 +123,9 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ev("GS.dna=Object.fromEntries(Object.keys(GS.dna).slice(0,7).map(k=>[k,1]))")
     await click("[data-claim]"); await want('a[href="#shop"]')
     await click('header nav a[href="#shop"]'); await pg.wait_for_timeout(200)
-    await ok("[...document.querySelectorAll('#shp [data-buy]')].map(b=>b.dataset.buy).sort().join()==='spray,tonic'", "the shop should only sell health and control potions"); await shot("shop")
+    await ok("[...document.querySelectorAll('#shp [data-buy]')].map(b=>b.dataset.buy).sort().join()==='splint,spray,tonic'", "the shop should sell health, control and splints"); await want('[data-buy="tonic"]'); await shot("shop")
+    await click('[data-buy="tonic"]'); await want('[data-buy="splint"]'); await ok("GS.tt===6", "the shop step should wait for the splint"); await shot("shop2")
+    await click('[data-buy="splint"]'); await ok("GS.tt===7&&GS.inv.splint>0", "both potions bought should end the shop step")
     await ev("GS.roster[0].injured=true;refresh()"); await want('a[href="#roster"]')
     await click('header nav a[href="#roster"]'); await pg.wait_for_timeout(200); await shot("heal")
     await ev("guideTick();gdEl.click()"); await pg.wait_for_timeout(300); await ev("GS.roster[0].injured=false;refresh()")
@@ -130,7 +135,7 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ok("!inYard()&&!document.querySelector('.wyard')", "the farm is won, so the Savanna is next")
     await ok("!GS.pty&&!vis($('pm'))&&!vis($('ptip'))&&!benchDue()", "parties and the workbench should wait"); await shot("hunt2")
     # the first real expedition: the boss brings in parties
-    await ev("GS.tsel='savanna';GS.guide=true;GS.rep=5;GS.nemesis=null;GS.roster[0].meals=3;GS.money=500;fillArena();startExp()")
+    await ev("GS.tsel='savanna';GS.guide=true;GS.rep=0;GS.nemesis=null;GS.roster[0].meals=3;GS.money=500;fillArena();startExp()")
     await ok("EXP&&!EXP.tut&&EXP.rt.L[4][0].t==='boss'", "the next trip should be a real one"); await lesson("rt2", "route2")
     await ev("const m=GS.roster[0];EXP.carry={hp:cStats(m).hp,ctrl:80,broken:[]};EXP.node=4;EXP.rt.cur=[3,0];EXP.rt.L[3][0].nx=[0];EXP.rt.L[3][0].ev={};EXP.rt.L[4][0].ev={};routeOpen();routeGo(4,0)"); await pg.wait_for_timeout(300)
     for _ in range(4):   # an encounter on the way may come first
@@ -138,7 +143,7 @@ async def play(browser, url, w, h, bad, errs, lose=False):
         await ev("rtPrep(rnodeAt(4,0))"); await pg.wait_for_timeout(200)
     await ok("GS.pty===1&&$('rstop').textContent.includes('better retreat')", "the first boss should bring in parties"); await shot("boss")
     await click('[data-scout="home"]'); await pg.wait_for_timeout(200)
-    await ok("!EXP&&GS.rep===5&&GS.rx===1", f"slipping away should be free"); await click("#again"); await closecards()
+    await ok("!EXP&&!GS.rep&&GS.rx===1", f"slipping away should be free"); await click("#again"); await closecards()
     await ok("benchDue()&&GS.seen.bench===1", "the workbench should come after the first real trip"); await ev("GS.roster[0].injured=false;GS.money=500;refresh();guideTick()")
     await ev("showTab('roster')"); await want("[data-bench]"); await shot("bench")
     await ok("upCap()===0", "no upgrades before the workbench"); await click("[data-bench]"); await ok("GS.bench===1&&upCap()===1&&GS.money===500-deal(BENCH)", "the workbench should allow Mk I")
@@ -150,6 +155,7 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ev("GS.scr=[{t:'want',a:'goat',b:'lion',w:'savanna',v:0,c:'rip'},{t:'body',a:'lion',w:'savanna',v:1,c:'blood'},{t:'pair',a:'goat',b:'deer',k:'head',w:'savanna',v:0,h:'L'},{t:'tip',a:1,w:'savanna',v:2,c:'claw'}];delete GS.dna.lion;renderScraps();document.querySelector('[data-scall]').click()"); await pg.wait_for_timeout(300)
     await ok("JTAB==='scraps'&&document.querySelectorAll('.scw.own').length===2&&document.querySelector('.scw').classList.contains('own')", "notes about owned DNA should be highlighted first"); await shot("notes-all")
     await ok("document.documentElement.scrollWidth<=innerWidth", "sideways scroll in the notes")
+    await ev("GS.bossW={1:{savanna:1}};refresh()"); await ok("repOn()&&$('repb').textContent.includes('Reputation')&&addRep(12)===12", "reputation should start with the first boss"); await ev("GS.bossW={};GS.rep=0;refresh()")
     # searching the parent lists
     await ev("showTab('lab');GS.dna.eagle=1;GS.dna.lion=1;buildPickers()")
     find = lambda k, q: ev("([k,q])=>{const e=$('q'+k);e.value=q;e.dispatchEvent(new Event('input'));return [...$('p'+k).children].filter(b=>!b.hidden).map(b=>b.dataset.id).join()}", [k, q])
