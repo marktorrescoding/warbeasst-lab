@@ -119,11 +119,14 @@ Inside the script, sections start with `// ====== name ======`. List them with `
 | `warbeast` | The Institute's demands: who qualifies, never weaker in any area, brought back alive or as a body, solo and party. |
 | `notes` | All 24 areas have a scientist, notes there are signed and about local animals, and the three pages are found in order. |
 | `cleared` | Beaten bosses never return, mutants increase, and nests finish an expedition, solo and party. |
+| `journal` | The Journal's side tabs open, fold and unfold at 360px and 1280px without sideways scrolling. |
 | `sweep` (`--full`) | Every tab, a solo expedition in each biome, party runs, breeding, PvP, 30 random creations, every dossier tab, and a save/reload, with zero page errors. |
 
 The tests use a copy of the game with the `{ … }` wrapper removed (`_test_game.html`, git-ignored, deleted afterwards), so they can call game functions directly. Also look at your change by eye at 390px and 1280px. For balance changes, compare win rates over hundreds of fights before and after.
 
 ## Recent merges
+
+- **Corral tab, Journal side tabs** (claude/corral-journal): the Beasts tab is labelled Corral (its id is still `roster`). The Journal's tabs are a left column that folds to icons (`jFold`, class `jshut`, `GS.jfold`; on phones `jOpen`, which isn't saved, opens it over the page). A new Journal tab needs a `[data-jt]` button with an `<i>` icon and a `<span>` name. New `journal` test.
 
 - **Story rework, the Institute's demands, area scientists, bosses stay gone** (claude/story): the plot is now the Singularity (hybrids improving themselves). The player takes the evil Institute's prize money to buy the DNA that stops it (`STORY`; two cards have choices, `GS.stc`). After 2, 7 and 13 bosses the Institute demands a creature (`WBN`, `GS.dem`, `demCard`). It comes back as a warbeast (`wbFoe`: everything it had plus one level, never scaled down) in an area that suits it (`wbArea`), hesitates on about 1 turn in 5, and can be brought back alive under 30% health (`wbBring`) or as a body (`wbDead`). Every area has a scientist in `SCI` with three signed pages (`findPage`, `GS.pg`), and scraps are signed and about local animals (`x.w`). **A new area needs an `SCI` entry.** A beaten boss never returns: `EXP.clr`/`clr()` gives more mutants and a `nest` as the last stop, so `EXP.node===4` no longer always means a boss. The Deep earth doesn't loop any more. Player pay and win rates after this change haven't been measured. New tests: `story`, `warbeast`, `notes`, `cleared`.
 

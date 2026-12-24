@@ -85,8 +85,8 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **Extract signature** ($90, or $150 for the ten strongest, two clicks) moves a signature into the inventory so it can be spliced onto another creature. The donor keeps the limb but loses the bonus for good. Wild creatures can also drop signature parts, ears included.
 - Every part gets a grade (A top 35%, B 30%, C 22%, D the rest) from its stats and move, compared with all parts of the same kind. Signatures are at least A. Upgrades and robotics raise a grade by one, but never past A: only fusion parts are S.
 - Parts from the boss species (both sets) are 12% stronger, in the stats they add and in move power. Tune it in `BOSSUP`.
-- Each limb card on the Beasts page shows the grade of the limb the creature is wearing, on the same scale as spare parts. A limb whose signature was extracted drops one grade.
-- Spare parts live on the Inventory page, and each limb card on the Beasts page has a dropdown of the spares that fit. See Inventory.
+- Each limb card in the Corral shows the grade of the limb the creature is wearing, on the same scale as spare parts. A limb whose signature was extracted drops one grade.
+- Spare parts live on the Inventory page, and each limb card in the Corral has a dropdown of the spares that fit. See Inventory.
 - The breeding panel shows both chosen parents side by side.
 
 ### Reputation and the black market
@@ -175,7 +175,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Creating or breeding plays a short petri dish scene: a drop from each parent, mixing, then the creature rises or the culture dies. Tap or press Escape to skip. Reduced motion goes straight to the result.
 
 ### Plants and fungi
-- Plants, algae, fungi and slime molds are never parents or body parts. They are a **graft**: one per creature, added on the **Botany** tab of the Beasts page for $250 (reputation changes the price). It is permanent: it can't be replaced or removed, a second click confirms it, and the tab greys out afterwards.
+- Plants, algae, fungi and slime molds are never parents or body parts. They are a **graft**: one per creature, added on the **Botany** tab in the Corral for $250 (reputation changes the price). It is permanent: it can't be replaced or removed, a second click confirms it, and the tab greys out afterwards.
 - It needs a mix of two animals, at level 4 or higher, and two different bosses beaten. You also need the plant's DNA, won from the wild creatures that carry one (about a quarter of them where plants grow, `WILD_FLO`).
 - A graft tints the coat and grows leaves, vines, flowers or caps on it. It adds no limbs and no stats, can't be broken, and isn't passed on by breeding.
 - **Plants** give one passive: Spines (cactus) return 35% of the damage and can cause bleeding, Pollen (sunflower) blinds and heals 4% a turn, Sweet scent (rose) charms, Poison coat (flytrap) poisons, Regeneration (pitcher plant) heals 5% a turn, Tangling vines (kelp) snare and weaken.
@@ -197,7 +197,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Tune in `CY_LIFE`, `CY_UPKEEP`, `CY_SKIP`, `CY_LV`, `CYBOOST`, `CYBARE` and `CYB`.
 
 ### Feed all
-- The Beasts page has a Feed all button. It buys snacks for everyone at home, hungriest first, until each is within 15 of full or the money runs out.
+- The Corral has a Feed all button. It buys snacks for everyone at home, hungriest first, until each is within 15 of full or the money runs out.
 
 ### Weather
 - Thick fog and the savanna dust storm are painted from tileable noise with light and shadow, and drift behind and in front of the fighters. The storm lasts for the round it blinds. Tune in `WXK` (colours) and `WXL`/`WXF` (layers).
@@ -205,7 +205,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 ### Simpler meals, cleaner builder, Breed tab
 - **Meals:** every creature holds up to 3 meals (🍖🍖🍖). Each expedition eats one, and with none left it stays home until fed. One Feed button refills it, and Feed all feeds everyone. No more food points, portions, diets or hunger penalties. Feeding still earns back trust.
 - **Builder:** gene fine-tuning starts folded into a one-line bar. With it folded, the stats, moves, name and Create button sit beside the creature, so the builder fits a laptop screen. The parent lists scroll inside their own columns.
-- **Breed tab:** breeding has its own tab next to Beasts.
+- **Breed tab:** breeding has its own tab next to the Corral.
 
 ### Battle polish
 - **Shadows:** a creature's shadow fades away when it's knocked out.
@@ -234,7 +234,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - One column per part type, best tier first. Matching parts (same slot, species, upgrade level) stack.
 - **Combine:** two matching parts become Mk I, two Mk I become Mk II. Each level raises the grade by one and works like a limb upgrade. Two worn robotic parts merge their remaining fights, up to 20. Ears can't combine.
 - **Sell everything below** S, A, B or C, for all types or the chosen one (two clicks). Robotic parts are skipped and only sell one at a time.
-- **Beasts page:** a card per slot with a dropdown of the spares that fit, by tier, showing what each would change. Swapped-out parts keep their Mk I or Mk II.
+- **Corral:** a card per slot with a dropdown of the spares that fit, by tier, showing what each would change. Swapped-out parts keep their Mk I or Mk II.
 - On desktop both pages fit the window, and long lists scroll inside their own box.
 
 ### Potions at camp
@@ -248,6 +248,10 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Each left three pages, every one about an animal of that area. Page 1 comes with your first win there. Page 2 is in a cache or secret (or a 25% chance after a win) and has that animal's DNA taped to it. The boss gives whatever is left. The Hunt tab and the route say where the next page is, and the Journal's Case files tab keeps them. State: `GS.pg`; code: `findPage`, `pgHint`.
 - Torn scraps are about animals of the area you find them in and are signed by its scientist (`x.w`). Fusion notes prefer recipes that use a local animal. Rival creatures belong to that area's scientist and have a local animal as one parent.
 - Finishing sets of notes moves the story on: 3 and 5 contestants, 2 of Vex's team, and Theo Crane's.
+
+### Corral and Journal tabs
+- The Beasts tab is now called **Corral** (its page id is still `roster`).
+- The Field journal's tabs run down the left side and fold to icons with the « button (`jFold`). Computers remember the choice (`GS.jfold`). On phones they start folded, open over the page, and fold again when you pick one.
 
 ### Beaten bosses stay gone
 - Once you beat an area's boss it never comes back. You can still explore there (`EXP.clr`, `clr()`): half of the plain fights become mutants, and the route ends at a **mutant nest** (solo: a mutant and a minion; party: three creatures, two of them mutants) that pays 75% more. Clearing a nest still counts towards black market deliveries.
@@ -327,14 +331,14 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - **American cockroach:** a flat, glossy, banded insect with long antennae and an Unkillable scuttle signature (+8 speed, +14 health). Found in swamps, caves and volcanoes.
 
 ### Tutorial, icon guide, simpler story
-- **Guided tour:** new players get a short spotlight tour after the opening story card. It covers picking parents, reading the hybrid, creating it, then Beasts, Hunt and the Journal. A second short tour runs on your first fight: health and control, moves and charge, aiming at limbs, letting loose, and status icons. Replay it from Journal › Guide.
+- **Guided tour:** new players get a short spotlight tour after the opening story card. It covers picking parents, reading the hybrid, creating it, then the Corral, Hunt and the Journal. A second short tour runs on your first fight: health and control, moves and charge, aiming at limbs, letting loose, and status icons. Replay it from Journal › Guide.
 - **Guide tab:** every icon, creature tag and screen explained in one place, plus fight basics.
 - **Story:** rewritten in plain, short beats with the same plot: Vex's creatures escaped, Helix is behind it, beat the bosses and the Chimera, and finish the species book.
 
 ## Guide mode, first-time hints, simpler backgrounds
 
 - **Guide mode**: a `? Guide` toggle in the header (on by default for brand-new players). The next useful thing to click glows, and a bar at the bottom says why: create your first creature, close the story card, feed hungry beasts, open the Journal when it has news, rescue a captured creature, pick a move in battle, continue at camp, and so on.
-- **First-time hints**: every feature explains itself once, the first time it appears: each tab (Beasts, Inventory, Breed, Hunt, Shop, Journal, PvP, Graveyard, Earn cash, Codex, Saves), gene edits, trail encounters, camp, field surgery, terrain events, hazards, captures and rescues, the family tree and rival creatures. Hints wait for story cards and tours to close and never stack back-to-back.
+- **First-time hints**: every feature explains itself once, the first time it appears: each tab (Corral, Inventory, Breed, Hunt, Shop, Journal, PvP, Graveyard, Earn cash, Codex, Saves), gene edits, trail encounters, camp, field surgery, terrain events, hazards, captures and rescues, the family tree and rival creatures. Hints wait for story cards and tours to close and never stack back-to-back.
 - **Backgrounds**: battle scenes are now simple low-res pixel art per terrain (flat sky bands, stepped hills, a few chunky props). The dust storm, fog overlays and floating particles are gone; the dust storm still blinds plain-coated creatures as a rule.
 - **Birth dish**: the new creature now stands on the dish at full size and the whole scene scales to fit the screen.
 
@@ -356,7 +360,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 
 - **Tips instead of tours**: first-time explanations are small bubbles that point at the thing they explain, follow it while you scroll, and close by themselves or with any click. No dark overlay, nothing to click through, at most one every ~12 seconds. The Lab tour and first-fight tour no longer start on their own (replay them from Journal › Guide); their steps became tips that appear as you reach each thing, including potions and Flee.
 - **Guide mode** highlights with an outline only (no layout shift). In fights it points at a Healing tonic when health is low, and at Flee when health is very low with no tonic.
-- **Care shortcuts**: an injured creature shows a red bar in Beasts with one **Heal** button (uses a tonic, or buys one and uses it). A missing limb shows **Fit a new tail** (jumps to that slot on the Limbs tab, lit up) and **Regrow**. The Hunt tab and Guide mode offer the same.
+- **Care shortcuts**: an injured creature shows a red bar in the Corral with one **Heal** button (uses a tonic, or buys one and uses it). A missing limb shows **Fit a new tail** (jumps to that slot on the Limbs tab, lit up) and **Regrow**. The Hunt tab and Guide mode offer the same.
 - **Snouts**: cat-type muzzles and rabbit-type snouts are now their own shape jutting past the head, with an outline, jaw line and chin. Fangs grow from the mouth line. Sleepy eyelids are crescents instead of head-coloured squares. Species sprites regenerated.
 - **Breeding** always shows how the two candidates are related: former partners (with how many young), full/half siblings, parent and young, grandparent, aunt or uncle, cousins, or not related.
 - Journal › Guide has a section on potions and fleeing.
@@ -475,9 +479,9 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 - Generations are labelled G1, G2, G3… everywhere (no more F). In the family tree, creatures made from scratch are marked 🧪 Lab-made.
 - Black market part tags now use a drawn sunglasses icon that shows on every device.
 
-### Fixes: missing stats in boss fights, long Beasts list
+### Fixes: missing stats in boss fights, long Corral list
 - In fights with several foes, a creature's attack/defence/speed line no longer goes blank after it says something.
-- With lots of creatures, each card in the Beasts list keeps its full size instead of being squashed and overlapping the next one.
+- With lots of creatures, each card in the Corral list keeps its full size instead of being squashed and overlapping the next one.
 
 ### Events you play, not click through
 - Each event opens with a little scene: your creature facing whatever you've run into, in front of the biome's scenery.
