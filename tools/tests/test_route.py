@@ -13,9 +13,12 @@ async def trails(pg):
     """Trail icons: every line to a fight has one, and it plays before the fight. Mutant and rival stops send the right foe."""
     fails = []
     await pg.evaluate(RESET, False)
-    bad = await pg.evaluate("""()=>{let bad=0;for(let i=0;i<300;i++){const R=genRoute();for(let l=0;l<4;l++)for(const a of R.L[l]){const ks=Object.values(a.ev);if(new Set(ks).size!==ks.length)bad++;
-      for(const k of a.nx)if(!!rtLeg(a,R.L[l+1][k])!==['fight','mutant','rival','boss'].includes(R.L[l+1][k].t))bad++}}return bad}""")
+    bad = await pg.evaluate("""()=>{let bad=0;for(let i=0;i<300;i++){const R=genRoute();for(let l=0;l<4;l++)for(const a of R.L[l]){const ks=Object.values(a.ev).filter(k=>k!=='?');if(new Set(ks).size!==ks.length)bad++;
+      for(const k of a.nx)if(!!rtLeg(a,R.L[l+1][k])!==['fight','mutant','rival','boss'].includes(R.L[l+1][k].t))bad++}const n=R.L.flatMap(r=>r.flatMap(a=>Object.values(a.ev||{})));if(n.filter(k=>k==='?').length!==Math.round(n.length/3))bad++}return bad}""")
     if bad: fails.append(f"{bad} lines with a missing, extra or repeated trail event")
+    got = await pg.evaluate("""()=>{const seen=new Set();for(let i=0;i<40;i++){EXP.trail={};EXP.trSeen=[];EXP.trailDone={};const R=EXP.rt;R.leg=0;R.hd=3;R.cur=[0,0];R.path=[[0,0]];EXP.node=1;
+      R.L[0][0].nx=[0];R.L[0][0].ev={0:'?'};R.L[1][0].t='fight';routeOpen();routeGo(1,0);if(!TRAIL.some(x=>x.k===EXP.trail[1])||!document.querySelector('#rstop .trev'))return 0;seen.add(EXP.trail[1])}return seen.size}""")
+    if got < 4: fails.append(f"mystery trails should roll random events (saw {got} kinds in 40)")
     for party in (False, True):
         for kind in ("mutant", "rival", "boss"):
             await pg.evaluate(RESET, party)

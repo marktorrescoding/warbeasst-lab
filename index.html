@@ -3493,6 +3493,7 @@ const rnodeAt=(l,k)=>EXP&&EXP.rt&&EXP.rt.L[l]&&EXP.rt.L[l][k];
 // steps 1 and 3 (layers 0 and 2) are combat steps: you can't route around every fight
 const RFIGHT=['fight','mutant','rival','boss'],isRF=n=>RFIGHT.includes(n.t),rollTough=()=>Math.random()<.55?'mutant':'rival';
 function rollRNode(l){const r=Math.random();if(l===0||l===2)return r<.7?'fight':rollTough();return r<.3?'fight':r<.42?rollTough():r<.68?'event':r<.84?'camp':'cache'}
+const MYST={k:'?',e:'❓',n:'something unknown',share:1/3};
 function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
     if(!row.some(isRF))row[rnd(n)].t='fight';L.push(row)}
   L.push([{l:4,k:0,t:'boss',nx:[]}]);
@@ -3500,11 +3501,13 @@ function genRoute(){const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(
     B.forEach((b,j)=>{if(!A.some(a=>a.nx.includes(j)))A[Math.min(A.length-1,Math.round(j*(A.length-1)/Math.max(1,B.length-1)))].nx.push(j)})}
   // one hidden secret per map, off the beaten path
   const sl=pick([1,3]),prev=L[sl-1],sk=L[sl].length,S=SECRET[TERR().id]||SECRET.savanna;L[sl].push({l:sl,k:sk,t:'secret',need:S.need,nx:[rnd(L[sl+1].length)]});pick(prev).nx.push(sk);
-  // deal a trail event to every line that leads to a fight; no event repeats until all have been used
-  let deck=[];for(let l=0;l<4;l++)for(const a of L[l]){a.ev={};for(const k of a.nx)if(isRF(L[l+1][k])){if(!deck.length)deck=shuffle(TRAIL.map(x=>x.k));const i=Math.max(0,deck.findIndex(e=>!Object.values(a.ev).includes(e)));a.ev[k]=deck.splice(i,1)[0]}}
+  // deal a trail event to every line that leads to a fight; no event repeats until all have been used.
+  // Then a third of those lines become mysteries ('?'): their event is rolled when you take them (routeGo)
+  let deck=[];const legs=[];for(let l=0;l<4;l++)for(const a of L[l]){a.ev={};for(const k of a.nx)if(isRF(L[l+1][k])){if(!deck.length)deck=shuffle(TRAIL.map(x=>x.k));const i=Math.max(0,deck.findIndex(e=>!Object.values(a.ev).includes(e)));a.ev[k]=deck.splice(i,1)[0];legs.push([a,k])}}
+  for(const[a,k] of shuffle(legs).slice(0,Math.round(legs.length*MYST.share)))a.ev[k]=MYST.k;
   return{L,cur:null,path:[],hd:STALK.start}}
 // the trail event on the line from stop a to stop b, or null
-const rtLeg=(a,b)=>a&&b&&isRF(b)&&a.ev&&TRAIL.find(x=>x.k===a.ev[b.k])||null;
+const rtLeg=(a,b)=>a&&b&&isRF(b)&&a.ev&&(a.ev[b.k]===MYST.k?MYST:TRAIL.find(x=>x.k===a.ev[b.k]))||null;
 const rtTeam=()=>(EXP?EXP.ids:[]).map(id=>GS.roster.find(c=>c.id===id)).filter(Boolean);
 const rtCan=need=>!need||rtTeam().some(c=>{try{return abil(c)[need]}catch(e){return false}});
 function rtReach(){const R=EXP.rt;if(!R)return[];const l=EXP.node;if(!R.cur)return(R.L[l]||[]).filter(n=>n.t!=='secret');const c=R.L[R.cur[0]][R.cur[1]];return c.nx.map(k=>R.L[l][k]).filter(Boolean)}
@@ -3517,7 +3520,7 @@ function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1
   R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n);for(const k of n.nx){const m=R.L[n.l+1]&&R.L[n.l+1][k];if(!m||!rtShown(m))continue;const[x2,y2]=pos(m),walked=R.path.some(p=>p[0]===n.l&&p[1]===n.k)&&R.path.some(p=>p[0]===m.l&&p[1]===m.k),d=`M${F(x)} ${F(y)}C${F(x+44)} ${F(y)} ${F(x2-44)} ${F(y2)} ${F(x2)} ${F(y2)}`;
     edges+=`<path d="${d}" class="rt-dirt${walked?' walked':''}${!known(m)?' fogged':''}"/><path d="${d}" class="rt-mid${walked?' walked':''}${!known(m)?' fogged':''}"/>`;
     const ev=rtLeg(n,m);if(ev){const kn=known(m),go=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k&&reach.includes(m),t=.6,u=1-t,px=u*u*u*x+3*u*u*t*(x+44)+3*u*t*t*(x2-44)+t*t*t*x2,py=y+(y2-y)*(3*t*t-2*t*t*t);
-      pips+=`<g class="rpip${go?' reach':''}${walked?' walked':''}${kn?'':' fogged'}" ${go?`data-rn="${m.l}:${m.k}"`:''} data-tip="${esc(kn?`On the way: ${ev.n}`:'Something waits on this trail. A flier in your team would scout ahead.')}"><circle cx="${F(px)}" cy="${F(py)}" r="11.5"/><text x="${F(px)}" y="${F(py+4.5)}" text-anchor="middle" font-size="13">${kn?ev.e:'?'}</text></g>`}}}));
+      pips+=`<g class="rpip${go?' reach':''}${walked?' walked':''}${kn?'':' fogged'}" ${go?`data-rn="${m.l}:${m.k}"`:''} data-tip="${esc(kn?`On the way: ${ev.n}`:'Something waits on this trail. A flier in your team would scout ahead.')}"><circle cx="${F(px)}" cy="${F(py)}" r="11.5"/><text x="${F(px)}" y="${F(py+4.5)}" text-anchor="middle" font-size="13">${kn?ev.e:'❔'}</text></g>`}}}));
   R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n),kn=known(n),I=RNODE[n.t],can=n.t!=='secret'||rtCan(n.need),r=reach.includes(n)&&can,done=R.path.some(p=>p[0]===n.l&&p[1]===n.k),cur=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k;
     const S=SECRET[TERR().id]||SECRET.savanna,lab=!kn?'???':n.t==='secret'?(can?S.n:'Locked secret'):I.n,tip=!kn?'Hidden in fog. A flier in your team would scout ahead.':n.t==='secret'?(can?`${S.n}: ${S.d}`:`${S.d} Needs ${NEED[n.need]||'a special ability'}.`):I.d,leg=r&&R.cur?rtLeg(R.L[R.cur[0]][R.cur[1]],n):null,
       rr=n.t==='boss'?25:19,col=kn?COL[n.t]:'#7a8a94',ic=!kn?'❔':n.t==='secret'&&!can?'🔒':I.e,lw=Math.max(34,lab.length*6.2+12);
@@ -3542,7 +3545,7 @@ function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();if(EXP.stalkFix){EX
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
   el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
-    <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight. This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>
+    <p class="rint">Pick where to go next. Lit stops are within reach. An icon on a trail shows what you'll run into on the way to that fight (❓ could be anything). This map hides a secret${rtCan(S.need)?'':' (and not everyone can get to it)'}.${rtFog()?' Fog hides what lies beyond the next step: a flier would scout ahead.':' Your flier scouts the whole route.'}</p>
     ${EXP.rt.stalkMsg?`<p class="rnote good">${esc(EXP.rt.stalkMsg)}</p>`:''}${EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4?`<div class="rcaught"><b>🐾 The Stalker caught up with you.</b> There's no getting around it this time.<button class="go" data-rstalk="1">Fight the Stalker</button></div>`:EXP.rt.hd!=null&&EXP.rt.hd<=2&&EXP.node>0&&EXP.node<4?`<div class="rturn"><span>🐾 The Stalker is ${EXP.rt.hd} step${EXP.rt.hd===1?'':'s'} behind you.</span><button class="ghost" data-rstalk="1" data-tip="Fight it now: a hunter 3 levels above the natives. Pays 2.2× and drops a rare sample.">Turn and fight it</button></div>`:''}
     <div class="rmap${EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4?' dim':''}" style="--rbg:${(SCN[T.id]||SCN.savanna).sky[2]}">${routeSVG()}</div>
     <div class="rleg">${['fight','mutant','rival','event','camp','cache','secret','boss'].map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
@@ -3553,7 +3556,7 @@ function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}
 function routeGo(l,k){const n=rnodeAt(l,k);if(EXP.rt&&EXP.rt.hd!=null&&EXP.rt.hd<=0&&EXP.node<4)return;if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;R.stalkMsg='';if(R.hd!=null)R.hd=Math.min(STALK.start,R.hd-(STALK.cost[n.t]||0));
   if(isRF(n)&&!leg){rtFight(n);return}
   routeOpen();const st=$('rstop');st.hidden=false;document.querySelector('#route .rmap').classList.add('dim');document.querySelectorAll('#route .rfoot,#route .rturn,#route .rcaught').forEach(x=>x.remove()); // finish this stop first
-  if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];EXP.trail[l]=leg.k;EXP.trSeen.push(leg.k);EXP.trQ=null;rtStopDraw();save();return}
+  if(leg){R.leg=1;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k)),ev=leg===MYST?pick(pool.length?pool:TRAIL).k:leg.k;EXP.trail[l]=ev;EXP.trSeen.push(ev);EXP.trQ=null;rtStopDraw();save();return}
   if(n.t==='event'){EXP.trQ=null;EXP.trail=EXP.trail||{};EXP.trSeen=EXP.trSeen||[];if(!EXP.trail[l]){const pool=TRAIL.filter(x=>!EXP.trSeen.includes(x.k));const e=pick(pool.length?pool:TRAIL);EXP.trail[l]=e.k;EXP.trSeen.push(e.k)}rtStopDraw();return}
   if(n.t==='camp'){st.innerHTML=`<h4>🔥 Camp</h4><p>A sheltered spot with a view of the trail. Pick one:</p><div class="camp"><button data-rcamp="rest">${ico('heal','Rest')}<span>Rest well<small>Heal 50%, +30 control</small></span></button><button data-rcamp="patch">${ico('broken','Patch')}<span>Patch every limb<small>Fix all crippled limbs</small></span></button></div>`;return}
   let msg='';
