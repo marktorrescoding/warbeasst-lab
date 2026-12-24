@@ -1,8 +1,8 @@
-"""Story: every card, case file and radio line has its text, choices stick, names are escaped, and old saves aren't flooded with cards."""
+"""Story: every card, case file and boss thought has its text, choices stick, names are escaped, and old saves aren't flooded with cards."""
 
 JS = r"""async()=>{const bad=[],zz=ms=>new Promise(r=>setTimeout(r,ms)),vis=()=>!$('stm').hidden,junk=/undefined|\[object|=>|NaN/;noSave=true;
 for(const s of STORY){const t=stText(s);if(!t||junk.test(t))bad.push('card '+s.id+': '+String(t).slice(0,80));if(!CHAPTERS[s.ch])bad.push('no chapter for '+s.id)}
-for(const T of TALL){if(!bossFile(T,T.boss))bad.push('no case file: '+T.id);if(!radioLine(T.id))bad.push('no radio line: '+T.id)}
+for(const T of TALL){if(!bossFile(T,T.boss))bad.push('no case file: '+T.id);if(!thinkLine(T.id)||junk.test(thinkLine(T.id)))bad.push('no boss thought: '+T.id);if(/📻|Vex:/.test(thinkLine(T.id)))bad.push('Vex on the radio: '+T.id)}
 if(bossFile(TB.tundra,'mammoth')===bossFile(TB.steppe,'mammoth'))bad.push('the two mammoths share a file');
 const show=async id=>{for(const s of STORY)GS.seen[s.id]=1;delete GS.seen[id];stQ=null;$('stm').hidden=true;storyTick()};
 // names: used, escaped, and kept as they were
@@ -17,12 +17,19 @@ JTAB='story';GS.labUp=GS.labUp||{};GS.seen.root=1;renderJournal();if(!$('jbody')
 const W=(n,k)=>{GS.bossW=GS.bossW||{};GS.bossW[n]=Object.fromEntries(TERS[n].slice(0,k).map(T=>[T.id,1]))},O=[];GS.vexBeat=0;GS.stc={};GS.roster[0].wins=1;
 for(const f of [()=>W(1,0),()=>W(1,1),()=>W(1,8),()=>W(2,8),()=>GS.vexBeat=1,()=>GS.endless=1,()=>{for(const a of AN)GS.dna[a.id]=1},()=>GS.stc.root='cure']){f();O.push(objective())}
 if(new Set(O).size!==O.length||O.some(x=>junk.test(x)))bad.push('goals: '+O.join(' | '));
-// Vex speaks in the Endless, in the way the player chose
-for(const T of TER3){GS.stc={vexwin:'ally'};const a=radioLine(T.id);GS.stc={vexwin:'jail'};const b=radioLine(T.id);if(!a.includes('📻 Vex')||!b.includes('notebook')||junk.test(a+b))bad.push('Vex silent in '+T.id)}
-// radio: once per boss
-GS.rad={};if(!radioNew('savanna')||radioNew('savanna'))bad.push('radio line should play exactly once');
+// nobody talks to you over a radio any more, and what you did with Vex is remembered at the end
+for(const s of STORY)if(/radio/i.test(s.t+stText(s)+(s.pick||[]).map(o=>o.r).join()))bad.push('radio in card '+s.id);
+{const R=STORY.find(s=>s.id==='root'),T=['ally','jail',''].map(v=>{GS.stc={vexwin:v};return stText(R)});if(new Set(T).size!==3)bad.push('the ending forgot Vex')}GS.stc={};
+GS.rad={};if(!thinkNew('savanna')||thinkNew('savanna'))bad.push('a boss thought should show exactly once');
+// realisations after a loss: every line, one or several names, escaped, and the first loss is always the same one
+{const f=(n,c)=>({c:{name:n},captured:c}),rn=Math.random;GS.grave=[{}];if(!thoughts('lost',[f('Bo')]).includes('leaving your beloved <b>Bo</b> behind'))bad.push('first loss: '+thoughts('lost',[f('Bo')]));
+GS.grave=[{},{},{},{},{}];for(const [h,L,ran,n] of [['lost',[f('<i>A')],0,5],['won',[f('A')],0,3],['lost',[f('A',1)],0,2],['lost',[],f('A'),3]]){const got=new Set();for(let i=0;i<300;i++)got.add(thoughts(h,L,ran));if(got.size!==n)bad.push('thoughts '+h+': '+got.size);for(const t of got)if(junk.test(t)||t.includes('{n}')||t.includes('<i>'))bad.push('thought: '+t)}
+if(!thoughts('lost',[f('A'),f('B'),f('C')]).includes('<b>A</b>, <b>B</b> and <b>C</b> behind')||thoughts('won',[],0))bad.push('several names, or a thought for no reason')}
+// and in a real fight: flee, then lose
+for(const how of ['flee','lose']){GS.grave=[];const me=mkC({a:'wolf',b:'hare',p:randPicks(),name:'Tuft'},GS.nid++);me.wins=9;me.losses=9;GS.roster=[me];const foe=mkC({a:'lion',b:'lion',p:randPicks(),name:'Foe'},0);foe.wild=1;startBattle(me,foe,{mode:'sk',cpu2:true,tier:TIERS[0],enc:'normal'});
+  if(how==='flee')BT.fled=true;else BT.f[0].hp=0;endFight(1);await zz(2600);const m=document.querySelector('#ctl .mind');if(!m||!m.textContent.includes('💭')||junk.test(m.textContent)||(how==='lose'&&!m.textContent.includes('Tuft')))bad.push(how+': no realisation: '+(m&&m.textContent))}BT=null;
 // a save from before this story: passed cards go to the Journal quietly
-GS.story2=0;GS.rad=null;GS.seen=Object.fromEntries(STORY.filter(s=>!s.nw).map(s=>[s.id,1]));progInit();const pop=STORY.filter(s=>!GS.seen[s.id]&&s.w()).map(s=>s.id);if(pop.length)bad.push('old save would pop up: '+pop);if(!GS.rad.savanna)bad.push('old boss wins should not replay the radio');
+GS.story2=0;GS.rad=null;GS.seen=Object.fromEntries(STORY.filter(s=>!s.nw).map(s=>[s.id,1]));progInit();const pop=STORY.filter(s=>!GS.seen[s.id]&&s.w()).map(s=>s.id);if(pop.length)bad.push('old save would pop up: '+pop);if(!GS.rad.savanna)bad.push('old boss wins should not replay their thoughts');
 for(let i=0;i<30;i++){GS.vexBeat=1;EXP={trail:{},trSeen:[],node:0};if(trPick()==='vex'){bad.push('Vex on the trail after the Chimera');break}}EXP=null;
 return bad}"""
 
