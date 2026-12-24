@@ -481,3 +481,7 @@ The guide bar's Next button now works: it opens the tab you need, or scrolls to 
 
 ### Better-looking implants
 Surgery implants now look like real body parts instead of blocks: curved armour scutes along the back, swept porcupine quills, a ridged bone crest, a ring of curved horns, a bright frilled-lizard frill, glossy venom glands, glowing photophores and a lidded golden third eye.
+
+### Fusions are discovered, not handed out
+- The Journal's Fusions list now starts mostly locked. You learn recipes from research notes found in route caches, map secrets and boss lairs, or from the lost field biologist when you answer his question. A fusion that forms by luck in the lab is added too.
+- Abominations now look like abominations in the family tree (with a ☣ tag) instead of normal hybrids.

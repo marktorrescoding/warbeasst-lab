@@ -1020,6 +1020,7 @@ i.gr{margin:0}.pc2{align-items:center}
 svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75em!important;min-height:0!important;max-width:none!important;vertical-align:-.05em;display:inline-block!important;overflow:visible;position:static!important;flex:none!important;margin:0!important}.bmh svg.bmi{width:1.6em!important;height:.9em!important}
 .mshop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:6px 8px;border-radius:12px;background:#0b10144d;border:1px solid var(--line)}.mshop>b{font-size:13px;color:var(--soft);flex-basis:100%}
 .msb{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-height:40px;padding:4px 8px;border-radius:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:700;font-size:13px}.msb svg{height:22px;width:auto;flex:none}.msb span{flex:1;line-height:1.15}.msb small{display:block;font-weight:600;font-size:11px;color:var(--soft)}.msb em{font-style:normal;font-weight:800;color:#ffd84a;white-space:nowrap}.msb:disabled em{color:var(--soft)}
+.fznote{display:block;margin:8px 0;padding:8px 10px;border-radius:10px;background:#c9a7ff1f;border:1px solid #c9a7ff66}.jup.locked{opacity:.65;border-style:dashed}.jup em.fzn{color:#c9a7ff}
 .pstar{font-style:normal;font:800 12px/1 Barlow,sans-serif;color:#ffd84a;background:#2a2108;border:1.5px solid #ffd84a;border-radius:99px;padding:5px 9px;white-space:nowrap;cursor:help;box-shadow:0 0 0 0 #ffd84a88;animation:pst 2.4s ease-in-out infinite}.pkd .pstar{padding:3px 7px;margin-right:4px;animation:none}@keyframes pst{50%{box-shadow:0 0 0 4px #ffd84a33}}
 .limg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.limg .lim{margin:0;align-content:start}.soldbox summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--soft);padding:6px 2px}.rcol{min-width:0}
 /* desktop: Beasts and Inventory each fit the window; only a long list scrolls, inside its own box */
@@ -2427,6 +2428,11 @@ const labFusions=()=>fusionsFor(()=>[S.a],()=>[S.b]);
 const genesFor=z=>k=>[...new Set([...kinds(z),...(z.graft&&z.graft[k]&&!(z.lost||{})[k]?[z.graft[k]]:[])])];
 // puts a species' part in a slot through the gene pick if the creature has that animal, as a graft if not
 function setPart(c,k,sp){const p=c.a===sp?'A':c.b===sp?'B':c.c3===sp?'C':'';if(p){c.p[k]=p;c.graft=without(c.graft||{},k)}else c.graft={...c.graft,[k]:sp}}
+// fusion research notes: the Journal only lists fusions you've made or found a note for. Notes turn up in caches, secrets, boss lairs and from the lost biologist.
+const fzKnown=f=>!!((GS.fzd||{})[f]||(GS.fzn||{})[f]);
+function findNote(){const L=Object.keys(FUSE).filter(f=>!FUSE[f].blk&&!fzKnown(f));if(!L.length)return '';const f=pick(L),F=FUSE[f];GS.fzn={...(GS.fzn||{}),[f]:1};GS.fznNew=(GS.fznNew||0)+1;
+  const nm=L2=>AN.filter(a=>inFuse(L2,F.k,a.id)).slice(0,2).map(a=>a.n).join(' or ');alog(`📜 Research note: how to grow ⚛ ${F.n} (${LKN[F.k].toLowerCase()}). It's in the Journal.`);
+  return `📜 A research note! It describes <b>⚛ ${esc(F.n)}</b>: a ${esc(LKN[F.k].toLowerCase())} that grows when a ${esc(nm(F.a))} part meets a ${esc(nm(F.b))} part. Added to the Journal.`}
 function tryFuse(c,L,ch){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=ch){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L);setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
 const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(ch*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms`)}">⚛ ${Math.round(ch*100)}% fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
@@ -3234,7 +3240,7 @@ const closeN=(x,y)=>Math.max(...kinds(x).flatMap(k=>kinds(y).map(j=>k===j?7:htax
 const allN=(x,y)=>{const K=[...new Set([...kinds(x),...kinds(y)])];let n=7;for(const k of K)for(const j of K)if(k!==j)n=Math.min(n,htax(BY[k],BY[j]).n);return n};
 // ================= pedigree & inbreeding =================
 // Each bred creature keeps snapshots of its parents, grandparents and great-grandparents (as they were at the birth).
-const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,lvl:z.lvl||1,wins:z.wins||undefined,bm:z.bm&&z.bm.length?z.bm:undefined,
+const pedSnap=(z,d)=>({id:z.id,n:z.name,sp:z.sp,a:z.a,b:z.b,c3:z.c3||undefined,flora:z.flora,p:z.p,fs:fsOf(z),gen:genOf(z)||undefined,graft:z.graft&&Object.keys(z.graft).length?z.graft:undefined,inb:z.inb||undefined,abo:z.abo||undefined,cyb:z.cyb&&Object.keys(z.cyb).length?z.cyb:undefined,fz:z.fz&&Object.keys(z.fz).length?z.fz:undefined,lvl:z.lvl||1,wins:z.wins||undefined,bm:z.bm&&z.bm.length?z.bm:undefined,
   par:d>0&&z.ped?z.ped.map(q=>pedTrim(q,d-1)):undefined,pn:!z.ped&&z.par?z.par:undefined});
 const pedTrim=(q,d)=>q?{...q,par:d>0&&q.par?q.par.map(r=>pedTrim(r,d-1)):undefined}:q;
 // every path back to an ancestor: [id, generations back, that ancestor's own inbreeding]
@@ -3282,10 +3288,10 @@ function famPanel(c){const dead=id=>(GS.grave||[]).some(g=>g.id===id),alive=id=>
   const mine=cStats(c),myP=powOf(mine),info=new Map();
   for(const col of cols.slice(1))for(const q of col)if(q&&!q.lab&&!info.has(q.id)){const A=ancStats(q);if(A)info.set(q.id,{...A,p:powOf(A.s)})}
   const node=(q,lv,sm)=>{if(!q)return `<div class="fn none"><small>Unknown</small></div>`;if(q.lab)return `<div class="fn lab"><b>🧪 Lab-made</b><small>Spliced from scratch</small></div>`;
-    const sv=(()=>{try{return cSvg({...q,lvl:1,name:q.n},'fm'+(q.id||0)+'_'+lv).replace(' data-pk="1"','')}catch(e){return ''}})();
+    const real=lv===0?c:[...GS.roster,...(GS.grave||[])].find(z=>z.id===q.id),id2='fm'+(q.id||0)+'_'+lv,sv=(()=>{const snap={...q,lvl:q.lvl||1,name:q.n};for(const z of [GS.roster.includes(real)||real===c?real:null,snap])if(z)try{return cSvg(z,id2).replace(' data-pk="1"','')}catch(e){}return ''})(),isAbo=!!((real&&real.abo)||q.abo);
     const I=lv?info.get(q.id):{s:mine,lvl:c.lvl||1,p:myP},st=I&&I.s;
     const pw=I?`<em class="fpow" data-tip="${esc(`Power ${I.p}: health ${Math.round(st.hp)}, attack ${Math.round(st.atk)}, defence ${Math.round(st.def)}, speed ${Math.round(st.spd)}${lv&&!I.real?'. As it was when its young was born':''}`)}">⚡ ${I.p}</em><span class="fst"><i>⚔️${Math.round(st.atk)}</i><i>🛡️${Math.round(st.def)}</i><i>❤️${Math.round(st.hp)}</i>${sm?'':`<i>💨${Math.round(st.spd)}</i>`}</span>`:'';
-    const tr=(q.bm||[]).filter(k=>BMUT[k]&&BMUT[k].kind!=='bad').slice(0,2).map(k=>`<i class="ftr">✦ ${esc(BMUT[k].n)}</i>`).join(''),g=q.gen||(lv===0?genOf(c):1),labb=isLab(q)?'<i class="flab" data-tip="Made in the Lab from scratch: the first generation of its line">🧪 Lab-made</i>':'';
+    const tr=(q.bm||[]).filter(k=>BMUT[k]&&BMUT[k].kind!=='bad').slice(0,2).map(k=>`<i class="ftr">✦ ${esc(BMUT[k].n)}</i>`).join(''),g=q.gen||(lv===0?genOf(c):1),labb=(isLab(q)?'<i class="flab" data-tip="Made in the Lab from scratch: the first generation of its line">🧪 Lab-made</i>':'')+(isAbo?'<i class="abc" data-tip="An abomination: a failed, unstable splice">☣ Abomination</i>':'');
     return `<div class="fn${dead(q.id)?' gone':''}${lv===0?' me':''}"><div class="fsv">${sv}</div><b>${esc(q.n||'?')}${dead(q.id)?' 🪦':''}</b><small>${esc(q.sp||'')} · Lv ${I?I.lvl:q.lvl||1}</small>${pw}<span class="ftg"><i class="genm${g>=2?' g'+genKey(g):''}" data-tip="Generation ${g}">G${g}</i>${labb}${q.inb?`<i class="inbc">${Math.round(q.inb*100)}%</i>`:''}${alive(q.id)&&q.id!==c.id?'<i class="alv">still with you</i>':''}${tr}</span></div>`};
   // bloodline summary: how this creature compares to the ones it came from
   let sum='';if(info.size){const all=[...info.values()],avg=Math.round(all.reduce((a,x)=>a+x.p,0)/all.length),top=[...info.entries()].sort((x,y)=>y[1].p-x[1].p)[0],tq=cols.flat().find(q=>q&&q.id===top[0]);
@@ -3715,7 +3721,7 @@ function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==
   if(n.t==='cache'){const r=Math.random(),T=TERR();if(r<.5){const m=Math.round((70+rnd(110))*(T.tier||1));GS.money+=m;EXP.loot+=m;msg=`You pry it open: $${m} in salvage.`}
     else if(r<.85){const a=pick(POT.filter(x=>x.bat)),b=pick(POT.filter(x=>x.bat));GS.inv[a.id]=(GS.inv[a.id]||0)+1;GS.inv[b.id]=(GS.inv[b.id]||0)+1;msg=`Two potions, still sealed: ${a.n} and ${b.n}.`}
     else{const s=pick(T.nat);if(!has(s)){GS.dna[s]=1;EXP.dna.push(s);buildPickers();msg=`A sample jar: ${BY[s].n} DNA. New species unlocked!`}else{GS.money+=60;EXP.loot+=60;msg=`A sample jar of ${BY[s].n} DNA you already have. Sold for $60.`}}
-    st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p><button class="go" data-rcont="1">Continue</button>`}
+    const nt=Math.random()<.35?findNote():'';st.innerHTML=`<h4>💰 Cache</h4><p>${esc(msg)}</p>${nt?`<p class="fznote">${nt}</p>`:''}<button class="go" data-rcont="1">Continue</button>`;save()}
   if(n.t==='secret'){msg=rtSecret();const S=SECRET[TERR().id]||SECRET.savanna;st.innerHTML=`<h4>✦ ${esc(S.n)}</h4><p><i>${esc(S.d)}</i></p><p>${msg}</p><button class="go" data-rcont="1">Continue</button>`;GS.secrets=GS.secrets||{};GS.secrets[TERR().id]=(GS.secrets[TERR().id]||0)+1}
   save();updFunds()}
 // the fight at a stop; mutant and rival stops tell nextEncounter which foe to send
@@ -3739,7 +3745,7 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
   else if(id==='caves'){out=`Vex's notes, and ${cash(450)} in equipment you can sell.`;if(Math.random()<.25){GS.inv.lazarus=(GS.inv.lazarus||0)+1;out+=' Hidden in a drawer: a <b>Lazarus serum</b>.'}}
   else if(id==='jungle')out=`Temple offerings: ${cash(300)} and ${dnaN(T.nat)}.`;
   else out=cash(250);
-  alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);return out}
+  alog(`✦ Secret found: ${(SECRET[id]||{}).n||'a secret'}.`);const nt=findNote();if(nt)out+=`<span class="fznote">${nt}</span>`;return out}
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p><button class="go" data-rcont="1">Continue</button>`;save()}
@@ -4757,7 +4763,7 @@ function expOver(won){
 function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
   if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7)GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-(foes.some(x=>x.c.rival&&!x.c.routeRival)?3:1))}
-    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
+    const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');if(Math.random()<.5)findNote();if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER.length){GS.endless=(GS.endless||0)+1;GS.bossW[3]={}}}}
   else GS.noto=Math.max(0,(GS.noto||0)-1)}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
@@ -4948,6 +4954,7 @@ function trailApply(fx){const chips=[];const L=trailMembers();
   if(fx.rage){EXP.trailRage=1.25;chips.push(['ok','🔥 +25% attack next fight'])}
   if(fx.scout&&EXP.rt){EXP.rt.scout=1;chips.push(['ok','🔭 Whole route revealed'])}
   if(fx.foe){EXP.trailFoe=Math.min(EXP.trailFoe||1,fx.foe);chips.push(['ok',`🎯 Next foe starts at ${Math.round(fx.foe*100)}% health`])}
+  if(fx.note){const nt=findNote();if(nt)chips.push(['ok','📜 Fusion research note'])}
   if(fx.boss){EXP.bossHurt=Math.min(EXP.bossHurt||1,fx.boss);chips.push(['ok',`👑 Boss starts at ${Math.round(fx.boss*100)}% health`])}
   let pn='';if(fx.potion){const pp=pick(POT.filter(x=>x.bat));GS.inv[pp.id]=(GS.inv[pp.id]||0)+1;pn=pp.n.toLowerCase();chips.push(['ok',`🧪 ${pp.n}`])}
   if(fx.money){const m=fx.money[0]+rnd(fx.money[1]-fx.money[0]);GS.money+=m;EXP.loot+=m;chips.push(['ok',`💰 +$${m}`])}
@@ -4958,8 +4965,8 @@ function trailChoose(v,forced){if(!EXP||trBusy)return;const E=TRAIL.find(x=>x.k=
   let txt,fx={},good=1,txt0='',note='',bonus=0;
   if(v==='skip'){txt=`${nm} gives it one last look and moves on.`}
   else if(E.quiz){const q=trQuiz(),ans=v.slice(2);good=ans===q.cl;
-    txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and points you to a shortcut.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
-    fx=good?{money:[60,120],ctrl:10}:{}}
+    txt=good?`"${q.cl}! I knew it!" He pays out his bet winnings and, grateful, tears a research note out of his notebook for you.`:`"${ans}? No, no. The ${q.sp.toLowerCase()} is in ${q.cl}." He wanders off, still lost.`;
+    fx=good?{money:[60,120],ctrl:10,note:1}:{}}
   else{const o=E.opts[+v];if(!o||o.cost&&GS.money<o.cost)return;let pick_;
     if(o.st){const{p,who}=trOdds(o),ok=forced?forced.ok:Math.random()<p;pick_=ok?o.win:o.lose;txt0=forced?(forced.perfect?'🎯 Bullseye! Perfect timing.':ok?'✓ Good timing.':'✗ Missed the zone.'):(who?`${TST[o.st][0]} ${who.name}'s ${TST[o.st][1]}: ${Math.round(p*100)}%, ${ok?'and it worked':'and it didn\'t'}.`:'');
       if(ok&&forced&&forced.perfect)bonus=1}
@@ -5437,7 +5444,8 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
   if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
     return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}</div>`}
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(L,k)=>{const A=AN.filter(a=>inFuse(L,k,a.id)),K=A.filter(a=>has(a.id));return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
-    h+=`<p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length} of ${ks.length}</b> made. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${ks.filter(f=>FUSE[f].k===k).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:''}</div></div>`}).join('')}</div></div>`).join('')}
+    GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
+    h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: research notes turn up in route caches, map secrets and boss lairs, and the lost field biologist pays in notes. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss adds ${Math.round(FUSE_CH.miss*100)}% until one forms.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(F.a,k)} <b>+</b> ${src(F.b,k)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
   if(JTAB==='guide')h+=guideHTML();
   if(JTAB==='book'){const by={};for(const s of AN){const k=s.tax[0]==='Animalia'?s.tax[2]:s.tax[0];(by[k]=by[k]||[]).push(s.id)}
     const tot=AN.length,got=AN.filter(s=>has(s.id)).length;
