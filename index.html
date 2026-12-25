@@ -444,6 +444,7 @@ section[data-hide]{display:none!important}
 @keyframes drip{0%{top:10%;opacity:0}15%{opacity:1}100%{top:85%;opacity:0}}
 .stunned .stars{display:block;left:30%;right:30%;top:0;animation:spin 1.6s linear infinite}
 @keyframes spin{50%{transform:translateY(-6px) scaleX(-1)}}
+.flsh:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:radial-gradient(circle,#fffbe6 0 20%,#ffe9a088 45%,#0000 75%);animation:flsh .7s ease-out both}@keyframes flsh{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
 .blinded .smoke{display:block;left:30%;right:2%;top:0;height:46%;background:none;pointer-events:none}#f1 .blinded .smoke,#f1.blinded .smoke{left:2%;right:30%}.smoke svg{width:100%;height:100%;overflow:visible}.blinded .art{filter:saturate(.75) brightness(.92)}
 .smoke .bw1{animation:bw 3.2s ease-in-out infinite alternate}.smoke .bw2{animation:bw 2.6s ease-in-out infinite alternate-reverse}.smoke .bw3{animation:bw 3.8s ease-in-out infinite alternate}@keyframes bw{to{transform:translateX(9px)}}
 .smoke .bbadge{animation:bbob 1.6s ease-in-out infinite}@keyframes bbob{50%{transform:translateY(-3px)}}.smoke .bq text{animation:bq 2s ease-in-out infinite}.smoke .bq text+text{animation-delay:1s}@keyframes bq{0%,100%{opacity:0}50%{opacity:.9}}
@@ -1427,6 +1428,7 @@ const IC={
  bleed:'<path d="M10 2C10 2 4 9 4 13a6 6 0 0 0 12 0C16 9 10 2 10 2Z" fill="#e2304a"/><path d="M7.5 13a2.5 2.5 0 0 0 2.5 2.5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>',
  stun:'<path d="M10 1l2.4 5.6 6 .5-4.6 4 1.4 5.9L10 14l-5.2 3 1.4-5.9-4.6-4 6-.5Z" fill="#ffcc1a"/>',
  blind:'<path d="M10 4C5 4 1.5 10 1.5 10S5 16 10 16s8.5-6 8.5-6S15 4 10 4Z" fill="none" stroke="#c9b8ff" stroke-width="2"/><circle cx="10" cy="10" r="2.6" fill="#c9b8ff"/><path d="M3 17L17 3" stroke="#e2304a" stroke-width="2.4" stroke-linecap="round"/>',
+ off:'<circle cx="5.5" cy="13" r="4" fill="#7fe0ec" fill-opacity=".25" stroke="#7fe0ec" stroke-width="1.6" stroke-dasharray="2 1.7"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#0b1014" stroke-width="4.2" stroke-linecap="round"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#7fe0ec" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 1.6 18.4 5.4 12.4 8Z" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.1" stroke-linejoin="round"/><circle cx="14.6" cy="13.5" r="4.3" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.3"/><circle cx="13.4" cy="12.3" r="1.3" fill="#fff" opacity=".8"/><path d="M3 17L17 3" stroke="#e2304a" stroke-width="2.4" stroke-linecap="round"/>',
  dodge:'<circle cx="5.5" cy="13" r="4" fill="#7fe0ec" fill-opacity=".25" stroke="#7fe0ec" stroke-width="1.6" stroke-dasharray="2 1.7"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#0b1014" stroke-width="4.2" stroke-linecap="round"/><path d="M5 7.5C7 3 11.5 2 15 4.5" fill="none" stroke="#7fe0ec" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 1.6 18.4 5.4 12.4 8Z" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.1" stroke-linejoin="round"/><circle cx="14.6" cy="13.5" r="4.3" fill="#7fe0ec" stroke="#0b1014" stroke-width="1.3"/><circle cx="13.4" cy="12.3" r="1.3" fill="#fff" opacity=".8"/>',
  atkUp:'<path d="M18.5 1.5 18 5.5 9.2 14.3 5.7 10.8 14.5 2Z" fill="#ffd2a6" stroke="#0b1014" stroke-width="1.3" stroke-linejoin="round"/><path d="M17 3 7.6 12.4" stroke="#fff" stroke-width="1.1" opacity=".75"/><path d="M3.3 10.3l6.4 6.4" stroke="#0b1014" stroke-width="5" stroke-linecap="round"/><path d="M3.3 10.3l6.4 6.4" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/><path d="M6 14 2.2 17.8" stroke="#0b1014" stroke-width="4.4" stroke-linecap="round"/><path d="M6 14 2.2 17.8" stroke="#9a6430" stroke-width="2.4" stroke-linecap="round"/><path d="M14.8 12 17.5 9l2.7 3h-1.7v7h-2v-7Z" fill="#5fd06a" stroke="#0b1014" stroke-width=".9" stroke-linejoin="round"/>',
  atkDown:'<path d="M18.5 1.5 18 5.5 9.2 14.3 5.7 10.8 14.5 2Z" fill="#a8a8a8" stroke="#0b1014" stroke-width="1.3" stroke-linejoin="round"/><path d="M17 3 7.6 12.4" stroke="#fff" stroke-width="1.1" opacity=".75"/><path d="M3.3 10.3l6.4 6.4" stroke="#0b1014" stroke-width="5" stroke-linecap="round"/><path d="M3.3 10.3l6.4 6.4" stroke="#a8774f" stroke-width="3" stroke-linecap="round"/><path d="M6 14 2.2 17.8" stroke="#0b1014" stroke-width="4.4" stroke-linecap="round"/><path d="M6 14 2.2 17.8" stroke="#9a6430" stroke-width="2.4" stroke-linecap="round"/><path d="M14.8 15 17.5 18l2.7-3h-1.7V8h-2v7Z" fill="#ff4d63" stroke="#0b1014" stroke-width=".9" stroke-linejoin="round"/>',
@@ -3650,7 +3652,7 @@ function strikeBack(foe,me,dmg){let o='';
     if(P.chance&&Math.random()<P.chance*x.en)o+=` ${P.n}:${inflict(me,P.fx)}`}
   return o}
 function bodyMove(k,t){const m=shapeMove(k,t);if(!m)return m;const sp=t.from?t.from[k]:t.id,z=fzT(t,k);if(z)return fuseMove(k,sp,z);
-  let r=m;if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
+  let r=m;if(k==='legs'&&t.legs.thick&&t.body.size===2)r=[r[0],r[1],r[2],[r[3],'quake'].flat().filter(Boolean),r[4],r[5]];if(KEEN[sp]===k)r=[r[0],r[1],r[2],'accUp',r[4],r[5]];return bossSp(sp)?[r[0],+(r[1]*(1+BOSSUP)).toFixed(3),r[2],r[3],(r[4]||1)*(r[1]?1:1+BOSSUP),r[5]]:r}
 function shapeMove(k,t){return k==='snout'?SN[t.snout]:k==='legs'?legMove(t.legs):k==='wings'?WG[t.wings]:k==='tail'?TL[t.tail]:EXM[t.extra]}
 // [name, power, effect, extra effect, effect strength]. A cyber part keeps the limb's own move and effect, stronger, and adds its own.
 function limbMove(k,t){const m=bodyMove(k,t);if(!isCy(k,t))return m;const C=CYB[k];if(!m)return[C.mv[0],C.mv[1]*CYBARE,C.mv[2]];
@@ -3662,12 +3664,12 @@ function movesOf(t,up){return limbsOf(t).map(k=>{const[n,p,fx,fx2,en,pas]=limbMo
   return{id:k,limb:k,n,p:p*ub,fx,fxs,en:(en||1)*ub,cdn:cdOf(...(bodyMove(k,t)||CYB[k].mv).slice(1,3)),cy:isCy(k,t)?1:0,up:u?1:0,pas,long:longOf(k,t),gx:!isCy(k,t)&&fzT(t,k)?FUSE[t.fz[k].f].gx:undefined}})}
 const hf=(m,x)=>m.fxs?m.fxs.includes(x):m.fx===x;   // does this move have that effect?
 const fxOf=m=>m.fxs||(m.fx?[m.fx]:[]);
-const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',accUp:'ACC+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',confuse:'CONFUSE',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK'};
+const FXW={crit:'CRIT',stun:'STUN',heal:'HEAL',dodge:'DODGE+',blind:'BLIND',atkUp:'ATK+',accUp:'ACC+',defUp:'DEF+',atkDown:'FOE ATK−',poison:'POISON',charm:'CHARM',confuse:'CONFUSE',snare:'SNARE',bleed:'BLEED',burn:'BURN',shock:'SHOCK',pierce:'PIERCE',guard:'BLOCK',quake:'DODGE BREAK'};
 const fxTags=(m,max)=>(m.pas?`<i class="fxw pasv" data-tip="${esc(PAS[m.pas].d)}">PASSIVE${PAS[m.pas].fx?' · '+FXW[PAS[m.pas].fx]:PAS[m.pas].heal?' · HEAL':''}</i>`:'')+fxOf(m).map(x=>`<i class="fxw${max?' w':''}" data-tip="${esc((FX[x]||x)+(fxR(m,x)>1?` (lasts ${LONG_R} rounds)`:''))}">${FXW[x]||x}${fxR(m,x)>1?` ${LONG_R} ROUNDS`:''}</i>`).join('');
 const mvCard=(m,t)=>`<div class="mvc" data-tip="${esc(mdesc(m))}">${gx(gxOf(m))}<span><b>${esc(m.n)}</b><small>${limbName(m.limb,t)}</small> ${fxTags(m)}</span><em>${m.p?Math.round(m.p*100):''}</em></div>`;
 const cyTag=c=>{const n=cybOn(c).length;return n?`<i class="cyt r${n>3?4:n}" data-tip="${esc(CSET.filter(x=>x.at<=n).map(x=>x.n+': '+x.d).join('. '))}">${cyRank(n)}</i>`:''};
 const STRIKE={id:'strike',limb:null,n:'Body slam',p:.6,fx:'',cdn:0},BRACE={id:'brace',limb:null,n:'Brace',p:0,fx:'guard',cdn:0};
-const FX={crit:'high crit chance',stun:'may stun (foe loses a turn)',heal:'heals 25%',dodge:'harder to hit for a round',blind:'blinds the foe for a round',accUp:'accuracy up for the fight',atkUp:'raises attack',defUp:'raises defence',atkDown:'lowers foe attack',poison:'poison: 4% health a turn for 3 turns (stacks ×3)',charm:'charm: foe may skip attacking for 2 turns',confuse:'confusion: for 2 turns the foe may hit itself instead',snare:'snare: foe at half speed, no leg move',bleed:'bleeding: 5% health a turn',burn:'fire: 5% health a turn',shock:'drains foe charge, may stun',pierce:'ignores half of defence',guard:'next hit does 60% less'};
+const FX={quake:'shakes the ground, even on a miss: the foe loses half its dodge until your next move is over (heavy legs on a large body)',crit:'high crit chance',stun:'may stun (foe loses a turn)',heal:'heals 25%',dodge:'harder to hit for a round',blind:'blinds the foe for a round',accUp:'accuracy up for the fight',atkUp:'raises attack',defUp:'raises defence',atkDown:'lowers foe attack',poison:'poison: 4% health a turn for 3 turns (stacks ×3)',charm:'charm: foe may skip attacking for 2 turns',confuse:'confusion: for 2 turns the foe may hit itself instead',snare:'snare: foe at half speed, no leg move',bleed:'bleeding: 5% health a turn',burn:'fire: 5% health a turn',shock:'drains foe charge, may stun',pierce:'ignores half of defence',guard:'next hit does 60% less'};
 const mdesc=m=>[m.pas?'Always on. '+PAS[m.pas].d+(m.en>1?` (${Math.round(m.en*100-100)}% stronger)`:''):'',m.p?'Power '+Math.round(m.p*100):'',...fxOf(m).map(x=>FX[x]+(fxR(m,x)>1?` (lasts ${LONG_R} rounds)`:''))].filter(Boolean).join(' · ');
 const MX={hp:300,atk:110,def:80,spd:110,ev:30},SL={hp:'Health',atk:'Attack',def:'Defence',spd:'Speed',ev:'Dodge'};
 // ================= body sizes =================
@@ -3774,6 +3776,7 @@ const POT=[
   {id:'adren',n:'Neural sedative',price:70,col:'#1fb8cc',bat:1,d:'Battle: +35 control and harder to hit for a round.'},
   {id:'spray',n:'Calming spray',price:180,col:'#5fd0a0',bat:1,d:'Battle: +40 control without using a turn. Also stops a creature that is about to go berserk, so you act instead. Bring one: you can\'t buy it mid-fight.'},
   {id:'salts',n:'Smelling salts',price:45,col:'#d6ecff',bat:1,d:'Battle: stops bleeding and blindness, and blocks stuns for the rest of the fight.'},
+  {id:'flash',n:'Flashbang',price:30,col:'flash',bat:1,d:'Battle: free action. The foe loses most of its dodge until its next turn, so throw it and then attack. The more you carry, the more the next one costs.'},
   {id:'calm',n:'Calm draught',price:120,col:'#7b8cff',lab:1,d:'Lab: removes Skittish, Broken and Unstable.'},
   {id:'regrow',n:'Regrowth serum',price:150,col:'#5fd0a0',lab:1,d:'Lab: instantly regrows every lost limb.'},
   {id:'lazarus',n:'Lazarus serum',price:2000,col:'#9b7bff',d:'Graveyard: try to bring a creature back from the dead. 75% chance if you recovered its body, 40% if not. Bosses sometimes drop one.'},
@@ -3805,7 +3808,7 @@ function revive(gid){const gr=GS.grave||[],i=gr.findIndex(g=>g.gid===gid),x=gr[i
 document.addEventListener('click',e=>{const b=e.target.closest('[data-revive]');if(!b||b.disabled)return;revive(+b.dataset.revive)});
 const PB=Object.fromEntries(POT.map(p=>[p.id,p]));
 // New players start with the health and control potions, and the splint after the first trip. The rest join the shop (and the loot) once they have this many species' DNA or this much reputation: [species, reputation]
-const POTAT={splint:[9,4],salts:[10,6],adren:[10,6],regrow:[10,6],rage:[11,8],iron:[11,8],calm:[12,10],lazarus:[12,10],roid:[13,12],syn:[13,12],muta:[15,12]};
+const POTAT={flash:[10,6],splint:[9,4],salts:[10,6],adren:[10,6],regrow:[10,6],rage:[11,8],iron:[11,8],calm:[12,10],lazarus:[12,10],roid:[13,12],syn:[13,12],muta:[15,12]};
 const potOK=id=>{if(id==='splint')return NVX()>=1;const q=POTAT[id];return !q||NVF()===99||Object.keys(GS.dna).length>=q[0]||repOf()>=q[1]},potLoot=()=>pick(POT.filter(x=>x.bat&&potOK(x.id)));
 // what a creature needs before its next outing, and a one-press fix: use the item if you have it, otherwise buy and use it
 const CARE=[{k:'tonic',ok:c=>c.injured,ic:'🩹',t:'Injured',x:'It fights with 15% less health until healed.',v:'Heal'},
@@ -3821,7 +3824,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fitlimb]')
 function careDo(k,id){const c=GS.roster.find(x=>x.id===id),C=CARE.find(x=>x.k===k);if(!c||!C||!C.ok(c))return;const pr=deal(PB[k].price);
   if(!(GS.inv[k]>0)){if(GS.money<pr)return;GS.money-=pr;GS.inv[k]=(GS.inv[k]||0)+1}const was=SEL;SEL=id;feed(k);if(document.body.dataset.tab!=='roster')SEL=was;refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-care]');if(!b||b.disabled)return;const[k,id]=b.dataset.care.split(':');careDo(k,+id)});
-const flask=c=>`<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M15 4h10v12l10 22a6 6 0 0 1-5 9H10a6 6 0 0 1-5-9l10-22Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 30h23l3.3 7.5a5 5 0 0 1-4.5 7.5H9.7a5 5 0 0 1-4.5-7.5Z" fill="${c}"/><rect x="13" y="1" width="14" height="5" rx="2" fill="#6b4a2a"/></svg>`;
+// a flashbang costs half as much again for each one you already carry: a couple are cheap, a crate isn't
+const FLASHUP=1.5,potPrice=p=>deal(p.id==='flash'?Math.round(p.price*FLASHUP**(GS.inv.flash||0)/5)*5:p.price);
+const flask=c=>c==='flash'?'<svg viewBox="0 0 40 50" aria-hidden="true"><rect x="11" y="13" width="18" height="33" rx="4" fill="#5b6b73" stroke="currentColor" stroke-width="2"/><path d="M11 22h18M11 37h18" stroke="#ffe08a" stroke-width="4"/><path d="M15 13V7h10v6" fill="#39454b" stroke="currentColor" stroke-width="2"/><path d="M25 8h6l3 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="7" r="4" fill="none" stroke="#ffcc1a" stroke-width="2"/></svg>':`<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M15 4h10v12l10 22a6 6 0 0 1-5 9H10a6 6 0 0 1-5-9l10-22Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 30h23l3.3 7.5a5 5 0 0 1-4.5 7.5H9.7a5 5 0 0 1-4.5-7.5Z" fill="${c}"/><rect x="13" y="1" width="14" height="5" rx="2" fill="#6b4a2a"/></svg>`;
 
 // ================= terrains =================
 const flier=t=>['feather','bat','butterfly'].includes(t.wings)||fzHas(t,'wings',['feather','bat','butterfly'])||isCy('wings',t)||!!(t.ad&&t.ad.glide);
@@ -4693,7 +4698,7 @@ function renderUps(){if(!GS.labUp)return;$('shup').innerHTML=(SMSG?`<p class="jm
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sht]');if(b){SHT=b.dataset.sht;renderShop()}});
 function renderShop(){
   renderRep();document.querySelectorAll('#shtabs button').forEach(b=>{const on=b.dataset.sht===SHT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('shp').hidden=SHT!=='pots';$('shup').hidden=SHT!=='ups';renderUps();
-  $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length})${repOn()?` or ${POTAT[p.id][1]} reputation (you have ${repOf()})`:''}.</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
+  $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length})${repOn()?` or ${POTAT[p.id][1]} reputation (you have ${repOf()})`:''}.</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${potPrice(p)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<potPrice(p)?'disabled':''}>Buy</button></div></div>`).join('');
 }
 
 // ================= expedition setup =================
@@ -5164,7 +5169,7 @@ function closeBT(){
 const pm=v=>.6+v*.12;
 const PIPS={1:[[12,12]],2:[[7,7],[17,17]],3:[[6,6],[12,12],[18,18]],4:[[7,7],[17,7],[7,17],[17,17]],5:[[6,6],[18,6],[12,12],[6,18],[18,18]],6:[[7,6],[17,6],[7,12],[17,12],[7,18],[17,18]]};
 const pips=v=>`<svg class="pip" viewBox="0 0 24 24" aria-label="${v}"><rect x="1" y="1" width="22" height="22" rx="5" fill="#f6f1e4"/>${PIPS[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${v===6?'#e2304a':'#1a0a0f'}"/>`).join('')}</svg>`;
-const FXI={burn:'burn',shock:'ctrl',pierce:'target',bleed:'bleed',stun:'stun',blind:'blind',dodge:'dodge',accUp:'target',atkUp:'atkUp',defUp:'defUp',atkDown:'atkDown',heal:'heal',crit:'crit',guard:'guard'};
+const FXI={quake:'off',burn:'burn',shock:'ctrl',pierce:'target',bleed:'bleed',stun:'stun',blind:'blind',dodge:'dodge',accUp:'target',atkUp:'atkUp',defUp:'defUp',atkDown:'atkDown',heal:'heal',crit:'crit',guard:'guard'};
 const fxIco=fx=>FXI[fx]?ico(FXI[fx],FX[fx]||fx):'';
 const diceSrc=f=>[{k:'core',m:STRIKE},...f.mv.filter(m=>(m.p||m.fx)&&!f.limbs[m.limb]?.broken).map(m=>({k:m.limb,m})),...f.graft.map(m=>({k:m.id,m}))];
 // Charge: every move has 1-6 charge. Unused moves gain 1 each turn, using a move drops it to 1,
@@ -5183,7 +5188,7 @@ function pickDie(f,foe){
     if(d.k==='core')s=d.v*((f.skit&&f.hp<f.max*.4)||f.hp<f.max*.3?1.1:.55);
     else if(m.fx==='heal')s=f.hp<f.max*.4?d.v*2:d.v*.3;
     else if(m.p===0)s=d.v*((hf(m,'charm')||hf(m,'confuse'))&&(foe.chm||foe.cnf||foe.chR)||hf(m,'poison')&&!hf(m,'charm')&&foe.psnS>=POISON.stacks||(f.aim||0)>=AIM.max&&fxOf(m).every(x=>x==='accUp')?.2:m.fx==='accUp'?(missOf(f,foe,'body')>.3?1.3:.4):.8);
-    else{s=d.v*m.p;if(f.bt)s*=1.4;if(f.veng&&f.hp<f.max*.5)s*=1.3}
+    else{s=d.v*m.p;if(hf(m,'quake')&&!(foe.offT>0)&&missOf(f,foe,'body')>.3)s*=1.25;if(f.bt)s*=1.4;if(f.veng&&f.hp<f.max*.5)s*=1.3}
     if(f.unst)s=Math.random()*6;
     if(s>best){best=s;bi=i}});
   const d=f.dice[bi];
@@ -5307,6 +5312,11 @@ function zerkWhy(f,z){const c=f.c,D=f.drained||{},N={hits:'hits taken',bleeding:
 const sprayOK=f=>!!(f&&f.mine&&!f.cpu&&BT&&BT.mode!=='pvp'&&!(EXP&&EXP.haz&&EXP.haz.nopot)&&f.ctrl<f.cap);
 function useSpray(f){if(!sprayOK(f)||!(GS.inv.spray>0))return false;GS.inv.spray--;
   const n=Math.min(f.cap-f.ctrl,ZERK.spray);f.ctrl+=n;f.drained={};save();alog(`${f.name} is hit with a calming spray: +${n} control.`);pop(f,`+${n} CONTROL`,'heal');hitfx(f,'heal');return true}
+// Flashbang: a free action, so you attack while the foe can't dodge. It wears off when the foe's turn starts
+const flashOK=(f,foe)=>!!(f&&f.mine&&!f.cpu&&BT&&!BT.busy&&!BT.over&&BT.mode!=='pvp'&&!(EXP&&EXP.haz&&EXP.haz.nopot)&&foe&&foe.hp>0)&&missOf(f,foe,'body')-missOf(f,foe,'body',OFF.flash)>=.02;
+const flashTx=(f,foe)=>foe.offT>0&&foe.offK<=OFF.flash?'it can barely dodge now':flashOK(f,foe)?`free action · hit ${Math.round(100-missOf(f,foe,BT.tgt)*100)}% → ${Math.round(100-missOf(f,foe,BT.tgt,OFF.flash)*100)}%`:'no use: it hardly dodges';
+function useFlash(f,foe){if(!flashOK(f,foe)||!(GS.inv.flash>0))return false;GS.inv.flash--;offBal(foe,'flash',1);save();alog(`A flashbang goes off in front of ${foe.name}. It can barely dodge until its next turn.`);pop(foe,'DODGE DOWN','limb');
+  const v=fvOf(foe);if(v){v.classList.remove('flsh');void v.offsetWidth;v.classList.add('flsh');setTimeout(()=>v.classList.remove('flsh'),700)}return true}
 let zerkGo=null;
 function zerkAsk(i,me,z){const W=zerkWhy(me,z),id=BT.id,n=GS.inv.spray||0,can=sprayOK(me)&&n>0,head=`${esc(me.name)} ${z.zerk?'goes berserk!':'is about to act on its own!'}`;
   alog(`${me.name} ${z.zerk?'goes berserk':'acts on its own'}. Cause: ${W.t.replace(/^\S+ /,'')}.`);
@@ -5538,6 +5548,7 @@ function upd(){
     if(x.stun)st.push(ico('stun','Stunned: loses its next turn'));
     {const n=x.bl+(x.blNow?1:0);if(n)st.push(ico('blind','Blinded: much more likely to miss',n>1?n:null))}
     if(x.ev)st.push(ico('dodge',`Evasive: ${Math.round(x.ev*100)}% harder to hit`,x.evT>1&&!x.evR?x.evT:null));
+    if(x.offT>0)st.push(ico('off',`Off balance: ${Math.round(100-x.offK*100)}% of its dodge is gone`));
     if(x.snare)st.push(ico('snare','Snared: half speed',x.snare));
     if(x.am>1.01)st.push(ico('atkUp',`Attack ×${x.am.toFixed(2)}`,'×'+x.am.toFixed(2)));
     if(x.aim)st.push(ico('target',`Accuracy +${Math.round(x.aim*100)}%`,'+'+Math.round(x.aim*100)+'%'));
@@ -5580,6 +5591,7 @@ function beginTurn(){
   if(BT.team?BT.newRound:BT.tn%2===0){BT.newRound=false;BT.rnd++;for(const x of allF())if(x.evR){x.ev=0;x.evR=false}roundEvent()}
   BT.tn++;
   me.blNow=me.bl>0;me.bl=Math.max(0,me.bl-1);   // blindness covers this whole turn, then wears off
+  if(me.offT>0)me.offT--;
   me.guard=0;
   if(me.regen&&me.hp>0&&me.hp<me.max){const h=Math.max(1,Math.round(me.max*.04));me.hp=Math.min(me.max,me.hp+h);pop(i,'+'+h,'heal')}
   if(me.clot&&me.bleed>1)me.bleed=1;
@@ -5615,7 +5627,11 @@ function beginTurn(){
 }
 // Hit chance stays between 30% and 100%. Accuracy moves raise f.aim for the rest of the fight, up to AIM.max.
 // f.accL holds the accuracy shown on the card while an order is carried out, so paying its control cost can't lower it.
-const missOf=(me,foe,tg)=>Math.min(.7,Math.max(0,.05+(me.tnt>0?TAUNT.miss:0)+(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(me.bl>0||me.blNow?.3:0)-me.acc-(me.aim||0)-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)+(vsOf(me,foe).miss||0)));
+// Off balance (a flashbang, or heavy legs shaking the ground): for offT turns the creature keeps only offK of its dodge,
+// which is everything that makes it hard to hit: speed, size and evasive moves. The 5% every attack can miss stays.
+const OFF={flash:.25,quake:.5},dgOf=(me,foe,off)=>{const d=(spdOf(foe)-spdOf(me))*.003+foe.ev0+foe.ev+(vsOf(me,foe).miss||0);return d>0&&(off??(foe.offT>0?foe.offK:1))<1?d*(off??foe.offK):d};
+function offBal(f,k,n){f.offK=f.offT>0?Math.min(f.offK,OFF[k]):OFF[k];f.offT=Math.max(f.offT||0,n)}
+const missOf=(me,foe,tg,off)=>Math.min(.7,Math.max(0,.05+(me.tnt>0?TAUNT.miss:0)+dgOf(me,foe,off)+(me.bl>0||me.blNow?.3:0)-me.acc-(me.aim||0)-(me.accL??bandOf(me).acc)-(me.hud?.05:0)-(me.netr&&flier(foe.t)?.25:0)+(tg!=='body'?.08:0)+(BT&&BT.fog?.1:0)));
 function preview(me,foe,m,v,tgt,bonus){
   let tg=tgt;if(tg!=='body'&&(!foe.limbs[tg]||foe.limbs[tg].broken))tg='body';
   const miss=missOf(me,foe,tg);
@@ -5650,7 +5666,7 @@ function controls(){setTimeout(maybeBattleTour,0);
   <button class="tool" data-rr="1" ${me.ctrl<10?'disabled':''} data-tip="Focus: +2 charge to one move, costs 10 control">${ico('ctrl','Focus')}<span>Focus<small>+2 charge · −10 control</small></span></button>
   ${graftable.map(k=>`<button class="tool gf" data-graft="${k}" ${me.ctrl<25?'disabled':''}>${ico('graft','Graft')}<span>Graft ${esc(foe.limbs[k].n.toLowerCase())}<small>Adds its move · −25 control</small></span></button>`).join('')}
   ${false?BT.team[i].filter(x=>x!==me&&x.hp>0&&!x.dead).map(x=>`<button class="tool tag" data-tag="${BT.team[i].indexOf(x)}" data-tip="${esc(`Swap in ${x.name} (${x.hp}/${x.max}). Uses your turn. ${me.name} keeps its wounds`)}">${ico('dodge','Tag in')}<span>Tag in ${esc(x.name)}<small>${x.hp}/${x.max}</small></span></button>`).join(''):''}
-  ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" ${dosed(me,p.id)||p.id==='spray'&&!sprayOK(me)?'disabled':''} data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}${dosed(me,p.id)?'<small>Already active</small>':p.id==='spray'?'<small>+40 control · free action</small>':''}</span></button>`).join('')}</div>`;
+  ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" ${dosed(me,p.id)||p.id==='spray'&&!sprayOK(me)||p.id==='flash'&&!flashOK(me,foe)?'disabled':''} data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}${dosed(me,p.id)?'<small>Already active</small>':p.id==='spray'?'<small>+40 control · free action</small>':p.id==='flash'?`<small>${flashTx(me,foe)}</small>`:''}</span></button>`).join('')}</div>`;
   BT.rolled=false;
   upd();
   // on a phone the moves scroll sideways: start with the wanted one in sight
@@ -5777,6 +5793,7 @@ function act(i,plan,o){
     if(hf(m,'dodge')){giveEv(me,Math.min(.5,(.1+.04*v)*bonus*en),fxR(m,'dodge'));line+=` ${Math.round(me.ev*100)}% harder to hit for ${fxR(m,'dodge')>1?LONG_R+' rounds':'a round'}.`}
     if(landed)for(const k of['poison','charm','confuse','snare'])if(hf(m,k)){const L=inflict(foe,k);line+=L;if(L&&k!=='snare'&&!/resists/.test(L)){const F=foe;setTimeout(()=>pop(F,k==='charm'?'♥ Charmed':k==='confuse'?'Confused':'Poisoned',k==='poison'?'toxin':'charm'),320)}}
     if(hf(m,'blind')){foe.bl=Math.max(foe.bl,fxR(m,'blind'));line+=` ${foe.name} can barely see${fxR(m,'blind')>1?` for ${LONG_R} rounds`:''}.`}
+    if(hf(m,'quake')&&foe.hp>0){offBal(foe,'quake',2);line+=` The ground shakes, and ${foe.name} loses its footing.`;const F=foe;setTimeout(()=>pop(F,'DODGE DOWN','limb'),520)}
     if(hf(m,'atkUp')){me.am=Math.min(1.8,me.am*(1+.05*v*bonus*en));line+=' Attack rises!'}
     if(hf(m,'accUp')&&landed){const a0=me.aim||0;me.aim=Math.min(AIM.max,a0+(m.p?AIM.hit:AIM.move)*v*bonus*en);const up=Math.round((me.aim-a0)*100);if(up){line+=` Its aim sharpens: +${up}% accuracy.`;setTimeout(()=>pop(me,`+${up}% ACC`,'heal'),m.p?420:120)}else line+=' Its aim is already at its best.'}
     if(hf(m,'defUp')){me.dm=Math.min(2.2,me.dm*(1+.07*v*bonus*en));line+=' Defence rises!'}
@@ -6339,7 +6356,7 @@ const campAll=()=>trailMembers().map(x=>`<div class="cst">${campSt(x)}</div>`).j
 function campHTML(){const M=trailMembers().map(x=>({...x,f:campF(x)}));if(!M.length)return '';
   const iron=EXP.haz&&EXP.haz.iron,cur=M.find(x=>x.c.id===EXP.pt)||M[0],f=cur.f,hurt=M.find(x=>x.cc.broken.length);
   const st=campSt;
-  const have=POT.filter(p=>p.bat&&potSee(p.id)&&(GS.inv[p.id]||0)>0),pots=EXP.haz&&EXP.haz.nopot||!potKnown()?'':`<div class="cpbox"><b>Potions</b> <small>Use as many as you like. Boosts last for the next fight and don't stack.</small>
+  const have=POT.filter(p=>p.bat&&CAMPD[p.id]&&potSee(p.id)&&(GS.inv[p.id]||0)>0),pots=EXP.haz&&EXP.haz.nopot||!potKnown()?'':`<div class="cpbox"><b>Potions</b> <small>Use as many as you like. Boosts last for the next fight and don't stack.</small>
     ${have.length?`<div class="cprow">${have.map(p=>{const no=campNo(cur,f,p.id);return `<button data-cpot="${p.id}" ${no?'disabled':''}>${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}<small>${no||CAMPD[p.id]}</small></span></button>`}).join('')}</div>`:'<p>None left. Buy more in the shop between hunts.</p>'}</div>`;
   return `<h3 class="camph">Camp</h3><p${EXP.node===4?'':' class="cmpk"'}>${EXP.node===4?clr()?'Next: <b>the mutant nest</b> ☣️.':EZ()?'Next: <b>the old barn</b> 🐕. Something is living in it.':`Next: <b>the boss</b> ${ico('skull','Boss')}.`:'Pick one, then carry on along the trail.'}</p>${EXP.node===4&&!EXP.party&&!clr()&&!EZ()&&GS.pty?'<p class="ptipc"><b>You are alone, and the boss has a minion with it.</b> Heal up first, or head home and keep your winnings. Next time, bring a party of 3.</p>':''}
       ${M.length>1?`<div class="cprow">${M.map(x=>`<button class="cptgt" data-cptgt="${x.c.id}" aria-pressed="${x===cur}"><span>${st(x)}</span></button>`).join('')}</div>`:`<div class="camphd"><div class="cart" aria-hidden="true">${cSvg(cur.c,'camp'+cur.c.id)}</div><div class="cst">${st(cur)}</div></div>`}
@@ -6609,7 +6626,7 @@ $('inv').addEventListener('click',e=>{const f=e.target.closest('[data-ivf]');if(
   const b=e.target.closest('[data-ivbelow]');if(b){sellBelow(b.dataset.ivbelow);return}
   const o=e.target.closest('[data-ivs]');if(o)sellOne(o.dataset.ivs)});
 $('dos').addEventListener('change',e=>{const q=e.target.closest('[data-pick]');if(!q)return;const k=q.dataset.pick;SPK=SPK.id===SEL?{...SPK,[k]:q.value}:{id:SEL,[k]:q.value};/* each slot keeps its own pick */renderDossier();$('dos').querySelector(`[data-pick="${k}"]`)?.focus()});
-$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];if(!potOK(p.id)||GS.money<deal(p.price))return;GS.money-=deal(p.price);GS.inv[p.id]=(GS.inv[p.id]||0)+1;if(TUT())GS.tb={...GS.tb,[p.id]:1};save();refresh();try{guideTick()}catch(e){}});
+$('shp').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=PB[b.dataset.buy];const pr=potPrice(p);if(!potOK(p.id)||GS.money<pr)return;GS.money-=pr;GS.inv[p.id]=(GS.inv[p.id]||0)+1;if(TUT())GS.tb={...GS.tb,[p.id]:1};save();refresh();try{guideTick()}catch(e){}});
 $('s1').addEventListener('change',()=>{const s2=$('s2');if(s2.value===$('s1').value){const o=[...s2.options].find(o=>o.value!==$('s1').value);if(o)s2.value=o.value}renderPreviews()});
 $('s2').addEventListener('change',renderPreviews);
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;const v='c'+b.dataset.sq;
@@ -6640,7 +6657,8 @@ $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest(
   if(e.target.closest('[data-taunt]')){doTaunt(i);return}
   if(e.target.closest('[data-loose]')){me.ctrl=Math.min(me.cap,me.ctrl+12);act(i,me.want,{note:'let loose'});return}
   const gf=e.target.closest('[data-graft]');if(gf&&me.ctrl>=25){act(i,null,{graft:gf.dataset.graft});return}
-  const p=e.target.closest('[data-p]');if(p&&p.dataset.p==='spray'){if(useSpray(me)){upd();controls()}return}
+  const p=e.target.closest('[data-p]');if(p&&p.dataset.p==='flash'){if(useFlash(me,BT.f[1-i])){upd();controls()}return}
+  if(p&&p.dataset.p==='spray'){if(useSpray(me)){upd();controls()}return}
   if(p&&(GS.inv[p.dataset.p]||0)>0&&!dosed(me,p.dataset.p))act(i,null,{pot:p.dataset.p});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BT&&BT.over)closeBT()});
@@ -6784,8 +6802,8 @@ const STORY=[
     x:`Years ago, in a leaky old barn, Dr. Vex and I spliced our first hybrid, and it sat when we told it to. Its young were stronger but slower to listen, and theirs were stronger still, until we worked out where it was heading: a generation so powerful that nobody could control it. We called it <b>the Singularity</b>.<br><br>We published it as a warning, but <b>the Institute</b> read it as a way to make weapons, and soon it was offering a fortune to whoever could build the strongest hybrid. Scientists came from all over the world to compete. I begged Vex to stay out of it, but the prize kept growing, and one morning her desk was empty.<br><br>She's the best there is, so if anyone takes this too far, it will be her. Stopping it will take DNA from every species, which costs far more than I have, so I've entered the contest too. <b>I'll take the Institute's money, and I won't tell them what it's for.</b><br><br>It starts with one more hybrid, and this time I'm building it alone.`},
   {id:'first',ch:0,e:'💭',t:'A name',w:()=>GS.roster.length+(GS.grave||[]).length>0,nm:()=>newest(),tl:'First-generation hybrids like {n} are the best behaved you\'ll ever have. Every generation after this listens a little less.',
     x:n=>`The contest form has a box for a number and nothing for a name, so you write <b>${n}</b> in the margin and press hard enough that they'll have to read it.<br><br>It looks up when you say it out loud, and when you try again from the far side of the room, it comes. You're halfway through being proud of yourself when you remember the numbers: this is the first generation, and it's the best behaved any of them will ever be.`},
-  {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,tl:'The Old farm is your first base. One in three animals you make there is born adapted to the savanna. It\'s time to go after the boss out there.',
-    x:`This is the barn where you and Vex built Duke, the first one, and after all these years alone he still sits when he's told to, because nobody ever came back to tell him he could stop. You tell him now. He stays by the door anyway.<br><br>The roof leaks in four places, but there's one dry corner and a roll of tape in the drawer, which makes it the best lab you've got, and <b>your first base</b>. It stands in the savanna, so <b>about one in three of the animals you make here will be born used to the place</b>, and do better out there than anything you brought with you.<br><br>You're ready to go after whatever is running the savanna.`},
+  {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,tl:'Duke, the first hybrid you and Vex made, died guarding the barn. The Old farm is your first base now. One in three animals you make there is born adapted to the savanna. It\'s time to go after the boss out there.',
+    x:`Duke was the first one, the hybrid you and Vex built in this very barn, and all these years later he was still guarding the door, because nobody ever came back to tell him he could stop. He didn't know you any more. You bury him out the back, where the sun reaches in the afternoon, and you tell him he can stop now, which is years too late.<br><br>The roof leaks in four places, but there's one dry corner and a roll of tape in the drawer, which makes it the best lab you've got, and <b>your first base</b>. It stands in the savanna, so <b>about one in three of the animals you make here will be born used to the place</b>, and do better out there than anything you brought with you.<br><br>You're ready to go after whatever is running the savanna.`},
   {id:'bench',ch:0,e:'🔧',t:'Something to build on',w:()=>GS.den===2&&GS.rx>=1&&!GS.bench,tl:'Build a workbench in the Shop to upgrade your creatures\' limbs. For better upgrades you need a proper base: beat an area\'s boss, then set up there.',
     x:`You sit in the barn and go over the trip. The animals out there were tougher than yours, and training alone won't close the gap, but there's that dry corner by the door, and you still remember how the two of you used to set up a bench.<br><br><b>Build a workbench</b> in the <b>Shop</b>, and you can upgrade your creatures' limbs. It will all be held together with tape, so for anything better you'll need a <b>proper base</b>: beat the boss of an area, then set up there.`},
   {id:'win1',ch:1,e:'🏆',t:'An impressive kill',w:()=>P_.wins()>=1&&(GS.nex==null||!!GS.rw),tl:'The Institute pays for every win, and each win brings DNA that unlocks new species. The DNA is what you\'re really here for.',
@@ -7105,7 +7123,7 @@ const GUIDE_NAV=[['Lab','Splice two species into a new creature.'],['Corral','Yo
 function guideHTML(){return `<div class="gtop"><p class="jint">Everything on screen, explained. Hover or tap any icon in the game for the same help.</p><button class="go" data-tourmain>▶ Replay the tour</button></div>
   <div class="jbk"><h4>Getting around</h4><div class="ggrid">${GUIDE_NAV.map(([n,d])=>`<div class="gi"><b>${esc(rn(n))}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
   <div class="jbk"><h4>Fight basics</h4><ol class="gsteps"><li>Every turn each working limb rolls an <b>instinct die</b>. Each die is a move; its number is the move's charge.</li><li><b>Pick a move</b> and a <b>target</b> (body or a limb). Breaking a limb takes that move away.</li><li>The move marked with a paw is what your creature <b>wants</b>. Other moves cost <b>control</b>.</li><li>Low on ideas or control? <b>Let it loose</b> and it acts on instinct.</li><li>Knock the foe's health to 0 to win. Lose, and your creature may be badly hurt, captured, or killed.</li></ol></div>
-  <div class="jbk"><h4>Potions and fleeing</h4><ol class="gsteps"><li><b>Potions</b> sit under the move cards in a fight. <b>Healing tonic</b> heals 35% (and cures an injury at home), <b>Field splint</b> fixes your worst broken limb, <b>Calming spray</b> restores control as a free action. Buy them in the Shop.</li><li><b>Flee</b> is the button at the top right of a fight. Press it twice to leave: your creature survives, but it trusts you less and your reputation drops.</li><li>Hurt at home? Open the creature in the <b>${RNM()}</b>: injuries and missing limbs show a one-press fix.</li></ol></div>
+  <div class="jbk"><h4>Potions and fleeing</h4><ol class="gsteps"><li><b>Potions</b> sit under the move cards in a fight. <b>Healing tonic</b> heals 35% (and cures an injury at home), <b>Field splint</b> fixes your worst broken limb, <b>Calming spray</b> restores control as a free action. Buy them in the Shop.</li><li>Can't land a hit? A <b>Flashbang</b> takes most of a foe's dodge away for one turn and doesn't use yours. <b>Heavy legs</b> (elephant, hippo, mammoth) on a <b>large body</b> shake the ground and halve it, even when they miss. Moves marked <b>ACC+</b> raise accuracy for the whole fight.</li><li><b>Flee</b> is the button at the top right of a fight. Press it twice to leave: your creature survives, but it trusts you less and your reputation drops.</li><li>Hurt at home? Open the creature in the <b>${RNM()}</b>: injuries and missing limbs show a one-press fix.</li></ol></div>
   <div class="jbk"><h4>Icons</h4><div class="ggrid">${Object.entries(GUIDE_IC).filter(([k])=>IC[k]).map(([k,[n,d]])=>`<div class="gi"><span class="gic"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg></span><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
   <div class="jbk"><h4>Creature tags</h4><div class="ggrid">${GUIDE_TAGS.map(([n,d])=>`<div class="gi"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>`}
 
@@ -7131,6 +7149,7 @@ const HINTS=[
   {id:'parents',tab:'lab',sel:'.pk.pa',t:'Pick two parents',x:'Choose a species on each side. Dark silhouettes are locked: beat wild creatures to collect their DNA.',ntab:1},
   {id:'create',tab:'lab',sel:'#mk',t:'Create it',x:'The middle shows your hybrid, its stats and moves. Press Create to bring it to life.',ntab:1},
   {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&!GS.tut.btF&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less.'},
+  {id:'b_dodge',when:()=>myTurn()&&BT.nv>=4&&potOK('flash')&&missOf(BT.f[BT.turn],BT.f[1-BT.turn],'body')>.35,sel:'#f1',t:'Hard to hit',x:'Quick animals dodge a lot. A Flashbang from the Shop stops that for a turn, and so does a stomp from heavy legs on a large body. Moves marked ACC+ help too.'},
   {id:'b_sts',when:()=>myTurn()&&document.querySelector('#f1 .sts i,#f0 .sts i'),sel:'#f1 .sts,#f0 .sts',t:'Status icons',x:'Effects like bleeding or stun show here. Hover or tap an icon to see what it does.'},
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
   {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
