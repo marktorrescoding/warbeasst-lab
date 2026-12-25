@@ -48,7 +48,9 @@ async def run(browser, url):
     errs = []
     pg = await browser.new_page(viewport={"width": 360, "height": 780})
     pg.on("pageerror", lambda e: errs.append("page error: " + (e.stack or str(e))[:600]))
-    await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded")
+    resp = await pg.goto(url + "/_test_game.html", wait_until="domcontentloaded")
+    try: await pg.wait_for_function("typeof GS!=='undefined'", timeout=20000)
+    except Exception: return errs + [f"the game never started: HTTP {resp.status}, page of {len(await pg.content())} characters, {pg.url}"]
     await pg.wait_for_timeout(1500)
     import wbtest
     await pg.evaluate(wbtest.QUIET)
