@@ -52,7 +52,7 @@ async def run(b, url):
     print(f"  route generated: {L}")
     # walk a whole run through the map, taking whatever is in reach
     steps = []
-    for _ in range(60):
+    for _ in range(120):   # each stop takes two taps: look, then Go
         st = await pg.evaluate("""()=>({exp:!!EXP,route:!!$('route')&&!$('route').hidden,bt:!!BT&&!BT.over,over:!!BT&&BT.over})""")
         if not st["exp"]: break
         if st["route"]:
