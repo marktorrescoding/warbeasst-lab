@@ -202,3 +202,18 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 **Still weak (next time)**
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25 23:00, animals round 2: tentacles (`claude/graphics-rounds`)
+
+**Changed** (two iterations, `docs/art-progress/graphics-2.webp`)
+- **Octopus:** long arms along the floor with curled tips and suckers, body sack leaning back, eyes on bumps. **Dumbo:** rounded ear fins, webbed skirt.
+- **Squid, colossal squid:** pointed body, broad rounded tail fins, arms in a bundle, two long feeding tentacles with clubs. **Vampire squid:** a cloak between the arms and ear fins.
+- **Jellyfish:** a bell with long trailing tentacles and frilly arms. **Anemone:** one column on a foot disc, a crown of tentacles.
+- **Ammonite:** a big ribbed coil with the head and arms coming out of its open end (was an octopus with a snail shell).
+
+**Learned:** an element with melt radius `k:0` makes its whole tile blank; use a small number. Webs are slow to draw, so keep them to a few strips (`vampiresquid` legs take about half a second the first time, then are cached).
+
+**Next, asked for by the owner:** these two-hourly animal rounds do **plant integration** next (plant and fungus parts growing out of and round the body, hybrids and grafts). Other art passes: please leave plant grafts to them.
+
+**Still weak (next time)**
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob; octopus head on a lion body very large.
