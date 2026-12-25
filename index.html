@@ -1630,8 +1630,8 @@ const KIT={
  // how each animal's body differs from its family: [family, depth]
  bodyOf:{deer:['runner',.94],irishelk:['runner',1],molerat:['hopper',1],goat:['barrel',.98],sheep:['barrel',1.06],rabbit:['hopper',1],hare:['hopper',.86],frog:['squat',1],horse:['runner',1],wolf:['runner',.95],lion:['runner',1.02],tiger:['runner',1.05],cat:['runner',.95],fox:['runner',.95],zebra:['runner',1.02]},
  headOf:{deer:['graze',{l:1,m:.36,e:.24}],irishelk:['graze',{l:1.05,m:.38}],molerat:['nib',{l:1.05}],goat:['graze',{l:.92,m:.4,e:.24}],sheep:['graze',{l:.86,m:.45,e:.36}],horse:['graze',{l:1.15,m:.44,e:.16}],zebra:['graze',{l:1.1,m:.44,e:.16}],rabbit:['nib',{l:1}],hare:['nib',{l:1.16}],frog:['frog',{}],wolf:['dog',{l:1}],fox:['dog',{l:1.05,m:.85}],lion:['cat',{l:1.15}],tiger:['cat',{l:1.1}],cat:['cat',{l:.85}]},
- legOf:{deer:['hoof',.86],irishelk:['hoof',1],molerat:['leap',{}],goat:['hoof',1],sheep:['hoof',1.05],horse:['hoof',1.05],zebra:['hoof',1],rabbit:['leap',{}],hare:['leap',{l:1.12}],frog:['leap',{t:1}],wolf:['paw',1],fox:['paw',.9],cat:['paw',.9],lion:['paw',1.15],tiger:['paw',1.15]},
- tailOf:{rabbit:'puff',irishelk:'flag',molerat:'thin',hare:'puff',sheep:'dock',deer:'flag',goat:'flick',horse:'hair',zebra:'hair',lion:'tuft',tiger:'long',cat:'long',wolf:'bushy',fox:'bushy',frog:'none'},
+ legOf:{deer:['hoof',.86],irishelk:['hoof',1],molerat:['stub',.8],goat:['hoof',1],sheep:['hoof',1.05],horse:['hoof',1.05],zebra:['hoof',1],rabbit:['leap',{}],hare:['leap',{l:1.12}],frog:['leap',{t:1}],wolf:['paw',1],fox:['paw',.9],cat:['paw',.9],lion:['paw',1.15],tiger:['paw',1.15]},
+ tailOf:{rabbit:'puff',irishelk:'flag',molerat:'bare',hare:'puff',sheep:'dock',deer:'flag',goat:'flick',horse:'hair',zebra:'hair',lion:'tuft',tiger:'long',cat:'long',wolf:'bushy',fox:'bushy',frog:'none'},
  point:['wolf','fox','cat','horse','zebra'],
  earOf:{rabbit:[.3,1.95,.36,-1.42,.16],hare:[.3,2.35,.33,-1.45,.16,'#2a1d16'],deer:[.45,1.15,.62,-2.35,.75],irishelk:[.45,1.05,.6,-2.45,.75],goat:[.5,1.2,.5,-2.95,.9],sheep:[.55,.85,.46,-3.55,1.1],horse:[.3,.8,.42,-1.5,.2],zebra:[.32,.9,.5,-1.5,.2],wolf:[.36,.85,.62,-1.5,.25],fox:[.36,1.05,.7,-1.5,.25],cat:[.4,.75,.75,-1.5,.3],lion:[.5,.55,.95,-1.9,.6],tiger:[.5,.55,.95,-1.9,.6]}};
 function kitParts(t){const f=k=>(t.from&&t.from[k])||t.id,b=f('body'),h=f('head'),l=f('legs'),T=f('tail');
@@ -1678,8 +1678,8 @@ function kitDraw(t,K,o){const k=JSON.stringify([K,o.rx,o.ry,o.r,o.M,o.Bl,o.Ac,o.
 function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#16100f',Q=[],ax3=(a,b)=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,-s,c,0,0,0,1]};
   const ell=(c,r2,a,k,e)=>Q.push({c,r:r2,a:typeof a==='number'?ax3(a):a,k,R:Math.max(...r2),...e});
   const con=(A,B,ra,rb,k,e)=>{const v=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l2=dot3(v,v)||1e-6;Q.push({A,B:v,l2,ra,rb,k,c:[A[0]+v[0]/2,A[1]+v[1]/2,A[2]+v[2]/2],R:Math.sqrt(l2)/2+Math.max(ra,rb),...e})};
-  const wool=t.tex==='fur'&&K.coat==='sheep',[bf,bd]=KIT.bodyOf[K.b],[hf,hp]=KIT.headOf[K.h],[lf,lp]=KIT.legOf[K.l],rz=ry*bd,L=t.legs,hop=lf==='leap';
-  const len=L.type==='frog'?ry*1.15:L.len*(hop?.95:1),gy=ry*(hop?.62:.7)+len; // the ground, below the middle of the body
+  const wool=t.tex==='fur'&&K.coat==='sheep',[bf,bd]=KIT.bodyOf[K.b],[hf,hp]=KIT.headOf[K.h],[lf,lp]=KIT.legOf[K.l],stub=lf==='stub',rz=ry*bd,L=t.legs,hop=lf==='leap';
+  const len=L.type==='frog'?ry*1.15:L.len*(hop?.95:1),gy=ry*(hop?lp.t?.62:.6:.7)+len*(hop&&!lp.t?.86:1); // the ground, below the middle of the body
   // ---- body
   for(const[X,Y,Z,a,b,c,an,k]of KIT.body[bf])for(const s of Z?[1,-1]:[0])ell([X*rx,Y*ry,Z*rz*s],[a*rx,b*ry,c*rz],an,k*ry,{w:1});
   // ---- head: placed first in its own space (units: head radius), turned a little further towards us
@@ -1717,15 +1717,18 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   // ---- legs: near and far pairs, hips and shoulders buried in the body
   const lw=Math.max(5,Math.min(rx,ry)*.22)*(typeof lp==='number'?lp:1)*(1+.4*(o.bulk||0));
   for(const s of[1,-1]){const e={p:2,w:.9,d:s<0?.74:1},e2={...e,w:0},Zf2=rz*(hop?.42:.44)*s,Zh=rz*(hop?.62:.46)*s,cn=(A,B,a,b,k,ee)=>con(A,B,a,b,k,ee||e);
-    if(hop){const fr=lp.t,u=Math.max(ry*.5,len*.4),fz=fr?.8:1,hx0=-rx*.52,kx=hx0+u*1.05,hkx=hx0-u*.75,fy=gy-u*.17;
-      // folded hind leg: thigh forward, shin back, long foot flat on the ground
-      ell([hx0+u*.1,gy-u*1.55,Zh],[u*1.02*fz,u*1.22*fz,rz*.36],-.5,ry*.16,e);cn([hx0,gy-u*1.7,Zh],[kx,gy-u*.95,Zh+rz*.12*s],u*.7*fz,u*.46*fz,ry*.16);cn([kx,gy-u*.9,Zh+rz*.14*s],[hkx,fy-u*.12,Zh+rz*.16*s],u*.34*fz,u*.2,u*.12,{...e,w:.5});
-      cn([hkx,fy,Zh+rz*.16*s],[hkx+u*(fr?1.75:1.95)*(lp.l||1),fy+u*.03,Zh+rz*.24*s],u*.2,u*.17,u*.1,e2);
-      for(const i of[-1,0,1])cn([hkx+u*1.75,fy+u*.05,Zh+rz*.24*s],[hkx+u*(fr?2.75:2.12)*(lp.l||1),fy+u*.07,Zh+rz*.24*s+i*u*(fr?.34:.24)],u*.13,u*(fr?.09:.13),u*.01,e2);
-      const X=rx*.6,Y0=ry*.25;cn([X,Y0,Zf2],[X-u*.12,(Y0+gy)/2,Zf2+rz*.06*s],u*.36*fz,u*.24*fz,ry*.22);cn([X-u*.12,(Y0+gy)/2,Zf2+rz*.06*s],[X+u*.12,gy-u*.2,Zf2+rz*.06*s],u*.24*fz,u*.17,u*.1,{...e,w:.4});for(const i of[-1,0,1])cn([X+u*.12,gy-u*.17,Zf2+rz*.06*s],[X+u*(fr?.72:.4),gy-u*.12,Zf2+rz*.06*s+i*u*(fr?.3:.2)],u*.14,u*(fr?.08:.13),u*.01,e2)}
-    else{const paw=lf==='paw',h=gy,xh=-rx*.66,xf=rx*.62,ho=paw?lw*.42:lw*.95,ank=h-ho,d1=ry*.28;
+    if(hop){const fr=lp.t,u=Math.max(ry*.5,len*.4)*(fr?1:1.16),fz=fr?.8:1,ln=lp.l||1,hx0=-rx*(fr?.52:.46),kx=hx0+u*(fr?1.05:.92),hkx=hx0-u*(fr?.75:.82),fy=gy-u*.17,zo=rz*(fr?.62:.54)*s;
+      // folded hind leg: a big haunch sunk into the flank, thigh forward, shin back, long foot flat on the ground
+      if(fr)ell([hx0+u*.02,gy-u*1.55,zo],[u*1.02*fz,u*1.22*fz,rz*.36],-.45,ry*.16,e);else{const tp=-ry*(s>0?.86:.4),bt=gy-u*.35;ell([hx0-u*.02,(tp+bt)/2,rz*.56*s],[u*1.22,(bt-tp)/2,rz*.5],-.16,ry*.17,e)};cn([hx0,gy-u*1.6,zo],[kx,gy-u*.92,zo+rz*.12*s],u*(fr?.7:.82)*fz,u*(fr?.46:.6)*fz,ry*(fr?.16:.28));cn([kx,gy-u*.86,zo+rz*.14*s],[hkx,fy-u*.16,zo+rz*.16*s],u*(fr?.34:.44)*fz,u*(fr?.2:.27),u*.16,{...e,w:.5});
+      cn([hkx,fy-u*.04,zo+rz*.16*s],[hkx+u*(fr?1.75:1.9)*ln,fy+u*.02,zo+rz*.24*s],u*(fr?.2:.26),u*(fr?.17:.22),u*.12,e2);
+      for(const i of[-1,0,1])cn([hkx+u*1.75*ln,fy+u*.05,zo+rz*.24*s],[hkx+u*(fr?2.75:2.12)*ln,fy+u*.05,zo+rz*.24*s+i*u*(fr?.34:.2)],u*(fr?.13:.17),u*(fr?.09:.16),u*.02,e2);
+      // front legs built to the same weight, shoulder sunk into the chest
+      const X=rx*.58,Y0=ry*(fr?.25:.12),m=fr?1:1.36,Yk=Y0+(gy-Y0)*.55,zf=rz*(fr?.42:.4)*s,z2=zf+rz*.06*s;if(!fr)ell([X-u*.12,-ry*.08,zf],[ry*.66,u*.66,rz*.36],1.42,ry*.2,e);
+      cn([X,Y0,zf],[X-u*.12,Yk,z2],u*.36*fz*m,u*.24*fz*m,ry*(fr?.22:.3));cn([X-u*.12,Yk,z2],[X+u*.08,gy-u*.22,z2],u*.24*fz*m,u*.17*m,u*.1,{...e,w:.4});for(const i of[-1,0,1])cn([X+u*.08,gy-u*.17,z2],[X+u*(fr?.72:.46),gy-u*.13,z2+i*u*(fr?.3:.19)],u*.14*m,u*(fr?.08:.12)*m,u*.02,e2)}
+    else{const paw=lf==='paw'||stub,h=gy,xh=-rx*.66,xf=rx*.62,ho=paw?lw*.42:lw*.95,ank=h-ho,d1=ry*.28;
+      if(stub){for(const[X,Z]of[[-rx*.56,rz*.5*s],[rx*.56,rz*.44*s]]){cn([X,ry*.3,Z],[X-lw*.12,h-lw*.75,Z*1.06],lw*1.05,lw*.62,ry*.16,e);ell([X+lw*.3,h-lw*.5,Z*1.06],[lw*.95,lw*.55,lw*.75],0,lw*.2,e2);for(const i of[-1,0,1])ell([X+lw*1.05,h-lw*.4,Z*1.06+i*lw*.42],[lw*.42,lw*.36,lw*.26],0,lw*.06,e2)}continue}
       const hk=[xh-lw*1.15,h-len*.42,Zh*.98],kn=[xh+lw*1.05,ry*.62,Zh*1.06];
-      ell([xh+lw*.1,ry*.3,Zh],[lw*1.9,ry*.62,rz*.32],1.25,ry*.3,e);cn([xh,d1,Zh],kn,lw*1.6,lw*1.05,ry*.22);cn(kn,hk,lw*1.05,lw*.56,lw*.7,{...e,w:.5});cn(hk,[xh-lw*.8,ank-lw*.5,Zh*.96],lw*.56,lw*.46,lw*.3,e2);cn([xh-lw*.8,ank-lw*.5,Zh*.96],[xh-lw*.35,ank,Zh*.96],lw*.52,lw*.5,lw*.2,e2);
+      ell([xh+lw*.1,ry*.3,Zh],[lw*1.9,ry*.62,rz*.32],1.25,ry*.3,e);cn([-rx*.74,-ry*.12,Zh*.8],[xh-lw*.25,ry*.75,Zh],ry*.6,lw*1.5,ry*.4);cn([xh-lw*.25,ry*.75,Zh],[hk[0]+lw*.25,hk[1]-lw*.6,hk[2]],lw*1.5,lw*.62,ry*.25,{...e,w:.7});cn([xh,d1,Zh],kn,lw*1.6,lw*1.05,ry*.22);cn(kn,hk,lw*1.05,lw*.56,lw*.7,{...e,w:.5});cn(hk,[xh-lw*.8,ank-lw*.5,Zh*.96],lw*.56,lw*.46,lw*.3,e2);cn([xh-lw*.8,ank-lw*.5,Zh*.96],[xh-lw*.35,ank,Zh*.96],lw*.52,lw*.5,lw*.2,e2);
       const fk=[xf+lw*.12,h-len*.5,Zf2*.98];ell([xf+lw*.05,ry*.2,Zf2],[lw*1.4,ry*.55,rz*.3],1.4,ry*.3,e);cn([xf-lw*.2,d1,Zf2],fk,lw*1.25,lw*.62,ry*.22,{...e,w:.7});cn(fk,[xf,ank-lw*.5,Zf2*.96],lw*.6,lw*.45,lw*.25,e2);cn([xf,ank-lw*.5,Zf2*.96],[xf+lw*.35,ank,Zf2*.96],lw*.52,lw*.5,lw*.2,e2);
       for(const[X,Z]of[[xh-lw*.35,Zh*.96],[xf+lw*.35,Zf2*.96]])if(paw){ell([X+lw*.45,h-lw*.5,Z],[lw*1.05,lw*.55,lw*.8],0,lw*.2,e2);for(const i of[-1,0,1])ell([X+lw*1.25,h-lw*.42,Z+i*lw*.42],[lw*.42,lw*.4,lw*.27],0,lw*.08,e2)}
         else for(const i of[-1,1])con([X-lw*.05,h-lw*.75,Z+i*lw*.27],[X+lw*.72,h-lw*.12,Z+i*lw*.36],lw*.5,lw*.34,lw*.02,{p:5,m:'#3b2f2a',d:e.d})}}
@@ -1733,8 +1736,9 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   const tr=[-rx*.86,-ry*.32,0],kt=Math.max(.6,Math.min(1.7,Math.max(rx,ry)/45)),chain=(L3,k,e)=>L3.slice(1).forEach((p,i)=>{const a=L3[i];con([tr[0]+a[0]*kt,tr[1]+a[1]*kt,(a[3]||0)*kt],[tr[0]+p[0]*kt,tr[1]+p[1]*kt,(p[3]||0)*kt],a[2]*kt,p[2]*kt,(i?3*kt:k),{p:3,w:1,...e})}),kr=ry*.35;
   if(K.T==='puff'){const z=Math.max(10,ry*.42);ell([-rx*1.02,-ry*.12,0],[z*1.05,z,z],.3,z*.35,{p:3,w:1});ell([-rx*1.02-z*.35,-ry*.12+z*.12,0],[z*.9,z*.95,z*.95],.3,z*.1,{p:3,w:1,m:Bl})}
   if(K.T==='dock')chain([[4,0,9],[-7,8,8.5],[-11,20,7]],kr);
-  if(K.T==='flag'){chain([[6,0,8],[-9,2,7],[-19,12,7.5],[-23,25,3.4]],kr);chain([[-6,8,5],[-15,19,6],[-20,33,2.4]],2,{m:Bl})}
-  if(K.T==='flick')chain([[6,0,8],[-6,-7,6],[-14,-17,5.4],[-22,-22,2.2]],kr);
+  if(K.T==='flag'){chain([[8,0,5],[-7,-2,4.6],[-15,6,4.3],[-19,21,1.4]],ry*.2);chain([[-9,3,2.6],[-13.5,11,3.6],[-17,25,1.2]],1.5,{m:Bl})}
+  if(K.T==='flick')chain([[8,2,4.5],[-2,-4,3.7],[-8,-13,3.1],[-15,-18,1.3]],ry*.2);
+  if(K.T==='bare')chain([[7,-1,5],[-4,3,3.6],[-10,17,2.6],[-9,32,1.4]],ry*.2);
   if(K.T==='thin'){chain([[6,-1,7],[-5,3,4.6],[-11,18,3.2],[-10,36,2.6]],kr);chain([[-10,34,2.8],[-11,40,3.6],[-10,49,1.2]],1,{m:Ac,w:0})}
   if(K.T==='tuft'){chain([[6,-1,9],[-10,2,6.5],[-24,16,4.8],[-30,36,4]],kr);chain([[-30,34,5],[-31,46,7.5],[-26,62,2]],1,{m:Ac,w:0})}
   if(K.T==='long')chain([[6,-1,10],[-12,3,7.5],[-28,2,6.3],[-39,-14,5.6],[-41,-36,5],[-34,-52,4.4]],kr);
@@ -1748,7 +1752,7 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   const out=R.loops(n=>Sf[n]),soft=(f)=>R.loops(n=>f(n));
   // a coat's own fur edge: longer on a shaggy goat, short elsewhere, none on skin
   const shag=t.tex==='fur'&&!wool?(K.coat==='goat'?1:K.coat==='rabbit'||K.coat==='hare'?.5:.32):0;
-  const edge=l=>{if(!shag)return l;const n=l.length,ar=l.reduce((v,p,i)=>{const w=l[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;return l.map((p,i)=>{const a=l[(i+n-2)%n],b=l[(i+2)%n],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/m*ar,ny=-(b[0]-a[0])/m*ar,k=R.at(p[0]-nx*g*2.5,p[1]-ny*g*2.5);if(k<0||Mt[k])return p;const pt=Pt[k],y=P[k*3+1],z=pt===0?(ny>.25||nx<-.3?1:nx>.6?.8:.15):pt===2?(nx<-.3&&y<gy-len*.55?.8:0):pt===3?.5:pt===1?(ny>.5&&K.coat==='goat'?.4:0):0;if(!z)return p;const j=i%4===0?(.35+q(i*5+3))*z*shag*g*3.4:i%4===1?z*shag*g*.8:0;return[p[0]+nx*j*.6-j*.6,p[1]+ny*j*.6+j*.6]})};
+  const edge=l=>{if(!shag)return l;const n=l.length,ar=l.reduce((v,p,i)=>{const w=l[(i+1)%n];return v+p[0]*w[1]-w[0]*p[1]},0)>0?1:-1;return l.map((p,i)=>{const a=l[(i+n-2)%n],b=l[(i+2)%n],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/m*ar,ny=-(b[0]-a[0])/m*ar,k=R.at(p[0]-nx*g*2.5,p[1]-ny*g*2.5);if(k<0||Mt[k])return p;const pt=Pt[k],y=P[k*3+1],z=pt===0?(ny>.25?1:nx<-.3?.3:nx>.6?.8:.15):pt===2?(nx<-.3&&y<gy-len*.55?.25:0):pt===3?(K.T==='bushy'?.5:0):pt===1?(ny>.5&&K.coat==='goat'?.4:0):0;if(!z)return p;const j=i%4===0?(.35+q(i*5+3))*z*shag*g*3.4:i%4===1?z*shag*g*.8:0;return[p[0]+nx*j*.6-j*.6,p[1]+ny*j*.6+j*.6]})};
   const O1=out.length?[edge(out[0]),...out.slice(1).filter(l=>l.length>8)]:[],S=`<path d="${pa(O1)}" fill-rule="evenodd"/>`;
   let f=`<path d="${pa(O1)}" fill="${M}" fill-rule="evenodd"/>`;
   const lay=(d,c,op)=>{if(d)f+=`<path d="${d}" fill="${c}" fill-rule="evenodd"${op?` opacity="${op}"`:''}/>`};
@@ -1782,7 +1786,7 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
     const c=hp2([1.06*l,.47,.03]);face+=`<path d="M${F2(c[0]-r*.05)} ${F2(c[1])}h${F2(r*.11)}l${F2(-r*.01)} ${F2(r*.12)}h${F2(-r*.09)}Z" fill="#fffaf0" stroke="${D}" stroke-width=".8"/>`}
   // small eyes sunk into the head: a shadowed socket in the coat's own colour, lids, then a dark eye with one glint
   const IR={goat:'#c9953a',sheep:'#b98a3c',hare:'#a86a24',frog:'#d0a030',wolf:'#c79a35',fox:'#b8792a',lion:'#c48a2c',tiger:'#c9a03a',cat:'#8fae4a'},iris=x.mut?'#39e6f5':x.fseed!=null?FV.iris:IR[K.h]||'#3a2318',shut=(x.pain||0)>=2,slit=K.h==='goat'||K.h==='sheep'||hf==='frog';let eyes='';const eC=hp2(eye);
-  for(const s of[-1,1]){const p=[eye[0],eye[1],eye[2]*s];if(s<0&&!vis(p))continue;const c=hp2(p),a=r*(hf==='nib'?.155:hf==='frog'?.16:hf==='graze'?.135:.125)*(s<0?.8:1),w=a*(s<0?.72:1.12),h=a*.98,id=`k${uid}${s>0?'n':'f'}`,hd=sh(H,-.42);
+  for(const s of[-1,1]){const p=[eye[0],eye[1],eye[2]*s];if(s<0&&!vis(p))continue;const c=hp2(p),a=r*(hf==='nib'?.12:hf==='frog'?.16:hf==='graze'?.135:.125)*(s<0?.8:1),w=a*(s<0?.72:1.12),h=a*.98,id=`k${uid}${s>0?'n':'f'}`,hd=sh(H,-.42);
     face+=`<ellipse cx="${F2(c[0])}" cy="${F2(c[1])}" rx="${F2(w*1.75)}" ry="${F2(h*1.65)}" fill="${hd}" opacity=".32"/><ellipse cx="${F2(c[0])}" cy="${F2(c[1]+h*.1)}" rx="${F2(w*1.4)}" ry="${F2(h*1.35)}" fill="${hd}" opacity=".45"/>`;
     const E=`M${F2(c[0]-w*1.15)} ${F2(c[1]+h*.25)}Q${F2(c[0]-w*.6)} ${F2(c[1]-h)} ${F2(c[0]+w*.35)} ${F2(c[1]-h*.95)}Q${F2(c[0]+w*1.1)} ${F2(c[1]-h*.5)} ${F2(c[0]+w*1.2)} ${F2(c[1]+h*.35)}Q${F2(c[0]+w*.1)} ${F2(c[1]+h*1.25)} ${F2(c[0]-w*1.15)} ${F2(c[1]+h*.25)}Z`;
     eyes+=shut?`<path d="M${F2(c[0]-w*1.1)} ${F2(c[1])}Q${F2(c[0])} ${F2(c[1]+h*.8)} ${F2(c[0]+w*1.1)} ${F2(c[1])}" stroke="${O}" stroke-width="${lwF}" fill="none" stroke-linecap="round"/>`:`<clipPath id="${id}"><path d="${E}"/></clipPath><path d="${E}" fill="${iris}" stroke="${O}" stroke-width="${F2(Math.max(1.1,r*.05))}" stroke-linejoin="round"/><g clip-path="url(#${id})">${slit?`<ellipse cx="${F2(c[0])}" cy="${F2(c[1])}" rx="${F2(w*.62)}" ry="${F2(h*.3)}" fill="${O}"/>`:`<circle cx="${F2(c[0]+w*.06)}" cy="${F2(c[1])}" r="${F2(h*(hf==='nib'||K.h==='deer'||K.h==='irishelk'?.78:.55))}" fill="${O}"/>`}<path d="M${F2(c[0]-w*1.4)} ${F2(c[1]-h*.42)}Q${F2(c[0])} ${F2(c[1]-h*1.05)} ${F2(c[0]+w*1.4)} ${F2(c[1]-h*.3)}V${F2(c[1]-h*2)}H${F2(c[0]-w*1.4)}Z" fill="${sh(H,-.5)}"/></g><circle cx="${F2(c[0]-w*.22)}" cy="${F2(c[1]-h*.22)}" r="${F2(h*.22)}" fill="#fff"/>`}
