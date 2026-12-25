@@ -1,7 +1,7 @@
 """Save a contact sheet of the fish and lizard-like animals, to compare rounds of art changes.
 
   python3 tools/art_progress.py NAME            draws art/full into docs/art-progress/NAME.webp
-  python3 tools/art_progress.py --group OUT BEFORE_DIR id id ...   before and now for a few animals (BEFORE_DIR: a saved copy of art/full)
+  python3 tools/art_progress.py --group OUT before=DIR,first=DIR id id ...   a few animals from saved copies of art/full, then as they are now
   python3 tools/art_progress.py --compare OUT NAME NAME ...   puts chosen animals from several sheets side by side
 
 Needs Pillow. Run tools/generate_art.py first.
@@ -52,11 +52,14 @@ def compare(out, names):
     im.save(OUT / f"{out}.webp", quality=88)
 
 
-def group(out, before, ids):
-    im = Image.new("RGB", (W * 2 + 200, H * len(ids) + 40), "#5d7f8c")
+def group(out, dirs, ids):
+    """One row per animal, one column per saved copy of art/full, and the current art last."""
+    cols = [(pathlib.Path(p).name if "=" not in p else p.split("=")[0], pathlib.Path(p.split("=")[-1])) for p in dirs]
+    cols.append(("now", ROOT / "art" / "full"))
+    w = W + 100
+    im = Image.new("RGB", (w * len(cols), H * len(ids) + 40), "#5d7f8c")
     d = ImageDraw.Draw(im)
-    w = im.width // 2
-    for j, (n, src) in enumerate((("before", pathlib.Path(before)), ("now", ROOT / "art" / "full"))):
+    for j, (n, src) in enumerate(cols):
         d.text((j * w + 12, 8), n, fill="white", font=font(24))
         for i, k in enumerate(ids):
             m = Image.open(src / f"{k}.webp").convert("RGBA")
@@ -72,6 +75,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "--compare":
         compare(sys.argv[2], sys.argv[3:])
     elif sys.argv[1] == "--group":
-        group(sys.argv[2], sys.argv[3], sys.argv[4:])
+        group(sys.argv[2], sys.argv[3].split(","), sys.argv[4:])
     else:
         sheet(sys.argv[1], *sys.argv[2:3])
