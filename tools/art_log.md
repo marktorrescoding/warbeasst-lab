@@ -165,3 +165,17 @@ Black-market and fusion parts only show on a host that has the matching part; th
 **Still weak (next time)**
 - Brachiosaurus tail short, front legs not longer; firefly legs straight sticks; ankylosaurus head round; gorilla tiny and dark; yeticrab a white blob; tortoise × whipspider a spider carrying a shell.
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25 21:00, animals round 1 (`claude/graphics-rounds`)
+
+These rounds do the animals themselves; the even-hour passes do upgrades, gear and grafts.
+
+**Changed**
+- **Crocodile, Deinosuchus:** dark bars across the back and tail, mixed towards near-black green (a plain darker shade got washed out by the back highlight).
+- **Megalania:** pale bands. **Mosasaurus:** body tapers to a long tail that bends down, with a lobe on top (`finOf` style `mosa`), dark back breaking into blotches, no leftover spines.
+- **Plesiosaurus:** body tapers at both ends, no spines. **Chameleon:** slimmer, higher off the ground, smaller head.
+- `tools/art_progress.py --group` makes a before and now picture for a few animals.
+
+**Still weak (next time)**
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
+- Crocodile bars are blocky on a round hybrid body (zebra × croc).
