@@ -881,6 +881,7 @@ i.sig{margin-left:4px;font-size:12px;white-space:nowrap}.sigh{display:block;font
 #bt #ctl{height:206px;overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:900px){#bt #ctl{height:226px}}
 #bt #ctl:has(.result){height:auto;max-height:70vh}
+#ctl .result>#again{position:sticky;bottom:0;z-index:3;box-shadow:0 6px 18px #000c}
 #ctl:has(>.cpuw)>*,#ctl:empty{visibility:hidden}#ctl:has(>.cpuw){background:transparent;border-color:transparent;box-shadow:none}
 
 #bt>.redflash{position:absolute;inset:0;z-index:50}#bt #evb{overflow:hidden}@media(max-width:900px){#bt #evb{height:84px;align-content:center}}@media(min-width:901px){#bt #evb{white-space:nowrap}#bt #evb span{overflow:hidden;text-overflow:ellipsis}}
@@ -975,6 +976,8 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 /* once a stop is picked it takes over: the list goes, and on phones the map too, so its buttons are on screen */
 .rbox:has(.rstop:not([hidden])) .rleg{display:none}@media(max-width:640px){.rmap.dim,.rbox:has(.rstop:not([hidden])) :is(.rtips,.rint){display:none}}
 .rfoot{display:flex;justify-content:flex-end}
+/* the button that moves you on (Go, Fight!, Continue) stays on screen while the stop's text and potions scroll under it */
+#rstop>.go,#rpk .go{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px #000c,0 0 0 4px #10212c}
 @media(prefers-reduced-motion:reduce){.rn.reach .ring,.rstk circle{animation:none}}
 @media(max-width:640px){.rmap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rsvg{min-width:600px}.route{padding:8px;place-items:start center}.rbox{padding:12px}}
 .wreg{cursor:pointer}.wreg:focus{outline:none}.whit{fill:#fff;fill-opacity:0;transition:fill-opacity .15s}.wreg:hover .whit{fill-opacity:.12}.wreg:focus-visible .whit{fill-opacity:.14;stroke:#fff;stroke-width:1.5}
@@ -6227,7 +6230,7 @@ function endFight(wi){
   // let the killing blow, KO fall and any decimation finish before the results slide up
   const dec=allF().some(x=>x.decimated),wait=BT.fled?300:dec?2300:1600,bid=BT.id;
   $('ctl').innerHTML=`<p class="wait">${esc(BT.fled?'Fleeing…':rookieSave(l)?l.name+' is knocked out cold…':l.name+' falls…')}</p>`;refresh();
-  setTimeout(()=>{if(!BT||BT.id!==bid)return;$('ctl').innerHTML=html+'</div>';{const cb=$('campbox'),rc=$('ctl').querySelector('.rcards');if(cb&&!cb.hidden&&rc&&!rc.querySelector('.dead'))rc.before(cb)}  // the camp comes first, the creature's card after it
+  setTimeout(()=>{if(!BT||BT.id!==bid)return;$('ctl').innerHTML=html+'</div>';{const cb=$('campbox'),rc=$('ctl').querySelector('.rcards');if(cb&&!cb.hidden&&rc&&!rc.querySelector('.dead'))($('ctl').querySelector('.result>.scres')||rc).before(cb)}  // the camp comes first, then any letter, then the creature's card
     $('ctl').classList.remove('slideup');void $('ctl').offsetWidth;$('ctl').classList.add('slideup');fit($('ctl'));trail();refresh();if(n1&&scr&&!GS.tskip)setTimeout(()=>{noteDue=0;if(BT&&BT.id===bid&&BT.over)tourStart([{one:1,sel:'#ctl .scres',t:'Your first note',x:'Somebody else has been using the barn, and left notes. This one is torn, but it could still help you splice. You fold it into your field guide: the Journal. You can look at it when you get home.'}],'note1')},500)},wait);
 }
 // a short thought after something goes wrong: how it reads depends on who fell and whether you won. `ran` is the creature you fled with.
