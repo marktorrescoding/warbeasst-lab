@@ -2,7 +2,7 @@
 
 JS = r"""async phone=>{const bad=[],ok=(c,m)=>{if(!c)bad.push(m)};GS.labUp=GS.labUp||{};delete GS.jfold;JTAB='story';showTab('journal');renderJournal();const W=$('jwrap'),fold=()=>W.classList.contains('jshut'),wide=()=>document.documentElement.scrollWidth<=innerWidth+1;
 ok(fold()===phone,'wrong state at the start');ok($('jtabs').getBoundingClientRect().left<$('jbody').getBoundingClientRect().left,'tabs are not at the side');
-for(const k of ['story','grants','files','lab','fuse','scraps','book','guide']){if(phone&&fold())$('jfold').click();const b=document.querySelector(`[data-jt="${k}"]`);ok(b.getBoundingClientRect().height>=43,k+': small tap target');b.click();ok(JTAB===k&&b.classList.contains('on')&&$('jbody').textContent.length>20,k+': does not open');ok(wide(),k+': sideways scroll');ok(!phone||fold(),k+': stays open over the page')}
+for(const k of ['story','grants','files','fuse','scraps','book','guide']){if(phone&&fold())$('jfold').click();const b=document.querySelector(`[data-jt="${k}"]`);ok(b.getBoundingClientRect().height>=43,k+': small tap target');b.click();ok(JTAB===k&&b.classList.contains('on')&&$('jbody').textContent.length>20,k+': does not open');ok(wide(),k+': sideways scroll');ok(!phone||fold(),k+': stays open over the page')}
 const f0=fold();$('jfold').click();ok(fold()!==f0,'fold button');ok(wide(),'sideways scroll when toggled');if(!phone){ok(GS.jfold===1,'choice not kept');renderJournal();ok(fold(),'unfolds by itself')}
 ok(document.querySelector('header nav a[href="#roster"]').textContent==='Corral','tab name');return bad}"""
 

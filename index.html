@@ -269,6 +269,7 @@ section[data-hide]{display:none!important}
 
 <style>
 #shop{background:light-dark(#e9e4dd,#18151a)}
+.shtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 0 14px}.shtabs button{min-height:46px;border-radius:12px;font-weight:800;background:var(--panel);border:1px solid var(--line);color:inherit;padding:6px 10px}.shtabs button.on{background:var(--haz);color:#231600}#shp[hidden]{display:none}
 .shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .pc{background:var(--panel);border-radius:16px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
 .pc svg{width:44px;height:56px;grid-row:span 3;color:var(--soft)}
@@ -283,7 +284,9 @@ section[data-hide]{display:none!important}
 <section id="shop"><div class="wrap">
   <h2>Shop</h2>
   <div id="repb"></div>
+  <div class="shtabs" id="shtabs" role="group" aria-label="Shop parts"><button data-sht="pots">🧪 Potions</button><button data-sht="ups">🏚️ Base upgrades</button></div>
   <div class="shop" id="shp"></div>
+  <div id="shup" hidden></div>
   <div id="bmk"></div>
 </div></section>
 
@@ -563,8 +566,8 @@ button.die{min-height:0}
 </style>
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
   <div class="scene" id="scene" aria-hidden="true"></div>
-  <div class="btop"><div class="trail" id="trail"></div><button id="logb" aria-expanded="false" aria-controls="logw" aria-label="Fight log">📜<span> Log</span></button><button id="hlp" aria-expanded="false" aria-label="How fighting works">?</button><button id="flee">Flee</button></div>
-  <div class="help" id="help" hidden><ol><li><b>Limbs are everything.</b> Break one and the enemy loses its move and its stats. The same goes for yours.</li><li><b>Tap an enemy limb</b> to aim at it, then pick a move.</li><li><b>Blue bars are charge.</b> Unused moves charge up to 6 for more power. Brace charges everything.</li><li><b>Orange move, marked 🐾:</b> what your beast wants. +15% power and it gives back control.</li><li><b>Same target in a row:</b> +10% damage each time, up to +30%.</li></ol><button id="hlpx">Got it</button></div>
+  <div class="btop"><div class="trail" id="trail"></div><button id="logb" aria-expanded="false" aria-controls="logw" aria-label="Fight log">📜<span> Log</span></button><button id="hlp" aria-expanded="false" aria-label="Help: what to do now, and how fighting works">?</button><button id="flee">Flee</button></div>
+  <div class="help" id="help" hidden><p class="hnow" id="hnow"></p><ol><li><b>Limbs are everything.</b> Break one and the enemy loses its move and its stats. The same goes for yours.</li><li><b>Tap an enemy limb</b> to aim at it, then pick a move.</li><li><b>Blue bars are charge.</b> Unused moves charge up to 6 for more power. Brace charges everything.</li><li><b>Orange move, marked 🐾:</b> what your beast wants. +15% power and it gives back control.</li><li><b>Same target in a row:</b> +10% damage each time, up to +30%.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div></div>
   <div class="logw" id="logw" hidden role="region" aria-label="Fight log"><div class="logh"><b>What happened</b><button id="logx" aria-label="Close the log">×</button></div><ol class="log" id="log"></ol></div>
@@ -609,7 +612,7 @@ button.die{min-height:0}
 .qs button{background:var(--haz);color:#3a2a00;font-weight:700}
 footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
-<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jwrap" id="jwrap"><div class="jside"><div class="jtabs" id="jtabs" role="group" aria-label="Journal pages"><button class="jfold" id="jfold" aria-controls="jtabs"><i aria-hidden="true">«</i><span>Collapse</span></button><button data-jt="story" title="Story" aria-label="Story"><i aria-hidden="true">📖</i><span>Story</span></button><button data-jt="grants" title="Grants" aria-label="Grants"><i aria-hidden="true">🏛️</i><span>Grants</span><b id="jtg"></b></button><button data-jt="files" title="Case files" aria-label="Case files"><i aria-hidden="true">🗂️</i><span>Case files</span></button><button data-jt="lab" title="Lab upgrades" aria-label="Lab upgrades"><i aria-hidden="true">🔬</i><span>Lab upgrades</span></button><button data-jt="fuse" title="Fusions" aria-label="Fusions"><i aria-hidden="true">⚛</i><span>Fusions</span></button><button data-jt="scraps" title="Scraps" aria-label="Scraps"><i aria-hidden="true">📝</i><span>Scraps</span></button><button data-jt="book" title="Species book" aria-label="Species book"><i aria-hidden="true">🦓</i><span>Species book</span></button><button data-jt="guide" title="Guide" aria-label="Guide"><i aria-hidden="true">📘</i><span>Guide</span></button></div></div><div id="jbody"></div></div></div></section>
+<section id="journal"><div class="wrap"><h2>Field journal</h2><div class="jwrap" id="jwrap"><div class="jside"><div class="jtabs" id="jtabs" role="group" aria-label="Journal pages"><button class="jfold" id="jfold" aria-controls="jtabs"><i aria-hidden="true">«</i><span>Collapse</span></button><button data-jt="story" title="Story" aria-label="Story"><i aria-hidden="true">📖</i><span>Story</span></button><button data-jt="grants" title="Grants" aria-label="Grants"><i aria-hidden="true">🏛️</i><span>Grants</span><b id="jtg"></b></button><button data-jt="files" title="Case files" aria-label="Case files"><i aria-hidden="true">🗂️</i><span>Case files</span></button><button data-jt="fuse" title="Fusions" aria-label="Fusions"><i aria-hidden="true">⚛</i><span>Fusions</span></button><button data-jt="scraps" title="Scraps" aria-label="Scraps"><i aria-hidden="true">📝</i><span>Scraps</span></button><button data-jt="book" title="Species book" aria-label="Species book"><i aria-hidden="true">🦓</i><span>Species book</span></button><button data-jt="guide" title="Guide" aria-label="Guide"><i aria-hidden="true">📘</i><span>Guide</span></button></div></div><div id="jbody"></div></div></div></section>
 <div class="stmodal" id="stm" hidden></div>
 <section id="quiz"><div class="wrap">
   <h2>Earn cash <button class="q" data-tip="Answer animal questions against the clock. Streaks multiply the payout. Three misses ends it." aria-label="Help">?</button></h2>
@@ -746,7 +749,7 @@ svg.cy{filter:drop-shadow(0 0 5px #39e6f577)}svg.cy3{filter:drop-shadow(0 0 9px 
 .dhd{position:relative;padding:10px 12px 0;display:flex;flex-direction:column;gap:5px;z-index:1}.dhd h3{font-size:32px;font-weight:800;text-shadow:0 2px 6px #0009}.dhd>*{pointer-events:auto}.dhd .tags{justify-content:flex-start;margin:0}.tags i{background:#0007;color:#fff}.tags i.tier{color:#1b1517}.tags .t7,.tags .t6{background:#d8d2cc}.tags .t5{background:#d8d2cc}.tags .t4{background:#8fd8e3}.tags .t3{background:#8fb0ff}.tags .t2{background:#c39bff}.tags .t1{background:#ffa95c}.tags i.vet{background:var(--haz);color:#1b1517}.tags i.inj{background:var(--red)}
 .dhd small{display:block;font:600 14px Barlow,sans-serif;color:#dcedf1;text-shadow:0 1px 3px #000}
 .lvb{height:8px;background:#0006;border-radius:4px;overflow:hidden;margin:8px 12px}.lvb u{display:block;height:100%;background:var(--haz)}
-.dact{padding:0 12px 12px;margin:0}.pwr{display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--soft)}.pwr b{font:800 34px "Saira Condensed",sans-serif;color:var(--haz)}
+.dact{padding:0 12px 12px;margin:0}.pwr .mut{flex:none;margin:0}.pwr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:700;color:var(--soft)}.pwr b{font:800 34px "Saira Condensed",sans-serif;color:var(--haz)}
 .dtabs{display:flex;gap:4px;margin:12px 0 8px;border-bottom:2px solid var(--line)}.dtabs button{background:none;border-radius:10px 10px 0 0;font-weight:700;color:var(--soft);min-height:40px}.dtabs button.on{background:var(--line);color:#fff}
 .lim{display:grid;gap:6px 10px;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:7px;background:#ffffff08;align-items:center}
 .lim h4{margin:0;font:700 18px "Saira Condensed",sans-serif;display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.1}.lim h4 small{font:600 12px Barlow,sans-serif;color:var(--soft)}
@@ -920,6 +923,8 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .gdb{white-space:nowrap;flex:none;font:800 14px "Saira Condensed",sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:2px solid var(--haz);background:transparent;color:var(--haz);cursor:pointer;min-height:34px}.gdb.on{background:var(--haz);color:#0b1014}
 :root{--gd:#ff4fd8}.gdhl{outline:4px solid var(--gd)!important;outline-offset:2px;box-shadow:0 0 18px 3px #ff4fd88c!important;animation:gdp 1.4s ease-in-out infinite}@keyframes gdp{0%,100%{outline-color:#ff4fd8}50%{outline-color:#ff4fd866}}
 .gdbar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;z-index:9500;display:flex;gap:12px;align-items:center;max-width:min(680px,94vw);padding:10px 12px 10px 16px;border-radius:14px;background:linear-gradient(165deg,#1d3a4e,#132a3a);border:2px solid #4a7c9c;box-shadow:0 10px 30px #000a;font-size:16px;line-height:1.35}.gdbar[hidden],.gdbar #gdn[hidden]{display:none}.gdbar #gdn{font-weight:800;padding:0 14px}@keyframes gdfl{0%,100%{box-shadow:0 0 0 0 #ff4fd800}40%{box-shadow:0 0 0 7px #ff4fd8dd}}.gdflash{animation:gdfl .7s ease 2!important;border-radius:10px}.gdbar span{flex:1}.gdbar button{min-height:32px;padding:0 10px;flex:none}
+/* back from the first trip, the Journal and Grants get a purple ring on the tab itself */
+.gdhl.gdpu{outline-color:#a24bff!important;background-color:#7a2be0!important;color:#fff!important;opacity:1!important;box-shadow:0 0 20px 5px #a24bffaa!important;animation:gdpp 1.2s ease-in-out infinite}@keyframes gdpp{0%,100%{outline-color:#a24bff}50%{outline-color:#d9b3ff}}
 @media(prefers-reduced-motion:reduce){.gdhl{animation:none!important}}
 @media(max-width:1240px){.gdb span{display:none}.gdb{padding:0;width:34px;height:34px;min-height:34px;font-size:18px}}
 @media(max-width:760px){.gdbar{flex-wrap:wrap;gap:8px;justify-content:space-between}.gdbar:not([hidden]) span{order:-1;flex:1 0 100%}.gdbar{font-size:16px;padding:10px 12px;pointer-events:none;transition:opacity .35s}.gdbar button{pointer-events:auto;min-height:44px}.gdbar #gdn[hidden]~#gdx{margin-left:auto}.gdbar.gdaway{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.gdb.gdcall{animation:gdfl 1.6s ease infinite}header h1{min-width:0}section .q{min-width:32px;min-height:32px}section summary{min-height:36px;display:flex;align-items:center}section input[type=checkbox]{width:20px;height:20px}}
@@ -960,8 +965,14 @@ body.lk-pen a[href="#breed"],body.lk-ice a[href="#inv"],body.lk-seq #trbox,body.
 .rstk circle{animation:stk 1.4s ease-in-out infinite}.rstk.near circle{stroke-width:4}@keyframes stk{50%{filter:drop-shadow(0 0 6px #e2304a)}}
 .rcaught,.rturn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#3a0f16;border:1px solid #e2304a;color:#ffe3e7}.rturn{background:#2a1418;border-color:#e2304a88}.rcaught button,.rturn button{margin-left:auto}
 .rnote.good{margin:0;padding:8px 12px;border-radius:10px;background:#16331d;border:1px solid #5fe07a88;color:#d8ffe0}
-.rleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft)}
+.rleg{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--soft)}
 .rstop{background:#0b141a99;border:1px solid #ffffff1f;border-radius:12px;padding:12px 14px;display:grid;gap:8px}.rstop h4{margin:0;font-size:18px}.rstop p{margin:0;line-height:1.45}.rstop .go{justify-self:start}
+.rpk{background:#0b141a;border:1px solid #ffd84a66;border-radius:12px;padding:12px 14px;display:grid;gap:8px}.rpk[hidden]{display:none}.rpk h4{margin:0;font-size:18px}.rpk p{margin:0;line-height:1.45}.rpk .go{justify-self:start;min-height:44px}.rpk .rno{color:var(--soft)}
+.rn,.rpip{cursor:pointer}.rn.sel .ring{stroke:#fff;stroke-width:5;animation:none}.rn.sel .badge{fill:#23404e}.rn.sel{opacity:1!important}
+.rleg button{background:#ffffff0d;border:1px solid #ffffff1f;color:inherit;font:inherit;border-radius:10px;padding:4px 10px;min-height:40px;cursor:pointer}.rleg button[aria-pressed=true]{border-color:#ffd84a;color:#fff}.rgq{min-width:44px;min-height:44px;font-weight:800;border-radius:50%;padding:0;margin-left:10px}
+.gdbar #gdx[hidden]{display:none}.hnow{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#1d3a4e;line-height:1.4}.hnow:empty{display:none}
+/* once a stop is picked it takes over: the list goes, and on phones the map too, so its buttons are on screen */
+.rbox:has(.rstop:not([hidden])) .rleg{display:none}@media(max-width:640px){.rmap.dim,.rbox:has(.rstop:not([hidden])) :is(.rtips,.rint){display:none}}
 .rfoot{display:flex;justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.rn.reach .ring,.rstk circle{animation:none}}
 @media(max-width:640px){.rmap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rsvg{min-width:600px}.route{padding:8px;place-items:start center}.rbox{padding:12px}}
@@ -1098,6 +1109,8 @@ svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75
 .mshop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:6px 8px;border-radius:12px;background:#0b10144d;border:1px solid var(--line)}.mshop>b{font-size:13px;color:var(--soft);flex-basis:100%}
 .msb{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-height:40px;padding:4px 8px;border-radius:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:700;font-size:13px}.msb .msi{flex:none}.msb svg{height:22px;width:auto;flex:none}.msb span{flex:1;line-height:1.15}.msb small{display:block;font-weight:600;font-size:11px;color:var(--soft)}.msb em{font-style:normal;font-weight:800;color:#ffd84a;white-space:nowrap}.msb:disabled em{color:var(--soft)}
 .sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lscr{position:relative}.lspop{position:absolute;z-index:60;top:calc(100% + 6px);left:0;right:0;max-height:min(66vh,560px);overflow-y:auto;overscroll-behavior:contain;background:#13212b;border:2px solid #4a7c9c;border-radius:14px;padding:12px;box-shadow:0 14px 34px #000b}.lspop p{margin:0 0 8px;line-height:1.4}.lspop p small{color:var(--soft)}
+button.scw{cursor:pointer;color:inherit;font:inherit;text-align:left;max-width:100%}button.scw:hover,button.scw:focus-visible{background:#5fd0a044}.scw.off{opacity:.5;filter:grayscale(1)}
 .scrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:4px 2px}.lscr:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}.scfound{display:block;font-size:14px}.scres{margin:10px 0;text-align:center}
 .hnote{position:relative;display:inline-flex;align-items:stretch;margin:8px 4px;max-width:100%;color:var(--ink);font:italic 700 17px/24px "Segoe Print","Bradley Hand","Chalkboard SE","Marker Felt","Comic Sans MS",cursive;text-align:left;transform:rotate(-1deg)}.hnote.s1,.hnote.s4{transform:rotate(1.2deg)}
 .hf{display:flex;flex-direction:column;justify-content:center;min-width:92px;max-width:165px;padding:12px 12px 12px 14px;background:repeating-linear-gradient(#0000 0 23px,#5b7bb033 23px 24px),#f1e8cd}.hf .hb,.hf .hsm{display:block;overflow-wrap:anywhere}.hf .hsm{font-size:.86em}.hf .sg{padding-right:2px}
@@ -1116,7 +1129,7 @@ svg.bmi,.tags svg.bmi,.dv svg.bmi,.dhd svg.bmi{width:1.35em!important;height:.75
 .scrap.blood .cov:after{content:"";position:absolute;inset:-9px -13px -11px -3px;background:radial-gradient(ellipse 46% 38% at 52% 48%,#7a0d14f5 0 72%,#8e151ccc 88%,#0000),radial-gradient(circle at 12% 30%,#7a0d14e6 0 5px,#0000 6px),radial-gradient(circle at 88% 78%,#8e151ce6 0 5px,#0000 6px),radial-gradient(circle at 74% 10%,#7a0d14d9 0 3px,#0000 4px),radial-gradient(circle at 28% 92%,#7a0d14d9 0 3px,#0000 4px)}
 .scrap.blood{background-image:radial-gradient(circle at 12% 88%,#7a0d14b0 0 3px,#0000 4px),radial-gradient(circle at 20% 78%,#7a0d1490 0 2px,#0000 3px),repeating-linear-gradient(#0000 0 25px,#5b7bb033 25px 26px)}
 .scrap.claw .cov:after{content:"";position:absolute;z-index:1;top:-9px;bottom:-32px;right:-13px;width:calc(100% + 22px);min-width:68px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 100' preserveAspectRatio='none'%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%23fff6dc' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M38 3C31 17 21 41 7 90C6 96 12 95 14 99C18 100 21 93 25 92C39 65 43 27 38 3ZM70 0C63 14 53 38 39 83C38 89 44 88 46 92C50 93 53 86 57 85C71 62 75 24 70 0ZM101 7C94 21 84 45 70 90C69 96 75 95 77 99C81 100 84 93 88 92C102 69 106 31 101 7Z' fill='%230d1114' stroke='%236b5534' stroke-width='.9' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-@media(max-width:700px){.lscr:not([hidden]){gap:4px 10px;margin-bottom:6px}.lscr .scrow{gap:6px;padding:0}.lscr .scrap{margin:2px;padding-top:8px;padding-bottom:10px;font-size:15px;line-height:21px;background-size:auto 21px}.lscr .scrap.blood{background-size:auto,auto,auto 21px}.lscr .scrap:nth-child(n+3),.lscr .hnote~*,.lscr .scrap~.hnote{display:none}.lscr .hnote{margin:2px;font-size:14px;line-height:19px}.lscr .hf{max-width:120px;min-width:70px;padding-top:7px;padding-bottom:8px;background-size:auto}}
+@media(max-width:700px){.lscr:not([hidden]){gap:4px 10px;margin-bottom:6px}.lscr .scrow{gap:6px;padding:0}.lscr .scrap{margin:2px;padding-top:8px;padding-bottom:10px;font-size:15px;line-height:21px;background-size:auto 21px}.lscr .scrap.blood{background-size:auto,auto,auto 21px}.lscr .hnote{margin:2px;font-size:14px;line-height:19px}.lscr .hf{max-width:120px;min-width:70px;padding-top:7px;padding-bottom:8px;background-size:auto}}
 .synb{margin:8px 0 0}.synb.on{background:#c9a7ff;color:#1b1517;border-color:#c9a7ff}
 .fznote{display:block;margin:8px 0;padding:8px 10px;border-radius:10px;background:#c9a7ff1f;border:1px solid #c9a7ff66}.jup.locked{opacity:.65;border-style:dashed}.jup em.fzn{color:#c9a7ff}
 .tier.t0,i.tier.t0,.tags i.tier.t0{background:linear-gradient(90deg,#ff3b5c,#ff9b2f,#ffe23b,#4cf07a,#3bd2ff,#7a5cff,#e44cff,#ff3b5c)!important;background-size:200% 100%!important;background-repeat:repeat-x!important;color:#fff!important;font-weight:900!important;letter-spacing:.04em;text-shadow:0 1px 2px #000a,0 0 6px #0006;border:1px solid #ffffffb0!important;box-shadow:0 0 10px #ff7ae6aa,0 0 18px #7ad8ff66,inset 0 0 4px #fff8;position:relative;overflow:hidden;isolation:isolate;animation:legrb 3.2s linear infinite,legglow 1.6s ease-in-out infinite alternate}
@@ -1179,7 +1192,7 @@ html{background:#0d1216}
 .cyo .scan{position:absolute;left:0;right:0;height:4px;background:#a9f6ff;box-shadow:0 0 24px 8px #39e6f5;animation:scan 1.1s both}@keyframes scan{from{top:0}to{top:100%;opacity:0}}
 .cyo h3{font-size:clamp(38px,7vw,70px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 0 22px #39e6f5;animation:zoomin .5s .5s both}@keyframes zoomin{from{transform:scale(2.4);opacity:0}}
 .cyo .val{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.cyo .dc{font-size:18px;padding:4px 12px}.cyo p{margin:0;font-weight:600;font-size:18px}
-@media(max-width:1000px){.labg{grid-template-columns:minmax(0,1fr)}.labg .mid{order:-1}.strip{display:flex;max-height:none}.strip button{width:88px}.cost{grid-template-columns:minmax(0,1fr)}.dos{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:1000px){.labg{grid-template-columns:minmax(0,1fr)}.labg .mid{order:1}.strip{display:flex;max-height:none}.strip button{width:88px}.cost{grid-template-columns:minmax(0,1fr)}.dos{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:760px){
  body{padding-bottom:72px}header h1{font-size:23px;flex:1}
  header{backdrop-filter:none}
@@ -3437,9 +3450,21 @@ const scLab=x=>{const[h,n]=scOwn(x);return !h?'':n<2?'🧬 You have this DNA':h=
 // the Journal's Scraps page: notes you can use first, highlighted
 function scrapWall(){const L=(GS.scr||[]).map((x,i)=>({x,i,o:scOwn(x)})),f=q=>q.o[0]?q.o[0]/q.o[1]+1:0;L.sort((a,b)=>f(b)-f(a)||a.i-b.i);
   return `<div class="scrow">${L.map(q=>`<div class="scw${q.o[0]?' own':''}">${q.o[0]?`<em>${scLab(q.x)}</em>`:''}${scrapHTML(q.x)}</div>`).join('')}</div>`}
-// the lab only has a button that opens them
-function renderScraps(){const el=$('lscr');if(!el)return;const L=GS.scr||[],n=L.filter(x=>scOwn(x)[0]).length;el.hidden=!L.length;el.innerHTML=L.length?`<button class="ghost" data-scall="1">📝 Review notes <small>${L.length} found${n?`, ${n} about DNA you have`:''}</small></button>`:''}
-document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){if(tutNo('journal'))return;JTAB='scraps';showTab('journal')}});
+// the Lab's Review notes button drops a panel down right there. It only has notes about animals you have DNA for:
+// a whole note that names two of them can be pressed to pick both as parents, the rest are greyed out with the reason
+const scCombo=x=>['pair','odd','fuse','want'].includes(x.t)&&!x.h&&!!BY[x.a]&&!!BY[x.b],scReady=x=>scCombo(x)&&has(x.a)&&has(x.b);
+const scWhy=x=>x.h?'🧩 Half a note: find the other half':scCombo(x)?'🔒 You need DNA for the other one':'🧬 You have this DNA';
+let lscOpen=false;
+function renderScraps(){const el=$('lscr');if(!el)return;const L=(GS.scr||[]).map((x,i)=>({x,i,g:scReady(x)})).filter(q=>scOwn(q.x)[0]).sort((a,b)=>b.g-a.g||a.i-b.i),n=L.filter(q=>q.g).length;el.hidden=!(GS.scr||[]).length;if(el.hidden){el.innerHTML='';lscOpen=false;return}
+  el.innerHTML=`<button class="ghost" data-scall="1" aria-expanded="${lscOpen}" aria-controls="lspop">📝 Review notes <small>${n?`${n} ready to try`:`${L.length} about DNA you have`}</small> <i aria-hidden="true">${lscOpen?'▴':'▾'}</i></button>${lscOpen?`<div class="lspop" id="lspop" role="group" aria-label="Notes you can use"><p>${n?'Press a green note to pick its two parents.':L.length?'None of these name two animals you have yet.':'None of your notes are about animals you have yet.'} <small>Every note is in the Journal, under Scraps.</small></p><div class="scrow">${L.map(q=>q.g?`<button class="scw own" data-scuse="${q.i}"><em>✔ Use these parents</em>${scrapHTML(q.x)}</button>`:`<div class="scw off"><em>${scWhy(q.x)}</em>${scrapHTML(q.x)}</div>`).join('')}</div></div>`:''}`}
+function lscSet(v){if(lscOpen===v)return;lscOpen=v;renderScraps()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-scall]')){lscSet(!lscOpen);return}
+  const u=e.target.closest('[data-scuse]');if(u){const x=(GS.scr||[])[+u.dataset.scuse];if(!x||!scReady(x))return;lscSet(false);
+    // the one whose body the note recommends goes in slot A
+    const[a,b]=x.t==='pair'?[x.b,x.a]:[x.a,x.b];setParent('a',a);setParent('b',b);labMsg=`📝 Parents picked from the note: ${esc(BY[a].n)} and ${esc(BY[b].n)}.`;renderCost();
+    for(const q of['pA','pB']){const o=$(q).querySelector('button.on,[aria-pressed=true]');if(o)o.scrollIntoView({block:'nearest',inline:'center'})}window.scrollTo({top:0,behavior:'smooth'});return}
+  if(lscOpen&&e.target.isConnected&&!e.target.closest('#lscr'))lscSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lscOpen){lscSet(false);$('lscr').querySelector('button')?.focus()}});
 function tryFuse(c,L,ch,syn){L=L.filter(h=>!fzOf(c,h.k));if(!L.length)return null;if(Math.random()>=fuseP(L,ch,syn)){GS.fzm=(GS.fzm||0)+1;return null}GS.fzm=0;const h=pick(L.flatMap(h=>Array(Math.round(fzCh(h)*2)).fill(h)));setPart(c,h.k,h.sp);c.fz={...c.fz,[h.k]:{f:h.f,o:h.o}};GS.fzd=GS.fzd||{};GS.fzd[h.f]=(GS.fzd[h.f]||0)+1;return h.f}
 const fuseHint=(L,ch)=>L.length?`<span class="mut fzh" data-tip="${esc(`${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}% chance that two matching parts merge into one S-grade part: ${L.map(h=>`${FUSE[h.f].n} (${BY[h.sp].n} + ${BY[h.o].n})`).join(', ')}. Each miss raises the chance until one forms`)}">⚛ ${Math.round(fuseP(L,ch,synUse()&&synAll())*100)}%${synUse()&&!synAll()?' + ???':''} fusion</span>`:'';
 // ---- boss parts: every part from a boss species is 12% stronger, in stats and in its move ----
@@ -3926,18 +3951,19 @@ function setBase(id){const T=TB[id];if(!T||GS.base===id||!baseBeat(id)||EXP||BT&
 // what your base lets you build: nothing without one, Mk I in the shoddy farm, Mk II once a proper one is set up. Upgrades already fitted, and Mk II parts you find, always work
 const upCap=()=>baseT()?2:GS.den&&GS.bench?1:0;
 const homeT=()=>baseT()||(GS.den===2?TB.savanna:null);   // where animals are made: the farm, once won, stands in the savanna
-const upWhy=lv=>lv>1?'Mk II needs a proper base: beat an area\'s boss, then set up a base there on the Hunt tab':GS.den?'Upgrades need a workbench: build one at your farm, in the Corral':'Upgrades need a base: win the Old farm on the Hunt tab first';
+const upWhy=lv=>lv>1?'Mk II needs a proper base: beat an area\'s boss, then set up a base there on the Hunt tab':GS.den?'Upgrades need a workbench: build one in the Shop, under Base upgrades':'Upgrades need a base: win the Old farm on the Hunt tab first';
 const jerry=n=>'jerry-rigged '+n[0].toLowerCase()+n.slice(1),JERRY='Built from scrap, wire and tape in your shoddy base. It holds, and works just as well';
 function basePanel(T){if(T.yard)return `<div class="basep ydp"><p>🏚️ <b>Win here and the farm becomes your first base.</b> It's a shoddy one, but there's room for a workbench, and you need that to upgrade limbs.</p></div>`;const k=baseMut(T),odds=`With your base here, each animal you make or breed has a ${Math.round(BASE.born*100)}% chance to be born with <b>${esc(BMUT[k].n)}</b>: no terrain penalties or event damage in the ${esc(T.n.toLowerCase())}.`;
   if(GS.base===T.id)return `<div class="basep on"><p><b>⛺ Your base is here.</b> ${odds}</p></div>`;
   if(!baseBeat(T.id))return `<div class="basep"><p>⛺ Beat this terrain's boss to set up a base here.${baseT()?'':' Your first proper base unlocks <b>Mk II</b> upgrades.'}</p></div>`;
   const p=deal(BASE.cost[T.tier]),o=baseT();return `<div class="basep"><p>⛺ ${o?'':'A proper base unlocks <b>Mk II</b> upgrades. '}${odds}${o?` You can only have one base, so this moves it from the ${esc(o.n.toLowerCase())}.`:''}</p><button class="ghost" data-setbase="${T.id}" ${GS.money<p?'disabled':''}>${o?'Move base here':'Set up base here'} ($${p})</button></div>`}
 // the farm, shown in the Corral until you have a proper base. The workbench is offered after the first real expedition
-const BENCH=60,benchDue=()=>!!GS.den&&!GS.bench&&!baseT()&&RX()>=1;
+const BENCH=60,benchDue=()=>!!GS.den&&!GS.bench&&!baseT()&&(RX()>=1||TUT()&&GS.tt>=7),
+  benchP=()=>TUT()&&GS.money<deal(BENCH)?0:deal(BENCH);   // the tutorial makes you build it, so there it's free if you're short
 function denPanel(){if(GS.den!==2||baseT())return '';const k=BMUT[baseMut(YARD)].n;
-  if(!GS.bench)return `<div class="basep denp"><p>🏚️ <b>Your base: the Old farm.</b> Animals you make here have a ${Math.round(BASE.born*100)}% chance to be born with <b>${esc(k)}</b>: no terrain penalties or event damage in the savanna.</p>${benchDue()?`<p>Build a <b>workbench</b> and you can upgrade your creatures' limbs.</p><button class="ghost" data-bench ${GS.money<deal(BENCH)?'disabled':''}>🔧 Build a workbench ($${deal(BENCH)})</button>`:''}</div>`;
+  if(!GS.bench)return `<div class="basep denp"><p>🏚️ <b>Your base: the Old farm.</b> Animals you make here have a ${Math.round(BASE.born*100)}% chance to be born with <b>${esc(k)}</b>: no terrain penalties or event damage in the savanna.</p>${benchDue()?`<p>Build a <b>workbench</b> in the <b>Shop</b>, under Base upgrades, and you can upgrade your creatures' limbs.</p>`:''}</div>`;
   return GS.rx==null?'':`<div class="basep denp"><p>🏚️ <b>Your base: the Old farm.</b> ${GS.tup?'The workbench is ready. Open a creature below and upgrade one of its limbs.':'Its workbench fits Mk I upgrades. Beat an area\'s boss to set up a proper base there, for Mk II.'}</p></div>`}
-function buildBench(){const p=deal(BENCH);if(!benchDue()||GS.money<p||EXP||BT&&!BT.over)return;GS.money-=p;GS.bench=1;GS.tup=1;save();refresh()}
+function buildBench(){const p=benchP();if(!benchDue()||GS.money<p||EXP||BT&&!BT.over)return;GS.money-=p;GS.bench=1;GS.tup=1;SMSG='The workbench is built. Open a creature in the Corral to upgrade a limb.';save();refresh()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-bench]'))buildBench()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-setbase]');if(b)setBase(b.dataset.setbase)});
 // ================= reputation =================
@@ -3962,7 +3988,7 @@ let bmMsg='';
 function bmBuy(i){const x=BMKT[i];if(!x||repOf()<x.need||GS.money<deal(x.price)||GS.labUp&&!hasUp('ice')||bmStock().s[x.f]<1)return;GS.money-=deal(x.price);GS.bmk.s[x.f]--;GS.ice=GS.ice||[];GS.ice.push({...bmPart(x),from:''});bmMsg=`${FUSE[x.f].n} is in your inventory. Splice it on from the Corral.`;save();refresh()}
 function renderRep(){if(!repOn()){$('repb').innerHTML=$('bmk').innerHTML='';return}const r=repOf(),up=REP.ranks.find(x=>x[0]>r),w=(r-REP.min)/(REP.max-REP.min)*100,ice=!GS.labUp||hasUp('ice'),stk=bmStock(),nxt=BMSTOCK.every-(stk.n||0);
   $('repb').innerHTML=`<div class="rph"><b>🏅 ${esc(repRank())}</b><span>Reputation ${r}${up?` · ${esc(up[1])} at ${up[0]}`:''}</span><em class="${r<0?'bad':''}">${r?`Prices ${r>0?'−':'+'}${pct()}% · parts sell for ${pct()}% ${r>0?'more':'less'}`:'Normal prices'}</em></div><i class="rpt"><u style="width:${w}%"></u><s style="left:${(0-REP.min)/(REP.max-REP.min)*100}%"></s></i><small>Beating a boss: +${REP.first}. Fleeing a fight: −${-REP.flee}. Going home early from camp: −${-REP.home}.</small>`;
-  const open=r>=BMKT[0].need;$('bmk').innerHTML=`<h3 class="bmh">${BMI} Black market</h3>${!open?`<p class="bml">🔒 Nobody will deal with you until your reputation reaches ${BMKT[0].need}. You have ${r}.</p>`:`<p class="bml">${bmMsg?`<b>${esc(bmMsg)}</b>`:`Designs you can't find anywhere else.${ice?'':' You need the Cryo freezer lab upgrade to store them.'}`}</p><p class="bml">📦 Stock is limited. Next delivery after you beat <b>${nxt} more boss${nxt>1?'es':''} or mutant nest${nxt>1?'s':''}</b>.</p><div class="shop">${BMKT.map((x,i)=>{const F=FUSE[x.f],p=bmPart(x),ok=r>=x.need,left=stk.s[x.f],m=fuseMove(p.k,p.sp,p.fz),d=partBase(p.k,p.sp,p.fz).d;
+  const open=r>=BMKT[0].need;$('bmk').innerHTML=`<h3 class="bmh">${BMI} Black market</h3>${!open?`<p class="bml">🔒 Nobody will deal with you until your reputation reaches ${BMKT[0].need}. You have ${r}.</p>`:`<p class="bml">${bmMsg?`<b>${esc(bmMsg)}</b>`:`Designs you can't find anywhere else.${ice?'':' You need the Cryo freezer from Base upgrades to store them.'}`}</p><p class="bml">📦 Stock is limited. Next delivery after you beat <b>${nxt} more boss${nxt>1?'es':''} or mutant nest${nxt>1?'s':''}</b>.</p><div class="shop">${BMKT.map((x,i)=>{const F=FUSE[x.f],p=bmPart(x),ok=r>=x.need,left=stk.s[x.f],m=fuseMove(p.k,p.sp,p.fz),d=partBase(p.k,p.sp,p.fz).d;
     return `<div class="pc bmc${ok?'':' lock'}"><span class="bmi">${gx(F.gx)}</span><h3>${gradeTag(p)} ${esc(F.n)}</h3><p>${esc(FZN[p.k])}. ${esc(F.d)}.</p><div class="bmt"><i class="dc atk">${esc(m[0])}${m[1]?' '+Math.round(m[1]*100):''}</i>${[m[2],...[m[3]].flat()].filter(Boolean).map(q=>`<i class="fxw" data-tip="${esc(FX[q]||q)}">${FXW[q]||q}${(q==='dodge'||q==='blind')&&LONG_FZ.includes(x.f)?` ${LONG_R} ROUNDS`:''}</i>`).join('')}${chips(d)}</div><div class="pr"><b>$${deal(x.price)}</b>${ok?`<small class="bmq${left?'':' out'}">${left?`${left} left`:'None left'}</small>`:''}<button data-bmb="${i}" ${ok&&ice&&left&&GS.money>=deal(x.price)?'':'disabled'}>${!ok?`🔒 ${x.need} reputation`:left?'Buy':'Sold out'}</button></div></div>`}).join('')}</div>`}`;bmMsg=''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bmb]');if(b)bmBuy(+b.dataset.bmb)});
 function updFunds(){document.querySelectorAll('.fund').forEach(e=>e.textContent='$'+GS.money.toLocaleString());const n=Object.keys(GS.dna).length;document.querySelectorAll('.dnac').forEach(e=>e.textContent=`${n} of ${AN.length}`)}
@@ -4640,9 +4666,14 @@ function applyPart(c,x){const k=x.k,had=c.cyb[k]&&!c.lost[k];
   if(c.ext)delete c.ext[k];c.graft[k]=x.sp;if(x.fz)c.fz={...c.fz,[k]:x.fz};else if(c.fz)delete c.fz[k];c.heir=c.heir||{};if(x.from)c.heir[k]=x.from;else delete c.heir[k];
   c.up=c.up||{};c.up[k]=upLv(x.up);if(x.cyb)cySet(c,k,x.cw);else if(!had)cyDrop(c,k);delete c.lost[k]}
 
-// ================= shop =================
+// ================= shop: potions on one side, base upgrades on the other =================
+let SHT='pots',SMSG='';
+function benchCard(){const due=benchDue(),u=upCap();return `<div class="jup${u?' own':''}"><div class="ste">${u>1?'⛺':'🔧'}</div><div><b>${u>1?'Base workshop':'Workbench'}</b><small>${u>1?'Mk I and Mk II limb upgrades, built in your base.':u?'Mk I limb upgrades: open a creature in the Corral. For Mk II, set up a proper base in an area whose boss you\'ve beaten.':'Lets you upgrade your creatures\' limbs.'}</small>${u?'<em>Built</em>':due?`<button class="go" data-bench ${GS.money<benchP()?'disabled':''}>${benchP()?'Build $'+benchP():'Build for free'}</button>`:`<small class="jor">${GS.den?'Come back after your next trip.':'You need a base first. Win the Old farm on the Hunt tab.'}</small>`}</div></div>`}
+function renderUps(){if(!GS.labUp)return;$('shup').innerHTML=(SMSG?`<p class="jmsg">${esc(SMSG)}</p>`:'')+`<p class="jint">Improve your base to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${benchCard()}${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
+    return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}<div class="jup${canClone()?' own':''}"><div class="ste">🧫</div><div><b>Cloning vat</b><small>Copy a creature you haven\'t upgraded, back at level 1, for 1.5× what it would cost to make.</small>${canClone()?'<em>Installed</em>':`<small class="jor">Beat ${CLONE.need} bosses to unlock (${P_.bosses()} of ${CLONE.need})</small>`}</div></div></div>`;SMSG=''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sht]');if(b){SHT=b.dataset.sht;renderShop()}});
 function renderShop(){
-  renderRep();
+  renderRep();document.querySelectorAll('#shtabs button').forEach(b=>{const on=b.dataset.sht===SHT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('shp').hidden=SHT!=='pots';$('shup').hidden=SHT!=='ups';renderUps();
   $('shp').innerHTML=[...POT].sort((a,b)=>potOK(b.id)-potOK(a.id)).map(p=>!potOK(p.id)?`<div class="pc plk">${flask(p.col)}<h3>${p.n}</h3><p>🔒 Unlocks at ${POTAT[p.id][0]} species of DNA (you have ${Object.keys(GS.dna).length})${repOn()?` or ${POTAT[p.id][1]} reputation (you have ${repOf()})`:''}.</p></div>`:`<div class="pc">${flask(p.col)}<h3>${p.n}</h3><p>${p.id==='syn'?synD():p.d}</p><div class="pr"><b>$${deal(p.price)}</b><span>×${GS.inv[p.id]||0}</span><button data-buy="${p.id}" ${GS.money<deal(p.price)?'disabled':''}>Buy</button></div></div>`).join('');
 }
 
@@ -4699,11 +4730,13 @@ const foeNote=L=>{const m=L.find(c=>c.mutant),r=L.find(c=>c.routeRival);if(m)alo
 const HAZ={moon:{n:'Blood moon',d:'Wild animals hit 25% harder',pay:.5},horde:{n:'Horde',d:'Bigger packs; solo enemies get 30% more health',pay:.4},nopot:{n:'No potions',d:'You cannot use potions in fights or at camp',pay:.3},iron:{n:'Iron will',d:'No resting or patching at camp',pay:.4}};
 const hazPay=()=>EXP&&EXP.haz?Object.keys(EXP.haz).filter(k=>EXP.haz[k]).reduce((a,k)=>a+HAZ[k].pay,0):0;
 const TPRICE={1:40,2:70,3:100};
+// what a trip costs: nothing to the farm, on the first trip, or in the area your base is in
+const tCost=T=>T.yard||NVX()<1||homeT()===T?0:TPRICE[T.tier],tCostS=T=>tCost(T)?'$'+tCost(T):'free';
 function pickDest(){
   tselFix();
   const sel=GS.tsel||'rand';
   if(sel==='rand'){const n=curTierN();GS.terr=pick(TERC().filter(T=>T.tier<=n)).id;return true}
-  const T=TB[sel],cost=T.yard||NVX()<1?0:TPRICE[T.tier];if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
+  const T=TB[sel],cost=tCost(T);if(GS.money<cost){alert0(`You need $${cost} to travel to the ${T.n.toLowerCase()}.`);return false}
   GS.money-=cost;GS.terr=sel;save();updFunds();return true;
 }
 function alert0(msg){const n=$('destmsg');if(n){n.textContent=msg;n.hidden=false}}
@@ -4752,9 +4785,9 @@ const WCV={},wCurve=id=>WCV[id]=WCV[id]||(()=>{const P=wPts(WREG[id].p),n=P.leng
 const farmMark=()=>GS.den===2&&!baseT()&&curSet()===1?`<g class="wfarm" role="img" aria-label="The Old farm, your base" pointer-events="none"><g transform="translate(244.500 176) scale(1.18 1.24) translate(-243 -183)"><path d="M222 183Q220 172 231 169Q243 163 253 169Q264 172 263 182Q264 193 252 196Q240 202 230 196Q221 193 222 183Z" fill="#b4c46a" style="mix-blend-mode:color" filter="url(#wfsoft)"/><path d="M222 183Q220 172 231 169Q243 163 253 169Q264 172 263 182Q264 193 252 196Q240 202 230 196Q221 193 222 183Z" fill="#c6d38c" opacity=".55" filter="url(#wfsoft)"/><path d="M222 183Q220 172 231 169Q243 163 253 169Q264 172 263 182Q264 193 252 196Q240 202 230 196Q221 193 222 183Z" fill="none" stroke="#eef1f2" stroke-opacity=".38" stroke-width=".6"/></g><g class="wmk" transform="translate(242.500 172)"><circle r="8.500"/><text y="3.800" text-anchor="middle">🏚️</text></g><text class="wd" x="242.500" y="190.500" text-anchor="middle">Your base</text></g>`:'';
 function worldMap(sel){const L=TERC().filter(T=>WREG[regOf(T)]),onT=L.find(T=>T.id===sel),on=onT?sel:'',onR=onT?regOf(onT):'';
   const hit=L.map(T=>{const beat=bossBeat(T.id),bn=BY[bossOf(T)].n,home=GS.base===T.id,o=T.id===on;
-    return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, $${TPRICE[T.tier]}${beat?', boss gone':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, $${TPRICE[T.tier]} to go. ${bn}: ${beat?'gone for good. Mutants have moved in':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(regOf(T))}"/></g>`}).join('');
+    return `<g class="wreg${o?' on':''}" data-t="${T.id}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${esc(`${T.n}, danger ${T.tier} of 3, ${tCostS(T)}${beat?', boss gone':''}${home?', your base':''}`)}" data-tip="${esc(`${T.n}: danger ${T.tier} of 3, ${tCostS(T)} to go. ${bn}: ${beat?'gone for good. Mutants have moved in':'boss not beaten yet'}${home?'. Your base is here':''}`)}"><path class="whit" d="${wCurve(regOf(T))}"/></g>`}).join('');
   const lab=L.map(T=>{const R=WREG[regOf(T)],m=[wbAt(T.id)?'🏛️':'',bossBeat(T.id)?'👑':'',GS.base===T.id?'⛺':''].filter(Boolean);
-    return `<g class="wlab${T.id===on?' on':''}" transform="translate(${R.lx} ${R.ly})"><text class="wn" text-anchor="middle">${esc(T.n)}</text><text class="wd" y="12.5" text-anchor="middle">${'●'.repeat(T.tier)} $${TPRICE[T.tier]}</text>${m.map((e,k)=>`<g class="wmk" transform="translate(${(k-(m.length-1)/2)*20} -20)"><circle r="8.5"/><text y="3.8" text-anchor="middle">${e}</text></g>`).join('')}</g>`}).join('');
+    return `<g class="wlab${T.id===on?' on':''}" transform="translate(${R.lx} ${R.ly})"><text class="wn" text-anchor="middle">${esc(T.n)}</text><text class="wd" y="12.5" text-anchor="middle">${'●'.repeat(T.tier)} ${tCostS(T)}</text>${m.map((e,k)=>`<g class="wmk" transform="translate(${(k-(m.length-1)/2)*20} -20)"><circle r="8.5"/><text y="3.8" text-anchor="middle">${e}</text></g>`).join('')}</g>`}).join('');
   return `${GS.den?'':`<button data-t="yard" class="wyard${sel==='yard'?' on':''}" aria-pressed="${sel==='yard'}" data-tip="Free. An easy first trip, one creature only. Win it for your first base, which you need for any limb upgrades">🏚️ Old farm <span>win your first base, free</span></button>`}<div class="wmap"><svg viewBox="0 0 400 250" role="group" aria-label="World map: pick where to hunt"><defs>
       <filter id="wsoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="wfsoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><filter id="wsoft1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
       ${on?`<mask id="wdim"><rect width="400" height="250" fill="#fff"/><path d="${wCurve(onR)}" fill="#000" filter="url(#wsoft)"/></mask>`:''}</defs>
@@ -4787,7 +4820,7 @@ const MYST={k:'?',e:'❓',n:'something unknown',share:1/3};
 // the farm's route is the same every time: a fight, a choice, a fight, a choice, the guard dog
 const yardRoute=()=>({L:[['fight'],['camp','cache'],['fight'],['camp','event'],['chief']].map((R,l,A)=>R.map((t,k)=>({l,k,t,ev:{},nx:l<4?A[l+1].map((_,j)=>j):[]}))),cur:null,path:[]});
 // what each step of it teaches
-const YARDT=['This is a route. Each lit stop is somewhere you can go next, and most of them start a fight. Tap the first one.','Now you get a choice. A 🔥 camp heals your creature. A 💰 cache might hold money, potions or DNA. Hurt? Camp.','Another fight. Damage carries over from one stop to the next, so don\'t waste health.','Last choice before the end. A ❓ event is a gamble. A camp is safe.','The guard dog is the last stop. Win and the farm is yours. If it goes badly, flee: your creature lives, and you can try again for free.'];
+const YARDT=['This is a route. Each lit stop is somewhere you can go next, and most of them start a fight. Tap the first one, then press Go.','Now you get a choice. A 🔥 camp heals your creature. A 💰 cache might hold money, potions or DNA. Hurt? Camp.','Another fight. Damage carries over from one stop to the next, so don\'t waste health.','Last choice before the end. A ❓ event is a gamble. A camp is safe.','The guard dog is the last stop. Win and the farm is yours. If it goes badly, flee: your creature lives, and you can try again for free.'];
 function genRoute(){if(EXP&&EXP.yard)return yardRoute();const L=[];for(let l=0;l<4;l++){const n=2+rnd(2),row=[];for(let k=0;k<n;k++)row.push({l,k,t:rollRNode(l),nx:[]});
     if(!row.some(isRF))row[rnd(n)].t='fight';L.push(row)}
   L.push([{l:4,k:0,t:clr()?'nest':'boss',nx:[]}]);
@@ -4816,11 +4849,11 @@ function routeSVG(){const R=EXP.rt,W=600,H=340,cols=5,X=l=>112+l*(W-160)/(cols-1
   R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n);for(const k of n.nx){const m=R.L[n.l+1]&&R.L[n.l+1][k];if(!m||!rtShown(m))continue;const[x2,y2]=pos(m),walked=R.path.some(p=>p[0]===n.l&&p[1]===n.k)&&R.path.some(p=>p[0]===m.l&&p[1]===m.k),d=`M${F(x)} ${F(y)}C${F(x+44)} ${F(y)} ${F(x2-44)} ${F(y2)} ${F(x2)} ${F(y2)}`;
     edges+=`<path d="${d}" class="rt-dirt${walked?' walked':''}${!known(m)?' fogged':''}"/><path d="${d}" class="rt-mid${walked?' walked':''}${!known(m)?' fogged':''}"/>`;
     const ev=rtLeg(n,m);if(ev){const kn=known(m),go=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k&&reach.includes(m),t=.6,u=1-t,px=u*u*u*x+3*u*u*t*(x+44)+3*u*t*t*(x2-44)+t*t*t*x2,py=y+(y2-y)*(3*t*t-2*t*t*t);
-      pips+=`<g class="rpip${go?' reach':''}${walked?' walked':''}${kn?'':' fogged'}" ${go?`data-rn="${m.l}:${m.k}"`:''} data-tip="${esc(kn?`On the way: ${ev.n}`:'Something waits on this trail. A flier in your team would scout ahead.')}"><circle cx="${F(px)}" cy="${F(py)}" r="11.5"/><text x="${F(px)}" y="${F(py+4.5)}" text-anchor="middle" font-size="13">${kn?ev.e:'❔'}</text></g>`}}}));
+      pips+=`<g class="rpip${go?' reach':''}${walked?' walked':''}${kn?'':' fogged'}" ${go?`data-rn="${m.l}:${m.k}"`:''} data-pk="${m.l}:${m.k}" data-pf="${n.l}:${n.k}" data-tip="${esc(kn?`On the way: ${ev.n}`:'Something waits on this trail. A flier in your team would scout ahead.')}"><circle cx="${F(px)}" cy="${F(py)}" r="11.5"/><text x="${F(px)}" y="${F(py+4.5)}" text-anchor="middle" font-size="13">${kn?ev.e:'❔'}</text></g>`}}}));
   R.L.forEach(row=>row.forEach(n=>{if(!rtShown(n))return;const[x,y]=pos(n),kn=known(n),I=RNODE[n.t],can=n.t!=='secret'||rtCan(n.need),r=reach.includes(n)&&can,done=R.path.some(p=>p[0]===n.l&&p[1]===n.k),cur=R.cur&&R.cur[0]===n.l&&R.cur[1]===n.k;
     const S=SECRET[TERR().id]||SECRET.savanna,lab=!kn?'???':n.t==='secret'?(can?S.n:'Locked secret'):I.n,tip=!kn?'Hidden in fog. A flier in your team would scout ahead.':n.t==='secret'?(can?`${S.n}: ${S.d}`:`${S.d} Needs ${NEED[n.need]||'a special ability'}.`):I.d,leg=r&&R.cur?rtLeg(R.L[R.cur[0]][R.cur[1]],n):null,
       rr=n.l===4?25:19,col=kn?COL[n.t]:'#7a8a94',ic=!kn?'❔':n.t==='secret'&&!can?'🔒':I.e,lw=Math.max(34,lab.length*6.2+12);
-    nodes+=`<g class="rn ${kn?n.t:'fog'}${r?' reach':''}${done?' done':''}${cur?' cur':''}${!can?' lock':''}" ${r?`data-rn="${n.l}:${n.k}" role="button" tabindex="0"`:''} aria-label="${esc(lab+(leg?`. On the way: ${leg.n}`:''))}" data-tip="${esc(tip+(leg?` On the way: ${leg.n}.`:''))}">
+    nodes+=`<g class="rn ${kn?n.t:'fog'}${r?' reach':''}${done?' done':''}${cur?' cur':''}${!can?' lock':''}" ${r?`data-rn="${n.l}:${n.k}"`:''} data-pk="${n.l}:${n.k}" role="button" tabindex="0" aria-label="${esc(lab+(leg?`. On the way: ${leg.n}`:''))}" data-tip="${esc(tip+(leg?` On the way: ${leg.n}.`:''))}">
       <ellipse cx="${F(x)}" cy="${F(y+rr*.85)}" rx="${F(rr*.95)}" ry="${F(rr*.32)}" fill="#000" opacity=".35"/><circle class="ring" cx="${F(x)}" cy="${F(y)}" r="${rr+4}" fill="none" stroke="${col}" stroke-width="3"/><circle class="badge" cx="${F(x)}" cy="${F(y)}" r="${rr}" fill="#14222b" stroke="#0b1014" stroke-width="3"/>
       <text x="${F(x)}" y="${F(y+(n.l===4?8:7))}" text-anchor="middle" font-size="${n.l===4?24:19}">${ic}</text>
       <rect x="${F(x-lw/2)}" y="${F(y+rr+7)}" width="${F(lw)}" height="15" rx="7.5" fill="#0b1014cc"/><text class="rl" x="${F(x)}" y="${F(y+rr+18)}" text-anchor="middle" fill="${kn?col:'#9fb0b8'}">${esc(lab)}</text></g>`}));
@@ -4833,13 +4866,20 @@ const rtFog=()=>!EZ()&&!rtCan('fly')&&!(EXP&&EXP.rt&&EXP.rt.scout);
 function routeOpen(){if(!EXP||!EXP.rt)return nextEncounter();
   let el=$('route');if(!el){el=document.createElement('div');el.id='route';el.className='route';document.body.appendChild(el)}
   const T=TERR(),S=SECRET[T.id]||SECRET.savanna,home=EXP.carry||Object.keys(EXP.carryMap||{}).length;
-  el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span></div>
-    ${EXP.yard?`<p class="rint yardt">${YARDT[Math.min(4,EXP.node)]}</p>`:NVX()<1?`<p class="rint">${EXP.node===4?'<b>The old barn.</b> Something is living in it. Beat it and the farm is yours.':'Pick your next stop.'}</p>`:`<ul class="rtips"><li><i>👆</i>Pick a lit stop.</li><li><i>❓</i>Icons on a line are met on the way.</li><li><i>✦</i>A secret is hidden here${rtCan(S.need)?'':', but your team can\'t reach it'}.</li><li><i>${rtFog()?'🌫️':'🦅'}</i>${rtFog()?'Fog hides the later stops. A flier would see them.':'Your flier sees the whole trail.'}</li></ul>`}${NVX()>=1&&SCI[T.id]&&pgN(T.id)<3?`<p class="rint rltr">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s letters, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
+  el.innerHTML=`<div class="rbox" role="dialog" aria-labelledby="rtit"><div class="rhead"><h3 id="rtit">${esc(T.n)} · step ${Math.min(5,EXP.node+1)} of 5</h3><span class="rloot">Loot $${EXP.loot||0}</span><button class="ghost rgq" data-rgd="1" aria-label="What should I do now?">?</button></div>
+    ${EXP.yard?`<p class="rint yardt">${YARDT[Math.min(4,EXP.node)]}</p>`:NVX()<1?`<p class="rint">${EXP.node===4?'<b>The old barn.</b> Something is living in it. Beat it and the farm is yours.':'Tap a stop to see what it is, then press Go.'}</p>`:`<ul class="rtips"><li><i>👆</i>Tap anything to see what it is. Press Go to choose it.</li><li><i>❓</i>Icons on a line are met on the way.</li><li><i>✦</i>A secret is hidden here${rtCan(S.need)?'':', but your team can\'t reach it'}.</li><li><i>${rtFog()?'🌫️':'🦅'}</i>${rtFog()?'Fog hides the later stops. A flier would see them.':'Your flier sees the whole trail.'}</li></ul>`}${NVX()>=1&&SCI[T.id]&&pgN(T.id)<3?`<p class="rint rltr">📓 ${pgN(T.id)?`<b>${esc(sciNm(T.id))}'s letters, ${pgN(T.id)} of 3.</b> `:''}${pgHint(T.id)}</p>`:''}
     <div class="rmap" style="--rbg:${((SCN[T.id]||SCN[regOf(T)])||SCN.savanna).sky[2]}">${routeSVG()}</div>
-    <div class="rleg">${(EXP.yard?['fight','camp','cache','event','chief']:NVX()<1?['fight','camp','cache','chief']:['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss']).map(k=>`<span>${RNODE[k].e} ${RNODE[k].n}</span>`).join('')}</div>
+    <div class="rpk" id="rpk" aria-live="polite" hidden></div>
+    <div class="rleg">${(EXP.yard?['fight','camp','cache','event','chief']:NVX()<1?['fight','camp','cache','chief']:['fight','mutant','rival','event','camp','cache','secret',clr()?'nest':'boss']).map(k=>`<button data-pkt="${k}" aria-pressed="false">${RNODE[k].e} ${RNODE[k].n}</button>`).join('')}</div>
     <div class="rstop" id="rstop" hidden></div>
     ${home?`<div class="rfoot"><button class="ghost" data-rhome="1">Head home with $${EXP.loot||0}</button></div>`:''}</div>`;
   el.hidden=false;document.body.classList.add('routeon')}
+// Looking at a stop never commits you: a tap on a stop, a line icon or the list under the map says what it is, and only the Go button (data-rgo) picks it
+function rtPeek(l,k,from){const n=rnodeAt(l,k),R=EXP.rt;if(!n||!rtShown(n))return;const S=SECRET[TERR().id]||SECRET.savanna,sec=n.t==='secret',can=!sec||rtCan(n.need),kn=!rtFog()||n.l===4||n.l<=EXP.node,done=R.path.some(p=>p[0]===l&&p[1]===k),go=rtReach().includes(n)&&can,I=RNODE[n.t],nm=sec?S.n:I.n;
+  const src=from||(go&&R.cur),leg=src?rtLeg(rnodeAt(...src),n):null;
+  rtPkShow(`<h4>${kn?`${sec&&!can?'🔒':I.e} ${esc(sec&&!can?'Locked secret':nm)}`:'🌫️ Hidden in fog'}</h4><p>${kn?esc(sec?S.d:I.d):'A flier in your team would see what this is.'}</p>${leg?`<p>${kn?`${leg.e} On the way: ${esc(leg.n)}. You meet it before the ${esc(nm.toLowerCase())}.`:'❔ Something waits on this trail too.'}</p>`:''}${go?`<button class="go" data-rgo="${l}:${k}">Go${kn?`: ${esc(nm)}`:' into the fog'}</button>`:`<p class="rno">${done?'You\'ve been here.':sec&&!can&&rtReach().includes(n)?`Needs ${NEED[n.need]||'a special ability'}.`:'You can\'t go here right now. Lit stops are the ones you can reach.'}</p>`}`);
+  document.querySelector(`#route .rn[data-pk="${l}:${k}"]`)?.classList.add('sel')}
+function rtPkShow(h){const b=$('rpk');if(!b||!$('rstop').hidden)return;document.querySelectorAll('#route .rn.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('#route [data-pkt]').forEach(x=>x.setAttribute('aria-pressed','false'));b.innerHTML=h;b.hidden=false;b.scrollIntoView({block:'nearest'})}
 function routeClose(){const el=$('route');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('routeon')}
 function routeGo(l,k){const n=rnodeAt(l,k);if(!n||!rtReach().includes(n)||(n.t==='secret'&&!rtCan(n.need)))return;const R=EXP.rt,leg=R.cur?rtLeg(rnodeAt(...R.cur),n):null;R.cur=[l,k];R.path.push([l,k]);EXP.node=l;n.seen=1;EXP.potOpen=0;EXP.prep=0;
   if(isRF(n)&&!leg){rtPrep(n);return}
@@ -4863,7 +4903,7 @@ function bossScout(){routeOpen();const st=$('rstop'),c=GS.roster.find(x=>x.id===
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scout]');if(!b||!EXP)return;if(b.dataset.scout==='fight')return rtPrep(rnodeAt(...EXP.rt.cur));EXP.slip=1;routeClose();camp('retreat')});
 function rtPrep(n){if(n.t==='boss'&&!GS.pty&&!EXP.party&&bossScout())return;if(!potsUsable())return rtFight(n);EXP.prep=1;routeOpen();const st=$('rstop');if(!st)return rtFight(n);st.hidden=false;document.querySelector('#route .rmap')?.classList.add('dim');document.querySelectorAll('#route .rfoot').forEach(x=>x.remove());EXP.potOpen=1;rtPrepDraw()}
 function rtPrepDraw(){const st=$('rstop'),n=EXP&&EXP.rt&&EXP.rt.cur&&rnodeAt(...EXP.rt.cur);if(!st||!n)return;const I=RNODE[n.t]||RNODE.fight;
-  st.innerHTML=`<h4>${I.e} Before the fight: ${esc(I.n)}</h4><p class="prepd">${esc(I.d)} Drink anything you need now: boosts last for this fight.</p>${evPots()}<button class="go" data-rfight="1">⚔️ Fight!</button>`}
+  st.innerHTML=`<h4>${I.e} Before the fight: ${esc(I.n)}</h4><p class="prepd">${esc(I.d)} Drink anything you need now: boosts last for this fight.</p>${evPots()}<button class="go" data-rfight="1">⚔️ Fight!</button>`;st.scrollIntoView({block:'nearest'})}
 const rtRedraw=()=>EXP&&EXP.prep?rtPrepDraw():rtStopDraw();
 function rtFight(n){EXP.prep=0;EXP.rt.leg=0;routeClose();EXP.foe=n.t==='mutant'||n.t==='rival'?n.t:'';if(n.t==='mutant'||n.t==='nest')EXP.press=(EXP.press||1)*1.75;nextEncounter()}
 // potions can be used during an event too: heal up before a risky choice, or drink a Rage/Iron brew to improve the odds of a strength/hide test (and it still lasts into the next fight)
@@ -4889,11 +4929,13 @@ function rtSecret(){const T=TERR(),id=T.id,dnaN=(L)=>{const s=pick(L.filter(x=>B
 function rtCamp(kind){const mx=c=>Math.round(cStats(c).hp*(c.injured?.85:1)),apply=(cc,m)=>{if(kind==='rest'){cc.hp=Math.min(mx(m),cc.hp+Math.round(mx(m)*.5));cc.ctrl=Math.min(capOf(m),cc.ctrl+30)}else cc.broken=[]};
   if(EXP.party){for(const id in EXP.carryMap){const m=GS.roster.find(x=>x.id===+id);if(m)apply(EXP.carryMap[id],m)}}else if(EXP.carry){const m=GS.roster.find(x=>x.id===EXP.cid);if(m)apply(EXP.carry,m)}
   const st=$('rstop');if(st)st.innerHTML=`<h4>🔥 Camp</h4><p>${kind==='rest'?'Your team sleeps by the fire and wakes up sharp.':'You splint and bind every injured limb.'}</p>${campAll()}<button class="go" data-rcont="1">Continue</button>`;save()}
-document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){if(e.target.closest('[data-tqgo]')){trStop();return}const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtRedraw();return}}const g=e.target.closest('[data-rn]');if(g){const[l,k]=g.dataset.rn.split(':').map(Number);routeGo(l,k);return}
+document.addEventListener('click',e=>{if(!EXP)return;if(e.target.closest('#route')){if(e.target.closest('[data-tqgo]')){trStop();return}const cu=e.target.closest('[data-cpot]');if(cu){campPotion(cu.dataset.cpot);return}const ct=e.target.closest('[data-cptgt]');if(ct){EXP.pt=+ct.dataset.cptgt;EXP.potOpen=1;rtRedraw();return}}const go=e.target.closest('[data-rgo]');if(go){const[l,k]=go.dataset.rgo.split(':').map(Number);routeGo(l,k);return}
+  const g=e.target.closest('#route [data-pk]');if(g){if(!$('rstop').hidden)return;const N=x=>x.split(':').map(Number);rtPeek(...N(g.dataset.pk),g.dataset.pf&&N(g.dataset.pf));if(e.detail===0)document.querySelector('#rpk [data-rgo]')?.focus({preventScroll:true});return}
+  const kt=e.target.closest('#route [data-pkt]');if(kt){const I=RNODE[kt.dataset.pkt];rtPkShow(`<h4>${I.e} ${esc(I.n)}</h4><p>${esc(I.d)}</p>`);kt.setAttribute('aria-pressed','true');return}
   if(e.target.closest('[data-rfight]')){rtFight(rnodeAt(...EXP.rt.cur));return}if(e.target.closest('[data-rcont]')){if(EXP.rt.leg){rtPrep(rnodeAt(...EXP.rt.cur));return}EXP.node=Math.min(4,EXP.node+1);save();routeOpen();return}
   const rc=e.target.closest('[data-rcamp]');if(rc){rtCamp(rc.dataset.rcamp);return}
   if(e.target.closest('[data-rhome]')){routeClose();camp('retreat');return}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-rn],.wreg')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-pk],.wreg')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
 function fillArena(){
   const s1=$('s1'),s2=$('s2'),c1=s1.value,c2=s2.value;
@@ -4935,7 +4977,7 @@ function renderPreviews(){
   const nem=GS.nemesis?`<p class="nem">${ico('enrage','Nemesis')} ${esc(GS.nemesis.killer.name)} is hunting you</p>`:'',dm='<p class="destmsg" id="destmsg" hidden></p>';
   if(rand){$('terr').style.background='';$('terr').className='terr tcard';$('terr').innerHTML=`<div class="tban tban-rand"><div class="tbq" aria-hidden="true">🎲</div><div class="tbt"><b>Random</b><span>Free · any terrain that matches your tier's danger</span></div></div><div class="tbody"><p class="tplain">You find out where you landed when you set out. Good for a cheap run when you don't mind the surprise.</p>${nem}${dm}</div>`}
   else{$('terr').style.background='';$('terr').className='terr tcard';const got=T.nat.filter(has).length,R=WREG[regOf(T)]||{},bw=bossBeat(T.id);
-    $('terr').innerHTML=`<div class="tban">${scenery(T).replace(/^<svg /,'<svg class="tbsc" ')}<div class="tbt"><b>${T.yard?'🏚️ ':R.e?R.e+' ':''}${T.n}</b><span>${T.yard?'':danger(T)+' '}${T.yard?'learn the ropes · free · one creature':`danger ${T.tier} of 3 · $${TPRICE[T.tier]} to go`}</span></div></div>
+    $('terr').innerHTML=`<div class="tban">${scenery(T).replace(/^<svg /,'<svg class="tbsc" ')}<div class="tbt"><b>${T.yard?'🏚️ ':R.e?R.e+' ':''}${T.n}</b><span>${T.yard?'':danger(T)+' '}${T.yard?'learn the ropes · free · one creature':`danger ${T.tier} of 3 · ${homeT()===T?'free, your base is here':tCostS(T)+' to go'}`}</span></div></div>
       <div class="tbody">${me?`<div class="tenv">${etags(envOf(resolveC(me),T))}</div>`:''}
         ${T.yard?`<p class="tplain">${T.d}</p>`:''}<div class="trow nvev"><span class="tri">${ico(T.ic,'Terrain event')}</span><div><b>Terrain event</b> <small>every 3 rounds</small><p>${T.ev}</p></div></div>
         <div class="trow nvev"><span class="tri">🏠</span><div><b>Home advantage</b><p>Natives carry a part that makes them immune here. Splice one onto your creature and it is too.</p></div></div>
@@ -5873,7 +5915,7 @@ function dropCyber(f,lines){const c=f.c,own=LIMB_KEYS.filter(k=>c.cyb&&c.cyb[k])
   if(!k)return;GS.cyInv=GS.cyInv||{};GS.cyInv[k]=(GS.cyInv[k]||0)+1;lines.push(`Salvaged a robotic part: ${CYB[k].n}! Fit it from a creature's limb page`)}
 // Nothing can be salvaged from a body until you own the Cryo freezer: parts, implants or robotics. The first few times, say what you left behind
 const coldOK=()=>!GS.labUp||hasUp('ice');
-function dropPart(f,lines){if(!f||!f.limbs||f.c.wb||f.c.tutb)return;if(!coldOK()){if(!EZ()&&(GS.icn||0)<3&&(f.c.boss||Math.random()<.35)){GS.icn=(GS.icn||0)+1;lines.push('❄️ Some of it was worth salvaging, but parts spoil without a Cryo freezer. You can buy one in the Journal, under Lab upgrades.')}return}dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}
+function dropPart(f,lines){if(!f||!f.limbs||f.c.wb||f.c.tutb)return;if(!coldOK()){if(!EZ()&&(GS.icn||0)<3&&(f.c.boss||Math.random()<.35)){GS.icn=(GS.icn||0)+1;lines.push('❄️ Some of it was worth salvaging, but parts spoil without a Cryo freezer. You can buy one in the Shop, under Base upgrades.')}return}dropCyber(f,lines);{const eg=sigsOf(f.c).find(g=>g.k==='ears');if(eg&&Math.random()<(f.c.boss?.5:.2)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:eg.sp,from:'',sig:1,fr:EXP&&EXP.t0});lines.push(`Salvaged signature ${eg.n.toLowerCase()} for your inventory`)}
     // ordinary ears: ears aren't a limb, so they never came up in the roll below. Any foe with ears can now drop them.
     else{const es=srcSp(f.c,'ears');if(BY[es]&&fitsPart('ears',es)&&Math.random()<(f.c.boss?.3:.1)){GS.ice=GS.ice||[];GS.ice.push({k:'ears',sp:es,from:'',fr:EXP&&EXP.t0});const px={k:'ears',sp:es};lines.push(`Salvaged ${partGrade(px)}-grade ${BY[es].n} ${earWord(es)} for your inventory`)}}}if(Math.random()<(f.c.boss?.5:.07)){const k=pick(Object.keys(AUG));GS.augInv=GS.augInv||{};GS.augInv[k]=(GS.augInv[k]||0)+1;lines.push(`Recovered an implant: ${AUG[k].n} (in the surgery unit)`)}const c=f.c,br=Object.keys(f.limbs).filter(k=>f.limbs[k].broken),all=Object.keys(f.limbs);
   let k=null;if(br.length&&Math.random()<.6)k=pick(br);else if(c.boss||Math.random()<.22)k=pick(all);if(!k)return;
@@ -5913,7 +5955,7 @@ function counterFoe(c){const sci=(GS.counter&&GS.counter.sci)||pick(CONSORT),{st
   f.cbPlan=[D[1],X[1]];return f}
 const cbTarget=()=>GS.counter&&GS.roster.find(c=>c.id===GS.counter.cid);
 // after every fight: track dominance, tick the counter-beast build, and count down rescue deadlines
-function counterTick(wi,lines){const me=BT&&BT.f[0];if(!me||!me.mine||BT.mode==='spar')return;const c=me.c;
+function counterTick(wi,lines){const me=BT&&BT.f[0];if(!me||!me.mine||BT.mode==='spar'||EZ())return;const c=me.c;
   if(BT.rescue||BT.vex){}else{
     for(const x of GS.roster)if(x.capt&&!x.capt.turned&&x.capt.at!==BT.id&&x.id!==(BT.rescue||0)){x.capt.left--;if(x.capt.left<=0){turnCaptive(x,lines)}}}
   if(wi===0&&GS.roster.includes(c)){if(me.hp/Math.max(1,me.max||me.maxHp||cStats(c).hp)>=.7)c.dom=(c.dom||0)+1}else if(GS.roster.includes(c))c.dom=Math.max(0,(c.dom||0)-2);
@@ -6032,7 +6074,7 @@ function expOver(won){
 
   brdMsg='';save();
 }
-function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
+function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp'||EZ())return;const mine=(BT.team?BT.team[0]:[BT.f[0]]).filter(x=>x.mine),foes=BT.team?BT.team[1]:[BT.f[1]];
   if(wi===0){const hpL=mine.reduce((a,x)=>a+Math.max(0,x.hp),0)/mine.reduce((a,x)=>a+x.max,0);if(hpL>=.7&&!foes.some(x=>x.c.tutb))GS.noto=Math.min(10,(GS.noto||0)+1);
     if(foes.some(x=>x.c.rival)){GS.noto=Math.max(0,(GS.noto||0)-(foes.some(x=>x.c.rival&&!x.c.routeRival)?3:1))}
     const b=foes.find(x=>x.c.boss);if(b&&EXP){const n=EXP.set||curSet();GS.bossW=GS.bossW||{};GS.bossW[n]=GS.bossW[n]||{};GS.bossW[n][GS.terr]=1;if(bmBoss())alog('A new delivery has reached the black market.');findNote(NOTE_CH.boss);if(Math.random()<LAZ.drop){GS.inv.lazarus=(GS.inv.lazarus||0)+1;alog('Among the boss\'s remains: a vial of Lazarus serum. It can bring the dead back.')}if(n===3&&bossW(3)>=TER3.length&&!GS.endless)GS.endless=1}}
@@ -6040,7 +6082,9 @@ function notoAfter(wi){if(BT.mode==='spar'||BT.mode==='pvp')return;const mine=(B
   if(wi===0&&BT.mode==='exp'&&clr()&&EXP.node===4&&bmBoss())alog('A new delivery has reached the black market.')}
 function endFight(wi){
   delete GS.fight;if(BT.mode==='pvp'){alog(`${BT.f[1-wi].name} is beaten.`);return pvpEnd(wi)}
-  BT.over=true;if(GS.nfx!=null&&GS.nfx<9)GS.nfx++;const bs0=wi===0&&BT.mode==='exp'&&EXP&&(BT.team?BT.team[1]:[BT.f[1]]).some(x=>x.c.boss)?REP.first:0,vx0=BT.vex&&wi===0;try{notoAfter(wi)}catch(e){}if(BT.vex&&wi===0)GS.vexBeat=1;BT.busy=false;$('flee').hidden=true;
+  BT.over=true;if(GS.nfx!=null&&GS.nfx<9)GS.nfx++;const bs0=wi===0&&BT.mode==='exp'&&EXP&&(BT.team?BT.team[1]:[BT.f[1]]).some(x=>x.c.boss)?REP.first:0,vx0=BT.vex&&wi===0;{const n0=GS.noto||0;try{notoAfter(wi)}catch(e){}
+    // two story cards wait for the real expeditions: the first win there (rw), and the first easy win that ends in an overkill (ek)
+    if(wi===0&&BT.mode!=='spar'&&!EZ()){GS.rw=1;if(((GS.noto||0)>n0||n0>=10)&&(BT.team?BT.team[1]:[BT.f[1]]).some(x=>x.decimated))GS.ek=1}}if(BT.vex&&wi===0)GS.vexBeat=1;BT.busy=false;$('flee').hidden=true;
   const w=BT.f[wi],l=BT.f[1-wi],mode=BT.mode,spar=mode==='spar';
   alog(`${l.name} is knocked out. ${w.name} wins!`);
   upd();anim(1-wi,'ko');pop(1-wi,BT.fled?'Fled':rookieSave(l)?'🛟 Saved':'KO',rookieSave(l)?'heal':undefined);if(rookieSave(l)){alog(`${l.name} is knocked out cold. Rookie protection: it's dragged to safety.`);setTimeout(()=>hitfx(1-wi,'stun'),200)}
@@ -6439,7 +6483,7 @@ function goLab(){if(history.replaceState)history.replaceState(null,'','#lab');lo
 
 // ================= tabs: one section at a time =================
 const TABS=['lab','roster','inv','breed','arena','pvp','shop','journal','cem','quiz','notes','art','saves'];
-function showTab(id,noScroll){if(!TABS.includes(id))id='lab';document.querySelectorAll(`header nav a[href="#${id}"].nvnew`).forEach(a=>a.classList.remove('nvnew'));if(GS.labUp&&(id==='breed'&&!hasUp('pen')||id==='inv'&&!hasUp('ice'))){JTAB='lab';id='journal'}if(id==='journal')setTimeout(renderJournal,0);if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
+function showTab(id,noScroll){if(!TABS.includes(id))id='lab';document.querySelectorAll(`header nav a[href="#${id}"].nvnew`).forEach(a=>a.classList.remove('nvnew'));if(GS.labUp&&(id==='breed'&&!hasUp('pen')||id==='inv'&&!hasUp('ice'))){SHT='ups';id='shop';renderShop()}if(id==='journal')setTimeout(renderJournal,0);if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
   TABS.forEach(t=>{const el=$(t);if(el){if(t===id)el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}});
   document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   $('more').open=false;$('more').classList.toggle('on',!!$('more').querySelector(`a[href="#${id}"]`));
@@ -6455,20 +6499,20 @@ $('pvp').addEventListener('click',e=>{
 ['pv1','pv2s','pv2','pvt'].forEach(id=>$(id).addEventListener('change',renderPvp));
 const NVTABS={roster:()=>NVM()>=1,arena:()=>NVM()>=1,shop:()=>NVX()>=1,journal:()=>NVX()>=1,notes:()=>NVF()>=1,art:()=>NVM()>=3,cem:()=>NVF()>=3||(GS.grave||[]).length>0,pvp:()=>NVF()>=4};
 // ---- the tutorial: one tab at a time, in order. GS.tt is the step; the others are greyed out until it's done ----
-// 0 make a creature · 1 meet it in the Corral · 2 first expedition · 3 read the first note in the Journal · 4 open Grants · 5 claim one · 6 Shop · 7 heal, then hunt again · 9 done
+// 0 make a creature · 1 meet it in the Corral · 2 first expedition · 3 open the Journal · 4 open Grants · 5 claim one · 6 the notes are pointed out (not forced), then Shop · 7 build the workbench (Shop, Base upgrades), heal, then hunt again · 9 done
 const tutHurt=()=>GS.roster.find(c=>c.injured&&!c.capt);
-function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:tutHurt()?['roster']:['arena']}
-const tutJ=()=>GS.tt===3?'scraps':'grants';
+function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:benchDue()?['shop']:tutHurt()?['roster']:['arena']}
+const tutJ=()=>'grants',tutPu=()=>TUT()&&GS.tt>=3&&GS.tt<6;
 const tutNo=id=>TUT()&&id!=='saves'&&id!==document.body.dataset.tab&&!tutTabs().includes(id);
 // what the Shop step still wants you to buy: one Healing tonic and one Field splint (skipped if you can't afford it)
 const tutBuy=()=>['tonic','splint'].find(k=>!(GS.tb||{})[k]&&GS.money>=deal(PB[k].price));
 function tutStep(){if(!TUT())return;const t0=GS.tt,tab=document.body.dataset.tab,on=k=>tab==='journal'&&JTAB===k;let t=t0;
   if(t===0&&GS.roster.length)t=1;if(t===1&&tab==='roster')t=2;if(t<=2&&NVX()>=1&&!BT&&!EXP)t=(GS.scr||[]).length?3:4;
-  if(t===3&&on('scraps'))t=4;
+  if(t===3&&tab==='journal')t=4;
   if(t===4&&on('grants')&&!stQ){t=5;instCard()}
   if(t===5&&(!gReady().length||GRANTS.some(g=>(GS.gr||{})[g.id]===1)))t=6;
   if(t===6&&tab==='shop'&&!tutBuy())t=7;
-  if(t===7&&GS.roster.length&&!tutHurt()&&tab==='arena')t=9;
+  if(t===7&&GS.roster.length&&!tutHurt()&&!benchDue()&&tab==='arena')t=9;
   if(t!==t0){GS.tt=t;if(t===9)tutDone();save()}
   tutGrey()}
 function tutGrey(){const on=TUT(),ok=on?tutTabs():[],j=on&&GS.tt>=3&&GS.tt<6;
@@ -6578,7 +6622,7 @@ $('bt').addEventListener('click',e=>{if($('ctl').dataset.wait&&e.target.closest(
   if(p&&(GS.inv[p.dataset.p]||0)>0&&!dosed(me,p.dataset.p))act(i,null,{pot:p.dataset.p});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BT&&BT.over)closeBT()});
-$('hlp').onclick=()=>{const h=$('help');h.hidden=!h.hidden;$('hlp').setAttribute('aria-expanded',String(!h.hidden))};
+$('hlp').onclick=()=>{const h=$('help');h.hidden=!h.hidden;if(!h.hidden)$('hnow').innerHTML=BT?`<b>Right now:</b> ${esc(guideNext().x)}`:'';$('hlp').setAttribute('aria-expanded',String(!h.hidden))};
 $('hlpx').onclick=()=>{$('help').hidden=true;$('hlp').setAttribute('aria-expanded','false')};
 $('gr').addEventListener('click',e=>{if(e.target.closest('#grgo')){grStart();return}const b=e.target.closest('[data-g]');if(b)grAnswer(+b.dataset.g)});
 
@@ -6718,9 +6762,9 @@ const STORY=[
     x:n=>`The contest form has a box for a number and nothing for a name, so you write <b>${n}</b> in the margin and press hard enough that they'll have to read it.<br><br>It looks up when you say it out loud, and when you try again from the far side of the room, it comes. You're halfway through being proud of yourself when you remember the numbers: this is the first generation, and it's the best behaved any of them will ever be.`},
   {id:'den',ch:0,e:'🏚️',t:'A roof, mostly',w:()=>GS.den===2,tl:'The Old farm is your first base. One in three animals you make there is born adapted to the savanna. It\'s time to go after the boss out there.',
     x:`This is the barn where you and Vex built Duke, the first one, and after all these years alone he still sits when he's told to, because nobody ever came back to tell him he could stop. You tell him now. He stays by the door anyway.<br><br>The roof leaks in four places, but there's one dry corner and a roll of tape in the drawer, which makes it the best lab you've got, and <b>your first base</b>. It stands in the savanna, so <b>about one in three of the animals you make here will be born used to the place</b>, and do better out there than anything you brought with you.<br><br>You're ready to go after whatever is running the savanna.`},
-  {id:'bench',ch:0,e:'🔧',t:'Something to build on',w:()=>GS.den===2&&GS.rx>=1,tl:'Build a workbench in the Corral to upgrade your creatures\' limbs. For better upgrades you need a proper base: beat an area\'s boss, then set up there.',
-    x:`You sit in the barn and go over the trip. The animals out there were tougher than yours, and training alone won't close the gap, but there's that dry corner by the door, and you still remember how the two of you used to set up a bench.<br><br><b>Build a workbench</b> in the <b>Corral</b>, and you can upgrade your creatures' limbs. It will all be held together with tape, so for anything better you'll need a <b>proper base</b>: beat the boss of an area, then set up there.`},
-  {id:'win1',ch:1,e:'🏆',t:'An impressive kill',w:()=>P_.wins()>=1,tl:'The Institute pays for every win, and each win brings DNA that unlocks new species. The DNA is what you\'re really here for.',
+  {id:'bench',ch:0,e:'🔧',t:'Something to build on',w:()=>GS.den===2&&GS.rx>=1&&!GS.bench,tl:'Build a workbench in the Shop to upgrade your creatures\' limbs. For better upgrades you need a proper base: beat an area\'s boss, then set up there.',
+    x:`You sit in the barn and go over the trip. The animals out there were tougher than yours, and training alone won't close the gap, but there's that dry corner by the door, and you still remember how the two of you used to set up a bench.<br><br><b>Build a workbench</b> in the <b>Shop</b>, and you can upgrade your creatures' limbs. It will all be held together with tape, so for anything better you'll need a <b>proper base</b>: beat the boss of an area, then set up there.`},
+  {id:'win1',ch:1,e:'🏆',t:'An impressive kill',w:()=>P_.wins()>=1&&(GS.nex==null||!!GS.rw),tl:'The Institute pays for every win, and each win brings DNA that unlocks new species. The DNA is what you\'re really here for.',
     x:`The money lands within the hour, along with a note that says <i>"Impressive. More like this."</i> They think you're building them a weapon, and it takes you a moment to notice that you've read the note twice and enjoyed it both times. You'll have to watch that.<br><br>What matters is the sample in the cooler. Every wild creature you beat pays a bounty and gives up its DNA, every new strand unlocks another species in the Lab, and <b>the DNA is what you're here for.</b>`},
   {id:'cyber',ch:1,e:'⚙️',t:'Helix Dynamics',w:()=>!!GS.metCyb||GS.roster.some(c=>Object.values(c.cyb||{}).some(Boolean)),tl:'The robot parts come from Helix Dynamics, the Institute\'s own factory. It sells living weapons under the name WARBEAST.',
     x:`You wipe the oil off a metal leg and find a logo, then find the same one on the next creature, and the next: <b>Helix Dynamics</b>. It doesn't take long to look up, because the address on the website is the Institute's own back door.<br><br>Behind it is a project called <b>WARBEAST</b>, which sells living weapons to anyone who can pay, and which seems to be what the contest was for all along.`},
@@ -6756,7 +6800,7 @@ const STORY=[
     x:n=>`<b>${n}</b> was yours before it was theirs, and at the end some part of it must have known that, because it hesitated, and you didn't.<br><br>The Institute calls it <i>"successful product testing"</i> on the invoice and pays you for the data. You spend every bit of it on DNA the same afternoon, before you can think about it for too long, because after this it has to be worth it.`},
   {id:'why',ch:1,e:'💰',t:'One of everything',nw:1,w:()=>P_.bosses()>=6,tl:'Vex still knows how dangerous this is. The Institute is simply paying her more than she could turn down.',
     x:`The new scoreboard comes in the post, with Vex on top again and a prize next to her name that has more zeros than your whole lab. Her winning entry is pinned underneath, and you know the first page by heart, because you wrote it with her: <i>"Do not breed past the sixth generation."</i> She has crossed out <i>"Do not"</i>.<br><br>All this time you'd assumed that she'd stopped believing the numbers, and that somebody only had to remind her. But she kept the page, so she knows. <b>They just paid her more than she could say no to.</b>`},
-  {id:'noto',ch:1,e:'⭐',t:'The wild is learning',w:()=>(GS.noto||0)>=3,tl:'Win too easily and wild creatures get tougher. A few hard fights settle them down.',
+  {id:'noto',ch:1,e:'⭐',t:'The wild is learning',w:()=>!!GS.ek,tl:'Win too easily and wild creatures get tougher. A few hard fights settle them down.',
     x:`The wild ones used to run straight at you, and now they wait to see what you'll do first. Each easy win teaches whatever is watching from the trees, and by the next trip they're tougher, faster and smarter about it.<br><br>They calm down once they think you can be beaten, so winning a few hard fights lets them settle.`},
   {id:'clear1',ch:2,e:'🦴',t:'Into the Primordial',w:()=>bossW(1)>=TER.length,tl:'Every present-day boss is beaten. Vex has gone back in time for stronger animals, and you can follow her: the Primordial is open.',
     x:`With the last of the present-day bosses down, there's nothing left between you and Vex's lab, so you kick the door in, and find new furniture, empty freezers, and a gate standing open at the back with cold air coming through it.<br><br>There's a receipt taped to the frame: <i>"One expedition, eight staff, paid in full by the Institute."</i> Modern animals weren't strong enough to keep her in first place any more, so <b>she has gone further back to find better ones.</b><br><br>You step over the receipt and follow her. A new world is open: <b>the Primordial</b>.`},
@@ -6842,7 +6886,7 @@ const BOSSLORE={
   meganeura:['LAZARUS II-08 "Hawkwing"','A dragonfly with a 70 cm wingspan. Fast enough that Helix\'s drones couldn\'t tag it, so they tagged the pond instead.']};
 const objective=()=>{const r=GS.roster.length+(GS.grave||[]).length;
   if(!r)return 'Splice your first creature in the Lab.';if(P_.wins()<1)return 'Win a fight from the Hunt tab.';
-  if(NVX()<1&&P_.bosses()<1)return 'Finish your first trip to the Savanna.';if(benchDue())return 'Build a workbench at your farm, in the Corral.';
+  if(NVX()<1&&P_.bosses()<1)return 'Finish your first trip to the Savanna.';if(benchDue())return 'Build a workbench for your farm, in the Shop under Base upgrades.';
   if(!GS.den&&P_.bosses()<1)return 'Win the Old farm on the Hunt tab: it will be your first base.';
   if(P_.bosses()<1)return `Go on an expedition and beat the boss, to finish ${pgN(GS.terr)?sciNm(GS.terr)+'\'s':'the scientist\'s'} notes.`;
   if(bossW(1)<TER.length)return `Find out what happened to the eight contestants: beat the boss in each area of the Present day (${bossW(1)}/${TER.length}).`;
@@ -6909,7 +6953,7 @@ function progTick(){if(!GS.labUp)return;maybeTours();applyLocks();const n=gReady
 function claimGrant(id){const g=GRANTS.find(x=>x.id===id);if(!g||(GS.gr||{})[id]||!gDone(g))return;GS.gr[id]=1;
   if(g.r.money)GS.money+=g.r.money;if(g.r.up)GS.labUp[g.r.up]=1;save();updFunds();
   JMSG=`Grant "${g.n}" awarded${g.r.money?`: $${g.r.money}`:''}${g.r.up?`${g.r.money?' and':':'} ${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''}.`;refresh();progTick()}
-function buyUp(k){const U=LABUP[k];if(!U||hasUp(k)||GS.money<deal(U.price))return;GS.money-=deal(U.price);GS.labUp[k]=1;save();JMSG=`Installed the ${U.n.toLowerCase()}.`;refresh();progTick()}
+function buyUp(k){const U=LABUP[k];if(!U||hasUp(k)||GS.money<deal(U.price))return;GS.money-=deal(U.price);GS.labUp[k]=1;save();SMSG=`Installed the ${U.n.toLowerCase()}.`;refresh();progTick()}
 let JMSG='',JTAB='story';
 function vexFoe(){const L=Math.max(12,P_.lvl()+3);const c=mkC({a:'trex',b:'megalodon',p:randPicks(),name:"Vex's Chimera",lvl:L,scars:8},0);c.c3='quetzalcoatlus';c.p={body:'A',pattern:'B',colors:'M',neck:'A',head:'A',ears:'C',snout:'A',legs:'A',tail:'B',wings:'C',extra:'B'};c.wild=1;c.boss=1;c.vex=1;c.aff=['alpha'];return c}
 function vexFight(){const me=GS.roster.find(c=>String(c.id)===($('vxsel')||{}).value);if(!me||plantOnly(me)||!atHome(me))return;
@@ -6935,8 +6979,6 @@ function renderJournal(){const el=$('jbody');if(!el||!GS.labUp)return;
       return `<div class="jfile${ok?'':' unk'}"><div class="jsp${ok?'':' unk'}">${svgOf(BY[k],'jf'+k)}</div><div><b>${ok?esc(L[0]):'Classified'}</b><small>${esc(T.n)}${ok?' · '+esc(BY[k].n):''}</small><p>${ok?esc(L[1])+(thinkLine(T.id)?`<br><i>${esc(thinkLine(T.id))}</i>`:''):'Defeat the boss of the '+esc(T.n.toLowerCase())+(n===2?' in the Primordial':n===3?' in the Deep earth':'')+' to open this file.'}</p>${SCI[T.id]?(pgN(T.id)?`${`<small class="jlf">✉️ ${esc(SCI[T.id].n)}, ${pgN(T.id)} of 3 letters</small>`+sciTl(T.id,0,pgN(T.id))}<details class="jpg"><summary>Read ${pgN(T.id)>1?'the letters':'the letter'}</summary>${[0,1,2].slice(0,pgN(T.id)).map(i=>pageHTML(T.id,i)).join('')}</details>`:'<small>✉️ No letters found yet</small>'):''}</div></div>`}).join('')}</div></div>`).join('')}
   if(JTAB==='grants'){h+=`<p class="jint">The Institute pays for proven results. It thinks it's buying a weapon. Meet a goal, then claim the money.</p><div class="jgr">${GRANTS.map(g=>{const[a,b]=g.p(),st=(GS.gr||{})[g.id],done=a>=b,rw=[g.r.money?`$${g.r.money}`:'',g.r.up?`${LABUP[g.r.up].e} ${LABUP[g.r.up].n}`:''].filter(Boolean).join(' + ');
     return `<div class="jg${st?' got':done?' rdy':''}"><div><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="jbar"><u style="width:${Math.min(100,a/b*100)}%"></u></div><small>${Math.min(a,b)} / ${b}</small></div><div class="jrw">${st?(st===2?'Earned':'✓ Claimed'):`<span>${rw}</span>${done?`<button class="go" data-claim="${g.id}">Claim</button>`:''}`}</div></div>`}).join('')}</div>`}
-  if(JTAB==='lab'){h+=`<p class="jint">Upgrade your lab to unlock new techniques. Some come free with Institute grants.</p><div class="jups">${Object.entries(LABUP).map(([k,U])=>{const own=hasUp(k),gr=GRANTS.find(g=>g.r.up===k);
-    return `<div class="jup${own?' own':''}"><div class="ste">${U.e}</div><div><b>${esc(U.n)}</b><small>${esc(U.d)}</small>${own?'<em>Installed</em>':`<button class="go" data-lup="${k}" ${GS.money<deal(U.price)?'disabled':''}>Buy $${deal(U.price)}</button>${gr?`<small class="jor">or earn it free: grant "${esc(gr.n)}"</small>`:''}`}</div></div>`}).join('')}<div class="jup${canClone()?' own':''}"><div class="ste">🧫</div><div><b>Cloning vat</b><small>Copy a creature you haven\'t upgraded, back at level 1, for 1.5× what it would cost to make.</small>${canClone()?'<em>Installed</em>':`<small class="jor">Beat ${CLONE.need} bosses to unlock (${P_.bosses()} of ${CLONE.need})</small>`}</div></div><div class="jup${upCap()?' own':''}"><div class="ste">${upCap()>1?'⛺':'🏚️'}</div><div><b>Limb upgrades</b><small>${['Need a base. Win the Old farm on the Hunt tab.','Jerry-rigged Mk I only, built in the farm. Set up a proper base in an area whose boss you\'ve beaten for Mk II.','Mk I and Mk II, built in your base.'][upCap()]}</small></div></div></div>`}
   if(JTAB==='fuse'){const D=GS.fzd||{},ks=Object.keys(FUSE).filter(f=>!FUSE[f].blk),src=(f,i)=>{const A=fzSide(f,i).map(q=>BY[q]),K=A;return `<span data-tip="${esc(A.map(a=>a.n+(has(a.id)?'':' (no DNA yet)')).join(', '))}">${esc((K.length?K:A).slice(0,3).map(a=>a.n).join(', '))}${A.length>3?` +${A.length-3}`:''}</span>`};
     GS.fznNew=0;const N=GS.fzn||{},kn=ks.filter(f=>D[f]||N[f]);
     h+=`<p class="jint">📜 You know <b>${kn.length} of ${ks.length}</b> fusion recipes. The rest are out there: once you have beaten your first boss, research notes sometimes turn up in route caches, map secrets and boss lairs, or from the lost field biologist. A fusion can also form by luck while splicing, and then it's yours too.</p><p class="jint">Fusion parts are the only S-grade parts: <b>${ks.filter(f=>D[f]).length}</b> made so far. When the two parents have one part from each side, the young has a ${Math.round(fuseCh('lab')*100)}% chance to grow it in the lab and ${Math.round(fuseCh('breed')*100)}% when breeding. Each miss raises the chance until one forms.</p><p class="jint">Some odd couples fuse far more often than others, and most of them are animals nobody would pick for a fight.</p>`+LIMB_KEYS.map(k=>`<div class="jbk"><h4>${esc(LKN[k])}</h4><div class="jups">${(()=>{const all=ks.filter(f=>FUSE[f].k===k),un=all.filter(f=>!D[f]&&!N[f]).length;return all.filter(f=>D[f]||N[f]).map(f=>{const F=FUSE[f];return `<div class="jup fzc${D[f]?' own':''}"><div><b>⚛ ${esc(F.n)}</b><small>${esc(F.d)}</small><p>${src(f,0)} <b>+</b> ${src(f,1)}</p>${D[f]?`<em>Made ${D[f]}×</em>`:'<em class="fzn">📜 From a research note</em>'}${F.ch?` <em class="fzn">${F.ch}× more likely</em>`:''}</div></div>`}).join('')+(un?`<div class="jup fzc locked"><div><b>❔ ${un} undiscovered</b><small>Find research notes, or get lucky in the lab.</small></div></div>`:'')})()}</div></div>`).join('')}
@@ -6962,6 +7004,7 @@ const TOUR_MAIN=[
 // Fight lessons for new players: fight 1 (the rabbit), fight 2 (control), each potion when it's first needed (then fleeing), and aiming when Duke turns up
 const LESSON={
   bt1:[{sel:'#f1',t:'A wild rabbit',x:'An easy one to start with. Knock its health down to 0 and you win.'},
+    {sel:'#hlp',t:'Need a hint?',x:'Each tip shows only once. Press ? up here, or on the trail map, whenever you want to know what to do.'},
     {sel:'#ctl .dice',t:'Pick a move',x:'You take turns. Each card is a move your creature can make right now, and the big number is the damage. Brace blocks instead. Pick one!'}],
   bt2:[{sel:'#f0 .ctl2',t:'New: control',x:'This one fights back, and your creature has a mind of its own. This bar is how well it listens to you.'},
     {sel:'#ctl .dice .inst',t:'What it wants',x:'The orange move marked 🐾 is the one it wants. That one hits harder and wins back some control. Any other move costs control.'},
@@ -6978,7 +7021,7 @@ const HLESSON={
     {sel:'#threat',t:'How hard it is',x:'Look here before you go. This one is easy.'},
     {sel:'#exb',t:'Setting out',x:'This button starts the trip.'}],
   rt1:()=>[{sel:'#route .rmap',t:'Your trail',x:'You go from left to right, five stops in all. You choose the way.'},
-    {sel:'#route .rleg',t:'The stops',x:'⚔️ is a fight. 🔥 heals your creature. 💰 is free loot.'},
+    {sel:'#route .rleg',t:'The stops',x:'⚔️ is a fight. 🔥 heals your creature. 💰 is free loot. Tap any stop to read about it, then press Go to choose it.'},
     {sel:'#route .rmap',t:'The end of the trail',x:'Something is living in the old barn. Beat it, and the farm is yours.'}],
   hunt2:()=>[{sel:'#tg .wmap',t:'More places to hunt',x:'Every area is open now. More dots mean more danger, and the price is what the trip costs.'},
     {sel:'#terr .ltrow',t:'Missing letters',x:'A scientist worked in each area and left three letters. Find them to learn what happened.'},
@@ -6991,8 +7034,12 @@ function lessonHunt(){const nt=$('nvt'),end=nt&&!nt.hidden&&nt.textContent.inclu
   if(GS.tskip||tourOn||stQ||!$('stm').hidden||BT&&!BT.over||NVX()>3||!GS.tut||nt&&!nt.hidden&&!end)return false;const T=GS.tut,rt=$('route')&&!$('route').hidden;
   const k=rt?!$('rstop').hidden||EXP.yard?'':EXP.tut?'rt1':'rt2':document.body.dataset.tab!=='arena'||BT||EXP||inYard()?'':NVX()<1?(GS.tt===2?'hunt1':''):TUT()?'':'hunt2';
   if(!k||T[k])return false;const L=HLESSON[k]().filter(x=>vis(document.querySelector(x.sel)));if(!L.length)return false;if(end){nt.hidden=true;L.unshift({t:'Every tab is open',x:'That was the tutorial. New things will explain themselves as they turn up.'})}gdMark(null);$('gdbar').hidden=true;tourStart(L,k);return true}
+// after the first grant: where the notes are. Only pointed out, so the Shop is still the next step
+function lessonNotes(){if(!TUT()||GS.tt!==6||!GS.tut||GS.tut.notes1||tourOn||quiet()||!(GS.scr||[]).length||document.body.dataset.tab!=='journal'||JTAB==='scraps')return false;const q='#jtabs [data-jt="scraps"]';if(!vis(document.querySelector(q)))return false;
+  gdMark(null);$('gdbar').hidden=true;tourStart([{one:1,sel:q,t:'Your notes are in here',x:'The note from the barn is under Scraps, and so is every other one you find. They hint at which animals go well together. Have a look whenever you like.'}],'notes1');return true}
 let tourOn=null;
-function tourStart(steps,key){if(tourOn)return;tourOn={steps,key,i:0};let el=$('tour');if(!el){el=document.createElement('div');el.id='tour';el.className='tour';document.body.appendChild(el)}el.hidden=false;tourShow()}
+function tourStart(steps,key){if(tourOn)return;if(steps[0].one){GS.tut=GS.tut||{};GS.tut[key]=1;save()}   // a one-off card counts as seen the moment it opens
+  tourOn={steps,key,i:0};let el=$('tour');if(!el){el=document.createElement('div');el.id='tour';el.className='tour';document.body.appendChild(el)}el.hidden=false;tourShow()}
 function tourEnd(){if(!tourOn)return;GS.tut=GS.tut||{};GS.tut[tourOn.key]=1;save();tourOn=null;const el=$('tour');if(el){el.hidden=true;el.innerHTML=''}setTimeout(()=>{try{storyTick()}catch(e){}},300)}
 function tourShow(){const T=tourOn;if(!T)return;const S=T.steps[T.i];if(S.tab&&document.body.dataset.tab!==S.tab)showTab(S.tab,true);
   setTimeout(()=>{const el=$('tour'),tg=S.sel&&document.querySelector(S.sel),r=tg&&tg.offsetParent!==null?tg.getBoundingClientRect():null;
@@ -7027,7 +7074,7 @@ const GUIDE_TAGS=[['Common → Legendary','Rarity. Based on how cool the combo i
   ['✦ Mutation','A random trait it was born with: an extra attack, a passive ability or an adaptation.'],['⚠ Defect','A harmful trait, such as being sickly or clumsy.'],['🧬 Inherited trait','Passed down from a parent\'s life, such as Roid baby or Battle-born.'],
   ['🧬 Inbred % / 💎 Pure line','Bred from relatives: weaker hybrid vigour, but sometimes a concentrated strength.'],['🎯 Hunted','A rival scientist is building a counter-beast to beat this creature.'],['⛓ Captured','Taken by a rival. Rescue it from the Hunt tab before time runs out.'],
   ['🌱 Can\'t fight alone','All plant or fungus: it can\'t move on its own. Splice in an animal.'],['🩹 Injured','Hurt in its last fight. Rest or heal it before sending it out again.']];
-const GUIDE_NAV=[['Lab','Splice two species into a new creature.'],['Corral','Your creatures: feed them, check traits, family trees and surgery.'],['Inventory','Spare parts and items (needs the cryo freezer).'],['Breed','Pair two creatures for stronger offspring (needs the breeding pen).'],['Hunt','Fight wild hybrids, go on expeditions, take on bosses and rescue captives.'],['Shop','Potions, serums, cyberware and more.'],['Journal','Story, goals, grants, case files, upgrades and this guide.'],['More','Graveyard, taxonomy quiz, notes, art gallery and save slots.']];
+const GUIDE_NAV=[['Lab','Splice two species into a new creature.'],['Corral','Your creatures: feed them, check traits, family trees and surgery.'],['Inventory','Spare parts and items (needs the cryo freezer).'],['Breed','Pair two creatures for stronger offspring (needs the breeding pen).'],['Hunt','Fight wild hybrids, go on expeditions, take on bosses and rescue captives.'],['Shop','Potions on one side, base upgrades (workbench, freezer, breeding pen, surgery) on the other.'],['Journal','Story, goals, grants, case files and this guide.'],['More','Graveyard, taxonomy quiz, notes, art gallery and save slots.']];
 function guideHTML(){return `<div class="gtop"><p class="jint">Everything on screen, explained. Hover or tap any icon in the game for the same help.</p><button class="go" data-tourmain>▶ Replay the tour</button></div>
   <div class="jbk"><h4>Getting around</h4><div class="ggrid">${GUIDE_NAV.map(([n,d])=>`<div class="gi"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></div>
   <div class="jbk"><h4>Fight basics</h4><ol class="gsteps"><li>Every turn each working limb rolls an <b>instinct die</b>. Each die is a move; its number is the move's charge.</li><li><b>Pick a move</b> and a <b>target</b> (body or a limb). Breaking a limb takes that move away.</li><li>The move marked with a paw is what your creature <b>wants</b>. Other moves cost <b>control</b>.</li><li>Low on ideas or control? <b>Let it loose</b> and it acts on instinct.</li><li>Knock the foe's health to 0 to win. Lose, and your creature may be badly hurt, captured, or killed.</li></ol></div>
@@ -7056,7 +7103,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 const HINTS=[
   {id:'parents',tab:'lab',sel:'.pk.pa',t:'Pick two parents',x:'Choose a species on each side. Dark silhouettes are locked: beat wild creatures to collect their DNA.',ntab:1},
   {id:'create',tab:'lab',sel:'#mk',t:'Create it',x:'The middle shows your hybrid, its stats and moves. Press Create to bring it to life.',ntab:1},
-  {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less.'},
+  {id:'b_flee',when:()=>{const f=myTurn()&&BT.f[BT.turn];return f&&!GS.tut.btF&&f.hp<(f.max||999)*.4},sel:'#flee',t:'Flee',x:'Losing badly? Flee (press it twice) ends the fight and your creature survives, but it trusts you less.'},
   {id:'b_sts',when:()=>myTurn()&&document.querySelector('#f1 .sts i,#f0 .sts i'),sel:'#f1 .sts,#f0 .sts',t:'Status icons',x:'Effects like bleeding or stun show here. Hover or tap an icon to see what it does.'},
   {id:'roster',tab:'roster',sel:'#roster .rcard,#roster',t:'Your beasts',x:'Every creature you make lives here. Each carries 3 meals and every outing eats one. Press Feed when they run low, and tap a creature to pick it as your fighter.'},
   {id:'inv',tab:'inv',sel:'#inv',t:'Inventory',x:'Parts and items you win or buy. Fit a part onto a creature to swap that body part for a stronger one.'},
@@ -7068,7 +7115,7 @@ const HINTS=[
   {id:'quiz',tab:'quiz',sel:'#quiz',t:'Earn cash',x:'Out of money? Answer taxonomy questions about real animals to earn some.'},
   {id:'notes',tab:'notes',sel:'#notes',t:'Codex',x:'Real facts about every species in the game.'},
   {id:'saves',tab:'saves',sel:'#saves',t:'Saves',x:'Export your save to back it up or move it to another device, and import it again here.'},
-  {id:'scraps',tab:'lab',sel:'#lscr button',t:'Review notes',x:'Every note you find is kept in the Journal. The ones about animals you have DNA for are highlighted.'},
+  {id:'scraps',tab:'lab',sel:'#lscr button',t:'Review notes',x:'Notes about animals you have DNA for drop down here. Press a green one to pick its two parents.'},
   {id:'genes',sel:'.gene',t:'Gene edits',x:'Each gene shows which parent gives that trait. Tap one to swap it to the other parent before you create.'},
   {id:'trail',sel:'#trev .trb',t:'Trail encounter',x:'Something on the path. Pick what to do: each choice says what it costs and what it might give. You can always leave it.'},
   {id:'surgery',sel:'#campparts:not([hidden])',t:'Field surgery',x:'Fit parts you found on this run onto your creature right now. The swap stays after the expedition.'},
@@ -7083,7 +7130,7 @@ const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibilit
 const quiet=()=>tipOn||tourOn||stQ||($('stm')&&!$('stm').hidden)||($('dish')&&!$('dish').hidden);
 let hintLast=0;
 function hintTick(){if(tipOn){if(Date.now()>tipOn.until)tipClose();else tipPos();return}if(tourOn){hintLast=Date.now();return}if(Date.now()-hintLast<12000)return;if(!GS.tut||quiet())return;
-  const inBT=BT&&!BT.over;if(TUT()&&!BT&&!EXP)return;   // the tutorial bar is already talking
+  const inBT=BT&&!BT.over;if(inBT&&EXP&&EXP.tut||TUT()&&!BT&&!EXP)return;   // the tutorial bar is already talking
   for(const H of HINTS){if(GS.tut['h_'+H.id])continue;if(inBT!==!!(H.id.startsWith('b_')||H.bt))continue;if(H.tab&&document.body.dataset.tab!==H.tab)continue;if(H.when&&!H.when())continue;
     const el=[...document.querySelectorAll(H.sel)].find(vis);if(!el)continue;
     tipShow(H.ntab?{...H,tab:null}:H);return}}
@@ -7091,25 +7138,25 @@ function hintTick(){if(tipOn){if(Date.now()>tipOn.until)tipClose();else tipPos()
 function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[href="#${t}"]`,me=GS.roster.filter(c=>!c.capt);
   if(!$('stm').hidden&&$('stm').querySelector('.stpk'))return{sel:'#stm .stpk',x:'This one is up to you. Escape closes the card, and you can still decide later in the Journal.'};
   if(!$('stm').hidden)return{sel:$('stm').querySelector('.go')?'#stm .go':'#stm button',x:$('stm').querySelector('.env')?'You have a letter. Open it, or skip it for the short version.':'Read this, or just the TL;DR, then press Continue.'};
-  if($('route')&&!$('route').hidden)return $('rstop')&&!$('rstop').hidden?{sel:$('rstop').querySelector('.go')?'#rstop .go':'#rstop button',x:$('rstop').querySelector('[data-scout]')?'That boss is too much for one creature. Slip away, and come back with a party.':EXP&&EXP.prep?'Drink a potion if you need one, then press Fight.':'Deal with this stop, then press Continue.'}:{sel:'#route [data-rn]',x:NVX()<1&&!(EXP&&EXP.rt&&EXP.rt.cur)?'Pick your first stop. It\'s a fight, but an easy one.':'Pick where to go next. Fights earn cash and DNA, events and caches are gambles, camps heal.'};
+  if($('route')&&!$('route').hidden)return $('rstop')&&!$('rstop').hidden?{sel:$('rstop').querySelector('.go')?'#rstop .go':'#rstop button',x:$('rstop').querySelector('[data-scout]')?'That boss is too much for one creature. Slip away, and come back with a party.':EXP&&EXP.prep?vis(document.querySelector('#rstop [data-cpot]'))?'Your potions are listed here. Use one if you need it, then press Fight.':'Press Fight when you\'re ready.':'Deal with this stop, then press Continue.'}:vis(document.querySelector('#rpk [data-rgo]'))?{sel:'#rpk [data-rgo]',x:'Press Go to lock it in, or tap another stop to compare.'}:{sel:'#route [data-rn]',x:NVX()<1&&!(EXP&&EXP.rt&&EXP.rt.cur)?'Tap your first stop to look at it. It\'s a fight, but an easy one.':'Tap a stop to see what it is. Fights earn cash and DNA, events and caches are gambles, camps heal.'};
   if(BT&&!BT.over){const f=BT.f&&BT.f[BT.turn];if(f&&f.cpu)return{x:'The other side is moving. Watch what it does.'};
     const hpf=f?f.hp/Math.max(1,f.max||f.hp):1,ton=document.querySelector('#ctl [data-p="tonic"]:not([disabled])');
     if(f&&hpf<(EXP&&EXP.tut?LOWHP:.35)&&vis(ton))return{sel:'#ctl [data-p="tonic"]',x:'Health is low. Use a Healing tonic to heal 35%.'};
     if(f&&f.ctrl<LOWCT&&BT.nv>=1&&vis(document.querySelector('#ctl [data-p="spray"]:not([disabled])')))return{sel:'#ctl [data-p="spray"]',x:'It\'s about to stop listening. Calming spray gives back 40 control and doesn\'t use your turn.'};
     if(f&&hpf<.2&&!BT.boss)return{sel:'#flee',x:'Health is very low. Flee (press twice) to save your creature, or keep fighting and risk its life.'};
-    return{sel:'#ctl .dice button:not([disabled]),#ctl .dice',x:BT.nv<1?'Your turn. Pick a move card: the numbers are the damage it can do. Brace blocks instead.':'Your turn. Pick one of the move cards: higher numbers hit harder. Not sure? Press Let it loose.'}}
-  if(BT&&BT.over){if(vis(document.querySelector('[data-camp="rest"]')))returntrailMembers().some(x=>{const f=campF(x);return f.hp<f.max*.7})?{sel:'[data-camp="rest"]',x:'Camp. Your creature is hurt: Rest heals it before the next fight.'}:{sel:'[data-camp="press"]',x:'Camp. Your creature is healthy, so you can Press on for a bigger prize.'};
+    return{sel:'#ctl .dice button:not([disabled]),#ctl .dice',x:BT.nv<1?'Your turn. Pick a move card: the numbers are the damage it can do. Brace blocks instead.':'Your turn. The orange move marked 🐾 is a safe pick: it hits harder and wins back control. Not sure? Press Let loose.'}}
+  if(BT&&BT.over){if(vis(document.querySelector('[data-camp="rest"]')))return trailMembers().some(x=>{const f=campF(x);return f.hp<f.max*.7})?{sel:'[data-camp="rest"]',x:'Camp. Your creature is hurt: Rest heals it before the next fight.'}:{sel:'[data-camp="press"]',x:'Camp. Your creature is healthy, so you can Press on for a bigger prize.'};
     return{sel:'#ctl .result button.go,#again,#ctl button.go',x:'The fight is over. Continue.'}}
   if(vis($('trev'))&&$('trev').querySelector('.trb'))return{sel:'#trev .trb button',x:'Choose how to handle the trail encounter.'};
   if(TUT()){const G=tutNext(tab,nav,me);if(G)return G}
   if(!me.length){if(tab!=='lab')return{sel:nav('lab'),x:'You have no creatures yet. Go to the Lab to make one.'};
     if($('mk')&&$('mk').disabled)return{sel:'header .more summary',x:'Not enough cash to create. Earn some under More › Earn cash.'};
-    return{sel:'#mk',x:'Pick two parents, then press Create to bring your hybrid to life.'}}
+    return{sel:'#mk',x:'Pick two parents and see what they make, then press Create.'}}
   if(GS.roster.some(c=>c.capt))return tab==='arena'?{sel:'#rescues .rescue button,#rescues',x:'Rescue your captured creature before the deadline.'}:{sel:nav('arena'),x:'One of your creatures was captured. Go to Hunt to rescue it.'};
   if(!me.some(c=>mealsOf(c)>0))return tab==='roster'?{sel:'#fall',x:'Your creatures are hungry. Feed them so they can go out.'}:{sel:nav('roster'),x:'Your creatures are hungry. Go to the Corral and feed them.'};
   const limbless=!BT&&me.find(c=>Object.keys(c.lost||{}).length);if(limbless&&!me.some(c=>c.injured)){const k=Object.keys(limbless.lost)[0],sel=`[data-fitlimb="${k}:${limbless.id}"]`,el=document.querySelector(sel);
     if(el&&vis(el))return{sel,x:`${limbless.name} has no ${PSHORT[k]}. Fit a spare part, use a regrow serum, or win a few fights to grow it back.`};if(tab!=='roster')return{sel:nav('roster'),x:`${limbless.name} is missing its ${PSHORT[k]}. Go to the Corral to fix it.`}}
-  if(benchDue()&&GS.money>=deal(BENCH))return tab==='roster'?{sel:'[data-bench]',x:'Build a workbench, and you can upgrade your creatures.'}:{sel:nav('roster'),x:'You can improve your base now. Open the Corral.'};
+  if(benchDue()&&GS.money>=deal(BENCH))return benchNext(tab,nav,'You can improve your base now. ');
   if(GS.tup&&tab==='roster'){const u=[...document.querySelectorAll('#roster [data-upg]:not([disabled])')].find(vis);if(u)return{sel:'#roster [data-upg]:not([disabled])',x:'Pick a limb to upgrade. It gets stronger, and so does its move.'}}
   const hurt=me.find(c=>c.injured&&!BT);if(hurt){const sel=`[data-care="tonic:${hurt.id}"]`;if(document.querySelector(sel)&&vis(document.querySelector(sel)))return{sel,x:`${hurt.name} is injured. Press Heal so it fights at full health.`};
     if(tab!=='roster')return{sel:nav('roster'),x:`${hurt.name} is injured. Go to the Corral to heal it.`};return{sel:`#roster .rc`,x:`${hurt.name} is injured. Tap it, then press Heal.`}}
@@ -7119,37 +7166,44 @@ function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[hr
   if(tab!=='arena')return{sel:nav('arena'),x:'Go hunting: fights earn cash and DNA to unlock new species.'};
   if(!GS.den&&!P_.bosses())return inYard()?{sel:'#exb',x:'Set out for the Old farm. It\'s free and easy, and winning it gives you a base, which you need for upgrades.'}:{sel:'.wyard',x:'Go to the Old farm next: it\'s free and easy, and it gives you your first base.'};
   return{sel:'#exb',x:'Press Expedition: pick your route stop by stop, and it ends with a boss.'}}
+const benchNext=(tab,nav,x)=>tab!=='shop'?{sel:nav('shop'),x:x+'Open the Shop.'}:SHT!=='ups'?{sel:'[data-sht="ups"]',x:x+'Open Base upgrades.'}:{sel:'[data-bench]',x:'Build a workbench, and you can upgrade your creatures\' limbs.'};
 function tutNext(tab,nav,me){const t=GS.tt,jt=k=>`#jtabs [data-jt="${k}"]`,c=me[0],J=(k,x)=>tab==='journal'?{sel:jt(k),x}:{sel:nav('journal'),x};if(!c&&(t<3||t>6))return null;
   if(t<=1)return{sel:nav('roster'),x:`${c.name} is alive! It lives in the Corral. Go and meet it.`};
   if(t===2){if(!me.some(q=>mealsOf(q)>0)||me.every(plantOnly))return null;return tab==='arena'?{sel:'#exb',x:'Your first trip is to the Savanna. Press Expedition to set out.'}:{sel:nav('arena'),x:`This is where you look after ${c.name}. Each trip uses one meal 🍖, and you can feed it here. Now open Hunt.`}}
-  if(t===3)return J('scraps',tab==='journal'?'This is your field guide. Notes you find are kept under Scraps. Open it.':'You brought a note home. Put it in your field guide: open the Journal.');
-  if(t===4)return J('grants',tab==='journal'&&JTAB==='scraps'?'Highlighted notes are about animals you have DNA for. Check them before you splice. Next, open Grants.':'Next, open Grants, to see who is paying for all this.');
+  if(t===3||t===4)return J('grants',tab==='journal'?'Open Grants, to see who is paying for all this.':'You made it home, and the Institute has noticed. Open the Journal.');
   if(t===5)return tab==='journal'&&JTAB==='grants'?{sel:'#jbody [data-claim]',x:'The Institute pays when you reach a goal. You have one ready: press Claim.'}:J('grants','The Institute has money for you. Open Grants.');
-  if(t===6)return tab!=='shop'?{sel:nav('shop'),x:'Now you can afford supplies. Open the Shop.'}:tutBuy()==='tonic'?{sel:'[data-buy="tonic"]',x:'Buy a Healing tonic. It heals 35% in a fight, and cures an injury at home.'}:{sel:'[data-buy="splint"]',x:'Now buy a Field splint. If a foe breaks a body part, the splint fixes it so you get that move back.'};
+  if(t===6)return tab!=='shop'?{sel:nav('shop'),x:'Now you can afford supplies. Open the Shop.'}:SHT!=='pots'?{sel:'[data-sht="pots"]',x:'Potions first. Open Potions.'}:tutBuy()==='tonic'?{sel:'[data-buy="tonic"]',x:'Buy a Healing tonic. It heals 35% in a fight, and cures an injury at home.'}:{sel:'[data-buy="splint"]',x:'Now buy a Field splint. If a foe breaks a body part, the splint fixes it so you get that move back.'};
+  if(benchDue())return benchNext(tab,nav,'Potions done. Now improve your base. ');
   const h=tutHurt();if(h){const sel=`[data-care="tonic:${h.id}"]`,p=tab==='shop'?'Healing tonic heals in a fight and cures injuries at home. Calming spray gives control back. ':'';
     return tab!=='roster'?{sel:nav('roster'),x:`${p}${h.name} is hurt: open the Corral to heal it.`}:vis(document.querySelector(sel))?{sel,x:`${h.name} is hurt, and fights with less health. Press Heal.`}:{sel:'#roster .rc',x:`${h.name} is hurt. Tap it, then press Heal.`}}
+  if(GS.tup&&(tab==='roster'||tab==='shop'))return{sel:nav('arena'),x:'The workbench is ready. Upgrade a limb in the Corral when you like, or go straight to Hunt and clear the Savanna. It\'s free to go there from your base.'};
   return{sel:nav('arena'),x:(tab==='shop'?'Healing tonic heals in a fight. Calming spray gives control back. More potions unlock as you collect DNA. ':'')+(GS.den?'The farm is yours, and now you can clear the Savanna for real. Open Hunt.':'Next: win your first base. Open Hunt and go to the Old farm. The other areas are open too.')}}
-let gdLast=null,gdEl=null,gdAim=null;   // gdEl has the pink ring, gdAim is what the step is about
+let gdLast=null,gdEl=null,gdAim=null,gdTripOn=false;   // gdEl has the pink ring, gdAim is what the step is about
 const gdGoes=el=>el.matches('#jtabs [data-jt], header nav a, a[href^="#"], [data-go], summary')||!!(EXP&&EXP.tut&&el.matches('[data-rn]'));
 const gdSeen=el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2,x=r.left+r.width/2,full=$('route')&&!$('route').hidden||!$('stm').hidden||BT;return y>(full?0:60)&&y<innerHeight-(!full&&gdPhone()?70:0)&&x>0&&x<innerWidth};
-const gdMark=el=>{if(gdEl===el)return;if(gdEl)gdEl.classList.remove('gdhl');gdEl=el;if(el)el.classList.add('gdhl')};
-function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;tutStep();if(lessonHunt())return;const T=TUT();$('gdx').textContent=T?'Skip tutorial':'Turn off';
-  if(!(GS.guide||T)||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
+const gdMark=el=>{if(gdEl===el)return;if(gdEl)gdEl.classList.remove('gdhl','gdpu');gdEl=el;if(el)el.classList.add('gdhl')};
+// On a trip (trail map, fight, camp) the bar shows each message once, for a few seconds, then stays away. Fights and camps never show it: LESSON covers them, and ? opens the help with what to do now.
+const gdTrip=()=>!!(BT||$('route')&&!$('route').hidden)&&$('stm').hidden;let gdAsk=false;
+function guideTick(){const bar=$('gdbar');if(!bar||document.hidden)return;tutStep();if(lessonHunt()||lessonNotes())return;const T=TUT();$('gdx').textContent=T?'Skip tutorial':'Turn off';
+  const trip=gdTrip();if(!trip&&gdTripOn)gdLast=null;gdTripOn=trip;$('gdx').hidden=!(GS.guide||T);
+  if(!(GS.guide||T||trip&&(gdAsk||Date.now()<gdTill))||tourOn||!$('dish').hidden||($('tour')&&!$('tour').hidden)){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
   const G=guideNext();let el=null;if(G.sel)el=[...document.querySelectorAll(G.sel)].find(vis);gdAim=el||null;
   // Next is there only when pressing it does something: then it gets the ring, not the thing it points at
   const nx=!!el&&(gdGoes(el)||!gdSeen(el));$('gdn').hidden=!nx;
-  if(gdLast!==G.x){bar.querySelector('span').textContent=G.x;gdLast=G.x;if(el)gdShow(nx);else gdTill=0}
-  const away=gdPhone()&&(Date.now()>gdTill||!$('stm').hidden);bar.classList.toggle('gdaway',away);gdMark(nx&&!away?$('gdn'):el||null);$('gdb').classList.toggle('gdcall',away&&T);bar.hidden=false;document.body.classList.add('gdon');gdPlace(bar,el)}
+  if(gdLast!==G.x){bar.querySelector('span').textContent=G.x;gdLast=G.x;if(trip){const k=G.x.slice(0,40),D=GS.gds=GS.gds||{};if(gdAsk||!BT&&!D[k]){D[k]=1;gdShow(nx)}else gdTill=0}else if(el)gdShow(nx);else gdTill=0}
+  gdAsk=false;if(trip&&Date.now()>=gdTill){gdMark(null);bar.hidden=true;document.body.classList.remove('gdon');return}
+  const away=gdPhone()&&(Date.now()>gdTill||!$('stm').hidden);bar.classList.toggle('gdaway',away);gdMark(nx&&!away&&!tutPu()?$('gdn'):el||null);if(gdEl)gdEl.classList.toggle('gdpu',tutPu()&&gdEl===el&&el.matches('header nav a,#jtabs button'));$('gdb').classList.toggle('gdcall',away&&T);bar.hidden=false;document.body.classList.add('gdon');gdPlace(bar,el)}
 // On a phone the bar shows for a few seconds on the side of the screen away from what it points at, lets taps through, and fades. The ? button brings it back
 const gdPhone=()=>innerWidth<=760;let gdTill=0;
 const gdShow=nx=>{gdTill=Date.now()+Math.max(nx?9000:4500,(gdLast||'').length*(nx?120:70))};
 function gdPlace(bar,el){if(!gdPhone()){bar.style.top=bar.style.bottom='';return}const c=BT&&!BT.over&&$('ctl').getBoundingClientRect(),r=el&&el.getBoundingClientRect(),h=bar.offsetHeight,rt=$('route')&&!$('route').hidden,toast=!rt&&$('nvt')&&!$('nvt').hidden;
   bar.style.bottom='auto';bar.style.top=(BT&&BT.over&&!rt?56:c&&c.top>h+90&&c.top<innerHeight?c.top-h-8:toast||r&&r.top+r.height/2<innerHeight/2?innerHeight-h-(rt?14:84):rt?10:70)+'px'}
-document.addEventListener('pointerdown',e=>{const b=$('gdbar');if(b&&!b.hidden&&gdPhone()&&!e.target.closest('#gdbar,#gdb')){gdTill=0;b.classList.add('gdaway')}},true);
+document.addEventListener('pointerdown',e=>{const b=$('gdbar');if(b&&!b.hidden&&(gdPhone()||gdTrip())&&!e.target.closest('#gdbar,#gdb,.rgq')){gdTill=0;if(gdTrip()){b.hidden=true;gdMark(null)}else b.classList.add('gdaway')}},true);
 // Next: go to the highlighted thing. Tabs and menu links are opened, and on the first trip the marked stop is picked; anything else is scrolled into view and flashed, so nothing is spent without you pressing it.
 function guideGo(){const G=guideNext();const el=G.sel&&[...document.querySelectorAll(G.sel)].find(vis);if(!el){gdLast=null;return guideTick()}
   if(gdGoes(el)){el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));setTimeout(guideTick,150);return}
   el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('gdflash');void el.offsetWidth;el.classList.add('gdflash');setTimeout(()=>el.classList.remove('gdflash'),1400);setTimeout(guideTick,500);try{el.focus({preventScroll:true})}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-rgd]')){gdAsk=true;gdLast=null;guideTick()}});
 function guideSet(on){GS.guide=!!on;save();const b=$('gdb');if(b){b.classList.toggle('on',GS.guide);b.setAttribute('aria-pressed',GS.guide)}gdLast=null;guideTick()}
 (()=>{const w=document.querySelector('header .wallet');if(w&&!$('gdb')){w.insertAdjacentHTML('beforebegin',`<button class="gdb" id="gdb" aria-pressed="false" data-tip="Guide mode: shows what to click next" aria-label="Guide mode"><b>?</b><span> Guide</span></button>`)}
   document.body.insertAdjacentHTML('beforeend',`<div class="gdbar" id="gdbar" hidden role="status"><button class="go" id="gdn">Next ›</button><span></span><button class="ghost" id="gdx" aria-label="Turn off guide mode">Turn off</button></div>`);

@@ -56,7 +56,7 @@ async def run(b, url):
         st = await pg.evaluate("""()=>({exp:!!EXP,route:!!$('route')&&!$('route').hidden,bt:!!BT&&!BT.over,over:!!BT&&BT.over})""")
         if not st["exp"]: break
         if st["route"]:
-            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rfight]')||r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rn]');
+            a = await pg.evaluate("""()=>{const r=$('route');const c=r.querySelector('[data-rfight]')||r.querySelector('[data-rcont]')||r.querySelector('#rstop [data-trail]')||r.querySelector('[data-rcamp]')||r.querySelector('[data-rgo]')||r.querySelector('[data-rn]');
               if(!c)return null;c.dispatchEvent(new MouseEvent('click',{bubbles:true}));return c.dataset.rn?'pick '+c.getAttribute('class'):Object.keys(c.dataset)[0]}""")
             steps.append(a); await pg.wait_for_timeout(900); continue
         if st["bt"]: await pg.evaluate(WIN); await pg.wait_for_timeout(1300); continue
