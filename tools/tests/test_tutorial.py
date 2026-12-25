@@ -57,6 +57,7 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await click("#gdn"); await pg.wait_for_timeout(300)
     await ok("BT&&BT.f[1].c.tutb&&BT.f[1].c.a==='rabbit'&&BT.f[1].c.b==='rabbit'", "fight 1 should be the rabbit")
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt1", "fight1")
+    await ok("![...document.querySelectorAll('#ctl .wnt')].some(vis)&&![...document.querySelectorAll('#ctl .die')].some(e=>getComputedStyle(e).animationName==='wnt')", "no move should be marked before control is explained")
     hid = lambda q: f"![...document.querySelectorAll({q!r})].some(vis)"
     await ok(hid("#bt .ctl2") + "&&" + hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "fight 1 should only have moves")
     await ok("!vis($('logw'))", "the fight log should start closed"); await click("#logb"); await pg.wait_for_timeout(300)
@@ -71,6 +72,10 @@ async def play(browser, url, w, h, bad, errs, lose=False):
     await ok("BT&&!BT.f[1].c.tutb&&BT.nv===1", "fight 2 should be a real one")
     await ok("BT.f[1].lvl===BT.f[0].lvl&&BT.f[1].c.injured&&BT.f[1].hp<BT.f[1].max&&$('f1').textContent.includes('Injured')", "the second animal should be the player's level and hurt")
     await ev(f"async()=>{{{myturn}}}"); await lesson("bt2", "fight2")
+    # the move it wants is the one that's marked and glows, whatever the charges are, and it's in sight; a full charge alone never glows
+    await ok("""(()=>{const f=BT.f[0],w0=f.want,out=[];for(const d of f.dice)d.v=6;f.dice.forEach((d,j)=>{f.want={...w0,di:j,mode:d.k==='core'?'brace':''};if(d.k!=='core')d.v=1;controls();
+      const L=[...document.querySelectorAll('#ctl .die')],G=L.filter(e=>getComputedStyle(e).animationName==='wnt'||getComputedStyle(e).boxShadow!=='none'),M=L.filter(e=>vis(e.querySelector('.wnt'))),e=M[0],r=e&&e.getBoundingClientRect(),b=document.querySelector('#ctl .dice').getBoundingClientRect();
+      if(G.length!==1||M.length!==1||G[0]!==e||+e.dataset.di!==j||r.left<b.left-1||r.right>b.right+1||[...document.querySelectorAll('#ctl .chg i')].some(x=>getComputedStyle(x).boxShadow!=='none'))out.push(j)});f.want=w0;controls();return !out.length})()""", "only the move it wants should be marked and glow, in sight")
     await ok("vis(document.querySelector('#bt .ctl2'))&&vis(document.querySelector('#ctl .ls'))", "fight 2 should show control")
     await ok(hid("#f1 .limbs") + "&&" + hid("#ctl .pt"), "no aiming or potions before they are needed")
     # the easy trips only hold C and D animals, whatever gives the DNA, and no parts without the freezer

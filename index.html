@@ -564,7 +564,7 @@ button.die{min-height:0}
 <div class="bt" id="bt" hidden role="dialog" aria-label="Battle">
   <div class="scene" id="scene" aria-hidden="true"></div>
   <div class="btop"><div class="trail" id="trail"></div><button id="logb" aria-expanded="false" aria-controls="logw" aria-label="Fight log">📜<span> Log</span></button><button id="hlp" aria-expanded="false" aria-label="How fighting works">?</button><button id="flee">Flee</button></div>
-  <div class="help" id="help" hidden><ol><li><b>Limbs are everything.</b> Break one and the enemy loses its move and its stats. The same goes for yours.</li><li><b>Tap an enemy limb</b> to aim at it, then pick a move.</li><li><b>Blue bars are charge.</b> Unused moves charge up to 6 for more power. Brace charges everything.</li><li><b>Orange move:</b> what your beast wants. +15% power and it gives back control.</li><li><b>Same target in a row:</b> +10% damage each time, up to +30%.</li></ol><button id="hlpx">Got it</button></div>
+  <div class="help" id="help" hidden><ol><li><b>Limbs are everything.</b> Break one and the enemy loses its move and its stats. The same goes for yours.</li><li><b>Tap an enemy limb</b> to aim at it, then pick a move.</li><li><b>Blue bars are charge.</b> Unused moves charge up to 6 for more power. Brace charges everything.</li><li><b>Orange move, marked 🐾:</b> what your beast wants. +15% power and it gives back control.</li><li><b>Same target in a row:</b> +10% damage each time, up to +30%.</li></ol><button id="hlpx">Got it</button></div>
   <div class="evb" id="evb"></div>
   <div class="bmain"><div class="bfield"><div class="fc" id="f0"></div><div class="fc" id="f1"></div></div><div class="tray" id="ctl"></div></div>
   <div class="logw" id="logw" hidden role="region" aria-label="Fight log"><div class="logh"><b>What happened</b><button id="logx" aria-label="Close the log">×</button></div><ol class="log" id="log"></ol></div>
@@ -783,7 +783,10 @@ button.lb{border-color:#ffffff3a}button.lb:hover{border-color:var(--haz)}button.
 .die:hover:not(:disabled){border-color:#fff8}.die.cy{background:linear-gradient(160deg,#0f4a55,#1a1f2b);border-color:#39e6f566}
 .die .gx{width:34px;height:34px;grid-row:1/3}.die b{font-size:18px;line-height:1.05}.die .pw2{font:800 24px "Saira Condensed",sans-serif;color:#ffcc7a;line-height:1}.die .pw2 small{font:700 12px Barlow,sans-serif;color:#cfe0e4;margin-left:5px}.die .pw2 small.hi{color:#ff9aa6}
 .die .ft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:18px}.fxw{font:800 11px Barlow,sans-serif;font-style:normal;letter-spacing:.03em;border-radius:5px;padding:1px 6px;background:#ffffff1c;color:#fff}.fxw.w{background:#ffb347;color:#2a1600}.fxw.no{background:#5a1420}
-.chg{display:flex;gap:2px;grid-column:1/-1}.chg i{flex:1;height:5px;border-radius:2px;background:#ffffff1f}.chg i.f{background:#39e6f5}.chg.max i.f{background:#ffcc1a;box-shadow:0 0 6px #ffcc1a}
+.chg{display:flex;gap:2px;grid-column:1/-1}.chg i{flex:1;height:5px;border-radius:2px;background:#ffffff1f}.chg i.f{background:#39e6f5}.chg.max i.f{background:#b5f5fb}
+/* the move it wants: the only card that glows. Hidden in a new player's first fight, before control is explained */
+body:not(.nvB) .die.inst{border-color:#ff9f2e!important;background:linear-gradient(160deg,#5a3310,#2a1c16);animation:wnt 1.5s ease-in-out infinite alternate}@keyframes wnt{from{box-shadow:0 0 4px #ff9f2e88}to{box-shadow:0 0 14px #ff9f2ecc}}
+.die .wnt{background:#ff9f2e!important;color:#241400!important;font-weight:800}body.nvB .die .wnt{display:none}@media(prefers-reduced-motion:reduce){body:not(.nvB) .die.inst{animation:none;box-shadow:0 0 9px #ff9f2eaa}}
 .trh{margin-bottom:6px;font-weight:700}.tray{padding:8px 10px}
 .tools button{min-height:42px}.tools .od{background:linear-gradient(90deg,#ff3b4d,#ffb02e);color:#1a0508;border:0;font:800 18px "Saira Condensed",sans-serif;animation:odp 1s infinite alternate}@keyframes odp{to{box-shadow:0 0 18px #ff7a1a}}
 .dmg.limb{font-size:clamp(13px,7.5cqmin,40px);color:#ff9aa6;left:12%;right:0;top:26%;animation-duration:1.5s}
@@ -5566,7 +5569,7 @@ function dieCard(me,foe,d,j,w){
   const card=(mode,m)=>{const sync=j===w.di&&(!mode||w.mode===mode),fl=flowNext(me,BT.tgt),p=m.p?preview(me,foe,m,d.v,BT.tgt,(sync?1.15:1)*(1+.1*fl)):null,miss=p&&Math.round(p.miss*100);
     const tip=[mdesc(m),`Charge ${d.v}/6: ${Math.round(pm(d.v)*100)}% power${d.v===6?', effects certain':''}`,p?`${Math.round(p.crit*100)}% crit`:'',sync?'Its instinct: +15% power, +5 control':`Not its instinct: costs ${me.conf} control`].filter(Boolean).join(' · ');
     const val=p?`${p.lo}-${p.hi}<small class="${p.miss>=.3?'hi':''}">${100-miss}% hit</small>`:mode==='brace'?`${Math.round(Math.min(.78,.3+.08*d.v)*100)}%<small>block</small>`:'';
-    return `<button data-di="${j}"${mode?` data-mode="${mode}"`:''} data-tip="${esc(tip)}" class="die${ok?'':' dead'}${sync?' inst':''}${m.cy?' cy':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="pw2">${val}</span><span class="ft">${ok?'':`<i class="fxw no">${why}</i>`}${mode==='brace'?'':fxTags(m,d.v===6)}${ok&&p&&fl?`<i class="fxw">+${fl*10}% COMBO</i>`:''}</span>${chg(d.v)}</button>`};
+    return `<button data-di="${j}"${mode?` data-mode="${mode}"`:''} data-tip="${esc(tip)}" class="die${ok?'':' dead'}${sync?' inst':''}${m.cy?' cy':''}" ${ok?'':'disabled'}>${gx(gxOf(m))}<b>${esc(m.n)}</b><span class="pw2">${val}</span><span class="ft">${sync&&ok?'<i class="fxw wnt">🐾 WANTS THIS</i>':''}${ok?'':`<i class="fxw no">${why}</i>`}${mode==='brace'?'':fxTags(m,d.v===6)}${ok&&p&&fl?`<i class="fxw">+${fl*10}% COMBO</i>`:''}</span>${chg(d.v)}</button>`};
   return d.k==='core'?card('slam',STRIKE)+card('brace',BRACE):card('',d.m);
 }
 // on the first expedition a potion shows up when it's first needed, and stays from then on
@@ -5589,6 +5592,8 @@ function controls(){setTimeout(maybeBattleTour,0);
   ${pots.map(p=>`<button class="tool pt" data-p="${p.id}" ${dosed(me,p.id)||p.id==='spray'&&!sprayOK(me)?'disabled':''} data-tip="${esc(p.d.replace(/ Lab:.*$/,'').replace('Battle: ',''))}">${flask(p.col)}<span>${p.n} ×${GS.inv[p.id]}${dosed(me,p.id)?'<small>Already active</small>':p.id==='spray'?'<small>+40 control · free action</small>':''}</span></button>`).join('')}</div>`;
   BT.rolled=false;
   upd();
+  // on a phone the moves scroll sideways: start with the wanted one in sight
+  const D=$('ctl').querySelector('.dice'),W=BT.nv<1?null:D&&D.querySelector('.inst');if(W){const d=D.getBoundingClientRect(),w2=W.getBoundingClientRect();if(w2.right>d.right||w2.left<d.left)D.scrollLeft+=w2.left-d.left-(d.width-w2.width)/2}
 }
 function pass(i){const id=BT.id;for(const x of allF())x.blNow=false;if(BT.team){setTimeout(()=>{if(BT&&BT.id===id)nextTurn()},450);return}BT.turn=1-i;setTimeout(()=>{if(BT&&BT.id===id)beginTurn()},500)}
 function pickTarget(a){const op=BT.team[1-a.side].filter(up2);if(!op.length)return BT.f[1-a.side];
@@ -6959,7 +6964,7 @@ const LESSON={
   bt1:[{sel:'#f1',t:'A wild rabbit',x:'An easy one to start with. Knock its health down to 0 and you win.'},
     {sel:'#ctl .dice',t:'Pick a move',x:'You take turns. Each card is a move your creature can make right now, and the big number is the damage. Brace blocks instead. Pick one!'}],
   bt2:[{sel:'#f0 .ctl2',t:'New: control',x:'This one fights back, and your creature has a mind of its own. This bar is how well it listens to you.'},
-    {sel:'#ctl .dice .inst,#ctl .dice',t:'What it wants',x:'The glowing move is the one it wants. That one is free and wins back some control. Any other move costs control.'},
+    {sel:'#ctl .dice .inst',t:'What it wants',x:'The orange move marked 🐾 is the one it wants. That one hits harder and wins back some control. Any other move costs control.'},
     {sel:'#ctl .ls',t:'Let loose',x:'Running low? Let it loose: it picks its own move, and you win back a lot of control. At 0 it stops listening.'}],
   btT:[{one:1,sel:'#ctl .tools [data-p="tonic"]',t:'Getting hurt? Heal it',x:'A Healing tonic gives back 35% of its health. Using one takes your turn.'}],
   btS:[{one:1,sel:'#ctl .tools [data-p="spray"]',t:'It\'s about to stop listening',x:'Calming spray gives back 40 control, and it doesn\'t use up your turn.'}],
