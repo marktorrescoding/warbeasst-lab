@@ -563,3 +563,6 @@ Each generation after the first lowers a creature's highest possible control by 
 Beat three bosses and the cloning vat opens. Press Clone on a creature in the Corral: it costs 1.5 times what the lab charges to make that animal. Only an untouched creature can be cloned, so do it before any limb upgrades, implants, robotics, fitted parts, grafted plants or lab doses. Levels and gear don't get in the way.
 
 The clone is identical in body, parts, fusions, mutations, generation and inbreeding, and starts at level 1. For breeding, a clone and its original are the same animal: they share relatives, offspring and the rising breeding fee, and pairing them is the closest inbreeding there is. Parts cut from a clone don't keep, and abominations can't be cloned.
+
+## Art passes
+A recurring pass improves the weakest-looking art. `tools/art_contact.py` renders contact sheets (every species, seeded random hybrids, every implant, robotic and black-market part, fusions and abominations) so changes can be judged by eye, and `tools/art_log.md` records each pass and what is still weak. The first pass (2026-12-24) joined the robotic tail's segments with a steel spine, gave the Voltaic sabres long blades with an arc between them, made the Obsidian horns thicker with glowing cracks, and kept the Reaper pincers' purple from turning muddy.

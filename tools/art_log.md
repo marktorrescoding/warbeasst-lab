@@ -1,0 +1,25 @@
+# Art pass log
+
+A scheduled art-improvement pass reads this first, starts from the last entry's "Still weak" list, and appends a new entry.
+Contact sheets: `python3 tools/art_contact.py /tmp/wb_contact` (add `--only parts --filter bm_ram,cyb --scale 4` for close-ups).
+Black-market and fusion parts only show on a host that has the matching part; the sheet picks valid hosts and marks anything else "(invalid)".
+
+## 2026-12-24
+
+**Changed**
+- **Robotic (Tesla) tail:** the spine between the segments was filled `#3f4a5a` with soft shading, which made it nearly black, so the segments looked like beads floating behind the body. It is now a hard-shaded steel rod (`metal`, `MT`) with a bright cable, so the tail reads as one jointed piece attached to the rump.
+- **Voltaic sabres (`bm_fang`):** were two short teeth hidden under the muzzle with sparks floating in front of the face. Now two long curved pale blades hang from the mouth line, each with a glowing blue core, and an arc jumps between the tips.
+- **Obsidian horns (`bm_ram`):** were a thin horn with full-width orange stripes (read as a candy cane). Now 22% longer and nearly half again as thick, with short glowing lava cracks and a glassy highlight along the front edge.
+- **Reaper pincers (`bm_shell`):** were palette-mapped to a dark muddy blob under the chin. They now sit in a `<g class="eye">` so their colour survives, in a lighter purple with a highlight on each claw.
+
+**Before/after:** all four were judged at 4× zoom in the pixel pass. Pure species are untouched (regenerated sprites came out identical).
+
+**Learned:** colours inside `<g class="eye">` go through the ink layer, which turns anything strongly magenta-leaning (min(r,b) − g > 25) into outline. Keep exact-colour purples and pinks under that, or they go black.
+
+**Still weak (next time)**
+- Bone crest implant (`aug crest`): a white ear-like blob behind the head, not a crest.
+- Pteranodon and quetzalcoatlus: a white bird body with a feather fan, not a pterosaur's leathery wing.
+- Crab and trilobite read as spiders (long thin legs, no shell shape).
+- Cobra: a flat stick lying on the floor, no raised hood.
+- Third eye implant is very small at battle size.
+- `bm_sting` (puppeteer sting): its violet glow and strings are faint.
