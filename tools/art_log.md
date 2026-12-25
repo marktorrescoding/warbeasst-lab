@@ -120,3 +120,28 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Tortoise × whipspider: a spider carrying a shell.
 - Crocodile bands faint; mosasaurus body a plain barrel; chameleon too round.
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25 18:00
+
+**Changed**
+- `tools/art_contact.py` now also writes `upgrades.png` (made with `--only parts`): every limb upgrade at Mk I and Mk II on three body plans each, and every plant or fungus graft on a lion and a croc.
+- **Titanium tendons (legs upgrade):** were two small metal rectangles at a fixed height, floating across whichever legs happened to be there (invisible on the croc). Now a steel sleeve with a ring at each end on every lower leg, built in `kitMake` from the legs' own `p:2` segments, so it follows wolf, tarantula and croc legs and shares their light.
+- **Barbed tail (tail upgrade):** were triangles floating off the tail root. Now 3 (Mk I) or 4 (Mk II) steel collars on the tail's own segments, each with a hooked barb leaning to the tip; works on chain, cone and scorpion tails.
+- **Kevlar membranes (wings upgrade):** were a row of dots above the back. Now a riveted steel spar along each wing's arm (feather, bat and insect wings).
+- Mk I is steel, Mk II the cyan of the old Mk II; upgraded creatures now get the `METAL` palette (`t.pal` 'cyber'), and Mk II uses the exact `METAL` cyan, or the shading turns it lavender.
+- The flat overlays in `draw()` are skipped when the kit drew the part (`KD.own.ulegs`, `utail`, `uwing`); bodies without the kit (gorilla) keep them.
+
+**Before/after:** judged at 2× on the upgrades sheet. Implants, robotics and black-market parts: pixel-identical. No sprites changed (pure species have no upgrades).
+
+**Learned:** the contact sheets aren't pixel-stable between two runs of the same code (a soft white haze can be caught mid-render), so compare by eye, not by diff, on the hybrid sheet. A kit part's colour must be in `R.mats`' keep list or the sprite's palette, or it drifts.
+
+**Parts still weak (next time)**
+- Adamantium teeth (snout upgrade): a few tiny teeth, invisible on lion and croc at battle size.
+- Diamond-tipped plating (extra upgrade): white specks; should be plates or caps on the horn, spikes or shell itself.
+- Gear (`GEAR`: collar, cloak, harness, banner, muzzle, charm) isn't drawn at all.
+- Plant grafts are flat 2D stickers on top of the kit body (vines and flowers don't wrap round the body).
+- The eagle's far-wing spar pokes up behind the back.
+
+**Still weak (next time)**
+- Brachiosaurus tail short, front legs not longer; firefly legs straight sticks; ankylosaurus head round; gorilla tiny and dark; yeticrab a white blob; tortoise × whipspider a spider carrying a shell.
+- Mole-rat (owner will come back to it: leave it).

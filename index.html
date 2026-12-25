@@ -1737,7 +1737,7 @@ function kitParts(t){const f=k=>(t.from&&t.from[k])||t.id,b=f('body'),h=f('head'
   // robot parts, stumps and plant roots are laid on afterwards by draw(); lk/tk/nk say which of legs, tail and snout the kit does itself
   const lk=L.type==='none'||!!KIT.legOf[l]&&!L.roots&&!['mech','stump'].includes(L.type),sting=t.fz&&t.fz.tail&&['armsting','whipsting'].includes(t.fz.tail.f),bk=Object.values(t.fz||{}).map(z=>z.f).filter(f=>FUSE[f]&&FUSE[f].blk),tk=!['stump','mech'].includes(t.tail),nk=!!KIT.headOf[n]&&!['gone','plasma'].includes(t.snout);
   const coil=['snake','worm'].includes(KIT.bodyOf[b][0]);
-  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null}}
+  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null,ug:t.upg||null}}
 const KSOL=new Map();
 function kitSolid(key,build){let R=KSOL.get(key);if(R)return R;
   const Q=build(),{R:RX,D:DY,V}=KV;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,zM=-1e9,zm=1e9;
@@ -1872,6 +1872,7 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
       ell(hw(c),[l*.56*r,w*.5*r,.13*r],A,.14*r,{p:4,d:ds,w:0});ell(hw(c.map((v,i)=>v+nn[i]*.085+d[i]*.02)),[l*.42*r,w*.31*r,.075*r],A,.02*r,{p:4,m:'#dba99f',d:ds});
       if(tip)ell(hw([0,1,2].map(i=>b[i]+d[i]*l*.93)),[l*.12*r,w*.36*r,.15*r],A,.03*r,{p:4,m:tip,d:ds})}}
   // ---- horns and antlers keep their own colour
+  const UG=K.ug||{},ugm=v=>v===2?['#39e6f5','#1593a5']:['#bcc8d6','#77859a'];
   const own={},fin=u=>{const c=mixk(M,Bl,u);return{p:5,w:0,m:c,ray:sh(c,-.34),rim:sh(c,.14),rw:Math.max(rx,ry)*.017}};
   // a fused special part is built from both its halves; odd-couple parts have their own art in draw()
   const zf=o.fz&&FUSE[o.fz.f],bm=f=>K.bk.includes(f),XL=!zf||zf.blk?[[t.extra,K.x]]:zf.ch?o.fz.f==='cathedral'?(own.spikes=1,[['shell','scalysnail']]):[]:[[t.extra,K.x],[BY[o.fz.o].extra,o.fz.o]];
@@ -1949,7 +1950,11 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
         con(W3(-.2,-.02,.1),W3(.3,-.05,.1),LW*.13,LW*.12,1,m5(st[1]));con(W3(-.05,-.02,.1),W3(.02,-.03,.1),LW*.145,LW*.145,1,m5(st[0]));con(W3(.3,-.05,.1),W3(.4,-.055,.1),LW*.1,LW*.085,1,m5('#3f4a5a'));con(W3(.44,-.055,.1),W3(.72,-.07,.1),LW*.075,LW*.012,1,m5('#e08a3c'));con(W3(.4,-.055,.12),W3(.56,-.06,.14),LW*.06,LW*.02,1,m5('#bfe9ee'))}
       else{const bee=K.ws!=='butterfly',dk=bee?'#6f7f88':'#2b2220',in1=bee?'#c4d6d2':hue,in2=bee?'#aac0be':sh(hue,-.16),wing=(ax,in0)=>(u,v)=>{const p2=Math.hypot(u,v),a=Math.atan2(v,u+1.05);if(p2>.8&&!bee){return p2<.93&&Math.sin(Math.atan2(v,u)*11)>.62&&u>-.2?'#f4efe6':dk}if(p2>.93)return dk;return Math.abs(((a/ax+20.5)%1)-.5)<.075||(u>.12&&Math.abs(p2-.5)<.035)?dk:in0};
         if(fu)for(const q3 of[[1.02,.92,.02]])con(W3(0,.04),W3(.5,.9),LW*.03,LW*.012,1,{p:5,m:tipc,d});
-        blade(0,.05,.02,bee?.72:.88,bee?1.3:1.34,bee?.25:.42,wing(bee?.3:.36,in1),in1,.025);blade(0,.02,-.03,bee?.2:-.02,bee?.95:.95,bee?.2:.34,wing(bee?.3:.42,in2),in2,.025)}}}
+        blade(0,.05,.02,bee?.72:.88,bee?1.3:1.34,bee?.25:.42,wing(bee?.3:.36,in1),in1,.025);blade(0,.02,-.03,bee?.2:-.02,bee?.95:.95,bee?.2:.34,wing(bee?.3:.42,in2),in2,.025)}
+      // Kevlar membranes: a steel spar riveted along the wing's arm, on both wings
+      if(UG.wings&&K.wg!=='jet'){own.uwing=1;const[m1,m2]=ugm(UG.wings),e5={p:5,m:m1,d},hz=K.wg==='bat'?.03:.07,P5=K.wg==='bat'?[[.02,.05],[-.02,.36],[.16,.66],[.6,1.02]]:K.wg==='feather'?[[.02,.05],[.12,.5],[.16,.98]]:[[0,.06],[.3,.45],[.5,.95]],sw=LW*(K.wg==='bat'?.038:.055);
+        for(let i=0;i<P5.length-1;i++)con(W3(...P5[i],hz),W3(...P5[i+1],hz),sw*(1-i*.22),sw*(.78-i*.22),sw*.3,e5);
+        for(let i=0;i<P5.length-1;i++)for(const u of[.3,.75]){const a=P5[i],b=P5[i+1],q6=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];ell(W3(...q6,hz+.01),[sw*.62,sw*.62,sw*.62],0,sw*.1,{p:5,m:m2,d})}}}}
   // a crab's shell has a toothed rim
   if(bf==='crab')for(let i=0;i<9;i++){const a=-1.15+i*.29,c=Math.cos(a),n=Math.sin(a);if(Math.abs(n)>.32)con([c*rx*.94,ry*.02,n*rz*1.52],[c*rx*1.1,-ry*.06,n*rz*1.72],ry*.15,ry*.03,ry*.06,{p:0,w:1})}
   // a horse's crest runs from between the ears down the neck
@@ -2002,6 +2007,7 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
       for(const[X,Z]of[[xh-lw*.35,Zh*.96],[xf+lw*.35,Zf2*.96]])if(paw){ell([X+lw*.45,h-lw*.5,Z],[lw*1.05,lw*.55,lw*.8],0,lw*.2,e2);for(const i of[-1,0,1])ell([X+lw*1.25,h-lw*.42,Z+i*lw*.42],[lw*.42,lw*.4,lw*.27],0,lw*.08,e2),clw([X+lw*1.5,h-lw*.4,Z+i*lw*.42],lw*.27,e)}
         else for(const i of[-1,1])con([X-lw*.05,h-lw*.75,Z+i*lw*.27],[X+lw*.72,h-lw*.12,Z+i*lw*.36],lw*.5,lw*.34,lw*.02,{p:5,m:'#3b2f2a',d:e.d})}}
   // ---- tail: grows out of the spine, thick at the root
+  const qT=Q.length;
   const tr=bf==='sprig'?[-rx*.12,ry*.72,0]:up?[-rx*.7,ry*.45,0]:[-rx*.86,-ry*(hop?.32:['fish','flat','raptor','mantle','bug','roach','beetle','spider','crab','trilo'].includes(bf)?.1:.42),0],kt=Math.max(.6,Math.min(K.T==='flag'?1.1:1.7,Math.max(rx,ry)/45)),chain=(L3,k,e)=>L3.slice(1).forEach((p,i)=>{const a=L3[i];con([tr[0]+a[0]*kt,tr[1]+a[1]*kt,(a[3]||0)*kt],[tr[0]+p[0]*kt,tr[1]+p[1]*kt,(p[3]||0)*kt],a[2]*kt,p[2]*kt,(i?3*kt:k),{p:3,w:1,...e})}),kr=ry*.35;
   if(K.T==='puff'){const z=Math.max(10,ry*.42);ell([-rx*1.02,-ry*.12,0],[z*1.05,z,z],.3,z*.35,{p:3,w:1});ell([-rx*1.02-z*.35,-ry*.12+z*.12,0],[z*.9,z*.95,z*.95],.3,z*.1,{p:3,w:1,m:Bl})}
   const e3={p:3,w:1},TL=Math.max(rx*.95,40),gt=y=>Math.min(y,gy-2);
@@ -2048,6 +2054,16 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
   if(K.T==='bushy'){chain([[6,-1,8],[-12,4,9.5],[-30,16,11.5],[-45,32,9.5]],kr);chain([[-46,33,9],[-56,46,3]],4,{m:Bl})}
   if(K.T==='hair'&&K.Ts==='zebra'){chain([[6,-2,8],[-4,-1,6.5],[-11,10,5],[-15,28,4]],kr);chain([[-15,26,4.6],[-18,42,6.5],[-15,60,1.8]],1.5,{m:mix(Ac,Bl==='#ffffff'?'#d8d2c8':Bl),w:0})}
   else if(K.T==='hair'){chain([[6,-2,8],[-4,-1,7]],kr);chain([[-4,-1,6],[-14,14,8],[-18,38,8.5],[-15,60,2]],3,{m:Ac,w:0})}
+  // Barbed tail: steel collars round the tail's own segments, each with a hooked barb leaning to the tip
+  if(UG.tail&&!['tesla','none'].includes(K.T)){const S=Q.slice(qT).filter(e=>e.p===3&&!e.m&&(e.A||(e.r&&!e.T))).map(e=>e.A?{c:e.c,r:(e.ra+e.rb)/2}:{c:e.c,r:e.r[1]}).filter(e=>e.r>1.2);
+    if(S.length>1){own.utail=1;const[m1,m2]=ugm(UG.tail),n=UG.tail===2?4:3;for(let i=0;i<n;i++){const j=Math.min(S.length-1,Math.round(S.length*(.2+.65*i/Math.max(1,n-1))-.5)),a=S[j],b=S[j<S.length-1?j+1:j-1],dd=nrm3([0,1,2].map(q=>(j<S.length-1?1:-1)*(b.c[q]-a.c[q]))),up0=[0,-1,0],dp=dot3(up0,dd),nv0=[up0[0]-dd[0]*dp,up0[1]-dd[1]*dp,up0[2]-dd[2]*dp],nv=Math.hypot(...nv0)>.2?nrm3(nv0):[0,0,1],rr=Math.max(2.4,a.r),L5=Math.max(4,rr*1.5)*(1-i*.08);
+      con([0,1,2].map(q=>a.c[q]-dd[q]*rr*.32),[0,1,2].map(q=>a.c[q]+dd[q]*rr*.32),rr*1.12,rr*1.08,rr*.12,{p:5,w:0,m:m2});
+      con([0,1,2].map(q=>a.c[q]+nv[q]*rr*.7),[0,1,2].map(q=>a.c[q]+nv[q]*(rr+L5)+dd[q]*L5*.7),rr*.5,.5,rr*.2,{p:5,w:0,m:m1})}}}
+  // Titanium tendons: a steel sleeve round each lower leg, with a tendon rod down its back
+  if(UG.legs&&!['none','mech','stump'].includes(L.type)){const S=Q.filter(e=>e.p===2&&e.A&&!e.m&&e.l2>Math.pow(Math.max(e.ra,e.rb)*1.4,2)),lo=e=>Math.max(e.A[1],e.A[1]+e.B[1]),hi=e=>Math.min(e.A[1],e.A[1]+e.B[1]),gl=gy-Math.max(4,(gy-Math.min(...S.map(hi).concat([gy])))*.75);
+    const S2=S.filter(e=>lo(e)>gl&&hi(e)<gy-2);if(S2.length){own.ulegs=1;const[m1,m2]=ugm(UG.legs);for(const e of S2){const dd=nrm3(e.B),l=Math.sqrt(e.l2),rr=(e.ra+e.rb)/2,P0=[0,1,2].map(q=>e.A[q]+e.B[q]*.5),hw2=Math.min(l*.22,rr*.9),ringM=v=>{const pu=Math.hypot(v[0],v[1])>.1?nrm3([v[1],-v[0],0]):[1,0,0];return[...pu,...v,...crs3(pu,v)]};
+      con([0,1,2].map(q=>P0[q]-dd[q]*hw2),[0,1,2].map(q=>P0[q]+dd[q]*hw2),rr*1.16,rr*1.1,rr*.12,{p:5,w:0,m:m1,d:e.d});
+      for(const u of[-1,1])ell([0,1,2].map(q=>P0[q]+dd[q]*hw2*u*.95),[rr*1.2,rr*.26,rr*1.2],ringM(dd),rr*.05,{p:5,w:0,m:m2,d:e.d})}}}
   Q.gy=gy;Q.tx=tr[0]-7*kt;if(hop)Q.hy=ry*(lp.t?-.62:.1);if(wool)Q.wool=ry*.24;
   if(tort)for(let i=Q.length;i--;){const e=Q[i];if(e.p!==2&&e.p!==3&&!(e.p===5&&e.c[1]>ry*.45&&!e.off))continue;
     if(e.p===2&&!e.B&&e.c[1]<ry*.45){Q.splice(i,1);continue}
@@ -2755,9 +2771,9 @@ function draw(t,uid,x){t=harmonize(t);
       else if(N2==='trunk'||N2==='proboscis'||N2==='trap')tt=[0,1,2].map(i=>`<path d="M${F(hx+r*(.55+i*.28))} ${F(hy+r*.32)}l${F(r*.12)} ${F(r*.34)}l${F(r*.12)} ${F(-r*.34)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.4"/>`).join('');
       else{const n=N2==='jaws'?5:N2==='long'?4:3;for(let i=0;i<n;i++)tt+=toothOn(.18+i*(.66/(n-1)),.06,N2==='nibble'?.16:.2,met(v),1.4)}
       o.push(`<g${glow(v)}>${tt}</g>`)}
-    if(U.legs&&L.type!=='stump'&&L.type!=='mech'){const v=U.legs,y=G-Math.max(10,(G-cy-ry*.3)*.45),w=Math.max(7,Math.min(rx,ry)*.36);o.push(`<g${glow(v)}>${(L.type==='tentacles'||L.type==='none'?[cx-rx*.5,cx,cx+rx*.5]:[cx-rx*.45,cx+rx*.5]).map(x0=>`<rect x="${F(x0-w*.75)}" y="${F(y)}" width="${F(w*1.5)}" height="${F(Math.max(5,w*.55))}" rx="2" fill="${met(v)}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(x0)}" cy="${F(y+Math.max(5,w*.55)/2)}" r="1.6" fill="${O}"/>`).join('')}</g>`)}
-    if(U.wings&&!['stump','none','jet'].includes(t.wings)){const v=U.wings;o.push(`<g${glow(v)}>${[-.3,-.1,.1,.3].map(a=>`<circle cx="${F(cx+rx*a)}" cy="${F(cy-ry*.92)}" r="${F(Math.max(2.2,r*.09))}" fill="${met(v)}" stroke="${O}" stroke-width="1.2"/>`).join('')}<path d="M${F(cx-rx*.38)} ${F(cy-ry*.92)}H${F(cx+rx*.38)}" stroke="${met(v)}" stroke-width="2.4" opacity=".8"/></g>`)}
-    if(U.tail&&!['stump','none','tesla'].includes(t.tail)){const v=U.tail,X=tx-10*k,Y=ty;o.push(`<g${glow(v)}>${[0,1,2,3].map(i=>`<path d="M${F(X-i*7*k)} ${F(Y-2-i*4*k)}l${F(-4*k)} ${F(-9*k)}l${F(7*k)} ${F(5*k)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.3"/>`).join('')}</g>`)}
+    if(U.legs&&!(KD&&KD.own.ulegs)&&L.type!=='stump'&&L.type!=='mech'){const v=U.legs,y=G-Math.max(10,(G-cy-ry*.3)*.45),w=Math.max(7,Math.min(rx,ry)*.36);o.push(`<g${glow(v)}>${(L.type==='tentacles'||L.type==='none'?[cx-rx*.5,cx,cx+rx*.5]:[cx-rx*.45,cx+rx*.5]).map(x0=>`<rect x="${F(x0-w*.75)}" y="${F(y)}" width="${F(w*1.5)}" height="${F(Math.max(5,w*.55))}" rx="2" fill="${met(v)}" stroke="${O}" stroke-width="1.6"/><circle cx="${F(x0)}" cy="${F(y+Math.max(5,w*.55)/2)}" r="1.6" fill="${O}"/>`).join('')}</g>`)}
+    if(U.wings&&!(KD&&KD.own.uwing)&&!['stump','none','jet'].includes(t.wings)){const v=U.wings;o.push(`<g${glow(v)}>${[-.3,-.1,.1,.3].map(a=>`<circle cx="${F(cx+rx*a)}" cy="${F(cy-ry*.92)}" r="${F(Math.max(2.2,r*.09))}" fill="${met(v)}" stroke="${O}" stroke-width="1.2"/>`).join('')}<path d="M${F(cx-rx*.38)} ${F(cy-ry*.92)}H${F(cx+rx*.38)}" stroke="${met(v)}" stroke-width="2.4" opacity=".8"/></g>`)}
+    if(U.tail&&!(KD&&KD.own.utail)&&!['stump','none','tesla'].includes(t.tail)){const v=U.tail,X=tx-10*k,Y=ty;o.push(`<g${glow(v)}>${[0,1,2,3].map(i=>`<path d="M${F(X-i*7*k)} ${F(Y-2-i*4*k)}l${F(-4*k)} ${F(-9*k)}l${F(7*k)} ${F(5*k)}Z" fill="${met(v)}" stroke="${O}" stroke-width="1.3"/>`).join('')}</g>`)}
     if(U.extra&&!['gone','none'].includes(t.extra)){const v=U.extra,onBody=['spikes','dorsal','shell'].includes(t.extra),X=onBody?cx:hx-r*.4,Y=onBody?cy-ry*1.05:hy-r*1.2;
       o.push(`<g${glow(v)}>${[[0,0,1],[r*.7,r*.3,.7],[-r*.6,r*.45,.6]].map(([dx,dy,z])=>`<path d="M${F(X+dx)} ${F(Y+dy-6*z)}L${F(X+dx+2*z)} ${F(Y+dy-2*z)}L${F(X+dx+6*z)} ${F(Y+dy)}L${F(X+dx+2*z)} ${F(Y+dy+2*z)}L${F(X+dx)} ${F(Y+dy+6*z)}L${F(X+dx-2*z)} ${F(Y+dy+2*z)}L${F(X+dx-6*z)} ${F(Y+dy)}L${F(X+dx-2*z)} ${F(Y+dy-2*z)}Z" fill="${v===2?'#39e6f5':'#ffffff'}" stroke="${O}" stroke-width="1"/>`).join('')}</g>`)}}
   // a plant or fungus graft grows on the coat: it never touches the limbs or the outline
@@ -3039,7 +3055,7 @@ function resolveC(c){
   if(c.fz)for(const k in c.fz){const z=fzOf(c,k);if(z&&!(c.lost||{})[k]){t.fz={...t.fz,[k]:z};t.pal=[...(t.pal||[]),z.o];delete t.art}}
   t.ad={};t.bt=[];for(const k of c.bm||[])if(BMUT[k]){if(BMUT[k].kind==='adapt')t.ad[k]=1;else if(BMUT[k].T)t.bt.push(k)}
   const cy=cybOn(c);if(cy.length){t.cyb=cy.length;t.cy=Object.fromEntries(cy.map(k=>[k,1]));t.pal=[...t.pal,'cyber'];delete t.art}
-  {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;delete t.art}}
+  {const U=Object.fromEntries(Object.entries(c.up||{}).filter(([k,v])=>v&&!(c.lost||{})[k]));if(Object.keys(U).length){t.upg=U;t.pal=[...(t.pal||[]),'cyber'];delete t.art}}
   if(c.flora&&BOTA[c.flora]){const q=BY[c.flora].colors,w=FTINT[c.flora]||q.main;t.flora=c.flora;t.colors={...t.colors,main:tint(t.colors.main,w,.34),belly:tint(t.colors.belly,w,.2),head:tint(t.colors.head||t.colors.main,w,.28)};delete t.art;t.pal=[...(t.pal||[]),c.flora,'flora']}
   if(c.abo){t.abo=1+(c.abo.n||0);t.abv=aboV(c);t.abd=c.dye&&DYE[c.dye]&&DYE[c.dye].c||'';delete t.art;t.pal=[]}
   if(augOn(c).length){t.aug=augOn(c);delete t.art;t.pal=[...(t.pal||[]),'aug']}

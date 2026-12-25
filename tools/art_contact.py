@@ -11,6 +11,7 @@ Writes PNG grids to OUTDIR (default /tmp/wb_contact):
     species-<n>.png  every pure species, drawn live from the current code (not the cached art/full pictures)
     hybrids.png      24 seeded random hybrids across body plans
     parts.png        every implant, robotic part and black-market part on a sample creature
+    upgrades.png     limb upgrades Mk I and Mk II on three body plans each, and every plant or fungus graft on two (also made by --only parts)
     odd.png          fusions and abominations
 
 Everything is seeded, so two runs on the same code give the same creatures: render before and after a change and compare.
@@ -39,6 +40,9 @@ async ({mode, seed, filt, pairs}) => {
     for (const k of Object.keys(AUG)) { const c = hyb(base[n % 4], 'goat'); c.aug = [k]; add('aug ' + k, pic(resolveC(c), c)) }
     for (const k of Object.keys(CYB)) { const c = hyb('wolf', 'eagle'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); if (k === 'wings' || k === 'tail') c.p[k] = 'B'; c.cyb = {[k]: 1}; add('cyb ' + k, pic(resolveC(c), c)) }
     for (const x of BMKT) { const p = bmPart(x), c = hyb(x.sp, x.sp === 'goat' ? 'wolf' : 'goat'); c.p = Object.fromEntries(Object.keys(c.p).map(k => [k, 'B'])); c.p[p.k] = 'A'; c.p.colors = 'A'; c.fz = {[p.k]: p.fz}; add(x.f + (fzOf(c, p.k) ? '' : ' (invalid)'), pic(resolveC(c), c)) } }
+  if (mode === 'upgrades') { const bases = {snout: ['lion', 'eagle', 'croc'], legs: ['wolf', 'tarantula', 'croc'], wings: ['eagle', 'bat', 'butterfly'], tail: ['lion', 'scorpion', 'croc'], extra: ['rhino', 'stegosaurus', 'lobster']};
+    for (const k of Object.keys(UPG)) for (const sp of (bases[k] || ['lion']).filter(x => BY[x])) for (const v of [1, 2]) { const c = hyb(sp, sp === 'goat' ? 'wolf' : 'goat'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); c.up = {[k]: v}; const t = resolveC(c); add(`up ${k} ${v === 2 ? 'Mk II' : 'Mk I'} ${sp}` + (hasLimb(t, k) ? '' : ' (none)'), pic(t, c)) }
+    for (const f of Object.keys(BOTA)) for (const sp of ['lion', 'croc']) { const c = hyb(sp, 'goat'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); c.flora = f; add(`graft ${f} ${sp}`, pic(resolveC(c), c)) } }
   if (mode === 'odd') { const fz = Object.entries(FUSE).filter(([f]) => !f.startsWith('bm_'));
     for (let i = 0; i < 16 && i < fz.length; i++) { const [f, F] = fz[Math.floor(i * fz.length / 16)], side = (FZBY[f] || '|').split('|').map(x => x.trim().split(/\s+/)), a = side[0][0] || 'lion', b = (side[1] || [])[0] || 'wolf'; const c = hyb(a, b === a ? 'wolf' : b); c.p[F.k] = 'A'; c.fz = {[F.k]: {f, o: b}}; add('fuse ' + f + (fzOf(c, F.k) ? '' : ' (invalid)'), pic(resolveC(c), c)) }
     for (let v = 0; v < ABOF.length; v++) for (const pr of [['lion', 'eagle'], ['croc', 'tarantula']]) { const c = hyb(pr[0], pr[1]); c.abo = {n: 0, v}; add('abo ' + v + ' ' + pr.join('×'), pic(resolveC(c), c)) } }
@@ -69,9 +73,9 @@ async def main():
                 await page.wait_for_function('typeof AN!=="undefined" && typeof ARTLIB!=="undefined"')
                 await page.evaluate('artReady')
                 nsp = await page.evaluate('Math.ceil(AN.length/48)')
-                modes = [f'species{k}' for k in range(nsp)] + ['hybrids', 'parts', 'odd', 'pairs']
+                modes = [f'species{k}' for k in range(nsp)] + ['hybrids', 'parts', 'upgrades', 'odd', 'pairs']
                 for m in modes:
-                    key = 'species' if m.startswith('species') else m
+                    key = 'species' if m.startswith('species') else 'parts' if m == 'upgrades' else m
                     if only and key not in only: continue
                     await page.goto(srv.url + '/_test_game.html', wait_until='domcontentloaded')
                     await page.wait_for_function('typeof AN!=="undefined"')
