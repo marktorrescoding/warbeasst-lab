@@ -23,3 +23,15 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Cobra: a flat stick lying on the floor, no raised hood.
 - Third eye implant is very small at battle size.
 - `bm_sting` (puppeteer sting): its violet glow and strings are faint.
+
+## 2026-12-25
+
+**Changed** (all by moving the art into the 3D body kit)
+- All six black market parts, the robot tail, every wing (feathers, bat skin, butterfly, bee and dragonfly, jet) and the pincers now grow out of the body, with muted colours.
+- Pterosaurs have leathery wings, the crab and trilobite have shells, the cobra raises its hood, and alligator-like animals have heavy legs.
+
+**Owner's notes:** black market parts glow only a little; show the base of the near wing and near pincer only; keep the mole-rat as it is until the owner returns to it (the body and head are the problem, not the legs).
+
+**Still weak (next time)**
+- Bone crest implant, third eye implant.
+- Mosasaurus and plesiosaurus have both legs and flippers.
