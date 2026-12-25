@@ -83,3 +83,21 @@ Black-market and fusion parts only show on a host that has the matching part; th
 **Still weak (next time)**
 - Crocodile bands are faint at sprite size.
 - Mosasaurus body is a plain barrel; the chameleon is rounder than a real one.
+
+## 2026-12-25 14:00
+
+**Changed**
+- **Ankylosaurus:** read as a tortoise with a bear's head. Now: six bone spikes along each side of the shell rim, alternating long and short (`K.b==='ankylosaurus'` in `kitMake`, so hybrids with its body get them); the tail club (`K.T==='club'`) is larger and pale bone instead of two small dark balls; the `liz` head is longer and broader (`l:1.15,m:1.35`) with two small bone horns on the back of the skull and above the eye (`K.h==='ankylosaurus'` in the `liz` head block); its ears are low and swept back (`earOf` angle -3.0) so they no longer stand up like rabbit ears.
+- **Firefly:** antennae (`feelers` crest, only when `K.e==='firefly'`) are thin and near-black instead of thick red curves; the dark spot on its neck shield sits on top of the shield, where it shows.
+
+**Before/after:** judged at 3×. Only the ankylosaurus and firefly sprites changed after `generate_art.py`.
+
+**Learned:** removing a species from `KIT.earOf` doesn't remove its ears: the older flat ears are drawn instead. Change the ear's angle or size instead. Head-space parts pointing straight back are swallowed by the neck; aim them up and out.
+
+**Still weak (next time)**
+- Ankylosaurus head is still round and hippo-like (large head sphere and a very wide neck); its coat keeps the armadillo's dark bands on the legs and flanks.
+- Tortoise × whipspider and other shelled hybrids on spider legs look like spiders carrying a shell.
+- Gorilla is tiny and dark at battle size compared with the rest.
+- Firefly legs are still long and dark for a firefly.
+- Crocodile bands are faint at sprite size; mosasaurus body is a plain barrel; the chameleon is rounder than a real one (from the fish and lizard pass).
+- Mole-rat (owner will come back to it: leave it).
