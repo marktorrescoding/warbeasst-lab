@@ -11,7 +11,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "art-progress"
 IDS = ("axolotl olm firesal diplocaulus eryops frog chameleon megalania croc deinosuchus dimetrodon plesiosaurus mosasaurus icewyrm "
        "shark megalodon goblinshark frilledshark orca dunkleosteus piranha blindfish barreleye anglerfish gulper seahorse hagfish").split()
-SHOW = "axolotl firesal megalania mosasaurus shark piranha anglerfish barreleye".split()
+SHOW = ("axolotl firesal diplocaulus chameleon megalania mosasaurus plesiosaurus "
+        "shark orca dunkleosteus piranha barreleye gulper seahorse").split()
 W, H, C, PAD = 400, 300, 6, 26
 
 
@@ -34,15 +35,19 @@ def sheet(name, src=ROOT / "art" / "full"):
 
 
 def compare(out, names):
-    ids = SHOW
-    im = Image.new("RGB", (W * len(names), H * len(ids) + 40), "#5d7f8c")
+    """Two blocks side by side, one row per animal and one column per round."""
+    half, gap = -(-len(SHOW) // 2), 24
+    bw = W * len(names) + gap
+    im = Image.new("RGB", (bw * 2 - gap, H * half + 40), "#5d7f8c")
     d = ImageDraw.Draw(im)
     for j, n in enumerate(names):
         s = Image.open(OUT / f"{n}.webp")
-        d.text((j * W + 12, 8), n, fill="white", font=font(24))
-        for i, k in enumerate(ids):
-            q = IDS.index(k)
-            im.paste(s.crop((q % C * W, q // C * H, q % C * W + W, q // C * H + H)), (j * W, 40 + i * H))
+        for i, k in enumerate(SHOW):
+            q, x, y = IDS.index(k), i // half * bw + j * W, 40 + i % half * H
+            im.paste(s.crop((q % C * W, q // C * H, q % C * W + W, q // C * H + H)), (x, y))
+        for b in (0, 1):
+            d.text((b * bw + j * W + 12, 8), n, fill="white", font=font(24))
+    d.rectangle((bw - gap, 0, bw - 1, im.height), fill="#2f444d")
     im.save(OUT / f"{out}.webp", quality=88)
 
 
