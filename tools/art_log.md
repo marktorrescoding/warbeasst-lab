@@ -54,3 +54,32 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Gorilla is tiny and dark at battle size compared with the rest.
 - Mole-rat (owner will come back to it: leave it).
 - Plesiosaurus paddles are uniform cones: could broaden in the middle like a real flipper.
+
+## 2026-12-25 12:00
+
+**Changed**
+- **Firefly:** was a clone of the Hercules beetle (tall dome body, long spider-like legs, big dark horn). Now a long, low `roach` body (depth .78), short legs (`six` with `g:.5,r:.75`), an orange neck shield (pronotum) over the thorax, and a three-segment pale yellow lantern at the tail. Its `horns` part (still a horn in the rules) is drawn as a small red shield cap on the head, so hybrids that take it get the cap. `PALX.firefly` keeps the oranges and yellows, which the palette pass otherwise pulled to yellow.
+- **Mosasaurus and plesiosaurus paddles:** the paddle is two cones that widen in the middle and taper to the tip, instead of one uniform cone.
+
+**Before/after:** judged at 3-4×. Only the three species' sprites changed after `generate_art.py`.
+
+**Learned:** a new colour on a pure species gets quantized to the sprite palette from `art/manifest.json`; regenerate the art (and add to `PALX` if needed) before judging it.
+
+**Still weak (next time)**
+- Firefly's antennae are thick red curves; could be thinner and dark. Its neck shield's dark spot is hidden inside the shield.
+- Ankylosaurus reads as a tortoise with a bear's head (round domed shell, no club tail spikes, short snout).
+- Tortoise × whipspider and other shelled hybrids on spider legs look like spiders carrying a shell.
+- Gorilla is tiny and dark at battle size compared with the rest.
+- Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25, fish and lizards (`claude/aquatic-art`, three rounds)
+
+**Changed**
+- Real fins, gills, flippers, long tails and splayed legs; own heads and body shapes for the gulper, hagfish, seahorse, Dunkleosteus, orca, chameleon, Diplocaulus and goblin shark; then markings (salamander blotches, dark backs, soft belly line, crocodile bands and scutes).
+- Sea-reptile paddles are the `paddle` legs now, in place of `fpd`.
+
+**Learned:** a part that points straight away from the viewer is inked solid by the fold line. Give it `p:7`.
+
+**Still weak (next time)**
+- Crocodile bands are faint at sprite size.
+- Mosasaurus body is a plain barrel; the chameleon is rounder than a real one.
