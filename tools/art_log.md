@@ -145,3 +145,23 @@ Black-market and fusion parts only show on a host that has the matching part; th
 **Still weak (next time)**
 - Brachiosaurus tail short, front legs not longer; firefly legs straight sticks; ankylosaurus head round; gorilla tiny and dark; yeticrab a white blob; tortoise × whipspider a spider carrying a shell.
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25 20:00
+
+**Changed**
+- **Adamantium teeth (snout upgrade):** were a few tiny 2D teeth, invisible at battle size. Now built in `kitMake` from the head's own `mouth` line: 4 to 6 steel fangs (front canine longer) pushed slightly out from the face so the jaw doesn't swallow them, and a steel plate along the lower jaw. Short cat mouths (less than .45 across) get two long sabre fangs and no plate, which read better than a crowded muzzle. Bird heads get a steel sheath over the beak tip with a darker band where it starts (the old 2D sheath floated in front of the eagle's beak).
+- **Diamond-tipped plating (extra upgrade):** were three white or cyan sparkle specks. Now every tapering cone the extra part draws (horn, tusk, antler tines, quills, claw tips) gets a steel cap from 45% of its length to the tip, with a band at its base; stegosaurus-style plates get a pointed steel tip. Mane, shell and dorsal keep the 2D sparkles for now.
+- `art_contact.py` upgrades sheet: snout on lion, wolf, eagle, croc; extra on triceratops, stegosaurus, crab, porcupine, elephant (rhino and lobster don't exist, so extra showed only stegosaurus).
+
+**Before/after:** judged at 3× on the upgrades sheet. First try at stegosaurus caps used round ells and looked like marshmallows; pointed cones read as steel tips. No sprites changed.
+
+**Parts still weak (next time)**
+- Diamond-tipped plating on mane (Chainmail mane), shell (Titanium shell) and dorsal fin (Razor dorsal fin) is still 2D sparkles.
+- Steel-plated trunk / Hypodermic proboscis / Steel-jaw trap (snout upgrade on those snouts) are still flat 2D triangles.
+- Gear (`GEAR`) isn't drawn at all.
+- Plant grafts are flat 2D stickers on top of the kit body.
+- The eagle's far-wing Kevlar spar pokes up behind the back.
+
+**Still weak (next time)**
+- Brachiosaurus tail short, front legs not longer; firefly legs straight sticks; ankylosaurus head round; gorilla tiny and dark; yeticrab a white blob; tortoise × whipspider a spider carrying a shell.
+- Mole-rat (owner will come back to it: leave it).
