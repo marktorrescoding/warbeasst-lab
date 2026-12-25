@@ -36,3 +36,21 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Bone crest implant, third eye implant.
 - Mosasaurus and plesiosaurus have both legs and flippers.
 - Shells redrawn as an offset of the back (closed oval, rim, high on the sides); near wing lies over the body; reptile legs heavier, small lizards in between. Tortoise: shell and yellow stomach form one oval, limbs come out from inside.
+
+## 2026-12-25 10:00
+
+**Changed**
+- **Mosasaurus and plesiosaurus:** they walked on alligator legs, with an extra belly fin. Legs from either species (`fpd` in the stub-leg block of `kitMake`) are now a short upper limb and one long tapered paddle swept back to the floor, and the separate belly fin is skipped for them (`own.flip` is still set, or the old flat flipper comes back). Hybrids that take their legs get the paddles too.
+- **Bone crest implant (`aug crest`):** was a smooth white blob behind the head that read as a rabbit ear. Now a hard-edged bone ridge with four backward-raked points, seated on the skull, with a darker base band and a ridge line up each point.
+- **Third eye implant:** about a third larger and a little lower on the brow, so it reads at battle size.
+
+**Before/after:** judged at 3× zoom; full sheets compared pixel by pixel: only these two species and these two parts changed (hybrid sheet differences are pixel noise).
+
+**Learned:** if a kit block stops drawing a part, keep its `own.*` flag set, or `draw()` paints the older flat version on top.
+
+**Still weak (next time)**
+- Firefly reads as a big black spider (long legs, no glow on the abdomen).
+- Tortoise × whipspider and other shelled hybrids on spider legs look like spiders carrying a shell.
+- Gorilla is tiny and dark at battle size compared with the rest.
+- Mole-rat (owner will come back to it: leave it).
+- Plesiosaurus paddles are uniform cones: could broaden in the middle like a real flipper.
