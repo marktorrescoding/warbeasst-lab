@@ -18,7 +18,7 @@ Single self-contained file: open `index.html` in a browser. Progress is saved in
 
 ## Pixel art
 
-Base sprites for every species live in `art/` (`art/base/<id>.png` plus `art/manifest.json` with each animal's palette and real-life size). Rebuild them with `python tools/generate_art.py`. The game requests the manifest at start-up; hybrids, scarred or crippled creatures are pixelated in the browser from their spliced body parts using both parents' palettes. Sprites in the lab and in battle are scaled to the animals' real sizes. Turn pixel art off under *Your art*.
+Base sprites for every species live in `art/` (`art/base/<id>.png`, the finished picture with its floor in `art/full/<id>.webp`, plus `art/manifest.json` with each animal's palette and real-life size). Rebuild them with `python tools/generate_art.py`. The game requests the manifest at start-up; hybrids, scarred or crippled creatures are pixelated in the browser from their spliced body parts using both parents' palettes. Sprites in the lab and in battle are scaled to the animals' real sizes. Turn pixel art off under *Your art*.
 
 ## Deploying
 
