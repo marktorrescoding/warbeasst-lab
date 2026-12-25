@@ -1,7 +1,9 @@
 """Contact sheets of the game's creature art, for judging the drawings by eye.
 
 Usage (from the repository root):
-    python3 tools/art_contact.py [OUTDIR] [--only species,hybrids,parts,odd] [--filter text,text] [--scale 3]
+    python3 tools/art_contact.py [OUTDIR] [--only species,hybrids,parts,odd] [--filter text,text] [--scale 3] [--pairs a:b,c:d]
+
+--pairs renders 4 hybrids of each pair with the first animal's body (pairs.png), to check one body plan across hybrids.
 
 --filter keeps only cells whose label contains one of the texts; --scale renders at that pixel density, for close-ups.
 
@@ -20,7 +22,7 @@ import wbtest  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
 JS = r"""
-async ({mode, seed, filt}) => {
+async ({mode, seed, filt, pairs}) => {
   let s = seed >>> 0; Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 };
   document.body.innerHTML = '<div id="cs" style="position:absolute;left:0;top:0;display:grid;grid-template-columns:repeat(8,170px);gap:4px;background:#2b2f3a;padding:6px;font:11px sans-serif;color:#eee"></div>';
   const G = document.getElementById('cs'), cells = [];
@@ -32,6 +34,7 @@ async ({mode, seed, filt}) => {
   const hyb = (a, b) => { const c = mkC({a, b, p: randPicks()}, 9000 + n); return c };
   if (mode.startsWith('species')) { const k = +mode.slice(7); for (const a of AN.slice(k * 48, k * 48 + 48)) add(a.id, pic(a)) }
   if (mode === 'hybrids') { const seen = new Set(); for (let i = 0; i < 24; i++) { const a = pick(animals), b = pick(animals.filter(x => x.legs.type !== a.legs.type && !seen.has(x.id))); seen.add(b.id); const c = hyb(a.id, b.id); add(a.id + '×' + b.id, pic(resolveC(c), c)) } }
+  if (mode === 'pairs') { for (const pr of pairs) { const [a, b] = pr.split(':'); for (let i = 0; i < 4; i++) { const c = hyb(a, b); c.p.body = 'A'; add(a + '×' + b + ' ' + i, pic(resolveC(c), c)) } } }
   if (mode === 'parts') { const base = ['lion', 'wolf', 'eagle', 'croc'];
     for (const k of Object.keys(AUG)) { const c = hyb(base[n % 4], 'goat'); c.aug = [k]; add('aug ' + k, pic(resolveC(c), c)) }
     for (const k of Object.keys(CYB)) { const c = hyb('wolf', 'eagle'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); if (k === 'wings' || k === 'tail') c.p[k] = 'B'; c.cyb = {[k]: 1}; add('cyb ' + k, pic(resolveC(c), c)) }
@@ -48,12 +51,14 @@ async ({mode, seed, filt}) => {
 
 
 async def main():
-    av = sys.argv[1:]; args = [a for i, a in enumerate(av) if not a.startswith('--') and (i == 0 or av[i - 1] not in ('--only', '--filter', '--scale'))]
+    av = sys.argv[1:]; args = [a for i, a in enumerate(av) if not a.startswith('--') and (i == 0 or av[i - 1] not in ('--only', '--filter', '--scale', '--pairs'))]
     out = pathlib.Path(args[0] if args else '/tmp/wb_contact'); out.mkdir(parents=True, exist_ok=True)
     only = None
     filt = sys.argv[sys.argv.index('--filter') + 1].split(',') if '--filter' in sys.argv else None
     scale = float(sys.argv[sys.argv.index('--scale') + 1]) if '--scale' in sys.argv else 1
     if '--only' in sys.argv: only = sys.argv[sys.argv.index('--only') + 1].split(',')
+    pairs = sys.argv[sys.argv.index('--pairs') + 1].split(',') if '--pairs' in sys.argv else []
+    if pairs: only = ['pairs']
     wbtest.make_test_copy()
     try:
         with wbtest.Server() as srv:
@@ -64,14 +69,14 @@ async def main():
                 await page.wait_for_function('typeof AN!=="undefined" && typeof ARTLIB!=="undefined"')
                 await page.evaluate('artReady')
                 nsp = await page.evaluate('Math.ceil(AN.length/48)')
-                modes = [f'species{k}' for k in range(nsp)] + ['hybrids', 'parts', 'odd']
+                modes = [f'species{k}' for k in range(nsp)] + ['hybrids', 'parts', 'odd', 'pairs']
                 for m in modes:
                     key = 'species' if m.startswith('species') else m
                     if only and key not in only: continue
                     await page.goto(srv.url + '/_test_game.html', wait_until='domcontentloaded')
                     await page.wait_for_function('typeof AN!=="undefined"')
                     await page.evaluate('artReady')
-                    cnt = await page.evaluate(JS, {'mode': m, 'seed': 1234, 'filt': filt})
+                    cnt = await page.evaluate(JS, {'mode': m, 'seed': 1234, 'filt': filt, 'pairs': pairs})
                     if not cnt: continue
                     name = m.replace('species', 'species-') if m.startswith('species') else m
                     await page.locator('#cs').screenshot(path=str(out / f'{name}.png'))

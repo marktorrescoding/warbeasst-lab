@@ -101,3 +101,22 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Firefly legs are still long and dark for a firefly.
 - Crocodile bands are faint at sprite size; mosasaurus body is a plain barrel; the chameleon is rounder than a real one (from the fish and lizard pass).
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25 16:00
+
+**Changed**
+- **Brachiosaurus:** read as a big dog: neck 60 on a paraceratherium-sized body with a 28-radius head. In `kitMake` its body draws the neck 1.6× as long (max 96) and its head at 62%, so it has a tall sauropod neck and small head. Stats untouched (`t.neck` and `head.r` unchanged).
+- **Firefly:** legs shorter and thinner (`six` `{w:.55,g:.4,r:.6}`), so it sits low like a beetle instead of standing on stilts.
+- `tools/art_contact.py --pairs a:b` renders hybrids that keep the first animal's body (the body pick doesn't always stick when the other animal's body can't be chosen).
+
+**Before/after:** judged at 3×; brachiosaurus hybrids with giraffe, lion, eagle and croc parts checked with `--pairs`. Only those two sprites changed.
+
+**Still weak (next time)**
+- Brachiosaurus tail is short and its front legs aren't longer than the back ones.
+- Firefly legs are still straight dark sticks.
+- Ankylosaurus head is still round and hippo-like; its coat keeps armadillo bands on the legs.
+- Gorilla is tiny at battle size (tall, narrow upright body gets fitted down) and very dark.
+- Yeticrab is a white blob; giraffe × icewyrm is a stick figure on a thin tube body.
+- Tortoise × whipspider: a spider carrying a shell.
+- Crocodile bands faint; mosasaurus body a plain barrel; chameleon too round.
+- Mole-rat (owner will come back to it: leave it).
