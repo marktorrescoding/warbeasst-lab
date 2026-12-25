@@ -252,7 +252,7 @@ Every push to `main` (including merged pull requests) runs `.github/workflows/de
 - Finishing sets of notes moves the story on: 3 and 5 contestants, 2 of Vex's team, and Theo Crane's.
 
 ### Corral and Journal tabs
-- The Beasts tab is now called **Corral** (its page id is still `roster`).
+- The Beasts tab is now called **Corral** (its page id is still `roster`). Once you have a base it's called **Base**. Sort the creatures there by date made, power, level, limb upgrades made or upgrades still available.
 - The Field journal's tabs run down the left side and fold to icons with the « button (`jFold`). Computers remember the choice (`GS.jfold`). On phones they start folded, open over the page, and fold again when you pick one.
 
 ### Beaten bosses stay gone
