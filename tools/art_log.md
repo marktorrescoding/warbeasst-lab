@@ -179,3 +179,26 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 **Still weak (next time)**
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
 - Crocodile bars are blocky on a round hybrid body (zebra × croc).
+
+## 2026-12-25 22:00
+
+**Changed**
+- **Steel-plated trunk (snout upgrade on trunks):** were three floating 2D triangles over the face. Now overlapping steel plates on the trunk's own segments, with darker collars between them and a steel cap on the tip, so they bend with the trunk (elephant, mammoth).
+- **Hypodermic proboscis (snout upgrade on proboscis):** was the same three triangles, near invisible on a bee. Now a steel barrel with two collars under the face and a long needle reaching forward and down (`bug` heads).
+- **Diamond-tipped plating on dorsal fins (Razor dorsal fin):** were sparkle specks over the back. Now a steel sheath over the top half of the fin, thickest along the leading edge (shark, orca).
+- **Diamond-tipped plating on shells (Titanium shell):** sparkles replaced by a thicker steel rim round the shell (tortoise dome, armadillo bands); spiral shells get steel bands along the spiral.
+- **Diamond-tipped plating on manes (Chainmail mane):** sparkles replaced by steel tips on the front tufts.
+- `art_contact.py` upgrades sheet: snout adds elephant, mammoth, honeybee; extra adds shark, orca, tortoise, armadillo, lion.
+
+**Before/after:** judged at 2× and 4× on the upgrades sheet. The first bee needle was too thin to read at Mk I; made the barrel and needle thicker. No sprites changed (pure species have no upgrades).
+
+**Parts still weak (next time)**
+- Gear (`GEAR`) isn't drawn at all.
+- Plant grafts are flat 2D stickers on top of the kit body.
+- Steel-jaw trap (snout upgrade on `trap`) still 2D triangles (no animal has a trap snout now, only matters if one is added).
+- The chainmail mane reads as a spiky collar; rings or a mesh texture might suit the name better.
+- The eagle's far-wing Kevlar spar pokes up behind the back.
+
+**Still weak (next time)**
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
+- Mole-rat (owner will come back to it: leave it).
