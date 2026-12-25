@@ -1624,11 +1624,13 @@ const KIT={
  // body: [x,y,z, half length,height,depth, tilt, melt]; x in body half lengths, the rest in body half heights. z>0 is mirrored to the far side
  body:{
   runner:[[.02,.02,0,.72,.78,.64,0,.1],[.55,.04,0,.44,.9,.62,-.25,.35],[-.62,-.1,0,.42,.8,.62,.2,.35],[.05,-.42,0,.8,.4,.42,.02,.3],[.6,.1,.42,.17,.58,.27,.28,.09],[-.68,.06,.42,.22,.56,.27,-.25,.1]],
+  // a big stag: deep chest, belly tucked up towards the hips, shoulder, ribs and haunch standing out
+  stag:[[.06,-.14,0,.78,.64,.56,-.1,.1],[-.04,-.52,0,.8,.38,.42,.0,.35],[.52,.06,0,.36,.96,.64,-.22,.3],[-.64,-.2,0,.36,.7,.6,.25,.3],[.3,-.62,0,.44,.34,.34,.12,.25],[.56,-.12,.44,.17,.62,.26,.35,.05],[.34,.16,.44,.13,.44,.2,-.5,.05],[.72,.3,.36,.12,.42,.22,.5,.05],[-.62,-.12,.46,.24,.56,.26,-.35,.05],[-.36,.02,.4,.12,.42,.18,.5,.05],[.1,-.02,.44,.2,.42,.14,.2,.08]],
   barrel:[[-.02,.12,0,.76,.88,.8,0,.1],[.55,.05,0,.44,.88,.7,-.2,.35],[-.6,0,0,.44,.84,.72,.15,.35],[0,-.45,0,.8,.4,.5,0,.3],[.6,.1,.5,.18,.56,.28,.28,.09],[-.68,.08,.5,.24,.56,.28,-.25,.1]],
   hopper:[[-.42,.02,0,.66,.98,.84,.12,.1],[.42,.16,0,.6,.74,.62,.1,.45],[0,-.25,0,.66,.62,.56,.12,.35],[.62,.12,.24,.2,.5,.26,.25,.2]],
   squat:[[-.2,.1,0,.82,.74,.95,.16,.1],[.45,.02,0,.55,.62,.8,.1,.4],[-.35,-.3,0,.5,.46,.6,.3,.3]]},
  // how each animal's body differs from its family: [family, depth]
- bodyOf:{deer:['runner',.94],irishelk:['runner',1],molerat:['hopper',1],goat:['barrel',.98],sheep:['barrel',1.06],rabbit:['hopper',1],hare:['hopper',.86],frog:['squat',1],horse:['runner',1],wolf:['runner',.95],lion:['runner',1.02],tiger:['runner',1.05],cat:['runner',.95],fox:['runner',.95],zebra:['runner',1.02]},
+ bodyOf:{deer:['runner',.94],irishelk:['stag',1],molerat:['hopper',1],goat:['barrel',.98],sheep:['barrel',1.06],rabbit:['hopper',1],hare:['hopper',.86],frog:['squat',1],horse:['runner',1],wolf:['runner',.95],lion:['runner',1.02],tiger:['runner',1.05],cat:['runner',.95],fox:['runner',.95],zebra:['runner',1.02]},
  headOf:{deer:['graze',{l:1,m:.36,e:.24}],irishelk:['graze',{l:1.05,m:.38}],molerat:['nib',{l:1.05}],goat:['graze',{l:.92,m:.4,e:.24}],sheep:['graze',{l:.86,m:.45,e:.36}],horse:['graze',{l:1.15,m:.44,e:.16}],zebra:['graze',{l:1.1,m:.44,e:.16}],rabbit:['nib',{l:1}],hare:['nib',{l:1.16}],frog:['frog',{}],wolf:['dog',{l:1}],fox:['dog',{l:1.05,m:.85}],lion:['cat',{l:1.15}],tiger:['cat',{l:1.1}],cat:['cat',{l:.85}]},
  legOf:{deer:['hoof',.86],irishelk:['hoof',1],molerat:['stub',.8],goat:['hoof',1],sheep:['hoof',1.05],horse:['hoof',1.05],zebra:['hoof',1],rabbit:['leap',{}],hare:['leap',{l:1.12}],frog:['leap',{t:1}],wolf:['paw',1],fox:['paw',.9],cat:['paw',.9],lion:['paw',1.15],tiger:['paw',1.15]},
  tailOf:{rabbit:'puff',irishelk:'flag',molerat:'bare',hare:'puff',sheep:'dock',deer:'flag',goat:'flick',horse:'hair',zebra:'hair',lion:'tuft',tiger:'long',cat:'long',wolf:'bushy',fox:'bushy',frog:'none'},
@@ -1664,7 +1666,7 @@ function kitSolid(key,build){let R=KSOL.get(key);if(R)return R;
       Lf[n]=(.12+.86*Math.max(0,(nx*lx+ny*ly+nz*lz+.2)/1.2))*Math.max(0,1-1.05*ao)*(nr.d||1);
       if(nr.m){let mi=mats.indexOf(nr.m);if(mi<0)mi=mats.push(nr.m)-1;Mt[n]=mi}Pt[n]=nr.p||0}}
   // folds: where something in front hides something further back, the back one gets a line
-  const Fd=new Float32Array(N);for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const n=j*W+i;if(Sf[n]<=0)continue;let m=0;for(const o of[-1,1,-W,W,-W-1,-W+1,W-1,W+1])if(Sf[n+o]>0)m=Math.max(m,Zf[n+o]-Zf[n]);Fd[n]=m/g}
+  const Fd=new Float32Array(N);for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const n=j*W+i;if(Sf[n]<=0)continue;let m=0;for(const o of[-1,1,-W,W,-W-1,-W+1,W-1,W+1])if(Sf[n+o]>0)m=Math.max(m,Zf[n+o]-Zf[n]);Fd[n]=m/g*(Pt[n]===3&&P[n*3]>Q.tx?.35:1)}
   const loops=f=>{const E=new Map(),A=(i,j)=>i<1||j<1||i>W-2||j>H-2?-.01:f(j*W+i),PP=(i,j,k,l)=>{const a=A(i,j),b=A(k,l),t=Math.max(.02,Math.min(.98,a/(a-b)));return[x0+(i+(k-i)*t)*g,y0+(j+(l-j)*t)*g]};
     for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=A(i,j)>0,b=A(i+1,j)>0,c0=A(i+1,j+1)>0,d=A(i,j+1)>0;if(a===b&&b===c0&&c0===d)continue;const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],on=[a,b,c0,d],ins=[],outs=[];
       for(let n=0;n<4;n++){const m=(n+1)%4;if(on[n]===on[m])continue;const p=c[n],q=c[m],fw=p[0]<q[0]||p[1]<q[1],k=(fw?[...p,...q]:[...q,...p]).join();(on[n]?outs:ins).push([k,PP(...p,...q)])}
@@ -1679,7 +1681,7 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   const ell=(c,r2,a,k,e)=>Q.push({c,r:r2,a:typeof a==='number'?ax3(a):a,k,R:Math.max(...r2),...e});
   const con=(A,B,ra,rb,k,e)=>{const v=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l2=dot3(v,v)||1e-6;Q.push({A,B:v,l2,ra,rb,k,c:[A[0]+v[0]/2,A[1]+v[1]/2,A[2]+v[2]/2],R:Math.sqrt(l2)/2+Math.max(ra,rb),...e})};
   const wool=t.tex==='fur'&&K.coat==='sheep',[bf,bd]=KIT.bodyOf[K.b],[hf,hp]=KIT.headOf[K.h],[lf,lp]=KIT.legOf[K.l],stub=lf==='stub',rz=ry*bd,L=t.legs,hop=lf==='leap';
-  const len=L.type==='frog'?ry*1.15:L.len*(hop?.95:1),gy=ry*(hop?lp.t?.62:.6:.7)+len*(hop&&!lp.t?.86:1); // the ground, below the middle of the body
+  const len=L.type==='frog'?ry*1.15:L.len*(hop?.95:1),gy=ry*(hop?.6:.7)+len*(hop?.5:stub?.4:1); // the ground, below the middle of the body
   // ---- body
   for(const[X,Y,Z,a,b,c,an,k]of KIT.body[bf])for(const s of Z?[1,-1]:[0])ell([X*rx,Y*ry,Z*rz*s],[a*rx,b*ry,c*rz],an,k*ry,{w:1});
   // ---- head: placed first in its own space (units: head radius), turned a little further towards us
@@ -1717,34 +1719,41 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   // ---- legs: near and far pairs, hips and shoulders buried in the body
   const lw=Math.max(5,Math.min(rx,ry)*.22)*(typeof lp==='number'?lp:1)*(1+.4*(o.bulk||0));
   for(const s of[1,-1]){const e={p:2,w:.9,d:s<0?.74:1},e2={...e,w:0},Zf2=rz*(hop?.42:.44)*s,Zh=rz*(hop?.62:.46)*s,cn=(A,B,a,b,k,ee)=>con(A,B,a,b,k,ee||e);
-    if(hop){const fr=lp.t,u=Math.max(ry*.5,len*.4)*(fr?1:1.16),fz=fr?.8:1,ln=lp.l||1,hx0=-rx*(fr?.52:.46),kx=hx0+u*(fr?1.05:.92),hkx=hx0-u*(fr?.75:.82),fy=gy-u*.17,zo=rz*(fr?.62:.54)*s;
-      // folded hind leg: a big haunch sunk into the flank, thigh forward, shin back, long foot flat on the ground
-      if(fr)ell([hx0+u*.02,gy-u*1.55,zo],[u*1.02*fz,u*1.22*fz,rz*.36],-.45,ry*.16,e);else{const tp=-ry*(s>0?.86:.4),bt=gy-u*.35;ell([hx0-u*.02,(tp+bt)/2,rz*.56*s],[u*1.22,(bt-tp)/2,rz*.5],-.16,ry*.17,e)};cn([hx0,gy-u*1.6,zo],[kx,gy-u*.92,zo+rz*.12*s],u*(fr?.7:.82)*fz,u*(fr?.46:.6)*fz,ry*(fr?.16:.28));cn([kx,gy-u*.86,zo+rz*.14*s],[hkx,fy-u*.16,zo+rz*.16*s],u*(fr?.34:.44)*fz,u*(fr?.2:.27),u*.16,{...e,w:.5});
-      cn([hkx,fy-u*.04,zo+rz*.16*s],[hkx+u*(fr?1.75:1.9)*ln,fy+u*.02,zo+rz*.24*s],u*(fr?.2:.26),u*(fr?.17:.22),u*.12,e2);
-      for(const i of[-1,0,1])cn([hkx+u*1.75*ln,fy+u*.05,zo+rz*.24*s],[hkx+u*(fr?2.75:2.12)*ln,fy+u*.05,zo+rz*.24*s+i*u*(fr?.34:.2)],u*(fr?.13:.17),u*(fr?.09:.16),u*.02,e2);
+    if(hop){// jumpers: a big round thigh from the top of the back, the foot tucked up right under it. Frogs (fr) have wide webbed feet
+      const fr=lp.t,u=Math.max(ry*.5,rx*.3)*(fr?.95:1.16),ln=lp.l||1,tx0=-rx*.5,zt=rz*(fr?.68:.6)*s,zk=rz*(fr?.92:.74)*s;
+      const tp=-ry*(s>0?.88:.5),tb=gy-u*.85,ak=[tx0-u*.7,gy-u*.62,zk],hl=[tx0-u*.95,gy-u*.27,zk],to2=[tx0+u*(fr?.75:.95)*ln,gy-u*.22,zk+rz*.12*s];
+      ell([tx0,(tp+tb)/2,zt],[u*(fr?1.4:1.32)*ln,(tb-tp)/2,rz*(fr?.4:.52)],fr?-.3:-.12,ry*.07,e);cn([tx0-u*.12,tb-u*.7,zt+rz*.08*s],ak,u*.92,u*.4,u*.2);cn(ak,hl,u*.38,u*.27,u*.12,e2);cn(hl,to2,u*.27,u*.25,u*.12,e2);
+      // toes: short and close on a rabbit; on a frog fanned out, round-tipped, with a thin web between
+      const foot=(x,y,z,l,sp,a)=>{for(const i of[-1,0,1]){const T=[x+l*(i?.86:1),gy-a*.5,z+i*sp];cn([x-l*.15,y,z],T,a,a*(fr?.6:.9),u*.02,e2);if(fr)ell(T,[a*1.05,a*.7,a*1.05],0,u*.02,e2)}if(fr)ell([x+l*.42,gy-a*.35,z],[l*.55,a*.62,sp*.98],0,a*.5,{...e2,d:(e.d||1)*.88})};
+      if(fr)foot(to2[0],to2[1],to2[2],u*1.35,u*1.05,u*.17);else foot(to2[0],to2[1],to2[2],u*.26,u*.2,u*.17);
       // front legs built to the same weight, shoulder sunk into the chest
-      const X=rx*.58,Y0=ry*(fr?.25:.12),m=fr?1:1.36,Yk=Y0+(gy-Y0)*.55,zf=rz*(fr?.42:.4)*s,z2=zf+rz*.06*s;if(!fr)ell([X-u*.12,-ry*.08,zf],[ry*.66,u*.66,rz*.36],1.42,ry*.2,e);
-      cn([X,Y0,zf],[X-u*.12,Yk,z2],u*.36*fz*m,u*.24*fz*m,ry*(fr?.22:.3));cn([X-u*.12,Yk,z2],[X+u*.08,gy-u*.22,z2],u*.24*fz*m,u*.17*m,u*.1,{...e,w:.4});for(const i of[-1,0,1])cn([X+u*.08,gy-u*.17,z2],[X+u*(fr?.72:.46),gy-u*.13,z2+i*u*(fr?.3:.19)],u*.14*m,u*(fr?.08:.12)*m,u*.02,e2)}
+      const X=rx*.58,Y0=ry*.12,m=fr?1.02:1.36,Yk=Y0+(gy-Y0)*.55,zf=rz*(fr?.5:.4)*s,z2=zf+rz*(fr?.16:.06)*s;ell([X-u*.12,-ry*(fr?0:.08),zf],[ry*(fr?.5:.66),u*.66,rz*.36],1.42,ry*.2,e);
+      cn([X,Y0,zf],[X-u*.12,Yk,z2],u*.36*m,u*.26*m,ry*.3);cn([X-u*.12,Yk,z2],[X+u*.08,gy-u*.22,z2],u*.26*m,u*.18*m,u*.1,{...e,w:.4});
+      if(fr)foot(X+u*.12,gy-u*.18,z2,u*.9,u*.7,u*.14);else for(const i of[-1,0,1])cn([X+u*.08,gy-u*.17,z2],[X+u*.46,gy-u*.13,z2+i*u*.19],u*.19,u*.163,u*.02,e2)}
     else{const paw=lf==='paw'||stub,h=gy,xh=-rx*.66,xf=rx*.62,ho=paw?lw*.42:lw*.95,ank=h-ho,d1=ry*.28;
-      if(stub){for(const[X,Z]of[[-rx*.56,rz*.5*s],[rx*.56,rz*.44*s]]){cn([X,ry*.3,Z],[X-lw*.12,h-lw*.75,Z*1.06],lw*1.05,lw*.62,ry*.16,e);ell([X+lw*.3,h-lw*.5,Z*1.06],[lw*.95,lw*.55,lw*.75],0,lw*.2,e2);for(const i of[-1,0,1])ell([X+lw*1.05,h-lw*.4,Z*1.06+i*lw*.42],[lw*.42,lw*.36,lw*.26],0,lw*.06,e2)}continue}
+      if(stub){// diggers: four short, thin legs that splay a little, ending in small flared feet, the same front and back
+        for(const[X,Z,lean]of[[-rx*.6,rz*.52*s,-.15],[rx*.5,rz*.46*s,.9]]){const F3=[X+lw*lean,h-lw*.45,Z*1.16];cn([X,ry*.3,Z],F3,lw*.95,lw*.52,ry*.14,e);for(const i of[-1,0,1])cn(F3,[F3[0]+lw*(i?.85:1.1),h-lw*.26,F3[2]+i*lw*.75],lw*.44,lw*.26,lw*.12,e2)}continue}
       const hk=[xh-lw*1.15,h-len*.42,Zh*.98],kn=[xh+lw*1.05,ry*.62,Zh*1.06];
-      ell([xh+lw*.1,ry*.3,Zh],[lw*1.9,ry*.62,rz*.32],1.25,ry*.3,e);cn([-rx*.74,-ry*.12,Zh*.8],[xh-lw*.25,ry*.75,Zh],ry*.6,lw*1.5,ry*.4);cn([xh-lw*.25,ry*.75,Zh],[hk[0]+lw*.25,hk[1]-lw*.6,hk[2]],lw*1.5,lw*.62,ry*.25,{...e,w:.7});cn([xh,d1,Zh],kn,lw*1.6,lw*1.05,ry*.22);cn(kn,hk,lw*1.05,lw*.56,lw*.7,{...e,w:.5});cn(hk,[xh-lw*.8,ank-lw*.5,Zh*.96],lw*.56,lw*.46,lw*.3,e2);cn([xh-lw*.8,ank-lw*.5,Zh*.96],[xh-lw*.35,ank,Zh*.96],lw*.52,lw*.5,lw*.2,e2);
+      ell([xh+lw*.1,ry*.3,Zh],[lw*1.9,ry*.62,rz*.32],1.25,ry*.3,e);cn([-rx*.7,ry*.02,Zh*.7],[xh-lw*.25,ry*.75,Zh],ry*.52,lw*1.5,ry*.4);cn([xh-lw*.25,ry*.75,Zh],[hk[0]+lw*.25,hk[1]-lw*.6,hk[2]],lw*1.5,lw*.62,ry*.25,{...e,w:.7});cn([xh,d1,Zh],kn,lw*1.6,lw*1.05,ry*.22);cn(kn,hk,lw*1.05,lw*.56,lw*.7,{...e,w:.5});cn(hk,[xh-lw*.8,ank-lw*.5,Zh*.96],lw*.56,lw*.46,lw*.3,e2);cn([xh-lw*.8,ank-lw*.5,Zh*.96],[xh-lw*.35,ank,Zh*.96],lw*.52,lw*.5,lw*.2,e2);
       const fk=[xf+lw*.12,h-len*.5,Zf2*.98];ell([xf+lw*.05,ry*.2,Zf2],[lw*1.4,ry*.55,rz*.3],1.4,ry*.3,e);cn([xf-lw*.2,d1,Zf2],fk,lw*1.25,lw*.62,ry*.22,{...e,w:.7});cn(fk,[xf,ank-lw*.5,Zf2*.96],lw*.6,lw*.45,lw*.25,e2);cn([xf,ank-lw*.5,Zf2*.96],[xf+lw*.35,ank,Zf2*.96],lw*.52,lw*.5,lw*.2,e2);
       for(const[X,Z]of[[xh-lw*.35,Zh*.96],[xf+lw*.35,Zf2*.96]])if(paw){ell([X+lw*.45,h-lw*.5,Z],[lw*1.05,lw*.55,lw*.8],0,lw*.2,e2);for(const i of[-1,0,1])ell([X+lw*1.25,h-lw*.42,Z+i*lw*.42],[lw*.42,lw*.4,lw*.27],0,lw*.08,e2)}
         else for(const i of[-1,1])con([X-lw*.05,h-lw*.75,Z+i*lw*.27],[X+lw*.72,h-lw*.12,Z+i*lw*.36],lw*.5,lw*.34,lw*.02,{p:5,m:'#3b2f2a',d:e.d})}}
   // ---- tail: grows out of the spine, thick at the root
-  const tr=[-rx*.86,-ry*.32,0],kt=Math.max(.6,Math.min(1.7,Math.max(rx,ry)/45)),chain=(L3,k,e)=>L3.slice(1).forEach((p,i)=>{const a=L3[i];con([tr[0]+a[0]*kt,tr[1]+a[1]*kt,(a[3]||0)*kt],[tr[0]+p[0]*kt,tr[1]+p[1]*kt,(p[3]||0)*kt],a[2]*kt,p[2]*kt,(i?3*kt:k),{p:3,w:1,...e})}),kr=ry*.35;
+  const tr=[-rx*.86,-ry*(hop?.32:.42),0],kt=Math.max(.6,Math.min(K.T==='flag'?1.1:1.7,Math.max(rx,ry)/45)),chain=(L3,k,e)=>L3.slice(1).forEach((p,i)=>{const a=L3[i];con([tr[0]+a[0]*kt,tr[1]+a[1]*kt,(a[3]||0)*kt],[tr[0]+p[0]*kt,tr[1]+p[1]*kt,(p[3]||0)*kt],a[2]*kt,p[2]*kt,(i?3*kt:k),{p:3,w:1,...e})}),kr=ry*.35;
   if(K.T==='puff'){const z=Math.max(10,ry*.42);ell([-rx*1.02,-ry*.12,0],[z*1.05,z,z],.3,z*.35,{p:3,w:1});ell([-rx*1.02-z*.35,-ry*.12+z*.12,0],[z*.9,z*.95,z*.95],.3,z*.1,{p:3,w:1,m:Bl})}
   if(K.T==='dock')chain([[4,0,9],[-7,8,8.5],[-11,20,7]],kr);
   if(K.T==='flag'){chain([[8,0,5],[-7,-2,4.6],[-15,6,4.3],[-19,21,1.4]],ry*.2);chain([[-9,3,2.6],[-13.5,11,3.6],[-17,25,1.2]],1.5,{m:Bl})}
   if(K.T==='flick')chain([[8,2,4.5],[-2,-4,3.7],[-8,-13,3.1],[-15,-18,1.3]],ry*.2);
-  if(K.T==='bare')chain([[7,-1,5],[-4,3,3.6],[-10,17,2.6],[-9,32,1.4]],ry*.2);
+  if(K.T==='bare')chain([[2,-1,5],[-11,1,3.8],[-20,9,2.8],[-26,22,1.4]],ry*.2);
   if(K.T==='thin'){chain([[6,-1,7],[-5,3,4.6],[-11,18,3.2],[-10,36,2.6]],kr);chain([[-10,34,2.8],[-11,40,3.6],[-10,49,1.2]],1,{m:Ac,w:0})}
   if(K.T==='tuft'){chain([[6,-1,9],[-10,2,6.5],[-24,16,4.8],[-30,36,4]],kr);chain([[-30,34,5],[-31,46,7.5],[-26,62,2]],1,{m:Ac,w:0})}
   if(K.T==='long')chain([[6,-1,10],[-12,3,7.5],[-28,2,6.3],[-39,-14,5.6],[-41,-36,5],[-34,-52,4.4]],kr);
+  // a sleeve from the spine to the tail, so the rump narrows into it
+  if(['bushy','tuft','long','hair'].includes(K.T))con([-rx*.72,-ry*.36,0],[tr[0]-9*kt,tr[1]+3*kt,0],ry*.5,(K.T==='bushy'?8.5:6.5)*kt,ry*.3,{p:3,w:1});
   if(K.T==='bushy'){chain([[6,-1,8],[-12,4,9.5],[-30,16,11.5],[-45,32,9.5]],kr);chain([[-46,33,9],[-56,46,3]],4,{m:Bl})}
-  if(K.T==='hair'){chain([[6,-2,8],[-4,-1,7]],kr);chain([[-4,-1,6],[-14,14,8],[-18,38,8.5],[-15,60,2]],3,{m:Ac,w:0})}
-  Q.gy=gy;if(wool)Q.wool=ry*.24;
+  if(K.T==='hair'&&K.Ts==='zebra'){chain([[6,-2,8],[-4,-1,6.5],[-11,10,5],[-15,28,4]],kr);chain([[-15,26,4.6],[-18,42,6.5],[-15,60,1.8]],1.5,{m:mix(Ac,Bl==='#ffffff'?'#d8d2c8':Bl),w:0})}
+  else if(K.T==='hair'){chain([[6,-2,8],[-4,-1,7]],kr);chain([[-4,-1,6],[-14,14,8],[-18,38,8.5],[-15,60,2]],3,{m:Ac,w:0})}
+  Q.gy=gy;Q.tx=tr[0]-7*kt;if(wool)Q.wool=ry*.24;
   const up=p=>[dot3(p,KV.R),dot3(p,KV.D)],rf=v=>Math.round(v*10)/10,key=JSON.stringify([K,rf(rx),rf(ry),rf(r),nk,rf(len),wool,t.extra,!!o.fz,Bl,Ac,rf(o.bulk||0)]),R=kitSolid(key,()=>Q);
   // ---- where it all sits on the picture: feet on the ground line
   const oy=G-up([0,gy,rz*.45])[1],to=p=>{const s=up(p);return[cx+s[0],oy+s[1]]},A=p=>[cx+p[0],oy+p[1]],pa=L=>L.map(l=>'M'+l.map(p=>A(p).map(F2).join(' ')).join('L')+'Z').join('');
