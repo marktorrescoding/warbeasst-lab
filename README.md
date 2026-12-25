@@ -543,7 +543,7 @@ The Legendary rarity tag is now an animated rainbow with a glow, a sparkle and a
 New games now start simple and open up as you play. At first there's only the Lab: pick two parents and press Create. Corral and Hunt appear after your first creature, and Shop and Journal after your first fight. Each new tab is announced and marked NEW. The first fight is just your moves. Potions, control and Let loose, limb aim, then taunt, focus and terrain events arrive over the next few fights. Your first two creatures can't be born defective or as abominations. Existing saves keep everything, and Saves has a "Show every feature now" switch.
 
 ### Your first base: the Old farm
-While the farm is your base, the map shows it as a soft grey patch in the Savanna. You can't go back there. Reputation stays hidden, and doesn't change, until you beat your first boss. The tutorial's Shop step has you buy one Healing tonic and one Field splint.
+While the farm is your base, the map shows it as a pale yellow-green patch in the Savanna. You can't go back there. Reputation stays hidden, and doesn't change, until you beat your first boss. The tutorial's Shop step has you buy one Healing tonic and one Field splint.
 
 The first trip only has animals graded C or lower in the balance guide, and gives no better DNA.
 
