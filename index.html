@@ -641,7 +641,7 @@ footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 </style>
 <style>
 /* ===== gradual unlocks (new saves): see novSync / nvBattle ===== */
-header nav a.nvh{display:none!important}
+header nav a.nvh,body.noqz header nav a[href="#quiz"]{display:none!important}
 header nav a.nvnew{animation:nvpulse 1.4s ease-in-out 5;position:relative}
 header nav a.nvnew::after{content:"NEW";position:absolute;top:-4px;right:-6px;background:var(--haz,#ffd23f);color:#111;font:800 9px/1 "Saira Condensed",sans-serif;padding:2px 4px;border-radius:5px;letter-spacing:.04em}
 @keyframes nvpulse{50%{box-shadow:0 0 0 3px #ffd23f99;background:#ffd23f22}}
@@ -651,7 +651,7 @@ header nav a.nvnew::after{content:"NEW";position:absolute;top:-4px;right:-6px;ba
 @media(prefers-reduced-motion:reduce){header nav a.nvnew{animation:none}.nvt{transition:none}}
 /* Lab: before the first creature only parents + Create; extras come with the first and second */
 body.nvL1 .labg .sbtn,body.nvL1 .labg .pwr>span,body.nvL1 #trbox,body.nvL1 .labg #shuf{display:none!important}
-body.nvL2 .labg #tmp,body.nvL2 .labg .rab{display:none!important}
+body.nvL2 .labg #tmp,body.nvL2 .labg .rab:not(.shw){display:none!important}
 body.nvL2 .labg .mid .cost .buy{grid-template-areas:'nk shuf' 'go go'}
 body.nvL2 .labg .buy #mk{grid-column:1/-1}
 body.nvL1 .strip .lock~.lock~.lock~.lock~.lock{display:none}
@@ -4123,8 +4123,8 @@ function renderCost(){
   $('cost').innerHTML=`<div><div class="pwr">Power <b>${pw(st)}</b><span class="mut" data-tip="Chance to be born with a mutation. Rarer crosses mutate more">✦ ${Math.round(MCH[rn]*100)}% mutation</span>${fuseHint(labFusions(),fuseCh('lab'))}${baseHint()}${S.a!==S.b?aboHint(ABO.lab):''}${SHED_SP.includes(S.a)||SHED_SP.includes(S.b)?`<span class="mut" data-tip="${esc('Chance to be born with Lizard tail. '+BMUT.shed.d)}">🦎 ${Math.round(SHED.born*100)}%</span>`:''}</div>${statBars(st)}</div>
   <div class="mvs">${movesOf(t).map(m=>mvCard(m,t)).join('')||'<small>Body slam only</small>'}</div>
   <div class="buy"><select id="tmp" aria-label="Temperament" data-tip="Temperament: shapes how it fights. You can retrain it later">${Object.entries(TEMP).map(([k,v])=>`<option value="${k}" ${S.temp===k?'selected':''}>${v.n}: ${v.d}</option>`).join('')}</select><input id="nk" maxlength="24" value="${esc(S.nick)}" aria-label="Name"><button class="ghost" id="shuf" data-tip="Random name">🎲</button><button class="go" id="mk" ${short?'disabled':''} data-tip="${esc(`Rarity $${C.rf} + strength $${C.sf}. Rarer and stronger beasts cost more`)}">Create $${cost}</button></div>
-  ${synBtn()}<p class="rab"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
-  ${short?`<p class="msg inj">$${cost-GS.money} short. <a href="#quiz">Earn cash</a></p>`:''}${labMsg?`<p class="ok msg">${labMsg}</p>`:''}`;
+  ${synBtn()}<p class="rab${short?' shw':''}"><button class="ghost" id="rabbit1" ${GS.money<1?'disabled':''} data-tip="A plain, unspliced rabbit. Always available, always cheap">🐇 Plain rabbit $1</button><small>Broke, or just need a body? A pure rabbit costs $1.</small></p>
+  ${short?`<p class="msg inj">$${cost-GS.money} short. ${quizOpen()?'<a href="#quiz">Earn cash</a>':'Try cheaper parents.'}</p>`:''}${labMsg?`<p class="ok msg">${labMsg}</p>`:''}`;
   updFunds();
 }
 // Gene edits are limited: each parent pair gets a random roll, up to GENE_EDITS changes away
@@ -6502,7 +6502,7 @@ function goLab(){if(history.replaceState)history.replaceState(null,'','#lab');lo
 
 // ================= tabs: one section at a time =================
 const TABS=['lab','roster','inv','breed','arena','pvp','shop','journal','cem','quiz','notes','art','saves'];
-function showTab(id,noScroll){if(!TABS.includes(id))id='lab';document.querySelectorAll(`header nav a[href="#${id}"].nvnew`).forEach(a=>a.classList.remove('nvnew'));if(GS.labUp&&(id==='breed'&&!hasUp('pen')||id==='inv'&&!hasUp('ice'))){SHT='ups';id='shop';renderShop()}if(id==='journal')setTimeout(renderJournal,0);if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
+function showTab(id,noScroll){if(!TABS.includes(id)||id==='quiz'&&!quizOpen())id='lab';document.querySelectorAll(`header nav a[href="#${id}"].nvnew`).forEach(a=>a.classList.remove('nvnew'));if(GS.labUp&&(id==='breed'&&!hasUp('pen')||id==='inv'&&!hasUp('ice'))){SHT='ups';id='shop';renderShop()}if(id==='journal')setTimeout(renderJournal,0);if(id==='pvp')setTimeout(renderPvp,0);document.body.dataset.tab=id;
   TABS.forEach(t=>{const el=$(t);if(el){if(t===id)el.removeAttribute('data-hide');else el.setAttribute('data-hide','')}});
   document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   $('more').open=false;$('more').classList.toggle('on',!!$('more').querySelector(`a[href="#${id}"]`));
@@ -6520,7 +6520,7 @@ const NVTABS={roster:()=>NVM()>=1,arena:()=>NVM()>=1,shop:()=>NVX()>=1,journal:(
 // ---- the tutorial: one tab at a time, in order. GS.tt is the step; the others are greyed out until it's done ----
 // 0 make a creature · 1 meet it in the Corral · 2 first expedition · 3 open the Journal · 4 open Grants · 5 claim one · 6 the notes are pointed out (not forced), then Shop · 7 build the workbench (Shop, Base upgrades), heal, then hunt again · 9 done
 const tutHurt=()=>GS.roster.find(c=>c.injured&&!c.capt);
-function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:benchDue()?['shop']:tutHurt()?['roster']:['arena']}
+function tutTabs(){const t=GS.tt;if(!GS.roster.length&&(t<3||t>6))return $('mk')&&$('mk').disabled&&quizOpen()?['lab','quiz']:['lab'];return t<1?['lab']:t===1?['roster']:t===2?(GS.roster.some(c=>!c.capt&&!plantOnly(c)&&mealsOf(c)>0)?['arena']:['roster','lab']):t<6?['journal']:t===6?['shop']:benchDue()?['shop']:tutHurt()?['roster']:['arena']}
 const tutJ=()=>'grants',tutPu=()=>TUT()&&GS.tt>=3&&GS.tt<6;
 const tutNo=id=>TUT()&&id!=='saves'&&id!==document.body.dataset.tab&&!tutTabs().includes(id);
 // what the Shop step still wants you to buy: one Healing tonic and one Field splint (skipped if you can't afford it)
@@ -6547,8 +6547,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],#jt
 const NVN={get roster(){return RNM()},arena:'Hunt',shop:'Shop',journal:'Journal',notes:'Codex',art:'Your art',cem:'Graveyard',pvp:'PvP arena'};
 const NVWHY={roster:'your creatures live here',arena:'go fight for cash and DNA',shop:'potions and food',journal:'your goals and story',notes:'animal facts',art:'draw your beasts',cem:'the fallen',pvp:'fight a friend'};
 let nvQ=[],nvTm=0;
+// Earn cash is closed (owner's choice). It only opens for someone with no money at all and no creature that can go out, so nobody gets stuck:
+// with $1 there's always the plain rabbit
+const quizOpen=()=>GS.money<1&&!GS.roster.some(c=>!c.capt&&mealsOf(c)>0);
 function novSync(){const b=document.body,m=NVM(),f=NVF(),hunt=document.body.dataset.tab==='arena';
-  b.classList.toggle('nvL1',m<1);b.classList.toggle('nvL2',m<2);b.classList.toggle('nvH1',f<2);b.classList.toggle('nvH2',f<3);b.classList.toggle('nvE',f<4);
+  b.classList.toggle('noqz',!quizOpen());b.classList.toggle('nvL1',m<1);b.classList.toggle('nvL2',m<2);b.classList.toggle('nvH1',f<2);b.classList.toggle('nvH2',f<3);b.classList.toggle('nvE',f<4);
   b.classList.toggle('nvT',NVX()<1);b.classList.toggle('nvP',!GS.pty);b.classList.toggle('nvU',!GS.bench&&RX()<1);
   const tell=GS.nfx!=null&&!GS.allOn;GS.nvT=GS.nvT||{};let nw=0;
   for(const[t,ok]of Object.entries(NVTABS)){const on=ok();document.querySelectorAll(`header nav a[href="#${t}"]`).forEach(a=>a.classList.toggle('nvh',!on));
@@ -7174,7 +7177,7 @@ function guideNext(){const tab=document.body.dataset.tab,nav=t=>`header nav a[hr
   if(vis($('trev'))&&$('trev').querySelector('.trb'))return{sel:'#trev .trb button',x:'Choose how to handle the trail encounter.'};
   if(TUT()){const G=tutNext(tab,nav,me);if(G)return G}
   if(!me.length){if(tab!=='lab')return{sel:nav('lab'),x:'You have no creatures yet. Go to the Lab to make one.'};
-    if($('mk')&&$('mk').disabled)return{sel:'header .more summary',x:'Not enough cash to create. Earn some under More › Earn cash.'};
+    if($('mk')&&$('mk').disabled)return quizOpen()?{sel:'header .more summary',x:'Not enough cash to create. Earn some under More › Earn cash.'}:{sel:'#rabbit1',x:'Not enough cash for this one. Try cheaper parents, or make a plain rabbit for $1.'};
     return{sel:'#mk',x:'Pick two parents and see what they make, then press Create.'}}
   if(GS.roster.some(c=>c.capt))return tab==='arena'?{sel:'#rescues .rescue button,#rescues',x:'Rescue your captured creature before the deadline.'}:{sel:nav('arena'),x:'One of your creatures was captured. Go to Hunt to rescue it.'};
   if(!me.some(c=>mealsOf(c)>0))return tab==='roster'?{sel:'#fall',x:'Your creatures are hungry. Feed them so they can go out.'}:{sel:nav('roster'),x:'Your creatures are hungry. Go to the Corral and feed them.'};
