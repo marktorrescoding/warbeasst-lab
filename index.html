@@ -1666,7 +1666,7 @@ function kitSolid(key,build){let R=KSOL.get(key);if(R)return R;
       Lf[n]=(.12+.86*Math.max(0,(nx*lx+ny*ly+nz*lz+.2)/1.2))*Math.max(0,1-1.05*ao)*(nr.d||1);
       if(nr.m){let mi=mats.indexOf(nr.m);if(mi<0)mi=mats.push(nr.m)-1;Mt[n]=mi}Pt[n]=nr.p||0}}
   // folds: where something in front hides something further back, the back one gets a line
-  const Fd=new Float32Array(N);for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const n=j*W+i;if(Sf[n]<=0)continue;let m=0;for(const o of[-1,1,-W,W,-W-1,-W+1,W-1,W+1])if(Sf[n+o]>0)m=Math.max(m,Zf[n+o]-Zf[n]);Fd[n]=m/g*(Pt[n]===3&&P[n*3]>Q.tx?.35:1)}
+  const Fd=new Float32Array(N);for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const n=j*W+i;if(Sf[n]<=0)continue;let m=0;for(const o of[-1,1,-W,W,-W-1,-W+1,W-1,W+1])if(Sf[n+o]>0)m=Math.max(m,Zf[n+o]-Zf[n]);Fd[n]=m/g*(Pt[n]===3&&P[n*3]>Q.tx?.35:Q.hy!=null&&(Pt[n]===0||Pt[n]===2)&&P[n*3]<0&&P[n*3+1]<Q.hy?.15:1)}
   const loops=f=>{const E=new Map(),A=(i,j)=>i<1||j<1||i>W-2||j>H-2?-.01:f(j*W+i),PP=(i,j,k,l)=>{const a=A(i,j),b=A(k,l),t=Math.max(.02,Math.min(.98,a/(a-b)));return[x0+(i+(k-i)*t)*g,y0+(j+(l-j)*t)*g]};
     for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=A(i,j)>0,b=A(i+1,j)>0,c0=A(i+1,j+1)>0,d=A(i,j+1)>0;if(a===b&&b===c0&&c0===d)continue;const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],on=[a,b,c0,d],ins=[],outs=[];
       for(let n=0;n<4;n++){const m=(n+1)%4;if(on[n]===on[m])continue;const p=c[n],q=c[m],fw=p[0]<q[0]||p[1]<q[1],k=(fw?[...p,...q]:[...q,...p]).join();(on[n]?outs:ins).push([k,PP(...p,...q)])}
@@ -1721,11 +1721,14 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   for(const s of[1,-1]){const e={p:2,w:.9,d:s<0?.74:1},e2={...e,w:0},Zf2=rz*(hop?.42:.44)*s,Zh=rz*(hop?.62:.46)*s,cn=(A,B,a,b,k,ee)=>con(A,B,a,b,k,ee||e);
     if(hop){// jumpers: a big round thigh from the top of the back, the foot tucked up right under it. Frogs (fr) have wide webbed feet
       const fr=lp.t,u=Math.max(ry*.5,rx*.3)*(fr?.95:1.16),ln=lp.l||1,tx0=-rx*.5,zt=rz*(fr?.68:.6)*s,zk=rz*(fr?.92:.74)*s;
-      const tp=-ry*(s>0?.88:.5),tb=gy-u*.85,ak=[tx0-u*.7,gy-u*.62,zk],hl=[tx0-u*.95,gy-u*.27,zk],to2=[tx0+u*(fr?.75:.95)*ln,gy-u*.22,zk+rz*.12*s];
-      ell([tx0,(tp+tb)/2,zt],[u*(fr?1.4:1.32)*ln,(tb-tp)/2,rz*(fr?.4:.52)],fr?-.3:-.12,ry*.07,e);cn([tx0-u*.12,tb-u*.7,zt+rz*.08*s],ak,u*.92,u*.4,u*.2);cn(ak,hl,u*.38,u*.27,u*.12,e2);cn(hl,to2,u*.27,u*.25,u*.12,e2);
+      const tp=-ry*(s>0?fr?.98:.94:.5),tb=gy-u*(fr?1.1:1),ak=[tx0-u*.98,gy-u*.6,zk],hl=[tx0-u*1.3,gy-u*.24,zk],to2=[tx0+u*(fr?.75:.95)*ln,gy-u*.22,zk+rz*.12*s];
+      ell([tx0+u*.1,(tp+tb)/2,zt],[u*(fr?1.62:1.42)*ln,(tb-tp)/2,rz*(fr?.42:.5)],fr?.2:.3,ry*.12,e);
+      // the thigh flows up over the hip into the spine
+      if(s>0)cn([tx0+u*.35,-ry*.5,rz*.12],[tx0+u*.15,-ry*.3,zt*.85],ry*.46,ry*.4,ry*.45);
+      cn([tx0-u*.2,tb-u*.75,zt+rz*.06*s],ak,u*.95,u*.36,u*.25);cn(ak,hl,u*.36,u*.24,u*.14,e2);cn(hl,to2,u*.25,u*.24,u*.12,e2);
       // toes: short and close on a rabbit; on a frog fanned out, round-tipped, with a thin web between
       const foot=(x,y,z,l,sp,a)=>{for(const i of[-1,0,1]){const T=[x+l*(i?.86:1),gy-a*.5,z+i*sp];cn([x-l*.15,y,z],T,a,a*(fr?.6:.9),u*.02,e2);if(fr)ell(T,[a*1.05,a*.7,a*1.05],0,u*.02,e2)}if(fr)ell([x+l*.42,gy-a*.35,z],[l*.55,a*.62,sp*.98],0,a*.5,{...e2,d:(e.d||1)*.88})};
-      if(fr)foot(to2[0],to2[1],to2[2],u*1.35,u*1.05,u*.17);else foot(to2[0],to2[1],to2[2],u*.26,u*.2,u*.17);
+      if(fr)foot(to2[0],to2[1],to2[2],u*1.35,u*1.05,u*.17);else foot(to2[0],to2[1],to2[2],u*.36,u*.16,u*.15);
       // front legs built to the same weight, shoulder sunk into the chest
       const X=rx*.58,Y0=ry*.12,m=fr?1.02:1.36,Yk=Y0+(gy-Y0)*.55,zf=rz*(fr?.5:.4)*s,z2=zf+rz*(fr?.16:.06)*s;ell([X-u*.12,-ry*(fr?0:.08),zf],[ry*(fr?.5:.66),u*.66,rz*.36],1.42,ry*.2,e);
       cn([X,Y0,zf],[X-u*.12,Yk,z2],u*.36*m,u*.26*m,ry*.3);cn([X-u*.12,Yk,z2],[X+u*.08,gy-u*.22,z2],u*.26*m,u*.18*m,u*.1,{...e,w:.4});
@@ -1753,7 +1756,7 @@ function kitMake(t,K,o){const{rx,ry,r,G,cx,uid,x,FV,F2}=o,{M,Bl,Ac,H}=o,O='#1610
   if(K.T==='bushy'){chain([[6,-1,8],[-12,4,9.5],[-30,16,11.5],[-45,32,9.5]],kr);chain([[-46,33,9],[-56,46,3]],4,{m:Bl})}
   if(K.T==='hair'&&K.Ts==='zebra'){chain([[6,-2,8],[-4,-1,6.5],[-11,10,5],[-15,28,4]],kr);chain([[-15,26,4.6],[-18,42,6.5],[-15,60,1.8]],1.5,{m:mix(Ac,Bl==='#ffffff'?'#d8d2c8':Bl),w:0})}
   else if(K.T==='hair'){chain([[6,-2,8],[-4,-1,7]],kr);chain([[-4,-1,6],[-14,14,8],[-18,38,8.5],[-15,60,2]],3,{m:Ac,w:0})}
-  Q.gy=gy;Q.tx=tr[0]-7*kt;if(wool)Q.wool=ry*.24;
+  Q.gy=gy;Q.tx=tr[0]-7*kt;if(hop)Q.hy=ry*.1;if(wool)Q.wool=ry*.24;
   const up=p=>[dot3(p,KV.R),dot3(p,KV.D)],rf=v=>Math.round(v*10)/10,key=JSON.stringify([K,rf(rx),rf(ry),rf(r),nk,rf(len),wool,t.extra,!!o.fz,Bl,Ac,rf(o.bulk||0)]),R=kitSolid(key,()=>Q);
   // ---- where it all sits on the picture: feet on the ground line
   const oy=G-up([0,gy,rz*.45])[1],to=p=>{const s=up(p);return[cx+s[0],oy+s[1]]},A=p=>[cx+p[0],oy+p[1]],pa=L=>L.map(l=>'M'+l.map(p=>A(p).map(F2).join(' ')).join('L')+'Z').join('');
