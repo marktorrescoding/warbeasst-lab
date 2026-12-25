@@ -35,3 +35,4 @@ Black-market and fusion parts only show on a host that has the matching part; th
 **Still weak (next time)**
 - Bone crest implant, third eye implant.
 - Mosasaurus and plesiosaurus have both legs and flippers.
+- Shells redrawn as an offset of the back (closed oval, rim, high on the sides); near wing lies over the body; reptile legs heavier, small lizards in between. Tortoise: shell and yellow stomach form one oval, limbs come out from inside.
