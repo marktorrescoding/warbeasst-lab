@@ -71,3 +71,15 @@ Black-market and fusion parts only show on a host that has the matching part; th
 - Tortoise × whipspider and other shelled hybrids on spider legs look like spiders carrying a shell.
 - Gorilla is tiny and dark at battle size compared with the rest.
 - Mole-rat (owner will come back to it: leave it).
+
+## 2026-12-25, fish and lizards (`claude/aquatic-art`, three rounds)
+
+**Changed**
+- Real fins, gills, flippers, long tails and splayed legs; own heads and body shapes for the gulper, hagfish, seahorse, Dunkleosteus, orca, chameleon, Diplocaulus and goblin shark; then markings (salamander blotches, dark backs, soft belly line, crocodile bands and scutes).
+- Sea-reptile paddles are the `paddle` legs now, in place of `fpd`.
+
+**Learned:** a part that points straight away from the viewer is inked solid by the fold line. Give it `p:7`.
+
+**Still weak (next time)**
+- Crocodile bands are faint at sprite size.
+- Mosasaurus body is a plain barrel; the chameleon is rounder than a real one.
