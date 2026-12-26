@@ -1,6 +1,6 @@
 import { species, STATS } from '../src/rules/species.ts';
 import type { SpeciesId, Stat } from '../src/rules/species.ts';
-import { counted, detail, pill, sentence } from './html.ts';
+import { counted, detail, pill, sentence, text } from './html.ts';
 import type { Cell, Column, Tone } from './html.ts';
 import { isOff, judge } from './players.ts';
 import type { Verdict } from './players.ts';
@@ -28,13 +28,25 @@ export const worstOf = (verdicts: readonly Verdict[]): Tone | undefined => {
   const tones = new Set(verdicts.map(([, tone]) => tone));
   return (['bad', 'warn'] as const).find((tone) => tones.has(tone));
 };
+// What the suggested change does to an ability, and why it is suggested. `name` is the ability as the game has it.
+const abilityChange = (name: string, tried: Tried | undefined): string[] => {
+  if (tried?.ability === undefined) return [];
+  const { name: other, text: words } = tried.ability;
+  const renamed = other !== '' && other.toLowerCase() !== name.toLowerCase();
+  return [
+    detail(`${SOON}, ${renamed ? `${capital(other)} instead of ${name}` : name}:`, sentence([words.replace(/\.$/, '')])),
+    ...(tried.note === undefined || tried.note === '' ? [] : [detail('Why:', text(tried.note))]),
+  ];
+};
 // What is different about this animal in the test version. Empty once the game has it.
 export const changesOf = (id: SpeciesId, now: Line, tried: Tried | undefined): string[] => {
   const stats = statChanges(now, tried?.stats);
-  const { name } = abilityOf(species(id).special);
-  const renamed = tried?.ability !== undefined && tried.ability.name.toLowerCase() !== name.toLowerCase();
-  return [
-    ...(tried?.ability === undefined ? [] : [detail(`${SOON}, ${renamed ? `${capital(tried.ability.name)} instead of ${name}` : name}:`, sentence([tried.ability.text.replace(/\.$/, '')]))]),
-    ...(stats.length === 0 ? [] : [detail(`${SOON}, stats:`, sentence(stats))]),
-  ];
+  return [...abilityChange(abilityOf(species(id).special).name, tried), ...(stats.length === 0 ? [] : [detail(`${SOON}, stats:`, sentence(stats))])];
+};
+// What the row of a special cross gets from the suggested changes: a word beside its name, a cell under their heading, and what unfolds.
+type Trying = { readonly player: string; readonly crosses?: readonly (Tried & { readonly id: string })[] | undefined };
+export const crossTrial = (id: string, ability: string, trial: Trying | undefined, band: Band | undefined, limit: number): { readonly about: string; readonly cells: Cell[]; readonly more: string[] } => {
+  if (trial?.crosses === undefined) return { about: '', cells: [], more: [] };
+  const tried = trial.crosses.find((row) => row.id === id);
+  return { about: tried?.ability === undefined ? '' : 'changes', cells: [trialCell(tried, trial, band, limit)], more: abilityChange(ability, tried) };
 };

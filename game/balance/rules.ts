@@ -18,7 +18,7 @@ import { animalImage, crossImage } from './pictures.ts';
 import { alone, ends, endsOfBest, highOnes, isJudged, judge, judgedRows, offIn, PLAYER_NAMES, rateOf, stale, WON, wonCells } from './players.ts';
 import { PLAYERS } from './results.ts';
 import type { Band, Both, Dated, Rate, Results } from './results.ts';
-import { changesOf, TRIAL_COLUMN, trialCell, worstOf } from './trial.ts';
+import { changesOf, crossTrial, TRIAL_COLUMN, trialCell, worstOf } from './trial.ts';
 import { abilityOf, capital, causesOf, lastsWords, mutationWords, perksWords, round, share, SOON, STATUS_WORDS } from './words.ts';
 
 // The tables of what is a rule, straight from the game.
@@ -111,15 +111,16 @@ const proposed = ({ crosses: tables }: Results, id: SecretId): Line | null => {
 };
 const spread = (lines: readonly Line[], of: (line: Line) => number): Cell => { const values = lines.map(of); return { html: between(values), by: Math.max(...values) }; };
 const crossRow = (id: SecretId, results: Results, history: History): Row => {
-  const { crosses: tables, targets, limit } = results;
+  const { crosses: tables, targets, limit, trial } = results;
   const { name, ability, pair, perks } = secret(id);
   const [rates, now, coming, band] = [rateOf(id, tables), linesInGame(id), proposed(results, id), targets['specials']?.each];
+  const suggested = crossTrial(id, ability, trial, band, limit);
   const shown = coming === null ? now : [coming];
   const soon = PLAYERS.map((player) => tables[player]?.rows.find((row) => row.id === id)?.ability).find((each) => each !== undefined);
   return {
     id: `cross-${id}`, tone: toneOf(rates, tables, band, limit, history),
-    cells: [illustrated(crossImage(id), named(capital(name))), ...wonCells(rates, tables, band, limit, history), ...STATS.map((stat) => spread(shown, (line) => line[stat])), spread(shown, total)],
-    more: [detail('Made of:', text(pair.map(nameOf).join(' + '))), detail(`${capital(ability)}:`, sentence(perksWords(perks))),
+    cells: [illustrated(crossImage(id), named(capital(name), suggested.about)), ...wonCells(rates, tables, band, limit, history), ...suggested.cells, ...STATS.map((stat) => spread(shown, (line) => line[stat])), spread(shown, total)],
+    more: [detail('Made of:', text(pair.map(nameOf).join(' + '))), detail(`${capital(ability)}:`, sentence(perksWords(perks))), ...suggested.more,
       ...(soon === undefined ? [] : [detail(`${SOON}, only its own ability, ${soon.name}:`, sentence([soon.text.replace(/\.$/, '')]))]),
       ...(coming === null ? [] : [detail('In the game now:', text(`${STATS.map((stat) => `${stat} ${between(now.map((each) => each[stat]))}`).join(', ')}; ${between(now.map(total))} points`))])],
   };
@@ -136,7 +137,7 @@ const crossMarks = (results: Results, history: History): string[] => {
   return [...(off === 0 ? [] : [pill(`${off} off target`, 'warn')]), ...(high === null || high.count === 0 ? [] : [pill(`${high.count} above ${high.over}%`, high.count > high.most ? 'warn' : 'quiet')])];
 };
 export const crosses = (results: Results, history: History): Block => {
-  const { crosses: tables } = results;
+  const { crosses: tables, trial } = results;
   const waiting = SECRET_IDS.some((id) => proposed(results, id) !== null);
   return {
     id: 'crosses', title: 'Special crosses', gist: `${SECRET_IDS.length} · ${endsOfBest(SECRET_IDS.map((id) => ({ id, name: capital(secret(id).name) })), tables)}`,
@@ -145,8 +146,8 @@ export const crosses = (results: Results, history: History): Block => {
       '<p>In the lab you make a cross from two animals. You choose which of them gives each part, at least one part from each, and you choose one of their two abilities. A special cross always has the same stats and its own ability, whatever parts you choose.</p>',
       `<details><summary>Stats and abilities of a cross</summary><p>${text(`${capital(PARTS.map((part) => `the ${part} gives ${CARRIES[part].join(' and ')}`).join(', '))}. An ability that is a move needs the part that makes it, from the same animal. A cat never passes on its nine lives. An ordinary cross has at most ${RULES.cap} points. If its parts add up to more, its highest stat loses 1 point, again and again, until it has ${RULES.cap}. If some stats are equally high, the first one in the table loses it.`)}</p></details>`,
       `<p class="key">Press a name for its ability and its parents. ${SORTS} ${MARKED}</p>`,
-      table('Special crosses', [{ title: 'Cross' }, ...WON, ...STATS.map((stat) => ({ title: capital(stat), number: true })), { title: 'Points', number: true }], SECRET_IDS.map((id) => crossRow(id, results, history)).toSorted(byWins), true),
-      ...stamps(tables, history),
+      table('Special crosses', [{ title: 'Cross' }, ...WON, ...(trial?.crosses === undefined ? [] : [TRIAL_COLUMN]), ...STATS.map((stat) => ({ title: capital(stat), number: true })), { title: 'Points', number: true }], SECRET_IDS.map((id) => crossRow(id, results, history)).toSorted(byWins), true),
+      ...stamps(tables, history), ...(trial?.crosses === undefined ? [] : [sub(SOON), stamp(trial, runsEach(trial.crosses), history)]),
     ],
   };
 };

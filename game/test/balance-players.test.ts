@@ -186,12 +186,25 @@ check('what was measured with the coming changes stands beside what is in the ga
   has(rowIn(html, `animal-${WRONG}`), '|Over 90%|97%|');
   has(rowIn(html, `animal-${FINE}`), '|15%|±3|22%|±3|');
   assert.doesNotMatch(rowIn(html, `animal-${FINE}`), /Over|Under|Provisional|changes/);
-  has(partOf(html, 'animals'), 'With the changes being tested|not in the game yet');
+  has(partOf(html, 'animals'), 'With the suggested change|not in the game yet');
   has(partOf(html, 'wins'), '|77%|Over 30%|');
   assert.doesNotMatch(rowIn(triedPage('usual'), `animal-${WRONG}`), VERDICT);
 });
+// A special cross that is too weak today: its row is marked, and pressed open it says what is suggested, why, and what that wins.
+check('a special cross off its target is marked in its own row, which holds the suggested change and what it wins', () => {
+  const suggested = (note: string) => pageOf({ ...only('strong', but({ [CROSS]: 20 })), trial: { player: 'strong', date: BLANK.date, note: '', kinds: [], animals: [], crosses: [{ id: CROSS, ...rate(61), ability: { name: '', text: 'it acts twice after a dodge' }, note }] } }, NOW);
+  const html = suggested('Too weak: it wins 20% of runs.');
+  assert.match(html, new RegExp(`<tbody id="cross-${CROSS}" class="(?:warn|bad)"`));
+  has(rowIn(html, `cross-${CROSS}`), `|Under ${results.targets['specials']?.each?.[0] ?? 0}%|20%|±3|`, '|61%|±3|', '|changes|', `With the suggested change, ${secret(CROSS).ability}:|It acts twice after a dodge.`, '|Why:|Too weak: it wins 20% of runs.|');
+  assert.doesNotMatch(rowIn(html, `cross-${CROSS}`), /instead of/);
+  has(rowIn(html, `cross-${SECOND}`), '|not measured|');
+  assert.doesNotMatch(rowIn(html, `cross-${SECOND}`), /With the suggested change|changes\|/);
+  has(partOf(html, 'crosses'), 'With the suggested change|not in the game yet');
+  assert.doesNotMatch(rowIn(suggested(''), `cross-${CROSS}`), /Why:/);
+  assert.ok(!partOf(pageOf(only('strong', well), NOW), 'crosses').includes('With the suggested change'));
+});
 check('without a second set of numbers there is no empty column for it', () => {
-  for (const id of ['wins', 'animals']) assert.ok(!partOf(pageOf({ ...results, trial: undefined }, NOW), id).includes('With the changes'), id);
+  for (const id of ['wins', 'animals']) assert.ok(!partOf(pageOf({ ...results, trial: undefined }, NOW), id).includes('With the suggested change'), id);
 });
 
 check('the page says how the usual player plays, on which rules each table was measured, and names nobody', () => {

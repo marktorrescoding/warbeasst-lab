@@ -14,15 +14,15 @@ export type Rate = { readonly percent: Percent; readonly plusMinus: Percent; rea
 export type Dated = Omit<Measured, 'commit'> & { readonly commit?: string | undefined };
 // Without a commit these are proposals, played with rules that are not in the game.
 type Line = Readonly<Record<Stat, number>>;
-// provisional: this number may still move. stats and ability: only where they differ from the game.
-export type Tried = Rate & { readonly provisional?: boolean | undefined; readonly stats?: Line | undefined; readonly ability?: { readonly name: string; readonly text: string } | undefined };
+// provisional: this number may still move. stats and ability: only where they differ from the game; an ability without a name keeps its name. note: why the change is suggested.
+export type Tried = Rate & { readonly provisional?: boolean | undefined; readonly note?: string | undefined; readonly stats?: Line | undefined; readonly ability?: { readonly name: string; readonly text: string } | undefined };
 type Lines = Dated & { readonly rows: readonly (Tried & { readonly id: string; readonly stats: Line })[] }; // one fixed line of stats for each special cross
 type Rates<Name extends string> = Measured & { readonly rows: readonly (Rate & Readonly<Record<Name, string>>)[] };
 // all: what the kind should win on average. each: what a single one of them should win. few: no more than `most` of them above `over`.
 export type Band = readonly number[]; // from, to
 export type Target = { readonly goal: string; readonly all: Band; readonly each?: Band | undefined; readonly few?: { readonly over: number; readonly most: number } | undefined };
 // Everything measured again in the test version.
-type Trial = Dated & { readonly player: string; readonly kinds: readonly (Tried & { readonly kind: string })[]; readonly animals: readonly (Tried & { readonly id: string })[] };
+type Trial = Dated & { readonly player: string; readonly kinds: readonly (Tried & { readonly kind: string })[]; readonly animals: readonly (Tried & { readonly id: string })[]; readonly crosses?: readonly (Tried & { readonly id: string })[] | undefined };
 export type Results = {
   readonly updated: string;
   readonly limit: number; // nothing may win more

@@ -7,7 +7,7 @@ import type { SpeciesId, Stat } from '../src/rules/species.ts';
 
 // What each rule does, in plain words around its live number. A new ability has no words yet, and `npm run check` says so.
 // The second set of numbers: the version in which the next changes are tested.
-export const SOON = 'With the changes being tested';
+export const SOON = 'With the suggested change';
 export const NOT_YET = 'not in the game yet';
 export const round = (value: number): string => String(Math.round(value * 10) / 10);
 export const share = (value: number): string => `${round(value * 100)}%`;
