@@ -4,24 +4,20 @@ import { RULES } from '../rules/balance.ts';
 import { oddsOf } from '../rules/aim.ts';
 import { begin, fighter } from '../rules/fight.ts';
 import { PARTS } from '../rules/moves.ts';
-import { AREA_IDS } from '../rules/species.ts';
+import type { Status } from '../rules/moves.ts';
 import type { SpeciesId } from '../rules/species.ts';
 import { CREAM, GOLD, INK, makeCanvas } from './brush.ts';
 import { paintCard } from './controls.ts';
-import { coloursOf, coverOf } from './covers.ts';
-import type { CoverId } from './covers.ts';
 import { effectsFor, killsFor, levelShown, powerShown } from './facts.ts';
 import type { Lesson } from './howto.ts';
 import { poseFor } from './motion.ts';
 import type { Doing } from './motion.ts';
 import type { Pen } from './pen.ts';
 import { pictureOf } from './dots.ts';
-import { AREAS, edgeOf, MOODS, paintPill, skin } from './pill.ts';
-import { LEAVING, rearOf } from './rear.ts';
-import { sceneryOf } from './scenery.ts';
+import { MOODS } from './pill.ts';
 import { OTHER } from './crossrow.ts';
 
-// The small pictures on the how to play sheets, made of the same animals, signs and buttons as the game itself. Each is about 149 wide and 35 high.
+// The small pictures on the how to play sheets, made of the same animals, signs and buttons as the game itself. Each is about 149 wide and 35 high; on a sheet of five rows or more it is a sign of 15 by 15.
 type Box = readonly [number, number, number, number];
 const SOFT = '#8a76b8';
 const DARK = '#120d22';
@@ -79,16 +75,6 @@ const guardRow = (pen: Pen, [x, y]: readonly [number, number], mine: number, the
   pen.icon('bite', x + 82, y, ORANGE, 12);
   pips(pen, { x: x + 98, y: y + 4.4, w: 4.5, full: theirs, colour: ORANGE });
 };
-const button = (pen: Pen, words: string, id: CoverId | null, [x, y]: readonly [number, number]): void => {
-  const [w, h] = [66, 15];
-  const look = id === null ? skin(...LEAVING) : skin(...coloursOf(id));
-  paintPill(pen, [x, y, w, h], look, 'none', () => {
-    if (id === null) pen.dots(rearOf(fighter(born(purebred('dog')), 'player'), [116, 40], false), x + w - 58, y - 4);
-    else pen.dots(coverOf(id, 68, false), x - 13, y - 14);
-  });
-  pen.text(words, x + w / 2, y + 3.2, '#ffffff', { size: 0.85, align: 'middle', edge: edgeOf(look), room: w - 8 });
-};
-
 // A dog's first bite at a hare, on the same button as in a fight.
 const attackButton = (pen: Pen, box: Box): void => {
   const [you, foe] = [fighter(born(purebred('dog')), 'player'), fighter(born(purebred('hare')), 'prey')];
@@ -105,13 +91,9 @@ const pointer = (pen: Pen, x: number, y: number): void => {
   for (let k = 0; k < 4; k++) pen.rect(x - 3 + k, y + k, 7 - k * 2, 1, '#ff8f86');
 };
 
-const strip = (pen: Pen, [x, y]: readonly [number, number], mood: 'wild' | 'mutated'): void => {
-  for (const [i, id] of AREA_IDS.entries()) {
-    const box = [x + i * 24, y, 22, 16] as const;
-    const scenery = sceneryOf(`${mood} ${id}`, false);
-    pen.slab(box, AREAS[`${mood} ${id}`].face, 3);
-    if (scenery !== null) pen.inside(box, 3, () => { pen.dots(scenery, box[0] - 8, y - 17); });
-  }
+// Three statuses as three bars in their own colours, for the rows that explain them.
+const moods = (pen: Pen, [x, y]: readonly [number, number], all: readonly Status[]): void => {
+  for (const [k, status] of all.entries()) pen.slab([x + 4, y + 1 + k * 5, 13, 3.6], MOODS[status], 1.8);
 };
 const PICTURES: Readonly<Record<Lesson, (pen: Pen, x: number, y: number) => void>> = {
   turn: (pen, x, y) => {
@@ -163,26 +145,16 @@ const PICTURES: Readonly<Record<Lesson, (pen: Pen, x: number, y: number) => void
     pen.icon('skull', x + 58, y + 17, CREAM, 11);
     arrow(pen, x + 61, y + 33);
   },
-  lick: (pen, x, y) => { button(pen, 'lick wounds', 'lick', [x + 42, y + 24]); },
-  feast: (pen, x, y) => { button(pen, 'feast', 'feast', [x + 42, y + 24]); },
-  stalk: (pen, x, y) => { button(pen, 'stalk', 'stalk', [x + 42, y + 24]); },
-  retreat: (pen, x, y) => { button(pen, 'retreat', null, [x + 42, y + 24]); },
-  dna: (pen, x, y) => {
-    pen.icon('helix', x + 22, y + 22, '#8fd0ff', 19);
-    arrow(pen, x + 50, y + 32);
-    pen.dots(pictureOf('heart'), x + 68, y + 25);
-    frame(pen, 'wolf', [x + 94, y + 17, 40, 31], '#2b6e4b');
-  },
-  death: (pen, x, y) => {
-    pen.icon('bone', x + 9, y + 25, CREAM, 17);
-    arrow(pen, x + 31, y + 33);
-    pen.icon('helix', x + 43, y + 24, '#8fd0ff', 19);
-    for (const [i, [id, back, dx]] of ([['wolf', '#2b6e4b', 0], ['lion', '#a8600f', -3], ['grizzly', '#566a8a', -11]] as const).entries()) frame(pen, id, [x + 69 + i * 25, y + 19, 22, 28], back, { dx });
-  },
-  goal: (pen, x, y) => {
-    strip(pen, [x + 4, y + 14], 'wild');
-    strip(pen, [x + 4, y + 33], 'mutated');
-  },
+  moves: (pen, x, y) => { pen.icon('leg', x + 3, y, ORANGE, 15); },
+  broken: (pen, x, y) => { pen.icon('bone', x + 3, y, '#ff8b98', 15); },
+  status: (pen, x, y) => { moods(pen, [x, y], ['bleed', 'poison', 'stun']); },
+  more: (pen, x, y) => { moods(pen, [x, y], ['blind', 'fear', 'rage']); },
+  stand: (pen, x, y) => { pen.dots(pictureOf('heart'), x + 4, y + 2); },
+  spoils: (pen, x, y) => { pen.icon('skull', x + 3, y, CREAM, 15); },
+  retreat: (pen, x, y) => { pen.icon('back', x + 3, y, '#c9a8ff', 15); },
+  dna: (pen, x, y) => { pen.icon('helix', x + 3, y, '#8fd0ff', 15); },
+  death: (pen, x, y) => { pen.icon('bone', x + 3, y, CREAM, 15); },
+  goal: (pen, x, y) => { pen.icon('trophy', x + 3, y, GOLD, 15); },
   pods: (pen, x, y) => {
     frame(pen, 'lion', [x + 4, y + 17, 40, 31], '#2f8a62');
     pen.icon('helix', x + 50, y + 25, GOLD, 15);

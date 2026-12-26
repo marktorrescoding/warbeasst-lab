@@ -84,18 +84,20 @@ check('it says how charge starts and what a last stand costs', () => {
   const { start, apart, rally: { cost } } = RULES;
   has(plain(page), `start with ${start - apart}, ${start} and ${start + apart} charge`, `buy it back for ${cost} DNA`, '2 last stands instead of 1');
 });
-check('the new rules name every animal and special cross once, each with wins that give its percent', () => {
-  const { each } = next;
-  const ids = Object.values(each).flat().map(({ id }) => id);
-  assert.deepEqual(ids.toSorted(), [...EVERYONE, ...SECRET_IDS].toSorted());
-  for (const { id, percent, wins, lives } of Object.values(each).flat()) {
-    assert.ok(Math.abs((wins / lives) * 100 - percent) < 0.06, id);
-    assert.ok(page.includes(`<tbody id="next-${id}">`), id);
+check('the part to decide holds every row it was given, and an animal or special cross has one row only, in its own table', () => {
+  const rows = next.sections.flatMap((section) => section.rows);
+  assert.ok(rows.length > 0);
+  for (const { id, what, facts } of rows) {
+    assert.ok(what !== '' && facts !== '', id);
+    has(rowIn(page, `next-q-${id}`), what);
   }
+  assert.equal(new Set(rows.map(({ id }) => id)).size, rows.length);
+  for (const id of [...EVERYONE.map((each) => `animal-${each}`), ...SECRET_IDS.map((each) => `cross-${each}`)]) assert.equal(page.split(`<tbody id="${id}"`).length, 2, id);
+  for (const id of [...EVERYONE, ...SECRET_IDS]) assert.ok(!page.includes(`id="next-${id}"`), id);
 });
 check('long tables start closed, and what they hold is still in the page', () => {
   const open = [...page.matchAll(/<details class="block" id="([^"]+)" open>/g)].map(([, id]) => id);
-  assert.deepEqual(open, results.waiting.length === 0 ? ['next', 'wins'] : ['next', 'wins', 'waiting']); // next: three short tables; its long one is a part of its own, closed
+  assert.deepEqual(open, results.waiting.length === 0 ? ['next', 'wins'] : ['next', 'wins', 'waiting']); // next: a few short tables
 });
 check('the page is one safe file that loads nothing', () => {
   assert.match(page, /^<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Game balance<\/title><meta name="claude:search" content="[^"]+">/);

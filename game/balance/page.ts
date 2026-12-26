@@ -46,11 +46,11 @@ const panel = (rules: string): string => `<aside id="notes" aria-label="Your com
 <details id="note-past" open><summary id="note-count">Comments</summary><p id="note-news" class="key"></p><ul id="note-list"></ul></details>
 </aside>`;
 
-const NAV = [['next', 'New rules'], ['wins', 'Win rates'], ['animals', 'Animals'], ['crosses', 'Special crosses'], ['lab', 'The lab'], ['mutations', 'Mutations'], ['stats', 'Stats'], ['hits', 'Chance to hit'], ['statuses', 'Statuses'], ['enemies', 'Enemies'], ['round-two', 'Round two'], ['changes', 'Changes']] as const;
+const NAV = [['next', 'To decide'], ['wins', 'Win rates'], ['animals', 'Animals'], ['crosses', 'Special crosses'], ['lab', 'The lab'], ['mutations', 'Mutations'], ['stats', 'Stats'], ['hits', 'Chance to hit'], ['statuses', 'Statuses'], ['enemies', 'Enemies'], ['round-two', 'Round two'], ['changes', 'Changes']] as const;
 const STYLE = readFileSync(new URL('page.css', import.meta.url), 'utf8');
 const HOT = readFileSync(new URL('hot.html', import.meta.url), 'utf8'); // claude.ai's own, as it is: a new version of the page keeps what you were writing
 export const pageOf = (results: Results, history: History): string => {
-  const blocks = [...next(results), winRates(results, history), animals(results, history), crosses(results, history), lab(results), farmRates(results, history), mutations(results, history), statsTable(results, history), hitRules(), statuses(), enemies(), roundTwo(), ...news(results, history)];
+  const blocks = [...next(), winRates(results, history), animals(results, history), crosses(results, history), lab(results), farmRates(results, history), mutations(results, history), statsTable(results, history), hitRules(), statuses(), enemies(), roundTwo(), ...news(results, history)];
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Game balance</title><meta name="claude:search" content="${text(about)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
