@@ -42,7 +42,10 @@ async def run(browser, url):
       s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature could not hunt');
       m=go(s,{do:'forage',by:1});ok(m.players[0].food===10&&m.players[0].field[0].rest,'forage gives 1 food and tires');ok(!E.tryMove(m,{do:'forage',by:1}),'foraged twice');ok(!E.tryMove(T([X(1,null,'orca')],[]),{do:'forage',by:1}),'a strong creature foraged');
       s.players[0].food=2;ok(!E.tryMove(s,{do:'play',card:'orca'}),'played without enough food');ok(go(s,{do:'play',card:'goat'}).players[0].food===1&&go(s,{do:'play',card:'rabbit'}).players[0].food===2,'wrong food cost');
-      ok(E.ord({...s,first:0},1).join()==='0,1'&&E.ord({...s,first:0},2).join()==='1,0','the first turn does not pass on');
+      // a full game: everyone gets one turn between a player's turns, then whoever went first gets one last hunt
+      {let g=E.newGame(['a','b','c'],{seed:3}),T=[];ok(g.players.map(p=>p.food).sort().join()==='2,2,3'&&g.players[g.first].food===3,'extra food for the first player');while(!g.over){const a=g.ask;if(a.do==='turn'){const id=g.round+(g.last?9:0)+':'+a.p;if(T.at(-1)!==id)T.push(id)}g=go(g,E.bot(E.view(g,a.p)))}
+        T.forEach((t,i)=>{if(i)ok((+T[i].split(':')[1]-+T[i-1].split(':')[1]+3)%3===1||g.ev.some(e=>e.e==='skip'),'turn order changed')})}
+      {let g=T([X(1,null,'lion'),X(2,'cobra',null)],[X(3,'rabbit',null,{hid:true})],['bat']);g.round=8;g.turn=1;g.ask={p:1,do:'turn'};g=go(g,end);ok(g.last&&g.ask.p===0&&E.moves(g).every(m=>m.do==='attack'||m.do==='end')&&E.moves(g).some(m=>m.do==='attack'&&m.at===3),'no last hunt for the first player');ok(go(g,{do:'attack',by:1,at:3}).over,'the game should end after the last hunt')}
       ok(!E.tryMove(m,hit),'merged and attacked in one turn');
       m=go(m,{do:'play',card:'rabbit'});ok(m.ask.p===1,'turn should be over after two actions');ok(!E.tryMove({...m,ask:{p:0,do:'turn'},turn:0,did:{play:1}},{do:'play',card:'lion'}),'two card plays in a turn');
       m=go(T([],[X(3,null,'horse')],['lion']),{do:'play',card:'lion'});ok(m.ask.p===1,'nothing left to do, but the turn went on');

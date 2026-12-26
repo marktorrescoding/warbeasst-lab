@@ -14,7 +14,7 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 - **Food:** everyone starts with 2. Weak animals are free; strong ones cost 1, 2 or 3 (numbers adding up to 12 or less, 15 or less, or more).
 - **Forage:** only weak, unmerged creatures can. One finds 1 food, then rests on your next turn.
 - **Kills are food:** 1 for a weak creature, 2 for a strong one, and a merged one counts both its animals, to whoever makes the kill.
-- **The first turn passes on every round**, so nobody is always last.
+- **Turns go round in the same order**, so everyone gets exactly one turn to answer whatever a rival does. After round 8, whoever went first gets **one last hunt** (no playing or merging, and nothing can hide), so no merge goes unanswered. With 3 or more players they also start with 1 extra food.
 - **Hunt** with any creature that isn't resting: both creatures deal their attack to each other. Damage stays as a red counter; the printed numbers never change.
 - **Merge** any two unmerged creatures you have in play. Weak with strong: purple is the tens and green the ones, so 3 and 8 make 38. Two of the same kind only add up (9 and 8 make 17), so it's rarely worth it. Merging clears all damage and poison. You get the top half of one card and the bottom half of the other, and choose who goes on top.
 - A **merged** creature is hard to control: after it hunts, it can't hunt on your next turn.
@@ -26,7 +26,10 @@ Hundreds of games between computer players per version, 4 players unless noted. 
 | Tried | Result |
 |---|---|
 | Killer heals by the dead creature's health | Dropped by the owner: it rewards constant attacking. |
-| Same player first every round | The last seat won more: 14/23/28/36% by turn order. Reversing the last round, alternating directions and extra starting food didn't fix it. Passing the first turn on did (about 25% each; 20/20/20/22/18% with 5). |
+| Same player first every round | The last seat won more: 14/23/28/36% by turn order. Reversing the last round, alternating directions and extra starting food didn't fix it. Passing the first turn on evened it out, but was dropped by the owner: rivals could play and merge before you got a turn. |
+| Same order, plus one last hunt for whoever went first and 1 extra food for them (not with 2 players) | Kept. By turn order: 56/44% with 2 players, 31/32/37 with 3, 22/24/23/31 with 4, 18/21/18/19/24 with 5 (700 to 2000 games each). |
+| The game ends at a random point in round 8 | About as even, but robs people of a turn. Dropped. |
+| No merging in the last round | Fewer merges, no fairer. Dropped. |
 | Merging costs food | Fewer merges (1.4 a player down to 1.1 or 0.7). Dropped. |
 | Pay food to wake a resting hybrid | Hardly ever used. Dropped. |
 | Leftover food adds strength at the end | Players hoarded and hunted less. Dropped. |
