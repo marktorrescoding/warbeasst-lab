@@ -176,6 +176,7 @@ function view(s,seat){const v=JSON.parse(JSON.stringify(s)),hide=a=>a.map(()=>nu
   delete v.seed;v.deck=v.deck.length;v.pile=v.pile.length;v.bosses=v.bosses.length;
   v.players.forEach((p,i)=>{if(i!==seat){p.hand=hide(p.hand);if(v.ask&&v.ask.do==='build')p.beast={head:null,body:null,limbs:null}}}); // first beasts are built in secret
   v.ev.forEach(e=>{if(e.p!==seat)delete e.mine});
+  v.ev=v.ev.slice(-30);
   if(v.fight&&!v.over)for(const k in v.fight.c)if(+k!==seat&&!(v.fight.open===+k))v.fight.c[k]=hide(v.fight.c[k]);
   return v}
 // Try a move on a copy, so an illegal one changes nothing.

@@ -1,6 +1,6 @@
 """The card game (cards/): the rules engine, a full game on a phone screen, and an online game between two separate browsers.
 
-The online part needs a local meeting point: `npm i peer` somewhere and set WB_PEER to that folder, or it is skipped.
+The online part needs a local meeting point: `npm i peer aedes ws` somewhere and set WB_PEER to that folder, or it is skipped.
 """
 import asyncio, os, pathlib, socket, subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -40,28 +40,36 @@ async def run(browser, url):
     d = os.environ.get("WB_PEER")
     if not d: print("   (online play skipped: set WB_PEER)"); return bad
     with socket.socket() as s: s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]
+    with socket.socket() as s: s.bind(("127.0.0.1", 0)); rport = s.getsockname()[1]
     srv = subprocess.Popen(["node", d + "/node_modules/peer/dist/bin/peerjs.js", "--host", "127.0.0.1", "--port", str(port)], stdout=subprocess.DEVNULL)
+    rel = subprocess.Popen(["node", "-e", f"const A=require('aedes'),W=require('ws');const mk=A.Aedes&&A.Aedes.createBroker?A.Aedes.createBroker():Promise.resolve(new (A.Aedes||A)());mk.then(b=>new W.WebSocketServer({{host:'127.0.0.1',port:{rport}}}).on('connection',(w,q)=>b.handle(W.createWebSocketStream(w),q)))"], cwd=d)
     try:
-        await asyncio.sleep(1.5)
-        init = f"localStorage.setItem('wbs.broker',JSON.stringify({{host:'127.0.0.1',port:{port},path:'/',secure:false,config:{{iceServers:[]}}}}));"
-        a, b = await page(init), await page(init)
-        await a.goto(url + "/cards/", wait_until="domcontentloaded"); await a.fill("#nme", "Ann"); await a.click("#mk")
-        await a.wait_for_selector(".code", timeout=15000); code = await a.inner_text(".code")
-        await b.goto(url + "/cards/#" + code, wait_until="domcontentloaded"); await b.fill("#jnme", "<b>Bo"); await b.click(".sheet [data-y]")
-        await a.wait_for_selector(".sheet [data-g]:not([disabled])", timeout=20000); await a.click(".sheet [data-g]")
-        dropped = 0
-        for i in range(6000):
-            x, y = await a.evaluate(AUTO), await b.evaluate(AUTO)
-            if x == "over" and y == "over": break
-            n = await a.evaluate("WBT.S&&WBT.S.v?WBT.S.v.round:0")
-            if not dropped and n >= 2: dropped = 1; await b.reload(wait_until="domcontentloaded")          # the friend's browser reloads mid-game
-            elif dropped == 1 and n >= 3: dropped = 2; await a.reload(wait_until="domcontentloaded"); await a.click("#rsm")  # then the host's
-            await a.wait_for_timeout(15)
-        else: bad.append("online game didn't finish: " + str(await a.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")) + str(await b.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")))
-        if not bad:
-            f = "WBT.S.v.players.map(WBT.E.fame).join()"
-            if await a.evaluate(f) != await b.evaluate(f): bad.append("the two browsers disagree on the score")
-            if dropped < 2: print("   (game ended before the host reload was tried)")
+        await asyncio.sleep(2)
+        for way in ('direct', 'relay'):
+            bad += await online(page, url, way, port, rport)
     except Exception as e: bad.append("online: " + str(e)[:300])
-    finally: srv.terminate()
+    finally: srv.terminate(); rel.terminate()
     return bad
+
+async def online(page, url, way, port, rport):
+    bad = []
+    init = f"localStorage.setItem('wbs.broker',JSON.stringify({{host:'127.0.0.1',port:{port if way == 'direct' else 9},path:'/',secure:false,config:{{iceServers:[]}}}}));localStorage.setItem('wbs.relay','[\"ws://127.0.0.1:{rport if way == 'relay' else 9}\"]');"
+    a, b = await page(init), await page(init)
+    await a.goto(url + "/cards/", wait_until="domcontentloaded"); await a.fill("#nme", "Ann"); await a.click("#mk")
+    await a.wait_for_selector(".code", timeout=15000); code = await a.inner_text(".code")
+    await b.goto(url + "/cards/#" + code, wait_until="domcontentloaded"); await b.fill("#jnme", "<b>Bo"); await b.click(".sheet [data-y]")
+    await a.wait_for_selector(".sheet [data-g]:not([disabled])", timeout=45000); await a.click(".sheet [data-g]")
+    dropped = 0
+    for i in range(9000):
+        x, y = await a.evaluate(AUTO), await b.evaluate(AUTO)
+        if x == "over" and y == "over": break
+        n = await a.evaluate("WBT.S&&WBT.S.v?WBT.S.v.round:0")
+        if not dropped and n >= 2: dropped = 1; await b.reload(wait_until="domcontentloaded")          # the friend's browser reloads mid-game
+        elif dropped == 1 and n >= 3: dropped = 2; await a.reload(wait_until="domcontentloaded"); await a.click("#rsm")  # then the host's
+        await a.wait_for_timeout(15)
+    else: bad.append("online game didn't finish: " + str(await a.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")) + str(await b.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")))
+    if not bad:
+        f = "WBT.S.v.players.map(WBT.E.fame).join()"
+        if await a.evaluate(f) != await b.evaluate(f): bad.append("the two browsers disagree on the score")
+        if dropped < 2: print("   (game ended before the host reload was tried)")
+    return [f"online ({way}): {x}" for x in bad]

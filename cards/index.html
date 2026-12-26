@@ -96,7 +96,7 @@ ol,ul{margin:0;padding-left:22px;display:grid;gap:7px}
 <div id="table" hidden></div><div class="dock" id="dock" hidden></div>
 <div id="sheets"></div><div id="toast" role="status" hidden></div>
 <script>window.WB_ARTDIR='../art/';</script>
-<script src="data.js"></script><script src="engine.js"></script><script src="beast.js"></script><script src="peerjs.min.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="beast.js"></script><script src="peerjs.min.js"></script><script src="relay.js"></script>
 <script>
 {
 const D=WBD,E=WBE,C=E.C,SL=D.SLOTS,$=i=>document.getElementById(i),SN={head:'Head',body:'Body',limbs:'Limbs'},KINC={M:'--M',R:'--R',F:'--F',A:'--A',S:'--S'};
@@ -186,7 +186,7 @@ function draw(){if(!S||!S.v)return;const v=S.v,a=v.ask||{},my=mine()&&!S.wait&&!
 const hidden=()=>S.v.ask&&S.v.ask.do==='build';
 
 // ---------- sheets ----------
-function openSheet(h,o={}){closeSheet();const d=document.createElement('div');d.className='veil';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;$('sheets').append(d);sheet={d,...o};if(!o.hold)d.addEventListener('click',e=>{if(e.target===d){closeSheet();o.out&&o.out()}});paint(d);d.querySelector('.go,button')?.focus({preventScroll:true});return d}
+function openSheet(h,o={}){closeSheet();const d=document.createElement('div');d.className='veil';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;$('sheets').append(d);sheet={d,...o};if(!o.hold)d.addEventListener('click',e=>{if(e.target===d){closeSheet();o.out&&o.out()}});paint(d);(d.querySelector('.go:not([disabled])')||d.querySelector('button'))?.focus({preventScroll:true});return d}
 function closeSheet(){if(sheet){sheet.d.remove();clearTimeout(sheet.t);sheet=null}}
 const on=(d,q,f)=>d.querySelectorAll(q).forEach(b=>b.onclick=e=>{e.stopPropagation();f(b,e)});
 function cardSheet(id,act){const c=C(id),d=openSheet(`<h2>${esc(c.n)}</h2><p class="soft">${D.KIN[c.kin].n}. ${D.KIN[c.kin].sub}</p><div style="height:120px;text-align:center"><img src="../art/full/${id}.webp" alt="" style="height:120px;max-width:100%;object-fit:contain"></div><div class="kv">${SL.map(k=>strip(id,k)).join('')}</div><p>Burn it in a fight for <b>+${c.adr}</b>. As a trophy it's worth <b>${c.fame} fame</b>.</p><div class="acts"><button data-x>Close</button>${act?`<button class="go" data-y>${act.t}</button>`:''}</div>`);
@@ -250,27 +250,29 @@ $('dock').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;const 
     if(my&&(a.do==='build'||a.do==='main'&&S.v.spl<2)){sel=sel===id?null:id;return draw()}return cardSheet(id)}
   if(!my)return;if(d.a==='info')return cardSheet(sel);if(d.a==='built'){const m={...build};return send(m)}if(d.a==='forage')return send({do:'forage'});if(d.a==='disc')return send({cards:burn});if(d.a==='reopen')return after()};
 
-// ---------- online: the host's browser runs the game, friends connect straight to it ----------
+// ---------- online: the host's browser runs the game. Friends connect straight to it, or through a relay (relay.js) if their network blocks that ----------
 const net={peer:null,c:null},PRE='wbsplice-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const mkCode=()=>Array.from({length:5},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
 const pOpt=()=>LS.get('broker')||{};
 const link=()=>location.origin+location.pathname+'#'+S.code;
-function netStop(){clearInterval(net.iv);clearTimeout(net.re);const p=net.peer;net.peer=net.c=null;if(p)try{p.destroy()}catch(e){}}
-function hostUp(){const code=S.code;let p;netStop();net.peer=p=new Peer(PRE+code,pOpt());
-  p.on('open',()=>{S&&(S.up=true);if(S&&!S.s)lobby()});
+function netStop(){clearInterval(net.iv);clearTimeout(net.re);const p=net.peer,c=net.c;net.peer=net.c=null;if(net.rl)net.rl.stop();net.rl=null;if(c)try{c.close()}catch(e){}if(p&&p.destroy)try{p.destroy()}catch(e){}}
+function hostUp(){const code=S.code;let p;const up=()=>{if(net.peer===p&&S&&!S.up){S.up=true;if(!S.s)lobby()}};netStop();net.peer=p=new Peer(PRE+code,pOpt());net.rl=Relay.host(code,accept,LS.get('relay')||undefined,up);
+  p.on('open',up);
   p.on('disconnected',()=>{if(net.peer===p)setTimeout(()=>{if(net.peer===p&&!p.destroyed)try{p.reconnect()}catch(e){}},1500)});
   p.on('error',e=>{if(net.peer!==p)return;if(e.type==='unavailable-id'&&S&&!S.s&&!S.up){S.code=mkCode();return hostUp()}
-    if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){if(S&&!S.up&&!S.s){S.err="Can't reach the connection service. Trying again…";lobby()}clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S)hostUp()},4000)}});
-  p.on('connection',c=>{let seat=null;const send1=x=>{if(c.open)c.send(x)};
+    if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){if(S&&!S.up&&!S.s){S.err="Can't reach the connection service. Trying again…";lobby()}clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S&&!S.seats.some(x=>x.kind==='net'&&x.on))hostUp()},15000)}});
+  p.on('connection',accept);
+  net.iv=setInterval(()=>{if(!S||!S.seats)return;for(const x of S.seats)if(x.kind==='net'&&x.on&&Date.now()-x.at>20000){x.on=false;if(S.s)draw();cast()}},5000)}
+// One friend's connection, whichever way it came in.
+function accept(c){let seat=null;const send1=x=>{if(c.open)c.send(x)};
     c.on('data',m=>{if(!S||!m||typeof m!=='object')return;
       if(m.t==='hi'){const tok=String(m.tok||'').slice(0,40),n=String(m.name||'Friend').trim().slice(0,14)||'Friend';if(!tok)return;
         let i=S.seats.findIndex(x=>x.tok===tok);if(i<0){if(S.s||S.seats.length>=5)return send1({t:'full'});S.seats.push({n,kind:'net',tok});i=S.seats.length-1}
         seat=S.seats[i];if(seat.c&&seat.c!==c)try{seat.c.close()}catch(e){}if(!S.s)seat.n=n;seat.c=c;seat.on=true;seat.at=Date.now();cast();S.s?draw():lobby()}
       else if(seat&&seat.c===c){seat.at=Date.now();if(!seat.on){seat.on=true;cast();S.s&&draw()}
-        if(m.t==='ping')send1({t:'pong'});
+        if(m.t==='ping'){send1({t:'pong'});if(S.s&&m.n!==S.s.n)tell(S.seats.indexOf(seat))} // a message got lost: send the table again
         if(m.t==='move'&&S.s){const i=S.seats.indexOf(seat);if(S.s.ask&&S.s.ask.p===i&&m.n===S.s.n&&!seat.auto){const r=E.tryMove(S.s,m.m);if(r){S.s=r;sel=null;step();return}}tell(i)}}});
-    c.on('close',()=>{if(seat&&seat.c===c){seat.on=false;seat.c=null;if(S){if(!S.s){S.seats=S.seats.filter(x=>x!==seat);lobby()}else{toast(esc(seat.n)+' lost connection. They can reopen the link.');draw()}cast()}}})});
-  net.iv=setInterval(()=>{if(!S||!S.seats)return;for(const x of S.seats)if(x.kind==='net'&&x.on&&Date.now()-x.at>20000){x.on=false;if(S.s)draw();cast()}},5000)}
+    c.on('close',()=>{if(seat&&seat.c===c){seat.on=false;seat.c=null;if(S){if(!S.s){S.seats=S.seats.filter(x=>x!==seat);lobby()}else{toast(esc(seat.n)+' lost connection. They can reopen the link.');draw()}cast()}}})}
 const seatsPub=()=>S.seats.map(x=>({n:x.n,kind:x.kind,on:x.kind!=='net'||!!x.on}));
 function tell(i){const x=S.seats[i];if(x.kind!=='net'||!x.c||!x.c.open)return;x.c.send(S.s?{t:'state',v:E.view(S.s,i),me:i,seats:seatsPub(),g:S.g}:{t:'lobby',seats:seatsPub(),me:i})}
 function cast(){if(S.mode==='host')S.seats.forEach((_,i)=>tell(i))}
@@ -285,20 +287,24 @@ const myTok=code=>{let t=LS.get('tok.'+code);if(!t){t=Array.from(crypto.getRando
 function join(code,name){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return toast('A game code has 5 letters or numbers.');
   S={mode:'guest',code,name,seats:[],v:null};LS.set('join',{code,name});history.replaceState(null,'','#'+code);waitSheet('Finding the table…');dial()}
 function waitSheet(t,seats){if(S.v)return toast(t);const d=openSheet(`<h2>Joining ${esc(S.code)}</h2><p>${t}</p>${seats?`<div class="kv">${seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${i===S.me?'You':x.kind==='bot'?'Computer':i===0?'Host':'Joined'}</span></div>`).join('')}</div>`:''}<div class="acts"><button data-l>Cancel</button></div>`,{hold:1});on(d,'[data-l]',leave)}
-function dial(){netStop();let last=Date.now(),open=false;const p=net.peer=new Peer(pOpt()),again=(ms,t)=>{if(net.peer!==p)return;if(t)waitSheet(t);clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S&&S.mode==='guest')dial()},ms)};
-  p.on('open',()=>{const c=net.c=p.connect(PRE+S.code,{reliable:true});
-    c.on('open',()=>{open=true;last=Date.now();c.send({t:'hi',name:S.name,tok:myTok(S.code)})});
-    c.on('data',m=>{if(net.peer!==p||!S)return;last=Date.now();
+// Ways to reach the host, tried in turn: direct first, then each relay. The one that worked is tried first next time.
+function dial(){netStop();const urls=LS.get('relay')||Relay.URLS,way=(net.way||0)%(urls.length+1),me=net.peer={};let last=Date.now(),heard=false;
+  const again=(ms,t,next)=>{if(net.peer!==me)return;if(next)net.way=way+1;if(t)waitSheet(t);clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===me&&S&&S.mode==='guest')dial()},ms)};
+  const use=c=>{net.c=c;c.on('open',()=>{if(net.peer!==me)return;last=Date.now();c.send({t:'hi',name:S.name,tok:myTok(S.code)})});
+    c.on('data',m=>{if(net.peer!==me||!S||!m)return;last=Date.now();heard=true;net.way=way;fromHost(m)});
+    c.on('close',()=>heard?again(1500,'Lost the host. Reconnecting…'):again(500,null,true))};
+  if(way===0){const p=new Peer(pOpt());me.destroy=()=>p.destroy();p.on('open',()=>{if(net.peer===me)use(p.connect(PRE+S.code,{reliable:true}))});p.on('error',()=>{if(!heard)again(300,null,true)})}
+  else use(Relay.join(S.code,urls[way-1]));
+  net.iv=setInterval(()=>{if(net.peer!==me)return;if(net.c&&net.c.open)net.c.send(heard?{t:'ping',n:S.v?S.v.n:0}:{t:'hi',name:S.name,tok:myTok(S.code)});
+    if(Date.now()-last>(heard?14000:9000)){last=Date.now();again(0,heard?'Reconnecting…':way===urls.length?(S.v?'The host is away. Waiting for them…':'No answer yet. Check the code, and that the host still has the game open.'):null,true)}},3000)}
+function fromHost(m){
       if(m.t==='full'){const t='That game is full or already started.';leave();toast(t)}
       if(m.t==='lobby'){S.me=m.me;S.seats=m.seats;S.v=null;waitSheet('You\'re in. Waiting for the host to start.',m.seats)}
       if(m.t==='state'){const fresh=!S.v||m.v.n<S.v.n,same=S.v&&m.v.n===S.v.n&&S.v.ask&&m.v.ask&&S.v.ask.p===m.v.ask.p&&S.v.ask.do===m.v.ask.do&&m.v.players[m.me].hand.length===S.v.players[S.me].hand.length&&(S.v.draws===m.v.draws);
         S.seats=m.seats;S.me=m.me;S.v=m.v;const w=S.wait;S.wait=false;
         if(fresh){shown=m.v.ev.length&&m.v.n>8?m.v.n:0;sel=null;burn=[];build={};busy=false;$('home').hidden=true;$('table').hidden=$('dock').hidden=false;closeSheet();news()}
         else if(same&&!w){if(!sheet)draw()}
-        else{sel=null;burn=[];build={};news()}}});
-    c.on('close',()=>again(1500,'Lost the host. Reconnecting…'))});
-  p.on('error',e=>again(4000,e.type==='peer-unavailable'?(S&&S.v?'The host is away. Waiting for them…':'No table with that code right now. Still looking…'):'Connection trouble. Trying again…'));
-  net.iv=setInterval(()=>{if(net.peer!==p)return;if(open&&net.c&&net.c.open)net.c.send({t:'ping'});if(Date.now()-last>(open?14000:20000)){last=Date.now();again(0,'Reconnecting…')}},4000)}
+        else{sel=null;burn=[];build={};news()}}}
 addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;if(S.mode==='guest'&&!(net.c&&net.c.open))dial();if(S.mode==='host'&&net.peer&&net.peer.disconnected&&!net.peer.destroyed)try{net.peer.reconnect()}catch(e){}});
 
 // ---------- home ----------

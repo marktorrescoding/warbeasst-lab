@@ -25,11 +25,17 @@ First to 15 fame wins (12 with five players). A trophy from all five animal grou
 | `index.html` | The table, phone first, and online play. |
 | `beast.js` | Generated from the main game's drawing code by `tools/build_card_art.py`. The deploy rebuilds it. Never edit it. |
 | `sim.js` | `node cards/sim.js 2000` plays thousands of games and prints length, balance and upsets. Run it before and after any rule change. |
+| `relay.js` | The second way to connect: a tiny MQTT client plus encryption. |
 | `peerjs.min.js` | PeerJS 1.5.5 (MIT). |
 
 ## Online play
 
-The host's browser runs the game and friends connect straight to it (WebRTC through PeerJS; its free public server only introduces the browsers). Friends' browsers get only what `view()` allows, so hands, burned cards and the deck stay secret from them. The host's own browser holds the whole game, so a host who opens the developer tools could peek. Either side can reload and carry on. The host has to keep the page open.
+The host's browser runs the game. Friends reach it one of two ways, tried in turn without them noticing:
+
+1. Directly, browser to browser (WebRTC through PeerJS; its free public server only introduces them).
+2. Through a public MQTT relay (`relay.js`), for networks that block the first. Messages are encrypted with a key made from the game code. The relays are free test servers with no promise of uptime: if the game gets popular, run our own and change `URLS`.
+
+Friends' browsers get only what `view()` allows, so hands, burned cards and the deck stay secret from them. The host's own browser holds the whole game, so a host who opens the developer tools could peek. Either side can reload and carry on. The host has to keep the page open.
 
 ## Simulated games, 2026-12-25 (computer players, 800 per size)
 
