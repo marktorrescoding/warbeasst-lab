@@ -376,3 +376,16 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Smilodon a little bear-like; ostrich plumes on hybrids look like sticks; honeybee abdomen hidden by wings.
+
+## 2026-12-26 09:00, animals round 7: thirteen from the full line-up (`claude/graphics-rounds`)
+
+**Changed** (picture in `docs/art-progress/graphics-7.webp`)
+- **Irish elk:** huge hand-shaped antlers with points round the edge. **Megatherium:** a ground sloth (big hips, small long head, pale claws, heavy prop tail), no longer a second cave bear.
+- **Tube worm:** white tube with a red plume. **Pompeii worm:** fleece of pale bacteria on its back, feathery gills.
+- **Woolly rhino:** tall curved front horn at the end of the snout, small ears. **Smilodon:** leaner back, smaller feet and ears.
+- **Quetzalcoatlus, Pteranodon:** longer beaks; long neck on the first, long crest on the second.
+- **Elephant:** big ear. **Giraffe:** longer neck. **Porcupine:** long banded quills. **Whip spider:** lighter body. **Honeybee:** wings raised so the striped abdomen shows.
+
+**Still weak (next time)**
+- Quetzalcoatlus and Pteranodon bodies are still bird-round; hippo muzzle small; dunkleosteus and hagfish plain.
+- Ostrich plumes on hybrids look like sticks. The mole-rat is left for the owner.
