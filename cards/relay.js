@@ -2,7 +2,8 @@
 // Everything is encrypted with a key made from the game code, and the topic name is a hash of it, so the relay sees neither.
 // Relay.host(code, onConn, urls) and Relay.join(code, url) hand back objects that look like PeerJS connections: open, send, on('open'|'data'|'close'), close.
 (function(G){
-const URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],te=new TextEncoder(),td=new TextDecoder();
+// The first one uses the normal web port, 443, which even strict networks allow.
+const URLS=['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],te=new TextEncoder(),td=new TextDecoder();
 const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
 const pkt=(h,...parts)=>{let n=parts.reduce((m,p)=>m+p.length,0);const L=[];do{let b=n&127;n>>=7;if(n)b|=128;L.push(b)}while(n);const out=new Uint8Array(1+L.length+parts.reduce((m,p)=>m+p.length,0));out[0]=h;out.set(L,1);let o=1+L.length;for(const p of parts){out.set(p,o);o+=p.length}return out};
 // Just enough of MQTT 3.1.1: connect, subscribe to one topic, publish, keep alive.

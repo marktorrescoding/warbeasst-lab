@@ -30,7 +30,7 @@ First to 15 fame wins (12 with five players). A trophy from all five animal grou
 
 ## Online play
 
-The host's browser runs the game. Friends reach it one of two ways, tried in turn without them noticing:
+The host's browser runs the game. Friends reach it one of two ways. Both are tried at once and the first to be answered is used:
 
 1. Directly, browser to browser (WebRTC through PeerJS; its free public server only introduces them).
 2. Through a public MQTT relay (`relay.js`), for networks that block the first. Messages are encrypted with a key made from the game code. The relays are free test servers with no promise of uptime: if the game gets popular, run our own and change `URLS`.
