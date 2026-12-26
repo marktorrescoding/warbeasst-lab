@@ -38,7 +38,6 @@ const QUESTIONS = [
   q('bigego-dots', 'Big ego changed by a few hundred dots', 'It keeps today’s design, but the shared redrawing moved 122 dots in one head order and 264 in the other. It is in the public game like that.', ['Fine', 'Exactly as before']),
   q('earlier-note', 'Your earlier note under a thing drawn again', 'Under the answer box of a thing drawn again, the book shows what you said about the drawing before. Everything else from before is cleared.', ['Keep it', 'Take it out']),
   q('star-special', 'Where does a special cross show its rainbow star?', 'A special cross is not in the list of animals you pick from. The pictures of the stars show it on single animals for now.', ['On both its parents', 'Beside its achievement', 'Both']),
-  q('old-shades', 'Asked on 23 December, not in the game: stat colours in three shades', 'Base stats in green and red, a darker shade for what a mutation changed, another shade for what the enemy lowered.', ['Add it', 'Later', 'Drop it']),
   q('old-status', 'Asked on 22 December, not in the game: point at a status to see what it does', 'Bleed, rage, fear and the others show beside the health bar, but nothing explains them when you point at them or press them.', ['Add it', 'Later', 'Drop it']),
   q('old-boss-tune', 'Asked on 23 December: boss music starts too early', 'It should start when the boss comes on screen, not during the feast before. I could not confirm in the code that this was fixed.', ['Fix it', 'It is fine now']),
   q('old-hints', 'Asked on 23 December, not in the game: hints for some special crosses', 'Your idea was that three quarters of the special crosses show up as hints and a quarter must be discovered. Today every one stays hidden until you make it.', ['Add hints', 'Keep all hidden']),
@@ -46,6 +45,7 @@ const QUESTIONS = [
   q('lab-name', 'Should a cross’s name show that it is a cross?', 'A cross with the head and body of one animal is called just that animal: a lion with boar legs and tail is “Lion”. It works like this in the game today.', ['Lion is fine', 'Lion Boar']),
   q('lab-barred', 'After a discard: barred for how long?', 'You said the two animals of a discarded cross are barred. The lab card bars them for the rest of that visit to the lab, not only for the next cross.', ['For the whole visit', 'Only the next cross']),
   q('pvp-first-day', 'Player against player on the first day', 'Only an animal that has beaten the game can fight another player, as you said. Everyone starts fresh online, so until someone wins, nobody has an animal to fight with. Letting every animal from an ended run fight is a one-line change.', ['Winners only', 'Every ended run, for now']),
+  q('hex-enemy', 'The new hexagon in a fight: the enemy’s numbers too?', 'In a fight the new hexagon shows your numbers, and the enemy only as a red shape.', ['Shape is enough', 'Show them'], 'q-hexenemy'),
   q('hosting', 'Where should the game live so others can play with a profile?', 'itch.io for the game plus Cloudflare for names, passwords and saved runs is my pick: both are free and can carry player against player later. Render is the other choice: its free database expires and the page sleeps. The saves that follow a player and naming your animals wait for this.', ['itch.io and Cloudflare', 'Render', 'Decide later']),
 ];
 export const THINGS = [
@@ -59,6 +59,7 @@ export const THINGS = [
   { group: 'Animals', name: 'Saw teeth, bigger', href: '#patterns-saw', picture: 'saw2', ids: ['pattern-saw-2'], text: 'The points are about a third longer and a little wider. Last beside new, on every animal and special cross.' },
   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
+  { group: 'Buttons and screens', name: 'The hexagon', href: '#buttons', picture: 'hexagon', ids: ['hex-home', 'hex-fight'], text: 'The lab’s hexagon in the whole game. Purple is what mutations changed, blue is what a fight changed.' },
   { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
   { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-3', 'making-names', 'making-left-2', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your rules: two parts from each parent, you pick the ability, and a light on the wall runs empty while each cross is made. Point at Discard to read what it does. Five pairs of names for Safe and Risky to choose from.' },
   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
@@ -102,7 +103,7 @@ const KINDS = [
   [/^q-/, 'Questions', () => '#start'],
   [/^sound-/, 'Sounds', () => '#sounds'],
   [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
-  [/^(btn-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
+  [/^(btn-|hex-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
   [/^note-/, 'Moves', () => '#moves-blows'],
   [/^arena-/, 'Arenas', () => '#arena'],

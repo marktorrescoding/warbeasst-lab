@@ -1,0 +1,47 @@
+diff -ru a/feedback/book/buttons.js b/feedback/book/buttons.js
+--- a/feedback/book/buttons.js	2026-12-26 04:51:46
++++ b/feedback/book/buttons.js	2026-12-26 04:51:46
+@@ -1,5 +1,6 @@
+ // The buttons that are settled. The achievement cards have a page of their own, awards.js. Pictures from the game's own pages at four pixels a step: see prototype5/look/r6.
+ import { ask } from './notes.js';
++import { hexes } from './hexes.js';
+ import { stars } from './stars.js';
+ const PICTURES = import.meta.glob('./buttons/*.png', { eager: true, query: '?url', import: 'default' });
+ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
+@@ -20,7 +21,7 @@
+ export const buttons = main => {
+   main.className = 'wide';
+   const card = ([id, name, text, pictures, answers, look]) => el('section', { className: `button ${look}` }, el('h2', { textContent: name }), el('p', { textContent: text }), el('div', { className: 'both' }, pictures.map(([caption, file]) => picture(file, name, caption))), ask(`btn-${id}`, 'buttons', name, answers));
+-  main.append(...stars());
++  main.append(...hexes(), ...stars());
+   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Judged, going into the game' }), ...JUDGED.map(card)));
+   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Approved buttons, already in the game' }), ...SETTLED.map(([id, name, wide]) => el('section', { className: `button${wide ? ' over' : ''}` }, el('h3', { textContent: name }), el('div', { className: 'both one' }, picture(`new-${id}`, name, 'Approved')))),));
+ };
+diff -ru a/feedback/book/style.css b/feedback/book/style.css
+--- a/feedback/book/style.css	2026-12-26 04:51:46
++++ b/feedback/book/style.css	2026-12-26 04:51:46
+@@ -102,3 +102,4 @@
+ .starry{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0;max-width:1110px}.three .starry{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1290px}.starry img{image-rendering:pixelated}@media(max-width:800px){.three .starry{grid-template-columns:1fr}}
+ .sounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}.sound{display:flex;flex-direction:column;gap:6px;background:var(--ink);border-radius:10px;padding:12px}.sound h3{margin:0;color:var(--gold);font-size:18px}.sound p{margin:0;font-size:14px}.sound audio{width:100%;height:36px}
+ @media(max-width:1000px){.sounds{grid-template-columns:1fr 1fr}}@media(max-width:600px){.sounds{grid-template-columns:1fr}}
++.hexes .starry{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1290px}@media(max-width:800px){.hexes .starry{grid-template-columns:1fr}}
+diff -ru a/feedback/book/things.js b/feedback/book/things.js
+--- a/feedback/book/things.js	2026-12-26 04:51:46
++++ b/feedback/book/things.js	2026-12-26 04:51:46
+@@ -59,6 +59,7 @@
+   { group: 'Animals', name: 'Saw teeth, bigger', href: '#patterns-saw', picture: 'saw2', ids: ['pattern-saw-2'], text: 'The points are about a third longer and a little wider. Last beside new, on every animal and special cross.' },
+   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
+   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
++  { group: 'Buttons and screens', name: 'The hexagon', href: '#buttons', picture: 'hexagon', ids: ['hex-home', 'hex-fight'], text: 'The lab’s hexagon in the whole game. Purple is what mutations changed, blue is what a fight changed.' },
+   { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
+   { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-3', 'making-names', 'making-left-2', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your rules: two parts from each parent, you pick the ability, and a light on the wall runs empty while each cross is made. Point at Discard to read what it does. Five pairs of names for Safe and Risky to choose from.' },
+   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
+@@ -102,7 +103,7 @@
+   [/^q-/, 'Questions', () => '#start'],
+   [/^sound-/, 'Sounds', () => '#sounds'],
+   [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
+-  [/^(btn-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
++  [/^(btn-|hex-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
+   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
+   [/^note-/, 'Moves', () => '#moves-blows'],
+   [/^arena-/, 'Arenas', () => '#arena'],

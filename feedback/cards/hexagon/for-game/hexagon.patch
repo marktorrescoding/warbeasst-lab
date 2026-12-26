@@ -1,0 +1,189 @@
+diff -ruN a/game/src/ui/chart.ts b/game/src/ui/chart.ts
+--- a/game/src/ui/chart.ts	2026-12-26 04:51:46
++++ b/game/src/ui/chart.ts	2026-12-26 04:51:46
+@@ -23,40 +23,93 @@
+   context.stroke();
+ };
+ 
+-// The edge of the hexagon is a 5. Whatever is higher sticks out over it, up to where the names of the stats begin.
+-const STEP = 4.2; // for each point
+-export const EDGE = 5 * STEP;
+-export const FARTHEST = 7.3 * STEP;
+-export const cornersOf = ({ creature, mods }: Rated): number[] => STATS.map((name) => Math.min(FARTHEST, Math.max(0, statOf(creature, name) + (mods?.[name] ?? 0)) * STEP));
++// A line for each number, the outer edge is a 6. Whatever is higher ends just over it: the names of the stats begin there, and the number says the rest.
++const STEP = 5.4; // for each point
++export const EDGE = 6 * STEP;
++export const FARTHEST = 6.4 * STEP;
++type Line = readonly number[]; // the six stats, in their order
++const far = (line: Line) => (i: number): number => Math.min(FARTHEST, Math.max(0, line[i] ?? 0) * STEP);
++// born: without its mutations. grown: with them, as a fight begins. now: after what was done to it in this fight.
++export const linesOf = ({ creature, mods }: Rated): { readonly born: Line; readonly grown: Line; readonly now: Line } => {
++  const grown = STATS.map((name) => statOf(creature, name));
++  return { born: STATS.map((name) => statOf({ ...creature, mutations: [] }, name)), grown, now: grown.map((value, i) => value + (mods?.[STATS[i] ?? 'health'] ?? 0)) };
++};
++export const cornersOf = (animal: Rated): number[] => STATS.map((_, i) => far(linesOf(animal).now)(i));
+ 
+-export const INKS = [['#1f7a3d', 'rgba(63,186,106,.55)'], ['#a81f3c', 'rgba(226,61,91,.4)']] as const;
+-// Whose shape is whose: each name on its own side, in the colour of its shape.
++// Yours is green and the enemy's red, here and on the names above. A mutation has a color of its own, and so has a stat that was changed in this fight.
++export const INKS = [['#8cf096', 'rgba(111,220,134,.5)'], ['#ff7a86', 'rgba(226,61,91,.4)']] as const;
++const MUTATED = ['#e58cff', 'rgba(214,96,240,.75)'] as const;
++const CHANGED = ['#6fc4ff', 'rgba(74,160,240,.75)'] as const;
++type Ink = readonly [line: string, fill: string];
++const CLEAR = 'rgba(0,0,0,0)';
++
++const along = ({ context }: Pen, points: readonly (readonly [number, number])[]): void => {
++  for (const [i, [x, y]] of points.entries()) if (i === 0) context.moveTo(x, y); else context.lineTo(x, y);
++  context.closePath();
++};
++// What two lines share is in the color of the animal. What only one of them has is in the other color.
++const paintShape = (pen: Pen, [x, y]: readonly [number, number], [from, to]: readonly [Line, Line], [own, other]: readonly [Ink, Ink]): void => {
++  const { context } = pen;
++  const both = from.map((value, i) => Math.min(value, to[i] ?? value));
++  const most = from.map((value, i) => Math.max(value, to[i] ?? value));
++  const shape = (line: Line): (readonly [number, number])[] => ring(x, y, far(line));
++  if (from.some((value, i) => value !== to[i])) {
++    context.beginPath();
++    along(pen, shape(most));
++    along(pen, shape(both));
++    context.fillStyle = other[1];
++    context.fill('evenodd');
++    trace(pen, shape(to), other[0], CLEAR);
++  }
++  trace(pen, shape(both), CLEAR, own[1]);
++  trace(pen, shape(from), own[0], CLEAR);
++};
++// Whose shape is whose: each name in its own corner, in the color of its shape.
+ const paintRivals = (pen: Pen, [mine, theirs]: readonly Rated[], x: number, y: number): void => {
+   if (mine === undefined || theirs === undefined) return;
+-  pen.slab([x - 89, y - 55, 178, 24], INK, 6);
+-  pen.slab([x - 88, y - 54, 176, 24], CREAM, 5);
+-  pen.text(titleOf(mine.creature), x - 82, y - 50, INKS[0][0], { room: 78 });
+-  pen.text(titleOf(theirs.creature), x + 82, y - 50, INKS[1][0], { room: 78, align: 'right' });
++  pen.text(titleOf(mine.creature), x - 84, y - 39.5, INKS[0][0], { room: 54 });
++  pen.text(titleOf(theirs.creature), x + 84, y - 39.5, INKS[1][0], { room: 54, align: 'right' });
+ };
+-const shownOf = ({ creature }: Rated, name: Stat): number => Math.round(statOf(creature, name) * 10) / 10;
+-export const LABELS = [[0, -39.5], [54, -20], [54, 13], [0, 31.5], [-54, 13], [-54, -20]] as const;
+-export const paintChart = (pen: Pen, { x, y, animals }: Of<'chart'>): void => {
+-  pen.slab([x - 89, y - 42, 178, 84], INK, 6);
+-  pen.slab([x - 88, y - 41, 176, 82], CREAM, 5);
+-  paintRivals(pen, animals, x, y);
+-  trace(pen, ring(x, y, () => EDGE), '#a58fa0', '#e4d3b1');
+-  for (const [i, animal] of animals.entries()) {
+-    const [stroke, fill] = INKS[i % 2] ?? INKS[0];
+-    const far = cornersOf(animal);
+-    trace(pen, ring(x, y, (k) => far[k] ?? 0), stroke, fill);
++const tidy = (value: number): number => Math.round(value * 10) / 10;
++const shownOf = ({ creature }: Rated, name: Stat): number => tidy(statOf(creature, name));
++export const LABELS = [[0, -40.5, 'middle'], [35, -23, 'left'], [35, 11, 'left'], [0, 34.5, 'middle'], [-35, 11, 'right'], [-35, -23, 'right']] as const;
++const SMALL = 0.85;
++// A name and its number, and beside it what changed: "+2" from a mutation at home, and in a fight what is left of it.
++const paintLabel = (pen: Pen, words: readonly (readonly [text: string, ink: string])[], [x, y, align]: readonly [number, number, 'left' | 'middle' | 'right']): void => {
++  const wide = words.reduce((sum, [text]) => sum + pen.width(text, { size: SMALL }), 0) + (words.length - 1) * 3;
++  let left = x - { left: 0, middle: wide / 2, right: wide }[align];
++  for (const [text, ink] of words) {
++    pen.text(text, left, y, ink, { size: SMALL });
++    left += pen.width(text, { size: SMALL }) + 3;
+   }
+-  const [only, rival] = animals;
++};
++const signed = (value: number): string => (value > 0 ? `+${value}` : String(value));
++const changeAt = ({ born, grown, now }: ReturnType<typeof linesOf>, i: number, inFight: boolean): readonly [string, string][] => {
++  const [first = 0, start = 0, last = 0] = [born[i], grown[i], now[i]];
++  if (inFight) return last === start ? [] : [[String(tidy(Math.max(0, last))), CHANGED[0]]];
++  return start === first ? [] : [[signed(tidy(start - first)), MUTATED[0]]];
++};
++const paintLabels = (pen: Pen, yours: Rated, [x, y]: readonly [number, number], inFight: boolean): void => {
++  const lines = linesOf(yours);
+   for (const [i, name] of STATS.entries()) {
+-    const [dx, dy] = LABELS[i] ?? [0, 0];
+-    const value = only === undefined || rival !== undefined ? '' : ` ${shownOf(only, name)}`;
+-    pen.text(name + value, x + dx, y + dy, '#2b1d3f', { align: 'middle' });
++    const [dx, dy, align] = LABELS[i] ?? LABELS[0];
++    const value = String(tidy((inFight ? lines.grown : lines.born)[i] ?? 0));
++    paintLabel(pen, [[name, CREAM], [value, INKS[0][0]], ...changeAt(lines, i, inFight)], [x + dx, y + dy, align]);
+   }
+ };
++export const paintChart = (pen: Pen, { x, y, animals }: Of<'chart'>): void => {
++  const inFight = animals.length > 1;
++  pen.slab([x - 90, y - 43, 180, 87], INK, 8);
++  pen.ring([x - 90, y - 43, 180, 87], '#5a7f92', 8, 1);
++  paintRivals(pen, animals, x, y);
++  for (const each of [1, 2, 3, 4, 5, 6]) trace(pen, ring(x, y, () => each * STEP), each === 6 ? '#5a7390' : '#2c3b50', CLEAR);
++  for (const [i, animal] of [...animals.entries()].toReversed()) { // yours lies on top
++    const { born, grown, now } = linesOf(animal);
++    paintShape(pen, [x, y], inFight ? [grown, now] : [born, grown], [INKS[i % 2] ?? INKS[0], inFight ? CHANGED : MUTATED]);
++  }
++  const [yours] = animals;
++  if (yours !== undefined) paintLabels(pen, yours, [x, y], inFight);
++};
+ 
+ // One animal's hexagon, and what each number is for when you point at its name.
+ export const MEANS: Readonly<Record<Stat, string>> = {
+@@ -66,7 +119,7 @@
+ export const chartAt = (x: number, y: number, { creature }: Rated): Widget[] => [
+   { kind: 'chart', x, y, animals: [{ creature }] },
+   ...STATS.map((name, i): Widget => {
+-    const [dx, dy] = LABELS[i] ?? [0, 0];
+-    return { kind: 'spot', box: [x + dx - 28, y + dy - 2, 56, 11], label: `${name} ${shownOf({ creature }, name)}`, hint: MEANS[name], press: null, on: false };
++    const [dx, dy, align] = LABELS[i] ?? LABELS[0];
++    return { kind: 'spot', box: [x + dx - { left: 3, middle: 28, right: 53 }[align], y + dy - 2, 56, 11], label: `${name} ${shownOf({ creature }, name)}`, hint: MEANS[name], press: null, on: false };
+   }),
+ ];
+diff -ruN a/game/test/chart.test.ts b/game/test/chart.test.ts
+--- a/game/test/chart.test.ts	2026-12-26 04:51:46
++++ b/game/test/chart.test.ts	2026-12-26 04:51:46
+@@ -2,7 +2,7 @@
+ import { born, purebred, statOf } from '../src/rules/creature.ts';
+ import { area, AREA_IDS, STATS } from '../src/rules/species.ts';
+ import type { Stat } from '../src/rules/species.ts';
+-import { cornersOf, EDGE, FARTHEST, LABELS } from '../src/ui/chart.ts';
++import { cornersOf, EDGE, FARTHEST, LABELS, linesOf } from '../src/ui/chart.ts';
+ import { fightPage } from '../src/ui/duel.ts';
+ import { UNDECIDED } from '../src/ui/page.ts';
+ import { at, check, hunting } from './arena.ts';
+@@ -12,28 +12,30 @@
+ // The dog with every number pushed to this.
+ const all = (value: number): number[] => cornersOf({ creature: dog, mods: { ...NONE, ...Object.fromEntries(STATS.map((name) => [name, value - statOf(dog, name)])) } });
+ 
+-check('a 5 lies on the edge of the hexagon, and only what is higher sticks out', () => {
+-  for (const far of all(5)) assert.ok(Math.abs(far - EDGE) < 1e-9);
+-  for (const far of all(4.9)) assert.ok(far < EDGE);
+-  for (const far of all(6)) assert.ok(far >= EDGE + 4, 'a 6 is too close to the edge to see');
++check('a 6 lies on the edge of the hexagon, and only what is higher ends over it', () => {
++  for (const far of all(6)) assert.ok(Math.abs(far - EDGE) < 1e-9);
++  for (const far of all(5)) assert.ok(Math.abs(far - (EDGE * 5) / 6) < 1e-9); // on the line of the five
++  for (const far of all(6.5)) assert.ok(far > EDGE);
+ });
+-check('every extinct animal leaves the hexagon exactly where it has more than 5', () => {
+-  for (const id of AREA_IDS) {
+-    const creature = born(purebred(area(id).boss));
+-    const out = cornersOf({ creature }).map((far) => far > EDGE + 1e-9);
+-    assert.deepEqual(out, STATS.map((name) => statOf(creature, name) > 5), area(id).boss);
+-  }
++check('no animal is born with a number past the edge', () => {
++  for (const id of AREA_IDS.flatMap((each) => area(each).prey.concat(area(each).boss))) for (const far of cornersOf({ creature: born(purebred(id)) })) assert.ok(far <= EDGE + 1e-9, id);
+ });
+ check('however high a number goes, its spike stays inside the panel and clear of the names', () => {
+   assert.deepEqual(all(30), STATS.map(() => FARTHEST));
+   const [top, , , bottom] = LABELS;
+-  assert.ok(-FARTHEST > top[1] + 6.4 && FARTHEST < bottom[1] + 0.6); // where its letters end, and where they begin
+-  for (const [i, [x]] of LABELS.entries()) if (x !== 0) assert.ok(Math.abs(Math.sin((i / 6) * Math.PI * 2)) * FARTHEST < Math.abs(x) - 25, String(i));
++  assert.ok(-FARTHEST > top[1] + 5.4 && FARTHEST < bottom[1] + 0.5); // where its letters end, and where they begin
++  for (const [i, [x]] of LABELS.entries()) if (x !== 0) assert.ok(Math.abs(Math.sin((i / 6) * Math.PI * 2)) * FARTHEST < Math.abs(x) - 4, String(i));
+ });
++check('what a mutation added is told apart from what it was born with, and what a fight took from both', () => {
++  const creature = { ...dog, mutations: ['tendons' as const] };
++  const speed = STATS.indexOf('speed');
++  const { born: before, grown, now } = linesOf({ creature, mods: { ...NONE, speed: -1 } });
++  assert.deepEqual([before[speed], grown[speed], now[speed]], [statOf(dog, 'speed'), statOf(dog, 'speed') + 2, statOf(dog, 'speed') + 1]);
++});
+ check('comparing two animals shows what calls did to both', () => {
+   const game = hunting(1, 'dog');
+   const scene = at(game, 'fight');
+-  scene.fight.you.mods.attack = 4;
++  scene.fight.you.mods.attack = 6;
+   scene.fight.foe.mods.speed = -2;
+   const { widgets } = fightPage(game, scene, { ...UNDECIDED, compare: true }, { tick: 0, dots: 3, calm: false, doing: null, flash: null, caption: '' });
+   const animals = widgets.flatMap((widget) => (widget.kind === 'chart' ? widget.animals : []));
