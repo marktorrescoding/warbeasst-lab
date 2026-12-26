@@ -1,5 +1,5 @@
-// Warbeast: Splice. The deck. Every animal is one card with three strips (head, body, limbs).
-// Row: id, name, size, head, body, limbs, then abilities by strip (h/b/l). Fame and adrenaline are worked out below, so tune only these rows.
+// Warbeast: Splice. The deck: 72 animals, 36 weak (purple, numbers 1 to 3) and 36 strong (green, numbers 7 to 9).
+// Row: id, name, size, head, body, limbs, then body traits (h/b/l, used only to rank). Attack and health are worked out from the row below; the terms and flavor text of each half are in HALF.
 (function(G){
 const KIN={
   M:{n:'Mammal',pl:'Mammals',sub:'Mammalia: hair and milk'},
@@ -7,16 +7,89 @@ const KIN={
   F:{n:'Fish or amphibian',pl:'Fish and amphibians',sub:'Vertebrates that start life in water'},
   A:{n:'Arthropod',pl:'Arthropods',sub:'Arthropoda: jointed legs, outer skeleton'},
   S:{n:'Soft-body',pl:'Soft-bodies',sub:'Molluscs, worms, jellyfish and starfish: no bones'}};
+// The glossary. Every half of a card has one term, most with a number (N). v: how much a computer player likes one point of it. num: false for terms without a number.
 const KW={
-  rend:{n:'Rend',s:'head',t:'+2 when you attack'},
-  venom:{n:'Venom',s:'head',t:'When you win, the loser draws no cards'},
-  scent:{n:'Scent',s:'head',t:'Your foe must show its adrenaline before you choose yours'},
-  shell:{n:'Shell',s:'body',t:'+2 when you are attacked'},
-  spines:{n:'Spines',s:'body',t:'Whoever beats you discards 2 cards'},
-  regrow:{n:'Regrow',s:'body',t:'When you lose, draw 2 extra cards'},
-  flight:{n:'Flight',s:'limbs',t:'Size never counts against you'},
-  swift:{n:'Swift',s:'limbs',t:'You win ties'},
-  shed:{n:'Shed',s:'limbs',t:'When you lose, you choose which part goes'}};
+  spines:{n:'Spines',v:.8,num:true,t:'deals N extra damage to whatever attacks it'},
+  armor:{n:'Armor',v:1.2,num:true,t:'takes N less damage from every hit'},
+  bite:{n:'Bite',v:.7,num:true,t:'deals N extra damage when it attacks'},
+  venom:{n:'Venom',v:.8,num:true,t:'whatever it fights loses N health at the start of its next turn'},
+  dodge:{n:'Dodge',v:.7,num:true,t:'takes N less damage back when it attacks'},
+  regrow:{n:'Regrow',v:1.2,num:true,t:'heals N at the start of your turn'},
+  guard:{n:'Guard',v:1.5,t:'rivals must attack it before your other creatures'},
+  camo:{n:'Camouflage',v:2,t:"can't be attacked until your next turn after you play or merge it"}};
+// id | top term | top flavor | bottom term | bottom flavor. Alone, an animal uses both terms. A hybrid has the top of one card and the bottom of the other.
+const HALF=`lion|bite 5|One roar carries eight kilometres.|guard|It stands between you and the pride.
+wolf|bite 4|It noticed you an hour ago.|dodge 4|It can trot all night.
+elephant|spines 4|The tusks never stop growing.|guard|Nothing walks past those legs.
+gorilla|guard|He stares first. That is the warning.|armor 3|Ten men could not hold him.
+hippo|bite 7|The jaws open wider than a door.|armor 4|Skin as thick as your thumb.
+giraffe|dodge 5|It saw you coming from very far off.|spines 6|One kick can kill a lion.
+goat|bite 4|It has never backed down from anything.|dodge 5|It stands where nothing can stand.
+rabbit|camo|Two ears up, one eye always open.|dodge 3|Gone before you finish looking.
+porcupine|spines 3|Thirty thousand reasons to back off.|regrow 1|It is in no hurry at all.
+armadillo|armor 3|It wears its own front door.|camo|Four feet that dig faster than you do.
+bat|dodge 3|It hears the shape of you.|camo|It sleeps by its toes, in the dark.
+orca|bite 6|It plans the hunt with its mother.|dodge 4|Six tonnes, and hardly a ripple.
+platypus|bite 2|The bill feels your heartbeat.|venom 4|There is a spur on that ankle.
+glyptodon|armor 5|A boulder that eats grass.|guard|It simply does not move.
+horse|dodge 4|It can see almost all the way round.|bite 5|Half a tonne at a full gallop.
+molerat|regrow 1|It barely notices pain.|camo|Miles of tunnel, no light needed.
+croc|bite 7|The mouth shuts, and stays shut.|camo|A log with a plan.
+tortoise|armor 3|Older than your grandparents.|guard|Slow is not the same as weak.
+cobra|venom 5|The hood opens. Stop walking.|camo|You did not hear it, did you?
+chameleon|camo|One eye on you, one on lunch.|dodge 2|It lets go of nothing by accident.
+triceratops|spines 5|Three horns, one bad temper.|guard|The herd stands in a ring.
+stegosaurus|armor 3|Plates like a row of shields.|spines 6|The spikes are at the other end.
+velociraptor|dodge 4|Feathers, teeth and ideas.|bite 5|It keeps one claw off the ground to stay sharp.
+brachiosaurus|regrow 4|It eats the top of the forest.|guard|The ground shakes, then it arrives.
+ankylosaurus|armor 5|Even its eyelids are armoured.|spines 4|The tail is a club.
+pteranodon|dodge 5|Seven metres of wing, almost no weight.|bite 3|It snatches fish without landing.
+archaeopteryx|bite 2|A beak full of teeth.|dodge 3|Half a bird is enough.
+eagle|bite 5|It reads the ground from a mile up.|dodge 4|The talons lock shut on their own.
+owl|camo|It turned its head. Only its head.|bite 3|You will not hear the wings.
+penguin|regrow 1|It has not eaten for two months.|guard|Something small is asleep on its feet.
+ostrich|dodge 4|The eye is bigger than the brain.|bite 5|Two toes, and it kicks forwards.
+argentavis|dodge 5|A shadow the size of a plane.|bite 4|It walks up to the kill and takes it.
+shark|bite 7|It smells one drop. It is on its way.|dodge 4|It has never once stopped swimming.
+piranha|bite 3|Teeth that fit together like scissors.|dodge 2|There were more of them a second ago.
+anglerfish|camo|Follow the pretty light.|bite 3|It swallows things bigger than itself.
+seahorse|camo|Just a bit of weed, surely.|spines 1|Bones on the outside.
+barreleye|dodge 2|It looks up through its own forehead.|camo|Very still, and very deep.
+gulper|bite 3|Mostly mouth.|camo|The tail glows. The rest does not.
+blindfish|dodge 3|It feels you move the water.|regrow 1|A thousand years without a sunrise.
+dunkleosteus|armor 4|Its face is a suit of armour.|bite 6|It bit through other suits of armour.
+hagfish|regrow 1|It ties itself in knots to get free.|armor 2|Now everything is slime.
+frog|bite 2|The tongue is faster than a blink.|dodge 3|All leg, no warning.
+axolotl|regrow 2|It can grow back part of its brain.|regrow 1|Lost a leg? Give it a month.
+olm|camo|No eyes. No need.|regrow 1|It once went ten years without a meal.
+eryops|bite 5|A mouth first, an animal second.|armor 3|It dragged itself out of the swamp.
+diplocaulus|dodge 2|The head works like a wing.|regrow 2|Settled in the mud, and happy there.
+scorpion|venom 7|The tail is the quick part.|armor 3|It can live through being frozen.
+mantis|bite 5|It turns to look at you.|camo|A leaf, until it isn't.
+crab|spines 2|The claw does the talking.|armor 3|Sideways, and very hard to stop.
+tarantula|spines 4|It flicks hairs that burn.|venom 5|Eight feet, no footsteps.
+cockroach|regrow 2|It can live a week without this bit.|dodge 3|Fifty body lengths a second.
+beetle|bite 5|It lifts a hundred times its weight.|armor 4|Drop it. It lands fine.
+honeybee|dodge 2|It dances out the way to the flowers.|venom 5|One sting, and it means it.
+mantisshrimp|bite 7|The punch boils the water.|armor 3|It sees colours you have no name for.
+butterfly|venom 3|It tastes exactly as bad as it looks.|dodge 2|It tastes with its feet.
+meganeura|bite 4|A dragonfly with the wings of a crow.|dodge 5|Four wings, all of them steering.
+trilobite|armor 2|Eyes made of crystal.|guard|Roll up and wait. It worked for ages.
+whipspider|camo|It feels the dark with its front legs.|dodge 5|Flat enough to slip under bark.
+yeticrab|regrow 4|It farms its dinner on its arms.|armor 3|It lives beside boiling water.
+firefly|camo|Now you see it.|venom 3|It tastes terrible, and it tells you so.
+octopus|camo|It was a rock a moment ago.|regrow 5|Every arm has a mind of its own.
+squid|dodge 5|An eye the size of a dinner plate.|bite 6|The arms arrive before the squid does.
+jellyfish|regrow 2|No heart, no brain, no worries.|venom 5|Do not touch the strings.
+snail|armor 2|It carries the house along.|regrow 1|It could cross a razor blade unhurt.
+starfish|spines 1|The skin is all little thorns.|regrow 2|One arm can become a whole new star.
+earthworm|regrow 1|It eats the ground and leaves gardens.|camo|Five hearts, all underground.
+anemone|venom 5|A flower that eats fish.|guard|It picked a rock. It stays.
+ammonite|armor 4|A new room for every year.|dodge 4|It leaves backwards, in a hurry.
+scalysnail|armor 3|The shell is plated with iron.|spines 2|So is the foot.
+vampiresquid|camo|It pulls its own cloak over its head.|spines 4|The cloak is lined with spikes.
+dumbo|dodge 4|It flies, more or less, with its ears.|regrow 4|It swallows its dinner whole.
+tubeworm|regrow 2|No mouth. It lives on chemistry.|armor 2|The tube grows with it.`;
 const T=`M
 lion|Lion|M|5|3|4|rend||
 wolf|Gray wolf|M|4|2|4|scent||
@@ -97,24 +170,14 @@ tubeworm|Giant tube worm|L|2|4|1||regrow|`;
 const CARDS={};let kin='';
 for(const r of T.split('\n')){if(r.length===1){kin=r;continue}
   const[id,n,size,h,b,l,kh,kb,kl]=r.split('|');
-  CARDS[id]={id,n,kin,size,head:+h,body:+b,limbs:+l,kw:{head:kh||'',body:kb||'',limbs:kl||''}}}
-// Fame (what a part is worth as a trophy) and adrenaline (what the whole card adds when burned in a fight) are opposites:
-// strong animals are trophies people come after, weak ones are fuel. Ranked, so the deck always holds an even spread.
-{const rank=Object.values(CARDS).map(c=>({c,v:c.head+c.body+c.limbs+Math.max(c.head,c.body,c.limbs)*.6+Object.values(c.kw).filter(Boolean).length*1.6})).sort((a,b)=>a.v-b.v||(a.c.id<b.c.id?-1:1));
- rank.forEach(({c},i)=>{const u=i/rank.length;c.fame=u<.4?1:u<.78?2:3;c.adr=6-Math.floor(u*6)})}
-// The wild: twelve bosses. id, name, kin, size, power, fame
-const BOSS={};
-for(const r of `dodo|Dodo|R|S|17|2
-arthropleura|Arthropleura|A|M|19|2
-haast|Haast's eagle|R|S|19|2
-smilodon|Smilodon|M|M|20|3
-cavebear|Cave bear|M|L|21|3
-titanoboa|Titanoboa|R|M|22|3
-colossalsquid|Colossal squid|S|L|22|3
-megatherium|Megatherium|M|L|22|3
-mosasaurus|Mosasaurus|R|M|23|4
-mammoth|Woolly mammoth|M|L|23|4
-trex|Tyrannosaurus|R|L|24|5
-megalodon|Megalodon|F|L|24|5`.split('\n')){const[id,n,k,size,pow,fame]=r.split('|');BOSS[id]={id,n,kin:k,size,pow:+pow,fame:+fame,boss:1}}
-G.WBD={KIN,KW,CARDS,BOSS,SLOTS:['head','body','limbs'],SIZE:{S:'Small',M:'Medium',L:'Large'},BEATS:{S:'L',L:'M',M:'S'}};
+  CARDS[id]={id,n,kin,size,head:+h,body:+b,limbs:+l,tr:[kh,kb,kl]}}
+// The weaker half of the animals are the purple cards, the rest green. Inside each half, head and limbs rank the attack and the body ranks the health.
+{const V=c=>c.head+c.body+c.limbs+Math.max(c.head,c.body,c.limbs)*.6,by=f=>(a,b)=>f(a)-f(b)||(a.id<b.id?-1:1);
+ const all=Object.values(CARDS).sort(by(V));
+ [all.slice(0,36),all.slice(36)].forEach((L,g)=>{const lo=g?7:1;
+  L.sort(by(c=>c.head*1.2+c.limbs)).forEach((c,i)=>{c.weak=!g;c.atk=lo+Math.floor(i/12)});
+  L.sort(by(c=>c.body+V(c)/50)).forEach((c,i)=>{c.hp=lo+Math.floor(i/12)});})}
+for(const r of HALF.split('\n')){const[id,a,at,b,bt]=r.split('|'),h=(x,f)=>{const[k,n]=x.split(' ');if(!KW[k]||!!KW[k].num!==!!+n)throw Error(r);return{k,n:+n||0,f}};CARDS[id].top=h(a,at);CARDS[id].low=h(b,bt)}
+for(const c of Object.values(CARDS))if(!c.top)throw Error('no halves: '+c.id);
+G.WBD={KIN,KW,CARDS};
 })(globalThis);

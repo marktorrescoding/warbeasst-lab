@@ -2,25 +2,56 @@
 
 The online part needs a local meeting point: `npm i peer aedes ws` somewhere and set WB_PEER to that folder, or it is skipped.
 """
-import asyncio, os, pathlib, socket, subprocess
+import asyncio, os, pathlib, socket, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FAST = "const _st=window.setTimeout;window.setTimeout=(f,ms,...a)=>_st(f,ms>300&&ms<2000?5:ms,...a);"
 AUTO = "()=>{const S=WBT.S;if(!S||!S.v)return;if(S.v.over)return 'over';if(WBT.busy){document.querySelector('.sheet [data-x]')?.click();return}if(S.v.ask.p===S.me&&!S.wait&&!document.querySelector('.sheet [data-x]')){document.querySelector('.veil')?.remove();WBT.send(WBT.E.bot(S.v,2))}}"
 
 async def run(browser, url):
     bad = []
-    r = subprocess.run(["node", str(ROOT / "cards/sim.js"), "150"], capture_output=True, text=True)
+    r = subprocess.run(["node", str(ROOT / "cards/sim.js"), "40"], capture_output=True, text=True)
     if r.returncode: bad.append("simulated games failed: " + r.stderr[-400:])
+    r = subprocess.run([sys.executable, str(ROOT / "tools/build_card_cuts.py"), "--check"], capture_output=True, text=True)
+    if "No module named 'PIL'" in r.stderr: print("   (card pictures not checked: pip install pillow)")
+    elif r.returncode: bad.append(r.stderr.strip()[-300:])
     leak = subprocess.run(["node", "-e", """
-      require('./cards/data.js');require('./cards/engine.js');const E=WBE;
-      for(let g=0;g<60;g++){let s=E.newGame(['a','b','c'],{seed:g});let k=0;
-        while(!s.over&&k++<5000){for(let i=0;i<3;i++){const v=E.view(s,i),t=JSON.stringify(v);
-            for(let j=0;j<3;j++)if(j!==i){if(v.players[j].hand.some(Boolean))throw Error('hand leaked');if(s.ask.do==='build'&&s.players[j].beast.head&&t.includes('"'+s.players[j].beast.head+'"')&&!s.row.includes(s.players[j].beast.head))throw Error('beast leaked')}
-            if(s.fight&&s.ask.do==='commit')for(const p in s.fight.c)if(+p!==i&&s.fight.open!==+p)for(const c of s.fight.c[p])if(JSON.stringify(v.fight).includes('"'+c+'"'))throw Error('burned card leaked');
-            if('seed'in v||Array.isArray(v.deck))throw Error('deck leaked')}
-          for(const m of [null,{},{from:99},{do:'fight',t:9},{do:'splice',card:'lion',slot:'x'},{cards:['nope']},{slot:'tail'}])if(E.tryMove(s,m)&&!(s.ask.do==='keep'))throw Error('illegal move allowed: '+JSON.stringify([s.ask,m]));
-          const cards=x=>[...x.deck,...x.row,...x.pile,...x.players.flatMap(p=>[...p.hand,...Object.values(p.beast),...p.trophies]),...(x.fight?[...Object.values(x.fight.c).flat(),x.fight.part]:[])].filter(c=>c&&WBD.CARDS[c]);
-          if(!s.fight){const c=cards(s);if(c.length!==72||new Set(c).size!==72)throw Error('cards lost or doubled: '+c.length)}
+      require('./cards/data.js');require('./cards/engine.js');const E=WBE,C=E.C,ok=(x,t)=>{if(!x)throw Error(t)};
+      const D=Object.values(WBD.CARDS);ok(D.filter(c=>c.weak).length===36&&D.length===72,'not half weak, half strong');
+      for(const c of D)ok(c.atk>=(c.weak?1:7)&&c.atk<=(c.weak?3:9)&&c.hp>=(c.weak?1:7)&&c.hp<=(c.weak?3:9)&&[c.top,c.low].every(h=>WBD.KW[h.k]&&h.f&&h.f.length<=60),'bad card '+c.id);
+      // a table set up by hand: player 0 to move
+      const X=(id,w,g,o={})=>({id,w,g,t:w&&g?'w':null,dmg:0,psn:0,rest:0,fresh:false,hid:false,...o});
+      const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];return s};
+      const go=(s,...m)=>m.reduce((s,m)=>{const r=E.tryMove(s,m);ok(r,'refused '+JSON.stringify(m));return r},s),end={do:'end'},hit={do:'attack',by:1,at:3},N=(c,h)=>C(c)[h].n;
+      let s=T([X(1,'cobra',null),X(2,null,'wolf')],[X(3,null,'horse')],['rabbit','lion']);
+      ok(!E.tryMove(s,{do:'merge',a:1,b:2}),'merged without choosing a top');
+      let m=go(s,{do:'merge',a:1,b:2,top:'w'}),h=m.players[0].field[0];
+      ok(E.atk(h)===C('cobra').atk*10+C('wolf').atk&&E.max(h)===C('cobra').hp*10+C('wolf').hp,'merge numbers wrong');
+      ok(E.halves(h)[0]===C('cobra').top&&E.halves(h)[1]===C('wolf').low,'weak on top: wrong halves');
+      h=go(s,{do:'merge',a:1,b:2,top:'g'}).players[0].field[0];ok(E.halves(h)[0]===C('wolf').top&&E.halves(h)[1]===C('cobra').low&&h.hid,'strong on top: wrong halves');
+      ok(!E.tryMove(m,hit),'merged and attacked in one turn');
+      m=go(m,{do:'play',card:'rabbit'});ok(m.ask.p===1,'turn should be over after two actions');ok(!E.tryMove({...m,ask:{p:0,do:'turn'},turn:0,did:{play:1}},{do:'play',card:'lion'}),'two card plays in a turn');
+      m=go(T([],[X(3,null,'horse')],['lion']),{do:'play',card:'lion'});ok(m.ask.p===1,'nothing left to do, but the turn went on');
+      m=go(T([X(1,null,'horse'),X(2,null,'orca')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'});ok(m.ask.p===0&&m.players[0].field[2].fresh,'not in the just played area');ok(!E.tryMove(m,{do:'merge',a:m.players[0].field[2].id,b:1,top:'w'}),'merged from the just played area');m=go(m,end);ok(!m.players[0].field[2].fresh,"didn't join the main area");
+      // a hybrid that attacks can't attack on its next turn, and can on the one after
+      s=T([X(1,'crab','horse')],[X(3,'crab','horse'),X(4,null,'orca')]);s=go(s,{do:'attack',by:1,at:4});ok(s.players[1].field.length===1,'should have killed it');
+      const upto=r=>{while(s.ask.p===1||s.round<r&&E.moves(s).length===1)s=go(s,end)};upto(2);ok(s.round>=3||!E.moves(s).some(x=>x.do==='attack'),'hybrid attacked two turns running');
+      while(s.round<3)s=go(s,end);ok(s.round===3&&E.moves(s).some(x=>x.do==='attack')||s.ask.p===1,'hybrid never recovered');
+      // the glossary: each term does what its number says
+      const F=(a,b)=>E.fight(X(1,null,a),X(3,null,b));
+      ok(F('horse','giraffe').toA===C('giraffe').atk+N('giraffe','low')-N('horse','top'),'spines or dodge wrong');
+      ok(F('hippo','dunkleosteus').toD===C('hippo').atk+N('hippo','top')-N('dunkleosteus','top'),'bite or armor wrong');
+      s=T([X(1,'crab','horse')],[X(3,'cobra','orca')]);const v=go(s,hit).players[0].field[0];ok(!v||v.psn===N('cobra','top')||v.dmg>0,'venom did nothing');
+      s=T([X(1,null,'horse')],[X(3,null,'horse'),X(4,null,'gorilla')]);ok(!E.tryMove(s,hit)&&E.tryMove(s,{do:'attack',by:1,at:4}),'guard ignored');
+      s=T([X(1,null,'horse')],[X(3,null,'horse',{hid:true})]);ok(!E.tryMove(s,hit),'camouflage ignored');
+      s=T([X(1,null,'horse',{fresh:true})],[X(3,null,'horse')]);ok(!E.tryMove(s,hit),'attacked on the turn it was played');
+      for(let g=0;g<60;g++){let s=E.newGame(['a','b','c'],{seed:g}),k=0;
+        while(!s.over&&k++<3000){for(let i=0;i<3;i++){const v=E.view(s,i);
+            for(let j=0;j<3;j++)if(j!==i&&(v.players[j].hand.some(Boolean)||(v.packs[j]||[]).some(Boolean)))throw Error('hand or pack leaked');
+            if(s.ask.do==='draft'&&i<s.ask.p&&v.packs[i].some(Boolean))throw Error('still sees the pack after picking');
+            if('seed'in v)throw Error('seed leaked')}
+          for(const m of [null,{},{keep:['lion']},{keep:['lion','lion']},{do:'play',card:'nope'},{do:'attack',by:99,at:98},{do:'merge',a:1,b:1,top:'w'},{do:'wait'}])if(E.tryMove(s,m))throw Error('illegal move allowed: '+JSON.stringify([s.ask,m]));
+          const all=[...s.packs.flat(),...s.players.flatMap(p=>[...p.hand,...p.field.flatMap(x=>[x.w,x.g])])].filter(Boolean);ok(new Set(all).size===all.length,'a card is in two places');
+          for(const p of s.players)for(const x of p.field)ok(E.hp(x)>0&&E.hp(x)<=E.max(x),'health out of range');
           s=E.tryMove(s,E.bot(E.view(s,s.ask.p),2));if(!s)throw Error('computer made an illegal move')}
         if(!s.over)throw Error('game never ended')}"""], cwd=ROOT, capture_output=True, text=True)
     if leak.returncode: bad.append("engine: " + leak.stderr.strip()[-500:])
@@ -35,6 +66,13 @@ async def run(browser, url):
         if await p.evaluate("document.documentElement.scrollWidth") > 360: bad.append("scrolls sideways at 360px"); break
         await p.wait_for_timeout(8)
     else: bad.append("solo game didn't finish")
+    await p.context.close()
+
+    p = await page(); await p.goto(url + "/cards/", wait_until="domcontentloaded"); await p.click("#pass")
+    for _ in range(4000):
+        if await p.evaluate(AUTO.replace("if(WBT.busy)", "const c=document.querySelector('.sheet .go[data-x]');if(c){c.click();return}if(WBT.busy)")) == "over": break
+        await p.wait_for_timeout(8)
+    else: bad.append("pass-the-phone game didn't finish")
     await p.context.close()
 
     d = os.environ.get("WB_PEER")
@@ -69,7 +107,7 @@ async def online(page, url, way, port, rport):
         await a.wait_for_timeout(15)
     else: bad.append("online game didn't finish: " + str(await a.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")) + str(await b.evaluate("JSON.stringify(WBT.S&&WBT.S.v&&WBT.S.v.ask)")))
     if not bad:
-        f = "WBT.S.v.players.map(WBT.E.fame).join()"
+        f = "WBT.S.v.players.map(WBT.E.best).join()"
         if await a.evaluate(f) != await b.evaluate(f): bad.append("the two browsers disagree on the score")
         if dropped < 2: print("   (game ended before the host reload was tried)")
     return [f"online ({way}): {x}" for x in bad]

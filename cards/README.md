@@ -4,27 +4,33 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 
 ## The game in one minute
 
-2 to 5 players. Every card is a whole animal, but you use one strip of it: **head**, **body** or **limbs**. Three cards make a beast.
-On your turn: draw, splice in up to 2 cards, then attack a rival, attack the wild beast, or forage for 3 cards.
-In a fight both sides add up their parts and secretly burn up to 2 cards for adrenaline. The winner rips a part off the loser and shelves it as a trophy, or grafts it on and shelves the part it replaced.
-First to 15 fame wins (12 with five players). A trophy from all five animal groups wins on the spot. Full rules are on the Rules button (`how()` in `index.html`).
+2 to 5 players, 8 rounds. Whoever has the **strongest creature** in play at the end wins (attack plus the health it has left).
+
+- 72 animals. 36 are **weak** and fill the purple boxes with 1 to 3; 36 are **strong** and fill the green boxes with 7 to 9. Attack is at the top of the card, health at the bottom.
+- Every animal has two **adaptations** (status effects such as Quills or Venom) and uses both while it's on its own.
+- **Draft** (a placeholder until the owner decides): open a pack of 8 (4 weak, 4 strong), keep 2, pass the rest, three times. That's your hand of 6.
+- **Your turn is up to two actions:** play one card, plus either one attack or one merge. A creature you just played sits in a separate "Just played" area, where it can't attack or merge. It moves into the main area when your turn ends.
+- **Attack:** both creatures deal their attack to each other. Damage stays.
+- **Merge** a weak and a strong creature you have in play. Purple is the tens and green the ones: 3 and 8 make 38. Keep one adaptation from each, your choice.
+- A **merged** creature is hard to control: after it attacks, it can't attack on your next turn.
+
+Full rules are on the Rules button (`how()` in `index.html`).
 
 ## With real cards
 
-- 72 animals + 12 bosses + 5 lab cards + 1 rules card = 90 cards.
-- Each player has a lab card. Tuck the head card under it so only the top strip shows, the limbs card so only the bottom strip shows, and the body card so only the right-hand strip shows. The on-screen cards have that layout.
-- No dice, tokens or score pad. The leader bounty is a face-down card from the deck, worth 1 fame.
-- The bosses sit in three shuffled layers of four, weakest on top. The deck is the timer: reshuffle it twice, and the third time it runs out is the last round.
+- Each card has a slot cut into its right edge, so a weak and a strong card mesh into one: the weak card's top half over the strong card's bottom half. Every animal faces the same way at the same scale, with its body across the cut, so the two halves of the picture make the hybrid.
+- The numbers still need solving for print: a meshed pair has to show both cards' attack and both cards' health.
+- You also need damage counters, and something to mark resting and poisoned creatures.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `data.js` | The deck. Tune cards here. Fame and adrenaline are ranked from the three numbers and abilities: strong animals are worth most as trophies, weak ones burn best. |
+| `data.js` | The deck. `KW` holds the adaptations and `AD` which two each animal has. Who is weak or strong, attack and health are ranked from the old head, body and limbs numbers. |
 | `engine.js` | Rules and computer players, no screen code. State is plain JSON. `RULE` holds the numbers, `view(s, seat)` is all one player may know. |
 | `index.html` | The table, phone first, and online play. |
-| `beast.js` | Generated from the main game's drawing code by `tools/build_card_art.py`. The deploy rebuilds it. Never edit it. |
-| `sim.js` | `node cards/sim.js 2000` plays thousands of games and prints length, balance and upsets. Run it before and after any rule change. |
+| `cuts.js` | Where each animal's picture (`art/full/`) is cut and how it's scaled, so any top half fits any bottom half. Made by `tools/build_card_cuts.py`; rerun it when sprites change. |
+| `sim.js` | `node cards/sim.js 2000` plays hundreds of games and prints how they went. Run it before and after any rule change. |
 | `relay.js` | The second way to connect: a tiny MQTT client plus encryption. |
 | `peerjs.min.js` | PeerJS 1.5.5 (MIT). |
 
@@ -35,15 +41,5 @@ The host's browser runs the game. Friends reach it one of two ways. Both are tri
 1. Directly, browser to browser (WebRTC through PeerJS; its free public server only introduces them).
 2. Through a public MQTT relay (`relay.js`), for networks that block the first. Messages are encrypted with a key made from the game code. The relays are free test servers with no promise of uptime: if the game gets popular, run our own and change `URLS`.
 
-Friends' browsers get only what `view()` allows, so hands, burned cards and the deck stay secret from them. The host's own browser holds the whole game, so a host who opens the developer tools could peek. Either side can reload and carry on. The host has to keep the page open.
+Friends' browsers get only what `view()` allows, so hands and packs stay secret from them. The host's own browser holds the whole game, so a host who opens the developer tools could peek. Either side can reload and carry on. The host has to keep the page open.
 
-## Simulated games, 2026-12-25 (computer players, 800 per size)
-
-| Players | Rounds | Turns | Halfway leader loses |
-|---|---|---|---|
-| 2 | 6 | 14 | 28% |
-| 3 | 6 | 19 | 40% |
-| 4 | 6 | 23 | 52% |
-| 5 | 4 | 21 | 59% |
-
-A careful computer player beats three careless ones 82% of the time (25% would be luck). Purebreds win about 60% of their fights, chimeras 47% but they draw more. Not measured: how it feels to people.
