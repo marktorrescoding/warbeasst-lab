@@ -11,7 +11,6 @@ import data from './next.json' with { type: 'json' };
 // next.json is written from balance's own result files; nothing here is a rule of the game as it is.
 type Run = { readonly id: string; readonly percent: number; readonly low: number; readonly high: number; readonly wins: number; readonly lives: number };
 const KINDS = [['starters', 'Farm animals'], ['wild', 'Wild animals'], ['extinct', 'Extinct animals'], ['specials', 'Special crosses']] as const;
-const TONES: Readonly<Record<string, Tone>> = { good: 'good', warn: 'warn', bad: 'bad' };
 const lines = (words: readonly string[]): string[] => words.map((each) => `<p>${text(each)}</p>`);
 const HOW = '<p class="key">To answer, press a row and write in the comment box. It shows which row you are answering.</p>';
 
@@ -40,10 +39,12 @@ export const next = (results: Results): Block[] => [
       table('Questions for you', [{ title: 'Question', words: true }, { title: 'What was measured', words: true }, { title: 'Choices', list: true }, { title: 'My advice', list: true }],
         data.questions.map(({ id, question, facts, choices, advice }) => ({ id: `next-q-${id}`, cells: [said(question), said(facts), said(choices), said(advice)] }))),
       sub('By kind, against your targets'),
-      table('By kind, against your targets', [{ title: 'Kind' }, { title: 'Target' }, { title: 'Today', about: 'runs won' }, { title: 'New rules', about: 'runs won' }, { title: 'Verdict', about: 'new rules' }, { title: 'Note', words: true }],
-        data.kinds.map(({ name, target, today, todayRuns, next: after, nextRuns, verdict, tone, note }) =>
-          ({ id: `next-kind-${name.toLowerCase().replaceAll(' ', '-')}`, cells: [said(name), said(target), { html: `${text(today)} <small>${todayRuns.toLocaleString('en-US')} runs</small>` }, { html: `${text(after)} <small>${nextRuns.toLocaleString('en-US')} runs</small>` }, { html: pill(verdict, TONES[tone] ?? 'quiet') }, said(note)] }))),
-      `<p class="stamp">Measured ${text(dayOf(data.date))} with the strong player. “Today” and “New rules” were played with the same dice.</p>`,
+      table('By kind, against your targets', [{ title: 'Kind' }, { title: 'Target' }, { title: 'Today', about: 'same dice' }, { title: 'New rules', about: 'same dice' }, { title: 'New rules', about: 'largest run' }, { title: 'Verdict', about: 'new rules' }, { title: 'Note', words: true }],
+        data.kinds.map(({ name, kind, target, today, next: after, runs, large, judged, note }) => {
+          const [words, tone] = judge(judged, results.targets[kind]?.all, results.limit);
+          return { id: `next-kind-${name.toLowerCase().replaceAll(' ', '-')}`, cells: [said(name), said(target), said(today), said(after), said(large === '' ? `${runs.toLocaleString('en-US')} runs each` : large), { html: pill(words, tone) }, said(note)] };
+        })),
+      `<p class="stamp">Measured ${text(dayOf(data.date))} with the strong player. The two “same dice” columns were played with the same dice, 216 to 400 runs each, so their difference is the rules. The verdict is on the largest run.</p>`,
       sub('What you decided, measured'), HOW,
       table('What you decided, measured', [{ title: 'What' }, { title: 'As you asked', words: true }, { title: 'Today', about: 'runs won' }, { title: 'New', about: 'runs won' }, { title: 'Runs' }, { title: 'State', words: true }],
         data.decisions.map(({ id, name, built, today, next: after, runs, note }) => ({ id: `next-did-${id}`, cells: [said(name), said(built), said(today), said(after), said(runs), said(note)] }))),
@@ -53,6 +54,7 @@ export const next = (results: Results): Block[] => [
     id: 'next-each', title: 'Every animal on the new rules', gist: off(results),
     parts: [
       '<p>One by one, with the strong player. The range is where the true number lies with 95% certainty: with 50 runs it is wide, so a special cross here can still move by 14 points either way.</p>',
+      '<p>Where a special cross is also in “What you decided, measured” above, the number there counts: it has more runs. Unbreakable is 63% there on 420 runs and 50% here on 50; Big ego 62% and 78%; Phantom stripes 68% and 56%; Nine tails 70% and 58%. The runs of 200 each that are going now will settle these.</p>',
       table('Every animal on the new rules', [{ title: 'Name' }, { title: 'Runs won', number: true }, { title: 'Range' }, { title: 'Wins', about: 'of runs' }, { title: 'Verdict' }], each(results), true),
       `<p class="stamp">Measured ${text(dayOf(data.date))}. Farm animals 200 runs each, wild and extinct animals 100, special crosses 50.</p>`,
     ],

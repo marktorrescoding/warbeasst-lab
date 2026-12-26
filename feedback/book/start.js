@@ -24,14 +24,19 @@ const question = thing => el('section', { className: 'question' },
   el('div', {}, el('h4', { textContent: thing.name }), el('p', { textContent: thing.text }), ask(thing.ids[0], 'questions', thing.name, thing.answers)));
 export const start = main => {
   main.className = 'start';
-  const asked = THINGS.filter(thing => thing.answers && waits(thing)), count = el('p', { className: 'count' }), list = el('div', {});
+  // Every question is built once. One that was answered before this visit is hidden as soon as the answers have loaded;
+  // one you answer now stays until you leave the page, so you can still add a note. It is marked on the way down, before the answer itself is heard.
+  const touched = new Set(), asked = THINGS.filter(thing => thing.answers).map(thing => { const box = question(thing); for (const kind of ['pointerdown', 'click', 'input', 'focusin']) box.addEventListener(kind, () => touched.add(thing), true); return [thing, box]; });
+  const count = el('p', { className: 'count' }), head = el('h3'), questions = el('section', { className: 'todos' }, head, el('div', { className: 'questions' }, asked.map(([, box]) => box))), list = el('div', {});
   main.replaceChildren(
     el('section', { className: 'intro' }, el('h2', { textContent: 'To judge' }), count,
       el('p', { textContent: 'Questions are answered right here. For a drawing, open it and answer under it; “Next” at the top takes you to the following one.' })),
-    ...(asked.length ? [el('section', { className: 'todos' }, el('h3', { textContent: `Questions (${asked.length})` }), el('div', { className: 'questions' }, asked.map(question)))] : []),
-    list, el('p', { className: 'done' }, el('a', { href: '#judged', textContent: 'Your answers so far' })));
+    questions, list, el('p', { className: 'done' }, el('a', { href: '#judged', textContent: 'Your answers so far' })));
   live(() => {
-    const things = THINGS.filter(thing => !thing.answers && waits(thing)), open = asked.filter(waits).length, parts = [open && `${open} ${open === 1 ? 'question' : 'questions'}`, things.length && `${things.length} ${things.length === 1 ? 'thing' : 'things'} to look at`].filter(Boolean);
+    for (const [thing, box] of asked) box.hidden = !waits(thing) && !touched.has(thing);
+    const shown = asked.filter(([, box]) => !box.hidden).length, open = asked.filter(([thing]) => waits(thing)).length;
+    questions.hidden = !shown; head.textContent = `Questions (${open})`;
+    const things = THINGS.filter(thing => !thing.answers && waits(thing)), parts = [open && `${open} ${open === 1 ? 'question' : 'questions'}`, things.length && `${things.length} ${things.length === 1 ? 'thing' : 'things'} to look at`].filter(Boolean);
     count.textContent = parts.length ? `${parts.join(' and ')} wait for your answer. Each one leaves this list once you have answered.` : 'Nothing waits for your answer.';
     list.replaceChildren(...GROUPS.map(group => [group, things.filter(thing => thing.group === group)]).filter(([, each]) => each.length).map(([group, each]) =>
       el('section', { className: 'todos' }, el('h3', { textContent: `${group} (${each.length})` }), el('div', { className: each.some(thing => thing.picture) ? 'grid' : 'grid plain' }, each.map(card)))));

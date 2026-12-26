@@ -13,7 +13,7 @@ const send = async () => {
   }
   sending = false; keep(); if (waiting.size) send(); else say('Saved');
 };
-const write = (id, round, about, change, wait) => { notes.set(id, { pick: '', note: '', ...notes.get(id), ...change, round, about, at: new Date().toISOString() }); waiting.add(id); keep(); say('Saving…'); clearTimeout(timer); timer = setTimeout(send, wait); };
+const write = (id, round, about, change, wait) => { notes.set(id, { pick: '', note: '', ...notes.get(id), ...change, round, about, at: new Date().toISOString() }); waiting.add(id); keep(); say('Saving…'); clearTimeout(timer); timer = setTimeout(send, wait); for (const f of listeners) f(); }; // the lists that count answers hear of one given here too
 const refresh = () => { for (const each of [...shown]) if (each.box.isConnected) each.fill(); else shown.delete(each); };
 
 export const ask = (id, round, about, answers = ['Good', 'Not yet']) => {

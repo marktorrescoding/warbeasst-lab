@@ -98,3 +98,4 @@ main:has(>.button){display:grid;grid-template-columns:repeat(auto-fill,minmax(mi
 .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.award{display:flex;flex-direction:column;gap:6px}.award img{width:100%;height:auto;image-rendering:pixelated}.rest{align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;margin:6px 0 14px}.rest[hidden]{display:none}
 @media(max-width:800px){.questions,.awards{grid-template-columns:1fr}}
 .areatabs{grid-column:1/-1;width:100%;box-sizing:border-box}.rest{display:inline-flex;align-items:center;justify-self:start;width:auto;max-width:max-content}.question .ask textarea{min-height:44px}
+.question[hidden],.todos[hidden]{display:none}
