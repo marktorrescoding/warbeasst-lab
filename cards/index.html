@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warbeast: Splice</title>
+<meta name="description" content="A card game for 2 to 5 players. Draft real animals, merge a weak one with a strong one, and own the strongest creature. Play online with friends by link.">
+<meta name="theme-color" content="#0f3138">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3138;--deep:#0a2329;--ink:#f3ead4;--soft:#a9c3c4;--line:#2a565e;--paper:#f3ead4;--pink:#2a1c1c;--haz:#ffcc1a;--red:#e2304a;--wk:#7d3fa6;--sg:#2c8245}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Saira Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:44px;padding:0 16px;background:#1d4a53;font-weight:700}
+button.go{background:var(--haz);color:#231a00}button.red{background:var(--red);color:#fff}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--haz);outline-offset:2px}
+input{background:var(--deep);border:2px solid var(--line);border-radius:8px;min-height:48px;padding:0 12px;width:100%;font-size:16px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cards: purple is the weak half (tens), green the strong half (ones), and the slot in the right edge is where two cards mesh */
+.card{position:relative;flex:none;width:116px;height:198px;padding:5px 6px;background:var(--paper);color:var(--pink);border-radius:9px;overflow:hidden;display:grid;grid-template-rows:28px 16px 1fr 28px;text-align:left;box-shadow:inset 0 0 0 3px var(--k),0 2px 5px #0006;font-weight:600;line-height:1.05;transition:transform .15s;font-size:13px}
+.card.wk{--k:var(--wk)}.card.sg{--k:var(--sg)}.card.mg{--k:var(--haz)}
+.nb{display:flex;align-items:center;gap:3px;font:700 14px/1 "Saira Condensed",sans-serif}.nb span{flex:1}.nb i{font:800 24px/26px "Saira Condensed",sans-serif;width:25px;height:27px;border-radius:5px;text-align:center;color:#fff;border:2px solid var(--b);flex:none}
+.nb i.w{--b:var(--wk)}.nb i.g{--b:var(--sg)}.nb i.on{background:var(--b)}.nb i.no{opacity:.35}.nb.low{flex-direction:row-reverse}.nb.low span{text-align:right}.nb .dm{color:#c01934}
+.card .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;align-self:center}
+.mid{position:relative}.pc{position:relative;aspect-ratio:200/140}.pc>div{position:absolute;inset:0}.pc .up{clip-path:inset(-60% -10% 50% -10%)}.pc .lo{clip-path:inset(50% -10% -60% -10%)}.pc img{position:absolute;max-width:none}
+.mid .pc{position:absolute;left:-8%;right:-8%;top:50%;transform:translateY(-50%)}
+/* the slot, dead centre: solid where the card is slit, dotted where the halves meet */
+.mid .cutl{position:absolute;right:-6px;top:calc(50% - 2px);width:20px;height:4px;background:var(--bg);border-radius:3px 0 0 3px}.mid .cutl::before{content:"";position:absolute;right:20px;top:1px;width:90px;border-top:2px dotted #2a1c1c55}.card.mg .cutl{background:var(--haz)}.card.mg .cutl::before{display:none}
+.card .ab{position:absolute;left:0;white-space:nowrap;font-weight:700;line-height:15px;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 2px var(--paper)}.card .ab.w{color:var(--wk)}.card .ab.g{color:#1f6a35}.card .up1{top:0}.card .lo1{bottom:1px}
+.card .fee{position:absolute;right:0;top:0;background:#8a4b08;color:#fff;font-size:12px;line-height:15px;padding:0 5px;border-radius:5px}.card .bdg{position:absolute;right:0;bottom:17px;display:grid;gap:2px;justify-items:end}.card .bdg b{background:var(--pink);color:#fff;font-size:12px;padding:2px 5px;border-radius:5px}
+.sheet .two .card{cursor:pointer;opacity:.6}.sheet .two .card.on{opacity:1;transform:none;box-shadow:inset 0 0 0 3px var(--k),0 0 0 4px var(--ink)}
+.card.on{transform:translateY(-8px);box-shadow:inset 0 0 0 3px var(--k),0 0 0 4px var(--ink),0 8px 14px #0008}
+.card.can{box-shadow:inset 0 0 0 3px var(--k),0 0 0 4px var(--haz)}.card.hit{box-shadow:inset 0 0 0 3px var(--k),0 0 0 4px var(--red)}
+/* home */
+#home{max-width:1040px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:22px}
+#home .hero{display:grid;gap:6px;justify-items:center;text-align:center}
+#home h1{font-size:clamp(46px,13vw,84px)}#home h1 small{display:block;font-size:.42em;color:var(--haz)}
+#home .hero .pc{width:min(380px,84vw)}
+#home .how{font-size:17px;max-width:44ch}
+.ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.way{background:var(--deep);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}.way h2{font-size:26px}
+.cnt{display:flex;gap:6px}.cnt button{flex:1;padding:0}.cnt button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* table */
+#table{max-width:1100px;margin:0 auto;padding:4px 10px 250px;display:grid;gap:8px}
+.bar{display:flex;align-items:center;gap:8px;min-height:44px}.bar .big{font-size:22px;margin-right:auto}.bar button{padding:0 12px}
+.pl{scroll-margin-bottom:260px;background:var(--deep);border-radius:12px;padding:6px 8px;display:grid;gap:2px;border:2px solid transparent}.pl.turn{border-color:var(--haz)}
+.nm{display:flex;gap:10px;align-items:baseline;font-weight:700;white-space:nowrap}.nm span:first-child{overflow:hidden;text-overflow:ellipsis}.nm .soft{font-weight:400;font-size:14px}.nm .fd{color:#ffb35c}.nm .f{margin-left:auto;color:var(--haz)}
+.fld{display:flex;gap:9px;overflow-x:auto;padding:10px 5px 6px;min-height:64px;align-items:center}.fld .soft{padding:0 6px}.newz{flex:none;display:flex;gap:9px;align-items:center;border:2px dashed var(--soft);border-radius:12px;padding:22px 8px 6px;position:relative;min-width:116px;min-height:64px;margin-left:auto}.newz::before{content:"Just played";position:absolute;left:9px;top:2px;font-size:13px;color:var(--soft)}
+.opps{display:grid;gap:8px}.opps .card{zoom:.82}
+.log{font-size:14px;line-height:1.3;color:var(--soft);padding:0 4px;display:grid;gap:2px}.log p:last-child{color:var(--ink)}
+.dock{position:fixed;inset:auto 0 0 0;background:var(--deep);border-top:2px solid var(--line);z-index:5}
+.dock>div{max-width:1100px;margin:0 auto}.ask{display:flex;gap:8px;align-items:center;padding:8px 10px 2px;min-height:56px}.ask:has([data-a=forage]){flex-wrap:wrap}.ask:has([data-a=forage]) p{flex:1 0 100%}.ask:has([data-a=forage]) button{flex:1}.ask p{flex:1;font-weight:600;line-height:1.2}.ask button{flex:none;padding:0 12px}
+.hand{display:flex;gap:9px;overflow-x:auto;padding:14px 10px 10px;align-items:flex-end;min-height:60px}.hand .card{zoom:.92}
+@media(min-width:900px){.hand{justify-content:center}.opps{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.opps .card,.hand .card{zoom:1}}
+/* sheets */
+.veil{position:fixed;inset:0;background:#04141acc;z-index:20;display:grid;place-items:end center;overflow:hidden}
+.sheet{width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:18px 16px 20px;display:grid;gap:12px}
+@media(min-width:700px){.veil{place-items:center}.sheet{border-radius:16px}}
+.sheet h2{font-size:30px}.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1}
+.kv{display:grid;gap:6px}.kv>div{background:var(--k,var(--deep));color:#fff;border-radius:8px;padding:7px 11px;line-height:1.25}.kv em{display:block;font-size:14px;margin-top:3px;opacity:.95}.soft2{font-size:13px;opacity:.85}
+.kv small{display:block;font-size:14px;opacity:.95}
+.kv .sc{display:flex;gap:10px;align-items:center}.kv .sc b{font:800 26px "Saira Condensed",sans-serif;min-width:34px}
+.vs{display:flex;justify-content:center;gap:16px;align-items:center}.vs .card{zoom:1.15}.vs .big{font-size:26px}.dead{filter:grayscale(1) brightness(.6)}.solo .card{zoom:1.35}
+.sheet .card{cursor:default}.sheet .wrapc .card{cursor:pointer}
+.wrapc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px}
+#toast{position:fixed;left:50%;top:6px;transform:translateX(-50%);background:var(--ink);color:var(--deep);font-weight:600;padding:8px 14px;border-radius:8px;z-index:30;max-width:92vw;box-shadow:0 4px 14px #0008;pointer-events:none;line-height:1.25}
+.code{font:800 56px/1 "Saira Condensed",sans-serif;letter-spacing:.12em;color:var(--haz);text-align:center}
+.seat{display:flex;gap:8px;align-items:center;background:var(--deep);border-radius:8px;padding:6px 12px;min-height:48px}.seat span:first-child{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}.seat button{min-height:44px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:7px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}.pop{animation:pop .35s cubic-bezier(.2,1.6,.5,1) both}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="hero"><h1>Warbeast<small>Splice</small></h1><div id="demo"></div>
+  <p class="how">Merge a weak animal with a strong one: a 3 and an 8 become 38. Have the strongest creature when the game ends.</p></div>
+  <div id="resume" hidden><button class="go" id="rsm" style="width:100%">Back to your game</button></div>
+  <div class="ways">
+    <section class="way"><h2>Play online with friends</h2><p class="soft">You get a link. Anyone who opens it joins, on any phone or computer.</p><label>Your name<input id="nme" maxlength="14" autocomplete="nickname"></label><button class="go" id="mk">Start an online game</button><div style="display:flex;gap:8px"><input id="cd" maxlength="5" placeholder="Got a code?" aria-label="Game code" autocapitalize="characters" autocomplete="off"><button id="jn">Join</button></div></section>
+    <section class="way"><h2>Play the computer</h2><p class="soft">How many at the table?</p><div class="cnt" id="cb"></div><button class="go" id="solo">Deal me in</button></section>
+    <section class="way"><h2>Pass one phone around</h2><p class="soft">How many people?</p><div class="cnt" id="cp"></div><button class="go" id="pass">Start</button></section>
+  </div>
+  <button id="how1">How to play</button>
+</main>
+<div id="table" hidden></div><div class="dock" id="dock" hidden></div>
+<div id="sheets"></div><div id="toast" role="status" hidden></div>
+<script src="data.js?v=4edfdf6"></script><script src="engine.js?v=4edfdf6"></script><script src="cuts.js?v=4edfdf6"></script><script src="peerjs.min.js?v=4edfdf6"></script><script src="relay.js?v=4edfdf6"></script>
+<script>
+{
+const D=WBD,E=WBE,C=E.C,$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS={get(k){try{return JSON.parse(localStorage.getItem('wbs.'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('wbs.'+k):localStorage.setItem('wbs.'+k,JSON.stringify(v))}catch(e){}}};
+// ---------- pictures. Every animal is scaled so its body crosses the middle of the box at the same place (cuts.js), so any top half fits any bottom half ----------
+const img=id=>{const[x,y,w,h]=WBCUT[id];return`<img src="art/${id}.webp" alt="" draggable="false" style="left:${x/2}%;top:${y/1.4}%;width:${w/2}%;height:${h/1.4}%">`};
+const pic=(w,g)=>`<div class="pc">${w&&g?`<div class="lo">${img(g)}</div><div class="up">${img(w)}</div>`:`<div>${img(w||g)}</div>`}</div>`;
+
+// ---------- a card, laid out as it would print. x is a creature in play, or {w} / {g} for a card in the hand ----------
+const asX=c=>({id:c,w:C(c).weak?c:null,g:C(c).weak?null:c,t:null,dmg:0}),cls=x=>E.merged(x)?'mg':x.w?'wk':'sg';
+const cap=t=>t[0].toUpperCase()+t.slice(1),short=n=>n.split(' ').pop(),xn=x=>E.merged(x)?esc(cap(short(C(x.w).n))+'-'+short(C(x.g).n).toLowerCase()):esc(C(x.w||x.g).n);
+const box=(x,n)=>`<i class="w ${x.w?'on':'no'}">${x.w?x.g?Math.floor(n/10):n:''}</i><i class="g ${x.g?'on':'no'}">${x.g?n%10:''}</i>`;
+const term=z=>D.KW[z.k].n+(z.n?' '+z.n:''),says=z=>D.KW[z.k].t.replace(/\bN\b/,z.n);
+// Which card the top and the bottom half come from: 'w' (purple) or 'g' (green).
+const from=x=>E.merged(x)?x.t==='g'?['g','w']:['w','g']:x.w?['w','w']:['g','g'];
+const state=x=>[x.hid&&['Hidden',"It's camouflaged, so it can't be hunted until its owner's next turn."],x.psn&&['Poison '+x.psn,`Poisoned: it loses ${x.psn} health at the start of its owner's next turn.`],x.rest&&['Resting',"It's resting, so it can't hunt, forage or merge until that wears off."],x.fresh&&['New',"It was only just played. It joins the main area when this turn ends, and can act from its owner's next turn."]].filter(Boolean);
+// What it costs to play, shown on cards that aren't in play yet (their id is the card's name).
+const fee=c=>E.cost({rule:S&&S.v?S.v.rule:E.RULE},c);
+const card=(x,a='',k='')=>{const F=from(x),L=E.halves(x),b=state(x),fc=typeof x.id==='string'?fee(x.id):0;
+return`<button class="card ${cls(x)} ${k}" ${a} aria-label="${xn(x)}: attack ${E.atk(x)}, health ${E.hp(x)}, ${[...L.map(term),...b.map(z=>z[0]),...(fc?[`costs ${fc} food`]:[])].join(', ')}">
+<div class="nb"><span>Attack</span>${box(x,E.atk(x))}</div><div class="cn">${xn(x)}</div><div class="mid">${E.merged(x)?pic(x[F[0]],x[F[1]]):pic(x.w,x.g)}<div class="cutl"></div>${fc?`<b class="fee">Food ${fc}</b>`:''}<div class="ab up1 ${F[0]}">${term(L[0])}</div><div class="ab lo1 ${F[1]}">${term(L[1])}</div>${b.length?`<div class="bdg">${b.map(z=>`<b>${z[0]}</b>`).join('')}</div>`:''}</div><div class="nb low">${x.dmg?`<span class="dm">−${x.dmg}</span>`:'<span>Health</span>'}<i class="g ${x.g?'on':'no'}">${x.g?E.hp(x)%10:''}</i><i class="w ${x.w?'on':'no'}">${x.w?x.g?Math.floor(E.hp(x)/10):E.hp(x):''}</i></div></button>`};
+// Both halves spelled out: the term, what it does, and the flavor text.
+const abl=x=>{const F=from(x);return E.halves(x).map((z,i)=>`<div style="--k:var(${F[i]==='w'?'--wk':'--sg'})"><b>${term(z)}</b> <span class="soft2">${i?'bottom':'top'}</span><small>${cap(says(z))}.</small><em>${esc(z.f)}</em></div>`).join('')};
+
+// ---------- game session: local, host or guest ----------
+// S: {mode:'solo'|'pass'|'host'|'guest', s (full state, not for guests), v (what this screen may show), me (seat on screen), seats}
+let S=null,sel=null,picks=[],shown=0,sheet=null,busy=false,tm=0,cover=false;
+const human=i=>S.mode==='pass'?!S.s.players[i].bot:S.mode==='solo'?i===0:i===S.me;
+const mine=()=>S.v.ask&&S.v.ask.p===S.me&&!cover;
+function save(){if(S&&S.mode!=='guest'&&S.s)LS.set('game',{mode:S.mode,s:S.s,me:S.me,code:S.code,seats:(S.seats||[]).map(x=>({n:x.n,kind:x.kind,tok:x.tok,auto:x.auto}))})}
+function begin(sess){S=sess;shown=S.s?S.s.n:0;sel=null;picks=[];busy=false;cover=false;$('home').hidden=true;$('table').hidden=$('dock').hidden=false;closeSheet();step()}
+function send(m){ // a decision made on this screen
+  if(S.mode==='guest'){if(net.c&&net.c.open){net.c.send({t:'move',m,n:S.v.n});S.wait=true;draw()}else toast('Not connected right now. Reconnecting…');return}
+  act(m)}
+function act(m){const r=E.tryMove(S.s,m);if(!r){toast("That move isn't allowed.");return false}S.s=r;sel=null;picks=[];step();return true}
+function step(){clearTimeout(tm);
+  if(S.mode!=='guest'){const a=S.s.ask;
+    if(S.mode==='pass'&&a&&!S.s.players[a.p].bot&&a.p!==S.me){S.next=a.p;cover=true}
+    S.v=E.view(S.s,S.me);save();if(S.mode==='host')cast()}
+  news()}
+// Show what happened since last time. Being attacked gets its own screen, everything else is a line on the table.
+function news(){const ev=S.v.ev.filter(e=>e.i>shown),hits=S.mode==='pass'?[]:ev.filter(e=>e.e==='attack'&&e.q===S.me);shown=S.v.n;
+  if(busy&&sheet){draw();return} // still reading the last attack: catch up when it closes
+  draw();if(ev.length&&mine()&&S.v.ask.do==='turn'&&!Object.keys(S.v.did).length){const m=$('table').querySelector('.pl:last-child');if(m)m.scrollIntoView({block:'end'})}
+  if(hits.length&&!S.v.over){busy=true;struck(hits);return}after()}
+function after(){busy=false;draw();
+  if(S.v.over){over();return}
+  if(cover){pass();return}
+  if(S.mode!=='guest'){const a=S.s.ask,p=a.p,auto=S.s.players[p].bot||(S.seats&&S.seats[p]&&S.seats[p].auto);if(auto){clearTimeout(tm);tm=setTimeout(()=>{if(!busy&&S&&S.s.ask)act(E.bot(E.view(S.s,p),S.s.players[p].bot||2))},a.do==='draft'?200:1300)}}}
+const nm=i=>i===S.me&&!cover?'You':esc(S.v.players[i].n);
+const poss=i=>i===S.me&&!cover?'your':esc(S.v.players[i].n)+"'s";
+function line(e){const h=e.p!=null?nm(e.p):'';switch(e.e){
+  case'start':return`Round ${e.r}: ${h==='You'?'you go':h+' goes'} first.`;
+  case'play':return`${h} played ${esc(C(e.c).n)}.`;
+  case'forage':return`${h} sent ${xn(e.x)} to forage: 1 food.`;
+  case'merge':return`${h} merged ${esc(C(e.x.w).n)} with ${esc(C(e.x.g).n)}: attack ${E.atk(e.x)}, health ${E.hp(e.x)}, ${E.halves(e.x).map(term).join(' and ')}.`;
+  case'attack':{const r=e.r;return`${h} hunted ${poss(e.q)} ${xn(e.d)} with ${xn(e.a)}. ${r.dh>0?`It has ${r.dh} health left`:'It died'}${r.ah>0?r.toA?`, and ${xn(e.a)} took ${r.toA}`:'':`, and ${xn(e.a)} died too`}.`}
+  case'poison':return e.h?`Poison took ${e.n} from ${poss(e.p)} ${xn(e.x)}.`:`${poss(e.p)[0].toUpperCase()+poss(e.p).slice(1)} ${xn(e.x)} died of poison.`;}return''}
+let tt=0;function toast(t){const e=$('toast');e.innerHTML=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
+
+// ---------- the table ----------
+const o0=()=>E.open(S.v);
+const myX=()=>sel&&sel.x&&S.v.players[S.me].field.find(x=>x.id===sel.x);
+const aim=x=>o0().attack&&E.ready(x)&&E.hunter(x),seek=x=>o0().merge&&E.ready(x)&&!E.hunter(x);
+const mate=(a,b)=>o0().merge&&E.ready(a)&&E.ready(b)&&!E.merged(a)&&!E.merged(b)&&!!a.w!==!!b.w;
+// The main area, then whatever was played this turn in an area of its own.
+const zone=(p,f)=>{const n=p.field.filter(x=>x.fresh);return p.field.filter(x=>!x.fresh).map(f).join('')+(n.length?`<div class="newz">${n.map(f).join('')}</div>`:'')};
+function draw(){if(!S||!S.v)return;const v=S.v,a=v.ask||{},my=mine()&&!S.wait&&!busy,me=v.players[S.me],dr=a.do==='draft',X=my&&!dr?myX():null;
+  const keep={};document.querySelectorAll('[data-sc]').forEach(e=>keep[e.dataset.sc]=e.scrollLeft);
+  const head=(p,i)=>{const off=S.seats&&S.seats[i]&&S.seats[i].kind==='net'&&S.seats[i].on===false;return`<div class="nm"><span>${esc(p.n)}</span><span class="soft">${off?'Away':p.hand.length+' in hand'}</span>${dr?'':`<span class="fd">Food ${p.food}</span>`}${E.best(p)?`<span class="f">Strongest: ${E.best(p)}</span>`:''}</div>`};
+  let t='';
+  if(dr){const P=cover?[]:v.packs[S.me],sh=P.length&&P[0];
+    t=`<h2 style="font-size:30px">Draft</h2><p>Pack ${v.pass} of ${v.rule.passes}. Keep ${v.rule.keep} cards, then pass the rest on. You want weak ones (purple) and strong ones (green) to merge.</p><div class="wrapc">${sh?P.map(c=>card(asX(c),`data-pk="${c}"`,picks.includes(c)?'on':'')).join(''):'<p class="soft" style="padding:40px 0">Waiting for the others to pick…</p>'}</div>${picks.length?`<div class="kv">${abl(asX(picks[picks.length-1]))}</div>`:''}`}
+  else{const L=v.ev.map(line).filter(Boolean).slice(-Math.max(3,v.players.length));
+    t=`<div class="opps">${v.players.map((p,i)=>i===S.me?'':`<section class="pl${a.p===i?' turn':''}">${head(p,i)}<div class="fld" data-sc="f${i}">${zone(p,x=>card(x,`data-foe="${x.id}"`,X&&aim(X)&&E.canHit(v,i,x)?'hit':''))||'<span class="soft">Nothing in play</span>'}</div></section>`).join('')}</div>
+    <div class="log">${L.map(x=>`<p>${x}</p>`).join('')}</div>
+    <section class="pl${a.p===S.me?' turn':''}">${head(me,S.me)}<div class="fld" data-sc="me">${zone(me,x=>card(x,`data-own="${x.id}"`,X===x?'on':X&&mate(X,x)?'can':''))||'<span class="soft">Your creatures go here</span>'}</div></section>`}
+  $('table').innerHTML=`<div class="bar"><span class="big">${dr?'Warbeast: Splice':`Round ${v.round} of ${v.rule.rounds}`}</span><button data-a="how">Rules</button><button data-a="menu">Menu</button></div>${t}`;
+  let q='',b='';
+  if(cover)q='Pass the phone.';else if(v.over)q='Game over.';else if(!mine())q=a.p!=null?`${nm(a.p)} ${dr?'is drafting':'is thinking'}…`:'';
+  else if(S.wait)q='Sending…';
+  else if(dr){q=picks.length<v.rule.keep?`Pick ${v.rule.keep-picks.length} to keep.`:'Happy with these?';b=`<button class="go" data-a="keep" ${picks.length===v.rule.keep?'':'disabled'}>Keep them</button>`}
+  else{const o=o0(),stop='<button data-a="end">End turn</button>',L=E.moves(v).map(m=>m.do);
+    if(sel&&sel.c){const no=o.play&&fee(sel.c)>me.food;q=!o.play?'You already played a card this turn.':no?`Costs ${fee(sel.c)} food. You have ${me.food}.`:esc(C(sel.c).n)+(fee(sel.c)?`: ${fee(sel.c)} food`:'');b=`<button data-a="info">Read card</button>${o.play&&!no?'<button class="go" data-a="play">Play it</button>':''}${stop}`}
+    else if(X){const can=me.field.some(x=>x!==X&&mate(X,x)),hit=aim(X)&&v.players.some((p,i)=>i!==S.me&&p.field.some(x=>E.canHit(v,i,x)));
+      const fo=seek(X);q=can||hit||fo?`${hit?'Tap a red outline to hunt':fo?'Forage for 1 food':''}${can&&(hit||fo)?', or tap a':can?'Tap a':''}${can?' yellow one to merge':''}.`:!o.attack&&!o.merge?'You already hunted, foraged or merged this turn.':X.fresh?'It joins your main area when your turn ends.':X.rest?"It's resting, so it can't do anything this turn.":'Nothing to hunt or merge with yet.';b=`<button data-a="info">Read card</button>${fo?'<button class="go" data-a="forage">Forage</button>':''}${stop}`}
+    else{const pl=L.includes('play'),ot=[L.includes('attack')&&'hunt',L.includes('forage')&&'forage',L.includes('merge')&&'merge'].filter(Boolean).join(', ').replace(/, (\w+)$/,' or $1');
+      q=`Your turn: ${pl?'play a card':''}${pl&&ot?', and ':''}${ot?`tap your creature to ${ot}`:''}. You can skip any of it.`;b=stop}}
+  $('dock').innerHTML=`<div><div class="ask"><p>${q}</p>${b}</div><div class="hand" data-sc="hand"${X?' hidden':''}>${cover?'':me.hand.filter(Boolean).map(c=>card(asX(c),`data-hand="${c}"`,sel&&sel.c===c?'on':'')).join('')||`<span class="soft">${dr?'The cards you keep show up here.':'Your hand is empty.'}</span>`}</div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(e=>{if(keep[e.dataset.sc])e.scrollLeft=keep[e.dataset.sc]})}
+
+// ---------- sheets ----------
+function openSheet(h,o={}){closeSheet();const d=document.createElement('div');d.className='veil';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;$('sheets').append(d);sheet={d,...o};if(!o.hold)d.addEventListener('click',e=>{if(e.target===d){closeSheet();o.out&&o.out()}});(d.querySelector('.go:not([disabled])')||d.querySelector('button'))?.focus({preventScroll:true});return d}
+function closeSheet(){if(sheet){sheet.d.remove();clearTimeout(sheet.t);sheet=null}}
+const on=(d,q,f)=>d.querySelectorAll(q).forEach(b=>b.onclick=e=>{e.stopPropagation();f(b,e)});
+function cardSheet(x,note){const d=openSheet(`<h2>${xn(x)}</h2><div class="vs solo">${card(x,'tabindex="-1"')}</div><p>${E.merged(x)?`A merged creature: attack ${E.atk(x)}, health ${E.hp(x)}${x.dmg?` of ${E.max(x)}`:''}. Strength ${E.power(x)}.`:x.w?'A weak animal. Merged with a strong one, its numbers become the tens and one half of its card stays in play.':'A strong animal. Merged with a weak one, its numbers become the ones and one half of its card stays in play.'}</p>${state(x).map(z=>`<p>${z[1]}</p>`).join('')}<div class="kv">${abl(x)}</div>${note?`<p>${note}</p>`:''}<div class="acts"><button class="go" data-x>Close</button></div>`);on(d,'[data-x]',closeSheet)}
+const vs=(a,d,r,done)=>`<div class="vs"><div class="${done&&r.ah<=0?'dead':''}">${card(a,'tabindex="-1"')}</div><span class="big">hits</span><div class="${done&&r.dh<=0?'dead':''}">${card(d,'tabindex="-1"')}</div></div>`;
+const fate=(who,n,h)=>`${who} takes ${n} damage and ${h<=0?'<b>dies</b>':`is left with <b>${h} health</b>`}.`;
+// What the terms changed, and what happens next turn.
+const extra=(x,y,r)=>{const T=[],b=E.val(x,'bite'),sp=E.val(y,'spines'),ay=E.val(y,'armor'),sv=E.val(x,'armor')+E.val(x,'dodge');
+  if(b)T.push(`Bite adds ${b}.`);if(ay)T.push(`${xn(y)}'s Armor stops ${ay}.`);if(sp)T.push(`Spines add ${sp} to the damage back.`);if(sv)T.push(`${xn(x)}'s ${[E.has(x,'armor')&&'Armor',E.has(x,'dodge')&&'Dodge'].filter(Boolean).join(' and ')} stops ${sv}.`);
+  for(const[p,q,l]of[[x,y,r.dh],[y,x,r.ah]])if(l>0&&E.val(p,'venom'))T.push(`${xn(q)} is poisoned and loses ${E.val(p,'venom')} next turn.`);
+  if(r.dh<=0)T.push(`The kill is worth ${meal(y)} food.`);if(r.ah<=0)T.push(`${xn(x)} is worth ${meal(x)} food to the other side.`);
+  if(r.ah>0&&E.merged(x))T.push(`${xn(x)} loses control and can't hunt next turn.`);return T.length?`<p class="soft">${T.join(' ')}</p>`:''};
+const meal=x=>E.meat({rule:S.v.rule},x);
+function attackSheet(x,f){const r=E.fight(x,f.x),y=xn(f.x),d=openSheet(`<h2>Hunt ${y}?</h2>${vs(x,f.x,r)}<p>${fate(y,r.toD,r.dh)}</p><p>${r.toA?fate('Your '+xn(x),r.toA,r.ah):`Your ${xn(x)} takes no damage.`}${r.ah>0&&r.toA?' Damage stays.':''}</p>${extra(x,f.x,r)}<div class="acts"><button data-x>Not yet</button><button class="red" data-y>Hunt</button></div>`);
+  on(d,'[data-x]',closeSheet);on(d,'[data-y]',()=>{closeSheet();send({do:'attack',by:x.id,at:f.x.id})})}
+function mergeSheet(x,y,top){const w=x.w?x:y,g=x.w?y:x,T=top||'w',mk=t=>({w:w.w,g:g.g,t,dmg:w.dmg+g.dmg}),m=mk(T),n=k=>`${C(m.w)[k]} and ${C(m.g)[k]} make <b>${C(m.w)[k]}${C(m.g)[k]}</b>`,sc=top?sheet.d.firstElementChild.scrollTop:0;
+  const d=openSheet(`<h2>Who goes on top?</h2><div class="vs two">${['w','g'].map(t=>`<div>${card(mk(t),`data-t="${t}" aria-pressed="${T===t}"`,T===t?'on':'')}</div>`).join('')}</div><div class="kv">${abl(m)}</div><p>Attack: ${n('atk')}. Health: ${n('hp')}${m.dmg?`, less the ${m.dmg} damage already taken`:''}. The numbers are the same either way.</p><div class="acts"><button data-x>Not yet</button><button class="go" data-y>Merge</button></div>`);
+  sheet.d.firstElementChild.scrollTop=sc;
+  on(d,'[data-t]',b=>mergeSheet(x,y,b.dataset.t));on(d,'[data-x]',closeSheet);on(d,'[data-y]',()=>{closeSheet();send({do:'merge',a:w.id,b:g.id,top:T})})}
+function struck(L){const e=L[L.length-1],r=e.r,d=openSheet(`<h2 class="pop">${nm(e.p)} hunted you</h2>${vs(e.a,e.d,r,true)}<p>${fate('Your '+xn(e.d),r.toD,r.dh)}</p><p>${r.toA?fate(xn(e.a),r.toA,r.ah):xn(e.a)+' took no damage.'}</p>${extra(e.a,e.d,r)}${L.slice(0,-1).map(x=>`<p class="soft">Before that: ${line(x)}</p>`).join('')}<div class="acts"><button class="go" data-x>Continue</button></div>`,{hold:1});
+  const go=()=>{closeSheet();after()};on(d,'[data-x]',go);if(S.mode==='host'||S.mode==='guest')sheet.t=setTimeout(go,9000)}
+function pass(){const p=S.next,d=openSheet(`<h2>Pass the phone to ${esc(S.s.players[p].n)}</h2><p>Everyone else, look away.</p><div class="acts"><button class="go" data-x>I'm ${esc(S.s.players[p].n)}</button></div>`,{hold:1});on(d,'[data-x]',()=>{S.me=p;cover=false;closeSheet();S.v=E.view(S.s,p);after()})}
+function over(){const v=S.v,w=v.over.win,P=v.players,r=P.map((p,i)=>i).sort((a,b)=>w.includes(b)-w.includes(a)||E.best(P[b])-E.best(P[a])),x=[...P[w[0]].field].sort((a,b)=>E.power(b)-E.power(a))[0];
+  const d=openSheet(`<h2>${w.length>1?w.map(nm).join(' and ')+' share it':w[0]===S.me&&S.mode!=='pass'?'You win':esc(P[w[0]].n)+' wins'}</h2>${x?`<p>${xn(x)} is the strongest creature left: attack ${E.atk(x)} and health ${E.hp(x)} make ${E.power(x)}.</p><div class="vs solo">${card(x,'tabindex="-1"')}</div>`:'<p>Nothing is left alive, so the most kills wins.</p>'}<div class="kv">${r.map(i=>`<div class="sc"><b>${E.best(P[i])}</b><span>${esc(P[i].n)}<small>${P[i].field.length} left in play, ${P[i].kills} kill${P[i].kills===1?'':'s'}</small></span></div>`).join('')}</div>
+  <div class="acts"><button data-h>Leave</button>${S.mode==='guest'?'':'<button class="go" data-r>Play again</button>'}</div>${S.mode==='guest'?'<p class="soft">The host can start another round.</p>':''}`,{hold:1});
+  on(d,'[data-h]',leave);on(d,'[data-r]',()=>{const S0=S;S0.s=E.newGame(S0.s.players.map(p=>({n:p.n,bot:p.bot})));if(S0.mode==='pass')S0.me=S0.s.ask.p;shown=0;begin(S0)})}
+function how(){const t='<h3 style="font-size:22px">',R=E.RULE;
+  const d=openSheet(`<h2>How to play</h2><p>After ${R.rounds} rounds, whoever has the <b>strongest creature</b> in play wins. Strength is attack plus the health it has left.</p>
+  ${t}The cards</h3><ul><li><b>Weak animals</b> fill the purple boxes with 1 to 4. Many of the frail ones have Camouflage, to hide until they merge. The toughest are Slow.</li><li><b>Strong animals</b> fill the green boxes with 5 to 9. The smaller the numbers, the better the terms and the less food they cost.</li><li>Attack is at the top, health at the bottom.</li><li>The top and the bottom half each have a term, such as Spines 3. On its own an animal uses both.</li></ul>
+  ${t}Draft</h3><p>Everyone opens a pack of ${R.pack}, keeps ${R.keep} and passes the rest on, ${R.passes} times. That makes your hand.</p>
+  ${t}Your turn: up to two actions</h3><ol><li><b>Play</b> one card from your hand.</li><li><b>Hunt, forage or merge</b>, just one of them.</li></ol><p>Do them in either order, or skip either one and end your turn. A creature you just played goes in the <b>Just played</b> area. It can't act there. When your turn ends it moves into your main area, where rivals can hunt it.</p><p>The first turn passes to the next player every round.</p>
+  ${t}Food</h3><ul><li>Everyone starts with ${R.food} food.</li><li>Weak animals are free: they live off the land. Strong animals cost ${R.cost[0]} to ${R.cost[2]} food to play, as marked on the card.</li><li><b>Forage:</b> a weak creature finds ${R.forage} food, then rests on your next turn.</li><li><b>Kills:</b> a weak creature is worth ${R.prey[0]} food, a strong one ${R.prey[1]}, a merged one ${R.prey[2]}. Whoever makes the kill gets it, even when defending.</li></ul>
+  ${t}Hunting</h3><ul><li>Strong and merged creatures hunt. A weak one on its own can't, but it does fight back.</li><li>Both creatures deal their attack to each other.</li><li>Damage stays, so every hunt costs something.</li><li>A merged creature is hard to control: after it hunts, it can't hunt on your next turn.</li></ul>
+  ${t}Merging</h3><ul><li>Join a weak and a strong creature you have in play. You get the top half of one card and the bottom half of the other. You choose who goes on top.</li><li>Purple becomes the tens and green the ones: 3 and 8 make 38.</li><li>Damage carries over, and a merged creature can't be merged again.</li></ul>
+  <p>Ties go to the player with more strength in play, then more kills.</p>
+  ${t}Glossary</h3><p>N is the number on the card. If both halves have the same term, add them up.</p><div class="kv">${Object.values(D.KW).map(k=>`<div><b>${k.n}${k.num?' N':''}</b><small>${cap(k.t)}.</small></div>`).join('')}</div>
+  <div class="acts"><button class="go" data-x>Got it</button></div>`);on(d,'[data-x]',()=>{closeSheet();if(S&&S.v&&!busy&&(mine()||cover))after()})}
+function menu(){const host=S.mode==='host',d=openSheet(`<h2>Menu</h2>${S.code?`<p>Game code</p><div class="code">${esc(S.code)}</div>`:''}${host?S.seats.map((x,i)=>x.kind==='net'?`<div class="seat"><span>${esc(x.n)}</span><span class="soft">${x.on?'Connected':'Away'}</span><button data-au="${i}">${x.auto?'Give seat back':'Let computer play'}</button></div>`:'').join(''):''}<div class="acts"><button data-l>Leave game</button><button class="go" data-x>Keep playing</button></div>`);
+  on(d,'[data-x]',()=>{closeSheet();if(!busy)after()});on(d,'[data-l]',leave);on(d,'[data-au]',b=>{const x=S.seats[+b.dataset.au];x.auto=!x.auto;closeSheet();cast();if(!busy)after()})}
+function leave(){clearTimeout(tm);closeSheet();if(S&&S.mode!=='guest')LS.set('game',null);if(S&&S.mode==='guest')LS.set('join',null);netStop();S=null;$('table').hidden=$('dock').hidden=true;$('home').hidden=false;$('resume').hidden=true;history.replaceState(null,'',location.pathname)}
+
+// ---------- taps on the table ----------
+$('table').onclick=e=>{const b=e.target.closest('button');if(!b||!S||cover)return;const d=b.dataset,v=S.v,my=mine()&&!busy&&!S.wait&&v.ask.do==='turn';
+  if(d.a==='how')return how();if(d.a==='menu')return menu();
+  if(d.pk){if(!mine()||S.wait)return;picks=picks.includes(d.pk)?picks.filter(c=>c!==d.pk):[...picks,d.pk].slice(-v.rule.keep);return draw()}
+  const X=my?myX():null;
+  if(d.own){const x=v.players[S.me].field.find(y=>y.id===+d.own);if(!my)return cardSheet(x);if(X===x)sel=null;else if(X&&mate(X,x))return mergeSheet(X,x);else sel={x:x.id};return draw()}
+  if(d.foe){const f=E.find(v,+d.foe);if(!f)return;const ok=E.canHit(v,f.p,f.x);if(X&&aim(X)&&ok)return attackSheet(X,f);
+    cardSheet(f.x,!ok?(f.x.hid?'':'A creature with Guard has to be hunted first.'):my?v.players[S.me].field.length?'To hunt it, first tap one of your strong or merged creatures.':'You need a creature in play before you can hunt.':'')}};
+$('dock').onclick=e=>{const b=e.target.closest('button');if(!b||!S||cover)return;const d=b.dataset,my=mine()&&!busy&&!S.wait;
+  if(d.hand){if(!my||S.v.ask.do==='draft')return cardSheet(asX(d.hand));sel=sel&&sel.c===d.hand?null:{c:d.hand};return draw()}
+  if(!my)return;if(d.a==='info')return cardSheet(sel.c?asX(sel.c):myX());if(d.a==='play')return send({do:'play',card:sel.c});if(d.a==='forage')return send({do:'forage',by:myX().id});if(d.a==='end')return send({do:'end'});if(d.a==='keep')return send({keep:picks})};
+
+// ---------- online: the host's browser runs the game. Friends connect straight to it, or through a relay (relay.js) if their network blocks that ----------
+const net={peer:null,c:null},PRE='wbsplice-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const mkCode=()=>Array.from({length:5},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
+const pOpt=()=>LS.get('broker')||{};
+const link=()=>location.origin+location.pathname+'#'+S.code;
+function netStop(){clearInterval(net.iv);clearTimeout(net.re);const p=net.peer,c=net.c;net.peer=net.c=null;if(net.rl)net.rl.stop();net.rl=null;if(c)try{c.close()}catch(e){}if(p&&p.destroy)try{p.destroy()}catch(e){}}
+function hostUp(){const code=S.code;let p;const up=()=>{if(net.peer===p&&S&&!S.up){S.up=true;if(!S.s)lobby()}};netStop();net.peer=p=new Peer(PRE+code,pOpt());net.rl=Relay.host(code,accept,LS.get('relay')||undefined,up);
+  p.on('open',up);
+  p.on('disconnected',()=>{if(net.peer===p)setTimeout(()=>{if(net.peer===p&&!p.destroyed)try{p.reconnect()}catch(e){}},1500)});
+  p.on('error',e=>{if(net.peer!==p)return;if(e.type==='unavailable-id'&&S&&!S.s&&!S.up){S.code=mkCode();return hostUp()}
+    if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){if(S&&!S.up&&!S.s){S.err="Can't reach the connection service. Trying again…";lobby()}clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S&&!S.seats.some(x=>x.kind==='net'&&x.on))hostUp()},15000)}});
+  p.on('connection',accept);
+  net.iv=setInterval(()=>{if(!S||!S.seats)return;for(const x of S.seats)if(x.kind==='net'&&x.on&&Date.now()-x.at>20000){x.on=false;if(S.s)draw();cast()}},5000)}
+// One friend's connection, whichever way it came in.
+function accept(c){let seat=null;const send1=x=>{if(c.open)c.send(x)};
+    c.on('data',m=>{if(!S||!m||typeof m!=='object')return;
+      if(m.t==='knock')return send1({t:'here'});
+      if(m.t==='hi'){const tok=String(m.tok||'').slice(0,40),n=String(m.name||'Friend').trim().slice(0,14)||'Friend';if(!tok)return;
+        let i=S.seats.findIndex(x=>x.tok===tok);if(i<0){if(S.s||S.seats.length>=5)return send1({t:'full'});S.seats.push({n,kind:'net',tok});i=S.seats.length-1}
+        seat=S.seats[i];if(seat.c&&seat.c!==c)try{seat.c.close()}catch(e){}if(!S.s)seat.n=n;seat.c=c;seat.on=true;seat.at=Date.now();cast();S.s?draw():lobby()}
+      else if(seat&&seat.c===c){seat.at=Date.now();if(!seat.on){seat.on=true;cast();S.s&&draw()}
+        if(m.t==='ping'){send1({t:'pong'});if(S.s&&m.n!==S.s.n)tell(S.seats.indexOf(seat))} // a message got lost: send the table again
+        if(m.t==='move'&&S.s){const i=S.seats.indexOf(seat);if(S.s.ask&&S.s.ask.p===i&&m.n===S.s.n&&!seat.auto){const r=E.tryMove(S.s,m.m);if(r){S.s=r;sel=null;step();return}}tell(i)}}});
+    c.on('close',()=>{if(seat&&seat.c===c){seat.on=false;seat.c=null;if(S){if(!S.s){S.seats=S.seats.filter(x=>x!==seat);lobby()}else{toast(esc(seat.n)+' lost connection. They can reopen the link.');draw()}cast()}}})}
+const seatsPub=()=>S.seats.map(x=>({n:x.n,kind:x.kind,on:x.kind!=='net'||!!x.on}));
+function tell(i){const x=S.seats[i];if(x.kind!=='net'||!x.c||!x.c.open)return;x.c.send(S.s?{t:'state',v:E.view(S.s,i),me:i,seats:seatsPub(),g:S.g}:{t:'lobby',seats:seatsPub(),me:i})}
+function cast(){if(S.mode==='host')S.seats.forEach((_,i)=>tell(i))}
+function lobby(){if(!S||S.s)return;const n=S.seats.length,d=openSheet(`<h2>Your game</h2>${S.up?`<p>Send this link. Friends join from any browser.</p><div class="code">${S.code}</div><div class="acts"><button class="go" data-c>Copy link</button>${navigator.share?'<button data-s>Share…</button>':''}</div>`:`<p>${S.err||'Opening a table…'}</p>`}
+  <div class="kv">${S.seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${x.kind==='me'?'You':x.kind==='bot'?'Computer':'Joined'}</span>${i?`<button data-k="${i}">Remove</button>`:''}</div>`).join('')}</div>
+  <div class="acts"><button data-b ${n<5?'':'disabled'}>Add a computer player</button></div><div class="acts"><button data-l>Cancel</button><button class="go" data-g ${n>1?'':'disabled'}>${n>1?`Start with ${n}`:'Waiting for a friend'}</button></div>`,{hold:1});
+  on(d,'[data-c]',b=>navigator.clipboard.writeText(link()).then(()=>b.textContent='Copied',()=>{b.textContent=link()}));on(d,'[data-s]',()=>navigator.share({title:'Warbeast: Splice',text:'Come splice something.',url:link()}).catch(()=>{}));
+  on(d,'[data-b]',()=>{const u=S.seats.map(x=>x.n);S.seats.push({n:BOTN.find(x=>!u.includes(x)),kind:'bot'});cast();lobby()});on(d,'[data-l]',leave);
+  on(d,'[data-k]',b=>{const x=S.seats.splice(+b.dataset.k,1)[0];if(x.c){try{x.c.send({t:'full'})}catch(e){}x.c=null}cast();lobby()});
+  on(d,'[data-g]',()=>{S.s=E.newGame(S.seats.map(x=>({n:x.n,bot:x.kind==='bot'?2:0})));S.me=0;begin(S)})}
+const myTok=code=>{let t=LS.get('tok.'+code);if(!t){t=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');LS.set('tok.'+code,t)}return t};
+function join(code,name){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return toast('A game code has 5 letters or numbers.');
+  S={mode:'guest',code,name,seats:[],v:null};LS.set('join',{code,name});history.replaceState(null,'','#'+code);waitSheet('Finding the table…');dial()}
+function waitSheet(t,seats){if(S.v)return toast(t);const d=openSheet(`<h2>Joining ${esc(S.code)}</h2><p>${t}</p>${seats?`<div class="kv">${seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${i===S.me?'You':x.kind==='bot'?'Computer':i===0?'Host':'Joined'}</span></div>`).join('')}</div>`:''}<div class="acts"><button data-l>Cancel</button></div>`,{hold:1});on(d,'[data-l]',leave)}
+// Every way to reach the host is tried at once: a direct link, and from the third second each relay. Each knocks; the first to be answered is used and the rest are dropped.
+function dial(){netStop();const me=net.peer={},urls=LS.get('relay')||Relay.URLS,ways=[],timers=[];let last=Date.now(),t0=Date.now(),won=null,p=null,svc=false;const reached=new Set();
+  me.destroy=()=>{timers.forEach(clearTimeout);ways.forEach(c=>{if(c!==won)try{c.close()}catch(e){}});if(p)p.destroy()};
+  const again=(ms,t)=>{if(net.peer!==me)return;if(t)waitSheet(t);clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===me&&S&&S.mode==='guest')dial()},ms)};
+  const use=c=>{ways.push(c);c.on('open',()=>{if(net.peer===me&&!won)c.send({t:'knock'})});
+    c.on('data',m=>{if(net.peer!==me||!S||!m||won&&won!==c)return;last=Date.now();
+      if(!won){won=net.c=c;timers.forEach(clearTimeout);ways.forEach(x=>{if(x!==c)try{x.close()}catch(e){}});c.send({t:'hi',name:S.name,tok:myTok(S.code)});if(m.t==='here')return}
+      fromHost(m)});
+    c.on('close',()=>{if(won===c)again(1500,'Lost the host. Reconnecting…')})};
+  try{p=new Peer(pOpt());p.on('open',()=>{svc=true;if(net.peer===me&&!won)use(p.connect(PRE+S.code,{reliable:true}))});p.on('error',()=>{})}catch(e){}
+  urls.forEach(u=>timers.push(setTimeout(()=>{if(net.peer!==me||won)return;const c=Relay.join(S.code,u);use(c);const f=c.fire;c.fire=(e,x)=>{if(e==='open')reached.add(u);f(e,x)}},3000)));
+  net.iv=setInterval(()=>{if(net.peer!==me)return;
+    if(won){if(won.open)won.send({t:'ping',n:S.v?S.v.n:0});if(Date.now()-last>14000)again(0,'Reconnecting…')}
+    else{ways.forEach(c=>c.open&&c.send({t:'knock'}));if(Date.now()-t0>25000){t0=Date.now();again(0,S.v?'The host is away. Waiting for them…':!svc&&!reached.size?'Your network is blocking the game. Try mobile data or another Wi-Fi.':`No answer yet. Check the code, and that the host still has the game open. <span class="soft">(Connection service ${svc?'reached':'blocked'}, relays reached: ${reached.size} of ${urls.length})</span>`)}}},3000)}
+function fromHost(m){
+      if(m.t==='full'){const t='That game is full or already started.';leave();toast(t)}
+      if(m.t==='lobby'){S.me=m.me;S.seats=m.seats;S.v=null;waitSheet('You\'re in. Waiting for the host to start.',m.seats)}
+      if(m.t==='state'){const fresh=!S.v||m.v.n<S.v.n,same=S.v&&m.v.n===S.v.n&&S.v.ask&&m.v.ask&&S.v.ask.p===m.v.ask.p&&S.v.ask.do===m.v.ask.do&&m.v.players[m.me].hand.length===S.v.players[S.me].hand.length&&(S.v.draws===m.v.draws);
+        S.seats=m.seats;S.me=m.me;S.v=m.v;const w=S.wait;S.wait=false;
+        if(fresh){shown=m.v.ev.length&&m.v.n>8?m.v.n:0;sel=null;picks=[];busy=false;$('home').hidden=true;$('table').hidden=$('dock').hidden=false;closeSheet();news()}
+        else if(same&&!w){if(!sheet)draw()}
+        else{sel=null;picks=[];news()}}}
+addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;if(S.mode==='guest'&&!(net.c&&net.c.open))dial();if(S.mode==='host'&&net.peer&&net.peer.disconnected&&!net.peer.destroyed)try{net.peer.reconnect()}catch(e){}});
+
+// ---------- home ----------
+const BOTN=['Dr. Vex','Igor','Marrow','Petri','Suture'];let nb=3,np=3;
+const cnt=()=>{for(const[id,v]of[['cb',nb],['cp',np]])$(id).innerHTML=[2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===v}">${n}</button>`).join('')};cnt();
+$('cb').onclick=e=>{const n=e.target.dataset.n;if(n){nb=+n;cnt()}};$('cp').onclick=e=>{const n=e.target.dataset.n;if(n){np=+n;cnt()}};
+const name=()=>{const n=$('nme').value.trim().slice(0,14);LS.set('name',n);return n||'Player'};$('nme').value=LS.get('name')||'';
+$('solo').onclick=()=>begin({mode:'solo',me:0,s:E.newGame([{n:$('nme').value.trim()||'You'},...BOTN.slice(0,nb-1).map(n=>({n,bot:2}))])});
+$('pass').onclick=()=>{const s=E.newGame(Array.from({length:np},(_,i)=>({n:'Player '+(i+1)})));begin({mode:'pass',me:s.ask.p,s})};
+$('mk').onclick=()=>{S={mode:'host',code:mkCode(),me:0,seats:[{n:name(),kind:'me'}],s:null};lobby();hostUp()};
+$('jn').onclick=()=>join($('cd').value,name());$('cd').onkeydown=e=>{if(e.key==='Enter')$('jn').click()};$('how1').onclick=how;
+$('rsm').onclick=()=>{const g=LS.get('game');if(!g||!g.s||g.s.v!==E.V)return;begin({mode:g.mode,s:g.s,me:g.me,code:g.code,seats:g.mode==='host'?g.seats.map(x=>({...x,on:x.kind!=='net'})):undefined});if(g.mode==='host')hostUp()};
+{const g=LS.get('game'),h=location.hash.slice(1).toUpperCase(),j=LS.get('join');
+ if(g&&g.s&&g.s.v===E.V&&!g.s.over)$('resume').hidden=false;
+ if(/^[A-Z0-9]{5}$/.test(h)){if(j&&j.code===h)join(h,j.name);else{$('cd').value=h;const d=openSheet(`<h2>Join game ${h}</h2><label>Your name<input id="jnme" maxlength="14" value="${esc(LS.get('name')||'')}"></label><div class="acts"><button data-x>Not now</button><button class="go" data-y>Join</button></div>`);const go=()=>{$('nme').value=$('jnme').value;join(h,name())};on(d,'[data-x]',closeSheet);on(d,'[data-y]',go);$('jnme').onkeydown=e=>{if(e.key==='Enter')go()}}}
+ $('demo').innerHTML=pic(...[['rabbit','beetle'],['cobra','ostrich'],['jellyfish','elephant'],['owl','gorilla'],['penguin','goat'],['snail','triceratops']][Math.floor(Math.random()*6)])}
+window.WBT={get S(){return S},E,send:m=>send(m),get busy(){return busy}};
+}
+</script>
+</body>
+</html>
