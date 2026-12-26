@@ -1,0 +1,5 @@
+{
+  "extends": "../game/tsconfig.json",
+  "compilerOptions": { "types": ["node"], "skipLibCheck": true, "typeRoots": ["./node_modules/@types", "../game/node_modules/@types"] },
+  "include": ["*.ts", "test", "../game/src/built.d.ts"]
+}

@@ -32,7 +32,7 @@ import { moodAt } from './death.ts';
 import type { Death } from './death.ts';
 import { shownMoods } from './moods.ts';
 import { act, cards, chip, whereabouts } from './page.ts';
-import type { At, CardText, Choice, Page, Showing } from './page.ts';
+import type { At, CardText, Choice, Page, Showing, Versus } from './page.ts';
 import type { Press, Widget } from './widgets.ts';
 
 // ---------- the fight ----------
@@ -97,11 +97,11 @@ const focusAdds = (you: Fighter, id: MoveId): number => {
   concentrate(dream, id);
   return dream.charge[id];
 };
-const focusLeft = (you: Fighter): Pick<Parameters<typeof chip>[1], 'left' | 'label' | 'hint'> => {
+const focusLeft = (you: Fighter, isAlone: boolean): Pick<Parameters<typeof chip>[1], 'left' | 'label' | 'hint'> => {
   const { creature, focus } = you;
   if (perk(creature, 'blood focus') > 0) return { label: 'focus', hint: `attacks only: costs ${points(RULES.blood)} health, fills the charge and enrages you` };
   const praised = RULES.praise * perk(creature, 'good boy');
-  const lasts = perk(creature, 'good boy') > 0 ? 'full again every fight' : 'has to last the whole area';
+  const lasts = perk(creature, 'good boy') > 0 ? 'full again every fight' : `has to last the whole ${isAlone ? 'fight' : 'area'}`;
   return { left: [focus, RULES.focus], label: `focus, ${focus} of ${RULES.focus} left`, hint: `+${focusAdds(you, 'bite')} charge, not on a guard;${praised > 0 ? ` heals ${points(praised)};` : ''} a full charge hits more often - ${lasts}` };
 };
 
@@ -109,12 +109,17 @@ const focusLeft = (you: Fighter): Pick<Parameters<typeof chip>[1], 'left' | 'lab
 const aimless = ({ you, foe }: Fight): boolean => !(['bite', 'leg', 'body', 'special'] as const).some((id) => canAim(you, foe, id));
 const aimedAt = (fight: Fight, { aim }: Choice): Part => (aimless(fight) ? 'body' : aim);
 const aimAt = (part: Part, fight: Fight): Press | null => (part !== 'body' && aimless(fight) ? null : { kind: 'aim', part });
-const controls = (game: Game, fight: Fight, choice: Choice, boxes: ReturnType<typeof aimBoxes>): Widget[] => {
+// The way out: from an enemy of the game, or from another player.
+const fleeing = (game: Game, you: Fighter): Parameters<typeof chip>[1] =>
+  ({ title: 'flee', cover: { leaving: you }, hint: 'it uses its best ready attack first, and waits here for you', press: act(options(game).find((action) => action.do === 'flee')) });
+const leaving = (you: Fighter): Parameters<typeof chip>[1] =>
+  ({ title: 'leave', cover: { leaving: you }, hint: 'the computer fights on in your place, and you see no more of it', press: { kind: 'online', what: { do: 'leave' } } });
+const controls = (game: Game, fight: Fight, choice: Choice, { boxes, versus }: { readonly boxes: ReturnType<typeof aimBoxes>; readonly versus: Versus | undefined }): Widget[] => {
   const { you, foe } = fight;
   const aimed = aimedAt(fight, choice);
   return [
-    chip([110, 246, 62, 20], { title: 'focus', kin: 'focus', on: choice.focus && canFocus(you, 'bite'), press: canFocus(you, 'bite') ? { kind: 'focus' } : null, ...focusLeft(you) }),
-    chip([175, 246, 58, 20], { title: 'flee', cover: { leaving: you }, hint: 'it uses its best ready attack first, and waits here for you', press: act(options(game).find((action) => action.do === 'flee')) }),
+    chip([110, 246, 62, 20], { title: 'focus', kin: 'focus', on: choice.focus && canFocus(you, 'bite'), press: canFocus(you, 'bite') ? { kind: 'focus' } : null, ...focusLeft(you, versus !== undefined) }),
+    chip([175, 246, 58, 20], versus === undefined ? fleeing(game, you) : leaving(you)),
     ...PARTS.map((part, i) => chip([298 + i * 44, 246, 42, 20], { title: part, on: aimed === part, meter: part === 'body' ? foe.hp : foe.parts[part], press: aimAt(part, fight), hint: part !== 'body' && aimless(fight) ? 'you cannot aim now' : '' })),
     ...PARTS.map((part): Widget => ({ kind: 'spot', box: boxes[part], label: `aim at its ${part}`, hint: '', press: aimAt(part, fight), on: aimed === part })),
   ];
@@ -153,36 +158,51 @@ const beastsIn = (fight: Fight, { stand, doing, marks, glint, arrow = null, dark
     };
   });
 
+// Another player keeps their plan to themselves: their animal only stands there.
+const readFoe = (fight: Fight, versus: Versus | undefined): ReturnType<typeof mannerOf> & { readonly aim: Part | null; readonly glint: boolean } => {
+  if (versus !== undefined) return { doing: { kind: 'waiting' }, words: 'standing there', aim: null, glint: false };
+  const { intent } = fight;
+  return { ...mannerOf(fight), aim: seesAim(fight) ? intent.aim : null, glint: intent.shown !== intent.move };
+};
+const labelOf = (side: Side, level: number, versus: Versus | undefined): Pick<Extract<Widget, { kind: 'plate' }>, 'level' | 'name'> => (versus === undefined ? { level } : { level: versus.levels[side], name: versus.names[side] });
+const platesFor = ({ you, foe }: Fight, level: number, { compare }: Choice, versus: Versus | undefined): Widget[] => [
+  { kind: 'plate', x: 118, fighter: you, ...labelOf('you', level, versus) }, { kind: 'plate', x: 336, fighter: foe, ...labelOf('foe', level, versus) },
+  chip([273, 25, 40, 22], { title: '', kin: 'compare', icon: 'compare', label: '', hint: 'compare stats', on: compare, press: { kind: 'compare' } }),
+];
+const cardsFor = (game: Game, fight: Fight, choice: Choice, { doing, versus }: Showing): CardText[] => {
+  const allowed = doing === null && versus?.waits !== true ? options(game) : [];
+  const list = MOVE_ICONS.filter((id) => movesOf(fight.you.creature).includes(id)).map((id) => moveCard(allowed, fight, choice, id));
+  return versus === undefined ? list : list.map((card): CardText => Object.assign(card, { kills: [0, 0] })); // nobody learns anything here
+};
+
+const captionIn = ({ caption, versus, doing }: Showing): string => (caption === '' && doing === null ? versus?.words ?? '' : caption);
+const whereIn = (scene: At<'fight'>, versus: Versus | undefined): ReturnType<typeof whereabouts> => (versus === undefined ? whereabouts(scene) : { ...whereabouts(scene), place: versus.place, step: 0 });
 const seesAim = ({ you, foe }: Fight): boolean => statOf(you.creature, 'senses') >= statOf(foe.creature, 'senses');
 export const fightPage = (game: Game, scene: At<'fight'>, choice: Choice, showing: Showing): Page => {
   const { run, fight } = scene;
-  const { you, foe, intent } = fight;
-  const { caption } = showing;
-  const idle = showing.doing === null;
-  const manner = mannerOf(fight);
+  const { you, foe } = fight;
+  const { versus, doing } = showing;
+  const idle = doing === null;
+  const caption = captionIn(showing);
+  const manner = readFoe(fight, versus);
   const stand = standFor(fight);
   const zoom = zoomFor(stand, showing.dots);
   const cast: Cast = {
-    stand, doing: showing.doing ?? { you: { kind: 'waiting' }, foe: manner.doing },
-    marks: { you: idle && seesAim(fight) ? intent.aim : null, foe: idle ? aimedAt(fight, choice) : null }, glint: idle && intent.shown !== intent.move,
+    stand, doing: doing ?? { you: { kind: 'waiting' }, foe: manner.doing },
+    marks: { you: idle ? manner.aim : null, foe: idle ? aimedAt(fight, choice) : null }, glint: idle && manner.glint,
   };
-  const list = MOVE_ICONS.filter((id) => movesOf(you.creature).includes(id)).map((id) => moveCard(idle ? options(game) : [], fight, choice, id));
   const boxes = aimBoxes(stand, zoom, poseFor(manner.doing, 1, 0, 0).turned);
-  const plates: Widget[] = [
-    { kind: 'plate', x: 118, fighter: you, level: levelIn(run) },
-    { kind: 'plate', x: 336, fighter: foe, level: levelIn(run) },
-    chip([273, 25, 40, 22], { title: '', kin: 'compare', icon: 'compare', label: '', hint: 'compare stats', on: choice.compare, press: { kind: 'compare' } }),
-  ];
+  const plates = platesFor(fight, levelIn(run), choice, versus);
   const bars = barsFor({ fight, stand, zoom }, plates, showing, choice);
   return {
-    ...whereabouts(scene), zoom, beasts: beastsIn(fight, { ...cast, arrow: arrowOver(bars, cast.marks.you, zoom) }, showing), remains: remainsIn(game.grave, scene.hunt, stand),
+    ...whereIn(scene, versus), zoom, beasts: beastsIn(fight, { ...cast, arrow: arrowOver(bars, cast.marks.you, zoom) }, showing), remains: remainsIn(game.grave, scene.hunt, stand),
     alt: `${titleOf(foe.creature)}, ${manner.words}. You have ${points(you.hp)} health, it has ${points(foe.hp)}. ${caption}`,
     widgets: [
-      ...cards(list), ...bars, ...plates,
+      ...cards(cardsFor(game, fight, choice, showing)), ...bars, ...plates,
       ...signs(118, you, foe, game.found), ...signs(336, foe, you, game.found),
       ...(choice.compare && idle ? [{ kind: 'chart', x: 292, y: 93, animals: [you, foe] } as const] : []),
       { kind: 'words', x: 292, y: 230, words: caption },
-      ...(idle ? controls(game, fight, choice, boxes) : []),
+      ...(idle ? controls(game, fight, choice, { boxes, versus }) : []),
     ],
   };
 };

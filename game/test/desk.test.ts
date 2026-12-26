@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { newGame } from '../src/rules/game.ts';
+import { BESIDE } from '../src/ui/controls.ts';
 import { artOf } from '../src/ui/covers.ts';
 import { DOT } from '../src/ui/dots.ts';
 import { roleFor, wideIn } from '../src/ui/glyphs.ts';
@@ -17,12 +18,12 @@ import { recorder } from './recorder.ts';
 const STILL = { tick: 0, dots: 3, calm: true, doing: null, flash: null, caption: '', player: 'mo', names: ['mo', 'will'], typed: 'bill', quiet: { sound: false, music: false } } as const satisfies Showing;
 const cardsOn = (desk: Desk, more: Partial<Showing> = {}): Of<'card'>[] =>
   pageFor(newGame(1), { ...UNDECIDED, desk }, { ...STILL, ...more }).widgets.flatMap((widget) => (widget.kind === 'card' ? [widget] : []));
-const artOn = ({ cover, box }: Of<'card'>): string => (typeof cover === 'string' ? artOf(cover, (box[3] - 2) / DOT) : 'none');
+const artOn = ({ cover, box }: Of<'card'>): string => (typeof cover === 'string' ? artOf(cover, (box[3] - 2) / DOT) : 'an animal');
 
 check('every button of the settings has a picture of its own, made for a low button', () => {
   const list = cardsOn('open');
   assert.deepEqual(list.map(({ title }) => title), ['sound', 'music', 'mo', 'rename', 'delete', 'restart', 'how to play', 'credits', 'back']);
-  assert.deepEqual(list.map(artOn), ['sound', 'music', 'player', 'rename', 'delete', 'restart', 'howto', 'credits', 'back'].map((name) => `plain ${name}`));
+  assert.deepEqual(list.map(artOn), ['plain sound', 'plain music', 'an animal', ...['rename', 'delete', 'restart', 'howto', 'credits', 'back'].map((name) => `plain ${name}`)]);
 });
 const pictures = (sound: boolean, music: boolean): string[] => cardsOn('open', { quiet: { sound, music } }).slice(0, 2).map(artOn);
 check('sound and music go dark on their own when they are off', () => {
@@ -55,7 +56,7 @@ check('a grey button says why: no name yet, the same name, or an area that is be
   assert.deepEqual(areas, areas.map((_, i) => (i === 0 ? [true, "you beat this area's boss. Beat the other areas first"] : [false, ''])));
 });
 
-const PEG = 19; // the round tag hangs at the left of it
+const [LEFT, FACE] = [9, 27]; // where the name begins, and what stays free for the face
 check('a name stays on its tag, however long it is', () => {
   const wide = tidy('w'.repeat(30));
   assert.equal(wide.length, NAME_ROOM);
@@ -65,14 +66,14 @@ check('a name stays on its tag, however long it is', () => {
     const pen = recorder();
     paint(pen, tag);
     const [x, , w] = tag.box;
-    const [, name] = pen.laid; // the first is the picture
+    const name = pen.laid.at(-1); // on top of the place and the face
     assert.ok(name && name.to > name.from + 4, `${player} is not there`);
-    assert.ok(name.from >= x + PEG - 1 && name.to <= x + w - 5, `${player} runs from ${name.from - x} to ${name.to - x} on a tag of ${w}`);
+    assert.ok(name.from >= x + LEFT - 1 && name.to <= x + w - FACE, `${player} runs from ${name.from - x} to ${name.to - x} on a tag of ${w}`);
   }
 });
 check('no name is cut that the game lets you have', () => {
   const pen = recorder();
-  for (const letter of 'wm0') assert.equal(pen.short(letter.repeat(NAME_ROOM), 93 - PEG - 8), letter.repeat(NAME_ROOM));
-  const cut = pen.short('Bartholomew the Terrible', 93 - PEG - 8);
+  for (const letter of 'wm0') assert.equal(pen.short(letter.repeat(NAME_ROOM), 93 - BESIDE), letter.repeat(NAME_ROOM)); // the tag has less room than the list
+  const cut = pen.short('Bartholomew the Terrible', 93 - BESIDE);
   assert.ok('Bartholomew the Terrible'.startsWith(cut) && cut.length >= NAME_ROOM, cut);
 });

@@ -34,7 +34,7 @@ const back = (text: string): { readonly game: Game; readonly records: Records } 
 };
 const newRules = (text: string): string => text.replace(/^(\d+)-\d+/, '$1-12345');
 const RICH: Records = {
-  lives: 9, fights: 40, wins: 1, killers: [{ id: 'wolf', times: 3 }, { id: 'boar', times: 5 }],
+  lives: 9, fights: 40, wins: 1, stars: [{ id: 'pig', star: 'gold' }, { id: 'wolf', star: 'mutated' }, { id: 'pig', star: 'mutated' }], killers: [{ id: 'wolf', times: 3 }, { id: 'boar', times: 5 }],
   best: { areas: 12, genome: { head: 'wolf', body: 'pig', legs: 'pig', tail: 'wolf', senses: 'pig', special: 'wolf' }, mutations: ['venom', 'club'] },
 };
 

@@ -12,12 +12,14 @@ import { howtoCard } from './howto.ts';
 import { CROSSING, KEY } from './news.ts';
 import { act, cards, chip, resting, SIDE } from './page.ts';
 import type { At, CardText, Choice, Page, Showing } from './page.ts';
+import { starsOf } from './stars.ts';
+import type { Starred } from './stars.ts';
 import type { Widget } from './widgets.ts';
 
 // Where a life begins: you pick an animal and see what it can do. Two are joined in the lab, which opens from its button here.
 // A few animals at a time, opening where the chosen one is. The arrows on both sides go round and round.
 const LEAF = 8;
-const animalChips = (unlocked: readonly SpeciesId[], { parents: [picked], leaf }: Choice): Widget[] => {
+const animalChips = (unlocked: readonly SpeciesId[], { parents: [picked], leaf }: Choice, stars: readonly Starred[] = []): Widget[] => {
   const ids = [...unlocked.filter((id) => !STARTERS.includes(id)), ...STARTERS]; // what you beat comes first
   const page = leaf ?? Math.max(0, Math.floor(ids.indexOf(picked) / LEAF));
   const pages = Math.ceil(ids.length / LEAF);
@@ -27,7 +29,7 @@ const animalChips = (unlocked: readonly SpeciesId[], { parents: [picked], leaf }
   return [
     ...(pages > 1 ? [turn(108, '<', -1)] : []),
     ...ids.slice(page * LEAF, (page + 1) * LEAF).map((id, i) =>
-      chip([from + (i % 4) * pitch, 18 + Math.floor(i / 4) * 24, pitch - 2, 20], { title: species(id).name, on: id === picked, hint: bornWith(id), press: { kind: 'parent', id }, origin: originOf(id) })),
+      chip([from + (i % 4) * pitch, 18 + Math.floor(i / 4) * 24, pitch - 2, 20], { title: species(id).name, on: id === picked, hint: bornWith(id), press: { kind: 'parent', id }, origin: originOf(id), stars: starsOf(stars, id) })),
     ...(pages > 1 ? [turn(458, '>', 1)] : []),
   ];
 };
@@ -55,11 +57,11 @@ export const startPage = (game: Game, lab: At<'lab'>, choice: Choice, showing: S
   return {
     place, step: 0, scene, zoom, beasts: beasts.map((beast): Beast => Object.assign(beast, { shade })), alt: `${place}, ${titleOf(creature)}, ${words}`,
     widgets: [
-      ...cards(startCards(game, picked)),
-      ...animalChips(lab.parents, choice),
+      ...cards([...startCards(game, picked), ...showing.also ?? []]),
+      ...animalChips(lab.parents, choice, showing.stars),
       ...chartAt(198, 170, { creature }),
       { kind: 'words', x: 292, y: 68, words: `${species(shown).name}${shown === picked ? '' : '? Not picked yet'}` },
-      { kind: 'words', x: 292, y: 228, words: showing.caption === '' ? words : showing.caption },
+      { kind: 'words', x: 292, y: 228, words: [showing.caption, showing.notice ?? ''].find((each) => each !== '') ?? words },
       ...PARTS.map((part, i) => chip([110 + i * 91, 246, 89, 22], { title: part, note: species(shown).name, press: null })),
     ],
   };

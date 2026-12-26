@@ -1,0 +1,19 @@
+{
+  "name": "dogwolfshittyboy-saves",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "check": "export PATH=\"$PWD/../game/node_modules/.bin:$PATH\" && tsc -p . && oxlint --type-aware --deny-warnings -c ../game/.oxlintrc.json --ignore-pattern node_modules . && node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/pg": "^8.15.0"
+  }
+}

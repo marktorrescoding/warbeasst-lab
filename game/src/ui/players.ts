@@ -3,7 +3,7 @@ import type { Records } from './records.ts';
 import { read, write } from './save.ts';
 import type { poolAfter, Saved } from './save.ts';
 
-// Everyone who plays in this browser, whoever played last first. Nothing leaves the browser, and there is no password.
+// Everyone who plays in this browser, whoever played last first. There is no password. Nothing leaves the browser, unless the page was built with a server for the saves (cloud.ts).
 type Player = { readonly name: string; readonly save: string };
 export type Players = readonly Player[];
 

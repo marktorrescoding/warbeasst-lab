@@ -28,7 +28,9 @@ import { paintPodCross } from './making.ts';
 import { paintPod } from './pods.ts';
 import type { About } from './howto.ts';
 import { paintSheet } from './sheet.ts';
+import type { Star } from './stars.ts';
 import { sizeIn, tagsOf } from './tags.ts';
+import type { OnlineDeed } from '../online/press.ts';
 
 // What pressing something means: only a change to what you are about to choose, or something that really happens.
 export type Lean =
@@ -58,12 +60,13 @@ export type Deed =
   | { readonly kind: 'restart' }
   | { readonly kind: 'rename' }
   | { readonly kind: 'forget' }
-  | { readonly kind: 'player'; readonly name: string };
+  | { readonly kind: 'player'; readonly name: string }
+  | { readonly kind: 'online'; readonly what: OnlineDeed };
 export type Press = Lean | Deed;
 const SEATS = ['who', 'enter', 'restart', 'rename', 'forget', 'player'] as const; // about who plays, not about the fight
 export type SeatDeed = Extract<Deed, { kind: (typeof SEATS)[number] }>;
 export const isSeat = (what: Deed): what is SeatDeed => SEATS.some((kind) => kind === what.kind);
-const DEEDS: readonly Press['kind'][] = ['act', 'skip', 'credits', 'who', 'sound', 'music', 'enter', 'restart', 'rename', 'forget', 'player'] satisfies readonly Deed['kind'][];
+const DEEDS: readonly Press['kind'][] = ['act', 'skip', 'credits', 'who', 'sound', 'music', 'enter', 'restart', 'rename', 'forget', 'player', 'online'] satisfies readonly Deed['kind'][];
 export const isLean = (what: Press): what is Lean => !DEEDS.includes(what.kind);
 
 export type Pips = readonly [full: number, all: number, extra?: number]; // extra: what focus would add
@@ -73,15 +76,16 @@ export type Gene = { readonly creature: Creature; readonly id: MutationId }; // 
 export type Wound = { readonly self: Fighter; readonly part: Part }; // an injured part, and the animal it is on
 export type Herd = AreaId | 'farm' | 'all';
 export type Origin = { readonly home: AreaId | 'farm'; readonly extinct: boolean; readonly face?: SpeciesId }; // where an animal comes from
-export type Cover = CoverId | { readonly leaving: Fighter }; // the picture on a button; leaving: this animal, walking away
+export type Seated = { readonly creature: Creature | null; readonly place: AreaPlace | null }; // who plays: their animal, or none yet, and where it is; null is the farm
+export type Cover = CoverId | { readonly leaving: Fighter } | { readonly seat: Seated }; // the picture on a button; leaving: this animal, walking away
 export type Odds = { readonly hit: number; readonly critical: number }; // from 0 to 1, for a blow at this enemy
 export type Kin = 'plain' | 'heal' | 'buy' | 'go' | 'leaf back' | 'leaf on' | 'done' | 'close' | 'focus' | 'compare' | 'label'; // what a chip is for, told by its look
 export type Widget =
   | (Pressable & { readonly kind: 'card'; readonly icon: Icon; readonly title: string; readonly note: string; readonly level: number; readonly move: MoveId | null; readonly place: AreaPlace | null; readonly cover: Cover | null; readonly effects: readonly Effect[]; readonly kills: Pips; readonly pips: Pips; readonly odds: Odds | null }) // move: which attack it is; kills: how many it still needs for its next level
-  | (Pressable & { readonly kind: 'chip'; readonly kin: Kin; readonly icon: Icon | null; readonly title: string; readonly note: string; readonly price: string; readonly meter: number; readonly left: Pips | null; readonly gene: Gene | null; readonly cover: Cover | null; readonly origin: Origin | null; readonly wound: Wound | null })
+  | (Pressable & { readonly kind: 'chip'; readonly kin: Kin; readonly icon: Icon | null; readonly title: string; readonly note: string; readonly price: string; readonly meter: number; readonly left: Pips | null; readonly gene: Gene | null; readonly cover: Cover | null; readonly origin: Origin | null; readonly wound: Wound | null; readonly seat: Seated | null; readonly stars: readonly Star[] })
   | (Pressable & { readonly kind: 'spot' })
   | { readonly kind: 'sheet'; readonly at: number; readonly about: About } // how to play, over everything else
-  | { readonly kind: 'plate'; readonly x: number; readonly fighter: Fighter; readonly level: number }
+  | { readonly kind: 'plate'; readonly x: number; readonly fighter: Fighter; readonly level: number; readonly name?: string }
   | { readonly kind: 'bar'; readonly part: Exclude<Part, 'body'>; readonly full: number; readonly under: boolean; readonly box: Box } // what is left of a part of yours, over it or under it
   | { readonly kind: 'chart'; readonly x: number; readonly y: number; readonly animals: readonly Rated[] }
   // the lab
@@ -119,14 +123,14 @@ const paintStands = (pen: Pen, x: number, last: number, most: number): number =>
   for (let k = 0; k < stands; k++) pen.dots(k < last ? pictureOf('heart') : pictureOf('heart', undefined, spent, 'spent'), x - k * HEART, 26);
   return stands;
 };
-const paintPlate = (pen: Pen, { x, fighter, level }: Of<'plate'>): void => {
+const paintPlate = (pen: Pen, { x, fighter, level, name: given }: Of<'plate'>): void => {
   const { creature, hp, last, rank } = fighter;
   const [main, bright] = healthTint(hp);
   pen.slab([x, 24, 132, 24], INK, 5);
   pen.slab([x + 1, 25, 130, 22], CREAM, 4);
   const grade = `Lv. ${level}`;
   const room = 119 - paintStands(pen, x + 118, last, standsOf(creature, rank)) * HEART - paintLives(pen, x, fighter) - pen.width(grade);
-  const name = titleOf(creature);
+  const name = given ?? titleOf(creature);
   pen.text(name, x + 6, 28, '#2b1d3f', { room });
   pen.text(grade, x + 10 + Math.min(room, pen.width(name)), 28, '#8f5710');
   pen.slab([x + 6, 38, 120, 5.5], INK, 2.75);

@@ -1,0 +1,25 @@
+# Everything the online game needs at Render: one web service and one database, both on the free plan. The steps are in DEPLOY.md.
+services:
+  - type: web
+    name: dogwolfshittyboy
+    runtime: node
+    plan: free
+    region: oregon
+    autoDeployTrigger: 'off' # a new version only goes out when Nick presses Manual Deploy
+    buildCommand: npm ci --include=dev --prefix game && npm run build --prefix game && npm ci --omit=dev --prefix server
+    startCommand: node server/main.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '26.5.0'
+      - key: VITE_SAVES # the page asks the server it came from
+        value: /
+      - key: DATABASE_URL # filled in by Render: nobody has to see it
+        fromDatabase:
+          name: dogwolfshittyboy-players
+          property: connectionString
+databases:
+  - name: dogwolfshittyboy-players
+    plan: free
+    region: oregon # the same as above, or they cannot talk to each other
+    ipAllowList: [] # nobody outside Render can reach it

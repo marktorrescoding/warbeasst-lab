@@ -65,7 +65,7 @@ check('your last body lies where it fell when the rules change, through one chan
   }
 });
 check('the records, the achievements and the body all come through a change of rules together', () => {
-  const records: Records = { lives: 7, fights: 41, wins: 1, best: { areas: 5, genome: { ...purebred('dog'), legs: 'boar' }, mutations: MUTATION_IDS.slice(2, 4) }, killers: [{ id: 'wolf', times: 3 }, { id: 'hare', times: 1 }] };
+  const records: Records = { lives: 7, fights: 41, wins: 1, stars: [], best: { areas: 5, genome: { ...purebred('dog'), legs: 'boar' }, mutations: MUTATION_IDS.slice(2, 4) }, killers: [{ id: 'wolf', times: 3 }, { id: 'hare', times: 1 }] };
   const kept = read(otherRules(write(played(NOTHING, 20).saved, { ...earned, grave: BODY }, records)));
   assert.deepEqual(kept, { seed: 9, before: { ...EARNED, records, grave: BODY }, picks: [] });
 });

@@ -17,7 +17,9 @@ import { standAlone } from './camera.ts';
 import type { Doing } from './motion.ts';
 import { poseFor } from './motion.ts';
 import type { Remains } from './remains.ts';
-import type { Cover, Gene, Herd, Kin, Odds, Origin, Pips, Press, Widget, Wound } from './widgets.ts';
+import { spokenStars } from './stars.ts';
+import type { Star, Starred } from './stars.ts';
+import type { Cover, Gene, Herd, Kin, Odds, Origin, Pips, Press, Seated, Widget, Wound } from './widgets.ts';
 
 // What every page is made of.
 
@@ -52,10 +54,16 @@ export const afresh = (choice: Choice, scene: Scene): Choice => {
 type World = { readonly scene: PlaceId; readonly zoom: number; readonly beasts: readonly Beast[]; readonly remains?: Remains | null }; // remains: your last body
 export type Page = World & { readonly place: string; readonly step: number; readonly alt: string; readonly widgets: readonly Widget[] };
 export type At<Place extends Scene['at']> = Extract<Scene, { at: Place }>;
+// A fight against another player: what both animals are called, and whether your move is already on its way.
+export type Versus = { readonly place: string; readonly words: string; readonly waits: boolean; readonly names: Readonly<Record<Side, string>>; readonly levels: Readonly<Record<Side, number>> };
 export type Showing = {
+  readonly stars?: readonly Starred[]; // of whoever plays
+  readonly versus?: Versus; readonly also?: readonly CardText[]; // also: more cards for the page, where there is a server
+  readonly notice?: string; // for the start page, when nothing is pointed at
   readonly tick: number; readonly dots: number; // screen pixels for each pixel of the picture
   readonly doing: Readonly<Record<Side, Doing>> | null; readonly flash: Side | null; readonly shed?: Partial<Record<Side, number>>; readonly caption: string; readonly calm: boolean;
   readonly typed?: string; readonly names?: readonly string[]; // what is being written, and who plays here
+  readonly seats?: Readonly<Record<string, Seated>>; // the animal and the area of each of them
   readonly home?: PlaceId; // where you are between fights
   readonly over?: Press | null; // what the pointer or the keyboard is on
   readonly brew?: number; // how long two animals have been becoming one
@@ -79,11 +87,11 @@ export const cards = (list: readonly CardText[]): Widget[] => {
 };
 
 type ChipText = { readonly title: string; readonly icon?: Icon; readonly label?: string; // read aloud, when the title is only a sign
-  readonly note?: string; readonly on?: boolean; readonly meter?: number; readonly hint?: string; readonly press: Press | null; readonly kin?: Kin; readonly price?: string; readonly left?: Pips; readonly gene?: Gene; readonly cover?: Cover; readonly origin?: Origin; readonly wound?: Wound };
-const PLAIN_CHIP = { icon: null, note: '', price: '', on: false, meter: -1, hint: '', kin: 'plain', left: null, gene: null, cover: null, origin: null, wound: null } as const satisfies Partial<Omit<Extract<Widget, { kind: 'chip' }>, 'kind'>>;
+  readonly note?: string; readonly on?: boolean; readonly meter?: number; readonly hint?: string; readonly press: Press | null; readonly kin?: Kin; readonly price?: string; readonly left?: Pips; readonly gene?: Gene; readonly cover?: Cover; readonly origin?: Origin; readonly wound?: Wound; readonly seat?: Seated; readonly stars?: readonly Star[] };
+const PLAIN_CHIP = { icon: null, note: '', price: '', on: false, meter: -1, hint: '', kin: 'plain', left: null, gene: null, cover: null, origin: null, wound: null, seat: null, stars: [] } as const satisfies Partial<Omit<Extract<Widget, { kind: 'chip' }>, 'kind'>>;
 export const chip = (box: readonly [number, number, number, number], text: ChipText): Widget => {
   const all = { ...PLAIN_CHIP, ...text };
-  return { ...all, kind: 'chip', box, label: text.label ?? [all.title, all.note, all.price].filter((words) => words !== '').join(', ') };
+  return { ...all, kind: 'chip', box, label: text.label ?? [`${all.title}${spokenStars(all.stars)}`, all.note, all.price].filter((words) => words !== '').join(', ') };
 };
 
 // Places have names, so every word gets a capital.
@@ -99,7 +107,7 @@ export const placeName = (id: AreaId, mutated: boolean, { last }: Pick<Run, 'las
   return id === last ? lastPlace(id) : titled(area(id).mutated);
 };
 // The second time round, every place has gone wrong and has a new name. An area you have just beaten stays as it was until you leave it.
-const isMutated = ({ at, run, hunt }: At<'fight'> | At<'spoils'>): boolean => run.beaten[hunt.area] - Number(at === 'spoils' && hunt.step === hunt.foes.length - 1) > 0;
+export const isMutated = ({ at, run, hunt }: At<'fight'> | At<'spoils'>): boolean => run.beaten[hunt.area] - Number(at === 'spoils' && hunt.step === hunt.foes.length - 1) > 0;
 export const whereabouts = (scene: At<'fight'> | At<'spoils'>): Pick<Page, 'place' | 'scene' | 'step'> => {
   const { hunt } = scene;
   const bad = isMutated(scene);

@@ -15,14 +15,14 @@ const COVERS = {
   // only ever in the list of the settings
   sound: { colours: ['#1f6b6e', '#0f3f42'], art: 'plain sound', low: 'plain sound' }, 'sound off': { colours: ['#1b4448', '#0f2a2d'], art: 'plain sound off', low: 'plain sound off' },
   music: { colours: ['#3579a6', '#1b4566'], art: 'plain music', low: 'plain music' }, 'music off': { colours: ['#2a3f58', '#172638'], art: 'plain music off', low: 'plain music off' },
-  player: { colours: ['#a8362f', '#5a1512'], art: 'plain player', low: 'plain player', start: 19 }, credits: { colours: ['#a2603a', '#5a2f18'], art: 'plain credits', low: 'plain credits' },
+  credits: { colours: ['#a2603a', '#5a2f18'], art: 'plain credits', low: 'plain credits' },
   // in that list, and large on the page that asks if you are sure
   rename: { colours: ['#5f5342', '#332b20'], art: 'plain rename tall', from: 38, low: 'plain rename' }, delete: { colours: ['#641c1f', '#22080a'], art: 'plain delete tall', from: 36, low: 'plain delete' },
   restart: { colours: ['#a8566a', '#5e2838'], art: 'plain restart tall', from: 38, low: 'plain restart' },
   senses: { colours: ['#2b5f63', '#153538'], art: 'plain senses tall', from: 38 }, more: { colours: ['#8a5f16', '#513506'], art: 'plain more' }, skip: { colours: ['#4b7280', '#28414b'], art: 'plain skip', from: 12 },
 } as const satisfies Record<string, Look>;
 export type CoverId = keyof typeof COVERS;
-export const COVER_IDS = ['begin', 'union', 'brags', 'record', 'play', 'howto', 'lick', 'feast', 'stalk', 'back', 'heal', 'sound', 'sound off', 'music', 'music off', 'player', 'credits', 'rename', 'delete', 'restart', 'senses', 'more', 'skip'] as const satisfies readonly CoverId[];
+export const COVER_IDS = ['begin', 'union', 'brags', 'record', 'play', 'howto', 'lick', 'feast', 'stalk', 'back', 'heal', 'sound', 'sound off', 'music', 'music off', 'credits', 'rename', 'delete', 'restart', 'senses', 'more', 'skip'] as const satisfies readonly CoverId[];
 const lookOf = (id: CoverId): Look => COVERS[id];
 export const coloursOf = (id: CoverId): readonly [string, string] => lookOf(id).colours;
 export const isLow = (id: CoverId, high: number): boolean => high > SLIM && lookOf(id).low !== undefined && high <= LOW.high;

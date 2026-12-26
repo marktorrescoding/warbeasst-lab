@@ -33,7 +33,7 @@ const lightOf = (colour: string): number => [0.3, 0.59, 0.11].reduce((sum, part,
 // A button in the list of the settings, and one on a page with few of them, in dots.
 const [LIST, CARD] = [40, 78];
 const LAB: ReadonlyMap<CoverId, readonly [w: number, h: number]> = new Map([['union', [216, 32]], ['begin', [216, 32]], ['brags', [124, 22]], ['record', [124, 22]], ['howto', [124, 22]]]);
-const SETTINGS = ['sound', 'sound off', 'music', 'music off', 'player', 'credits', 'rename', 'delete', 'restart'] as const;
+const SETTINGS = ['sound', 'sound off', 'music', 'music off', 'credits', 'rename', 'delete', 'restart'] as const;
 const bothOf = (id: CoverId): PictureId[] => [artOf(id, LIST), artOf(id, CARD)];
 const highOf = (id: PictureId): number => {
   if (!id.startsWith('plain')) return 68;
@@ -88,7 +88,7 @@ const flee = (id: 'cat' | 'horse'): Widget | undefined => {
 check('fleeing shows your own animal', () => {
   for (const id of ['cat', 'horse'] as const) {
     const widget = flee(id);
-    assert.ok(widget?.kind === 'chip' && widget.cover !== null && typeof widget.cover !== 'string');
+    assert.ok(widget?.kind === 'chip' && widget.cover !== null && typeof widget.cover !== 'string' && 'leaving' in widget.cover);
     assert.equal(widget.cover.leaving.creature.genome.tail, fighter(born(purebred(id)), 'player').creature.genome.tail);
   }
 });

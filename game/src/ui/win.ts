@@ -20,6 +20,8 @@ import type { Pen } from './pen.ts';
 import { poseFor } from './motion.ts';
 import type { PlaceId } from '../places/places.ts';
 import { WORLD } from '../places/plot.ts';
+import { layStars, widthOf } from './starry.ts';
+import { given, starsFor } from './stars.ts';
 
 // You beat everything: the death screen turned round. The place goes dark, twelve drum beats bring back the bosses, and then your animal calls the daylight in.
 const WORD = 'Apex';
@@ -86,9 +88,9 @@ export const winPage = (win: Win, showing: Showing): Page => {
   const { zoom, beasts } = resting(asItIs(self), FIELDWIDE, { ...showing, doing: { you: doing, foe: doing } });
   return {
     ...where, zoom, beasts: [...(shape === null ? [] : shapeOf(shape, win.scene, showing.tick)), ...beasts],
-    alt: word < 0 ? 'the last one is down' : [WORD, said(self), grownOn(self)].filter((words) => words !== '').join('. '),
+    alt: word < 0 ? 'the last one is down' : [WORD, said(self), grownOn(self), given(self.creature.genome)].filter((words) => words !== '').join('. '),
     widgets: over
-      ? [...cards([{ icon: 'again', cover: 'restart', title: 'again', press: frame < endOf(win) + PAUSE ? null : act({ do: 'again' }) }]), { kind: 'words', x: 292, y: 24, words: showing.caption }]
+      ? [...cards([{ icon: 'again', cover: 'restart', title: 'again', press: frame < endOf(win) + PAUSE ? null : act({ do: 'again' }) }, ...showing.also ?? []]), { kind: 'words', x: 292, y: 24, words: showing.caption }]
       : [{ kind: 'spot', box: [0, 0, STAGE.w, STAGE.h], label: 'go on', hint: '', press: { kind: 'skip' }, on: false }],
   };
 };
@@ -138,6 +140,9 @@ export const paintWin = (pen: Pen, win: Win): void => {
   context.globalAlpha = 1;
   paintWord(pen, word);
   if (word >= 0) {
+    const [words, stars] = [given(self.creature.genome), starsFor(self.creature.genome).slice(0, 1).map(({ star }) => star)];
+    pen.text(words, 292, 46, '#fff3cf', { align: 'middle', room: 320, edge: INK });
+    layStars(pen, stars, 292 - Math.min(320, pen.width(words)) / 2 - widthOf(1) - 3, 46);
     pen.text(said(self), 292, 219, '#fff3cf', { align: 'middle', room: 340, edge: INK });
     pen.text(grownOn(self), 292, 230, VIOLET, { align: 'middle', room: 340, edge: INK });
   }

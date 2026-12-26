@@ -10,6 +10,7 @@ import { unique, UNIQUE_IDS } from '../rules/uniques.ts';
 import { AREA_IDS, species } from '../rules/species.ts';
 import type { AreaId } from '../rules/species.ts';
 import { fightPage } from './duel.ts';
+import { NOBODY } from './seating.ts';
 import { deskPage, NAMELESS } from './desk.ts';
 import { labPage } from './lab.ts';
 import { startPage } from './start.ts';
@@ -19,6 +20,7 @@ import { canRally } from '../rules/shop.ts';
 import { act, anOf, asItIs, cards, chip, FIELD_BOX, FIELDWIDE, resting, SIDE, placeName, whereabouts } from './page.ts';
 import type { At, CardText, Choice, Page, Showing } from './page.ts';
 import { points } from './points.ts';
+import { starsOf } from './stars.ts';
 import type { Press, Widget } from './widgets.ts';
 import { spoken } from './pen.ts';
 import { chartAt } from './chart.ts';
@@ -49,7 +51,7 @@ const bragPage = ({ found }: Game, page: number, showing: Showing): Page => {
       ...ACHIEVEMENT_IDS.slice((page - 1) * BRAG_ROWS, page * BRAG_ROWS).map((id, i): Widget => {
         const { title, how } = achievement(id);
         const earned = found.includes(id);
-        return chip([112 + (i % 2) * 182, 18 + (i >> 1) * 18, 178, 14], { title, on: earned, hint: earned ? how : halfOf(id), press: null });
+        return chip([112 + (i % 2) * 182, 18 + (i >> 1) * 18, 178, 14], { title, on: earned, hint: earned ? how : halfOf(id), press: null, stars: SECRET_IDS.filter((each) => each === id).flatMap((each) => starsOf(showing.stars ?? [], each)) });
       }),
       { kind: 'words', x: 292, y: 249, words: showing.caption },
     ],
@@ -57,9 +59,9 @@ const bragPage = ({ found }: Game, page: number, showing: Showing): Page => {
 };
 
 // ---------- who is playing ----------
-const SHOWN = 32; // names that fit; anyone else can still type theirs
+export const SHOWN = 15; // names that fit; anyone else can still type theirs
 type Asking = { readonly names: readonly string[]; readonly name: string | null; readonly typed: string };
-export const whoPage = ({ names, name, typed }: Asking, { tick, caption }: Pick<Showing, 'tick' | 'caption'>): Page => ({
+export const whoPage = ({ names, name, typed }: Asking, { tick, caption, seats = {} }: Pick<Showing, 'tick' | 'caption' | 'seats'>): Page => ({
   place: 'who are you?', step: 0, alt: 'type your name', scene: 'farm', zoom: 1, beasts: [],
   widgets: [
     ...cards([
@@ -68,7 +70,7 @@ export const whoPage = ({ names, name, typed }: Asking, { tick, caption }: Pick<
     ]),
     { kind: 'field', box: FIELD_BOX, words: typed, blink: tick % 12 < 7 },
     { kind: 'words', x: 292, y: 83, words: caption },
-    ...names.slice(0, SHOWN).map((each, i) => chip([110 + (i % 4) * 91, 100 + Math.floor(i / 4) * 17, 89, 15], { title: each, on: each === name, press: { kind: 'player', name: each } })),
+    ...names.slice(0, SHOWN).map((each, i) => chip([110 + (i % 3) * 123, 98 + Math.floor(i / 3) * 31, 119, 28], { title: each, seat: seats[each] ?? NOBODY, on: each === name, press: { kind: 'player', name: each } })),
   ],
 });
 

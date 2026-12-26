@@ -1,3 +1,4 @@
+import { layStars, widthOf } from './starry.ts';
 import { paintAim } from './aim.ts';
 import { GOLD, INK } from './brush.ts';
 import { paintAttack } from './attack.ts';
@@ -15,17 +16,25 @@ import { hasOwn, LOOKS, paintLabel, paintOwn } from './plain.ts';
 import { portraitOf } from './portrait.ts';
 import { LEAVING, rearOf } from './rear.ts';
 import { sceneryOf } from './scenery.ts';
+import { laySeat, paintSeat, seatSkin } from './seated.ts';
 import type { Cover, Gene, Of, Origin, Wound } from './widgets.ts';
 
 // What is on each button.
 
-const coverSkin = (cover: Cover): Skin => skin(...(typeof cover === 'string' ? coloursOf(cover) : LEAVING));
+const coverSkin = (cover: Cover): Skin => {
+  if (typeof cover === 'string') return skin(...coloursOf(cover));
+  return 'seat' in cover ? seatSkin(cover.seat) : skin(...LEAVING);
+};
 // A picture keeps the size of its pixels: it stands on the bottom of the button, and whatever is too high is cut off.
 const lay = (pen: Pen, picture: HTMLCanvasElement, [x, y, w, h]: Box): void => {
   const high = (picture.height * w) / picture.width;
   pen.picture(picture, [x, y + h - high, w, high]);
 };
 const layCover = (pen: Pen, cover: Cover, box: Box, shut: boolean): void => {
+  if (typeof cover === 'object' && 'seat' in cover) {
+    laySeat(pen, cover.seat, box);
+    return;
+  }
   const [x, y, w, h] = box;
   const high = Math.round(h / DOT);
   pen.dots(typeof cover === 'string' ? coverOf(cover, high, shut) : rearOf(cover.leaving, [Math.round(w / DOT), high], shut), x, y);
@@ -40,6 +49,12 @@ const paintRow = (pen: Pen, { title, note, press }: Of<'card'>, [x, row, w]: rea
   const room = w - start - 8 - (note === '' ? 0 : pen.width(note) + 6);
   pen.text(pen.short(title, room), x + start, row, ink, { room, edge });
   pen.text(note, x + w - 10, row, press === null ? ink : GOLD, { align: 'right', edge });
+};
+// The name of whoever plays, and what it leaves free for the face beside it.
+export const BESIDE = 37;
+const isPlayer = ({ cover }: Of<'card'>): boolean => typeof cover === 'object' && cover !== null && 'seat' in cover;
+const paintPlayer = (pen: Pen, { title }: Of<'card'>, [x, y, w, h]: Box, { ink, ledge }: Pick<Skin, 'ink' | 'ledge'>): void => {
+  pen.text(pen.short(title, w - BESIDE), x + 9, y + h / 2 - 3.5, ink, { room: w - BESIDE, edge: edgeOf({ ledge, ink }) });
 };
 // On a picture, whatever goes with the name stands under it. An animal that walks away does so to the right of its word.
 const paintOver = (pen: Pen, card: Of<'card'>, [x, row, w, h]: Box, { ink, ledge }: Pick<Skin, 'ink' | 'ledge'>): void => {
@@ -89,8 +104,9 @@ export const paintCard = (pen: Pen, card: Of<'card'>, touch: Touch): void => {
     if (cover !== null) layCover(pen, cover, box, shut);
     if (card.move !== null) pen.dots(markOn(markFor(card.move, card.title), look, Math.round(box[3] / DOT)), box[0], box[1]);
   });
-  if (card.move === null) paintName(pen, card, face, look);
-  else paintAttack(pen, card, face, look);
+  if (card.move !== null) paintAttack(pen, card, face, look);
+  else if (isPlayer(card)) paintPlayer(pen, card, face, look);
+  else paintName(pen, card, face, look);
 };
 
 const paintMeter = (pen: Pen, full: number, [x, y, w, h]: Box, on: boolean): void => {
@@ -108,10 +124,11 @@ const paintLeft = (pen: Pen, { title, on }: Of<'chip'>, [full, all]: Of<'card'>[
   for (let k = 0; k < all; k++) pen.dots(k < full ? pictureOf('eye open') : pictureOf('eye shut', undefined, () => lid, lid), from + k * EYE.w, y + (h - EYE.h) / 2);
 };
 // Name, and what goes with it on a line of its own.
-const paintLines = (pen: Pen, { title, note, meter }: Of<'chip'>, [x, y, w, h]: Box, ink: string): void => {
+const paintLines = (pen: Pen, { title, note, meter, stars }: Of<'chip'>, [x, y, w, h]: Box, ink: string): void => {
   const middle = x + w / 2;
   pen.text(title, middle, y + (note === '' ? h / 2 - 3.5 - (meter < 0 ? 0 : 1.6) : 3.4), ink, { align: 'middle', room: w - 10 });
   pen.text(note, middle, y + 10.6, ink, { align: 'middle', room: w - 10, size: 0.88 });
+  layStars(pen, stars, x + w - 6 - widthOf(stars.length), y + h / 2 - 3);
 };
 const PRICEY = '#ff9aa5';
 const EFFECT = { size: 0.79, room: 78, step: 7 };
@@ -183,16 +200,21 @@ const paintPlain = (pen: Pen, chip: Of<'chip'>, touch: Touch): void => {
   if (meter >= 0) paintMeter(pen, meter, [x + 9, y + h - 3.6, w - 18, 1.8], on);
 };
 // An animal to choose: its home, and stone around it if there are none left.
-const paintKind = (pen: Pen, { title, box, press, on }: Of<'chip'>, origin: Origin, touch: Touch): void => {
+const paintKind = (pen: Pen, { title, box, press, on, stars }: Of<'chip'>, origin: Origin, touch: Touch): void => {
   const look = press === null ? STONE : homeSkin(origin);
   const face = paintPill(pen, box, look, press === null ? 'none' : touch, (whole) => { if (press !== null) lay(pen, homeStrip(origin), whole); });
   const [x, y, w, h] = face;
   if (origin.extinct) pen.inside(face, h / 2, () => { pen.picture(stoneRim(), face); });
   if (on) pen.ring([x, y, w, h], GOLD, h / 2, 3);
   if (on || origin.extinct) outline(pen, face, h / 2, press === null ? 'none' : touch);
+  paintKindWords(pen, { title, stars }, origin, face, look);
+};
+const paintKindWords = (pen: Pen, { title, stars }: Pick<Of<'chip'>, 'title' | 'stars'>, origin: Origin, [x, y, w, h]: Box, look: Skin): void => {
   const from = origin.face === undefined ? 0 : FACE;
-  if (origin.face !== undefined) pen.inside(face, h / 2, () => { pen.dots(faceOf(origin.face ?? 'dog'), x + 3, y + (h - FACE) / 2); });
-  pen.text(title, x + (w + from) / 2, y + h / 2 - 3.5, look.ink, { align: 'middle', room: w - 14 - from, edge: edgeOf(look) });
+  if (origin.face !== undefined) pen.inside([x, y, w, h], h / 2, () => { pen.dots(faceOf(origin.face ?? 'dog'), x + 3, y + (h - FACE) / 2); });
+  const middle = x + (w + from) / 2;
+  pen.text(title, middle, y + h / 2 - (stars.length > 0 ? 7 : 3.5), look.ink, { align: 'middle', room: w - 14 - from, edge: edgeOf(look) });
+  layStars(pen, stars, middle - widthOf(stars.length) / 2, y + h / 2 + 1.8);
 };
 const paintLeaving = (pen: Pen, { title, box, press }: Of<'chip'>, cover: Cover, touch: Touch): void => {
   const shut = press === null;
@@ -209,7 +231,8 @@ const paintSlim = (pen: Pen, { title, box, press }: Of<'chip'>, cover: Cover, to
   pen.text(title, x + w / 2, y + h / 2 - 3.5 * size, look.ink, { size, align: 'middle', room: w - 12, edge: edgeOf(look) });
 };
 export const paintChip = (pen: Pen, chip: Of<'chip'>, touch: Touch): void => {
-  if (chip.gene !== null) paintGene(pen, chip, chip.gene, touch);
+  if (chip.seat !== null) paintSeat(pen, chip, chip.seat, touch);
+  else if (chip.gene !== null) paintGene(pen, chip, chip.gene, touch);
   else if (chip.wound !== null) paintWound(pen, chip, chip.wound, touch);
   else if (chip.origin !== null) paintKind(pen, chip, chip.origin, touch);
   else if (chip.cover === null) paintPlain(pen, chip, touch);

@@ -20,6 +20,7 @@ import type { At, Choice, Page, Showing } from './page.ts';
 import { spoken } from './pen.ts';
 import { drainedAt } from './making.ts';
 import { scaleOf } from './pods.ts';
+import { starsOf } from './stars.ts';
 import type { Herd, Widget } from './widgets.ts';
 
 // Behind its button on the start page: a pod for each parent, the cross between them, the numbers of all three, who gives which part and which ability.
@@ -111,7 +112,7 @@ const listOf = ({ lab, choice, showing }: Lab, side: Give): Widget[] => {
     { kind: 'board', box: [0, TOP - 2, 480, 117] },
     ...(ids.length > MANY ? herdChips(ids, choice) : []),
     ...shown.slice(page * MANY, (page + 1) * MANY).map((id, i) => chip([8 + (i % ACROSS) * (WIDE + 2.25), TOP + HIGH + Math.floor(i / ACROSS) * HIGH, WIDE, 20], {
-      title: species(id).name, on: choice.parents[side] === id && id !== other, hint: id === other ? TAKEN : '', press: id === other ? null : { kind: 'parent', id }, origin: Object.assign(originOf(id), { face: id }),
+      title: species(id).name, on: choice.parents[side] === id && id !== other, hint: id === other ? TAKEN : '', press: id === other ? null : { kind: 'parent', id }, origin: Object.assign(originOf(id), { face: id }), stars: starsOf(showing.stars ?? [], id),
     })),
     chip([8, TOP + 4 * HIGH, 62, 19], { title: 'done', kin: 'done', label: 'close', press: { kind: 'pod', side: null } }),
     ...(side === 1 && isPair(choice) ? [chip([74, TOP + 4 * HIGH, 90, 19], { title: 'empty the pod', press: { kind: 'alone' } })] : []),
