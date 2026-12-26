@@ -9,15 +9,15 @@ const KIN={
   S:{n:'Soft-body',pl:'Soft-bodies',sub:'Molluscs, worms, jellyfish and starfish: no bones'}};
 // The glossary. Every half of a card has one term, most with a number (N). v: how much a computer player likes one point of it. num: false for terms without a number.
 const KW={
-  spines:{n:'Spines',v:.8,num:true,t:'deals N extra damage to whatever attacks it'},
+  spines:{n:'Spines',v:.8,num:true,t:'deals N extra damage to whatever hunts it'},
   armor:{n:'Armor',v:1.2,num:true,t:'takes N less damage from every hit'},
-  bite:{n:'Bite',v:.7,num:true,t:'deals N extra damage when it attacks'},
+  bite:{n:'Bite',v:.7,num:true,t:'deals N extra damage when it hunts'},
   venom:{n:'Venom',v:.8,num:true,t:'whatever it fights loses N health at the start of its next turn'},
-  dodge:{n:'Dodge',v:.7,num:true,t:'takes N less damage back when it attacks'},
+  dodge:{n:'Dodge',v:.7,num:true,t:'takes N less damage back when it hunts'},
   regrow:{n:'Regrow',v:1.2,num:true,t:'heals N at the start of your turn'},
-  guard:{n:'Guard',v:1.5,t:'rivals must attack it before your other creatures'},
-  camo:{n:'Camouflage',v:2,t:"can't be attacked until your next turn after you play or merge it"},
-  slow:{n:'Slow',v:-2.5,t:"can't attack or merge on your next turn after you play or merge it"}};
+  guard:{n:'Guard',v:1.5,t:'rivals must hunt it before your other creatures'},
+  camo:{n:'Camouflage',v:2,t:"can't be hunted until your next turn after you play or merge it"},
+  slow:{n:'Slow',v:-2.5,t:"can't hunt, forage or merge on your next turn after you play or merge it"}};
 // Balance: big numbers get small terms and small numbers get good ones. Among weak animals, only those adding up to 5 or less can have Camouflage (time to merge);
 // from 6 up they are Slow (rivals get an extra turn to kill them). Strong animals with low numbers have the best terms, and no Bite is over 3.
 // id | top term | top flavor | bottom term | bottom flavor. Alone, an animal uses both terms. A hybrid has the top of one card and the bottom of the other.

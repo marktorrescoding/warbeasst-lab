@@ -21,8 +21,8 @@ async def run(browser, url):
       for(const c of D){const t=[c.top.k,c.low.k],n=c.atk+c.hp;ok(t.includes('slow')===(c.weak&&n>5)&&!(c.weak&&n>5&&t.includes('camo'))&&[c.top,c.low].every(h=>h.k!=='bite'||h.n<=3),'terms do not balance the numbers: '+c.id)}
       // a table set up by hand: player 0 to move
       const X=(id,w,g,o={})=>({id,w,g,t:w&&g?'w':null,dmg:0,psn:0,rest:0,fresh:false,hid:false,...o});
-      const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],uid:50,first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];return s};
-      const go=(s,...m)=>m.reduce((s,m)=>{const r=E.tryMove(s,m);ok(r,'refused '+JSON.stringify(m));return r},s),end={do:'end'},hit={do:'attack',by:1,at:3},N=(c,h)=>C(c)[h].n;
+      const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],uid:50,first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];s.players.forEach(p=>p.food=9);return s};
+      const go=(s,...m)=>m.reduce((s,m)=>{const r=E.tryMove(s,m);ok(r,'refused '+JSON.stringify(m));return r},s),end={do:'end'},back=s=>{do s=go(s,end);while(s.ask.p!==0);return s},hit={do:'attack',by:1,at:3},N=(c,h)=>C(c)[h].n;
       let s=T([X(1,'cobra',null),X(2,null,'wolf')],[X(3,null,'horse')],['rabbit','lion']);
       ok(!E.tryMove(s,{do:'merge',a:1,b:2}),'merged without choosing a top');
       let m=go(s,{do:'merge',a:1,b:2,top:'w'}),h=m.players[0].field[0];
@@ -30,7 +30,12 @@ async def run(browser, url):
       ok(E.halves(h)[0]===C('cobra').top&&E.halves(h)[1]===C('wolf').low,'weak on top: wrong halves');
       h=go(s,{do:'merge',a:1,b:2,top:'g'}).players[0].field[0];ok(E.halves(h)[0]===C('wolf').top&&E.halves(h)[1]===C('cobra').low&&h.rest===2,'strong on top: wrong halves');
       ok(go(T([X(1,'rabbit',null),X(2,null,'wolf')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:'w'}).players[0].field[0].hid,'camouflage lost in the merge');
-      {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),b=20+r.toA-C('rabbit').hp;ok(r.dh===0&&r.eat===C('rabbit').hp&&E.max(a)-r.ah===b,'did not heal from the kill');ok(E.fight(X(1,'crab',null),X(3,null,'orca')).eat===0,'healed without a kill')}
+      {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),t=go(T([a],[d]),{do:'attack',by:1,at:3});ok(r.dh===0&&E.max(a)-r.ah===20+r.toA,'healed from a kill');ok(t.players[0].food===10,'a weak kill is worth 1 food')}
+      ok(go(T([X(1,'crab','orca')],[X(3,null,'goat')]),{do:'attack',by:1,at:3}).players[0].food===11,'a strong kill is worth 2 food');
+      s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(!E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature hunted');
+      m=go(s,{do:'forage',by:1});ok(m.players[0].food===10&&m.players[0].field[0].rest,'forage gives 1 food and tires');ok(!E.tryMove(m,{do:'forage',by:1}),'foraged twice');ok(!E.tryMove(T([X(1,null,'orca')],[]),{do:'forage',by:1}),'a strong creature foraged');
+      s.players[0].food=2;ok(!E.tryMove(s,{do:'play',card:'orca'}),'played without enough food');ok(go(s,{do:'play',card:'goat'}).players[0].food===1&&go(s,{do:'play',card:'rabbit'}).players[0].food===2,'wrong food cost');
+      ok(E.ord({...s,first:0},1).join()==='0,1'&&E.ord({...s,first:0},2).join()==='1,0','the first turn does not pass on');
       ok(!E.tryMove(m,hit),'merged and attacked in one turn');
       m=go(m,{do:'play',card:'rabbit'});ok(m.ask.p===1,'turn should be over after two actions');ok(!E.tryMove({...m,ask:{p:0,do:'turn'},turn:0,did:{play:1}},{do:'play',card:'lion'}),'two card plays in a turn');
       m=go(T([],[X(3,null,'horse')],['lion']),{do:'play',card:'lion'});ok(m.ask.p===1,'nothing left to do, but the turn went on');
@@ -46,8 +51,8 @@ async def run(browser, url):
       s=T([X(1,'crab','horse')],[X(3,'cobra','orca')]);const v=go(s,hit).players[0].field[0];ok(!v||v.psn===N('cobra','top')||v.dmg>0,'venom did nothing');
       s=T([X(1,null,'horse')],[X(3,null,'horse'),X(4,null,'gorilla')]);ok(!E.tryMove(s,hit)&&E.tryMove(s,{do:'attack',by:1,at:4}),'guard ignored');
       s=T([X(1,null,'horse')],[X(3,null,'horse',{hid:true})]);ok(!E.tryMove(s,hit),'camouflage ignored');
-      s=go(T([X(1,null,'horse')],[X(3,null,'horse')],['crab','rabbit']),{do:'play',card:'crab'},end,end);const cr=s.players[0].field.find(x=>x.w).id;ok(!E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'})&&!E.tryMove(s,{do:'attack',by:cr,at:3}),'slow creature acted too soon');s=go(s,end,end);ok(E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'}),'slow creature never woke up');
-      s=go(T([X(1,null,'horse')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'},end);ok(!E.moves(s).some(m=>m.do==='attack'&&m.at!==1),'camouflage does not protect a new creature');s=go(s,end);ok(E.moves(s).some(m=>m.do==='merge'),'camouflaged creature could not merge');
+      s=back(go(T([X(1,null,'horse')],[X(3,null,'horse')],['crab','rabbit']),{do:'play',card:'crab'}));const cr=s.players[0].field.find(x=>x.w).id;ok(!E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'})&&!E.tryMove(s,{do:'attack',by:cr,at:3}),'slow creature acted too soon');s=back(s);ok(E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'}),'slow creature never woke up');
+      s=go(T([X(1,null,'horse')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'},end);ok(!E.moves(s).some(m=>m.do==='attack'&&m.at!==1),'camouflage does not protect a new creature');while(s.ask.p!==0)s=go(s,end);ok(E.moves(s).some(m=>m.do==='merge'),'camouflaged creature could not merge');
       s=T([X(1,null,'horse',{fresh:true})],[X(3,null,'horse')]);ok(!E.tryMove(s,hit),'attacked on the turn it was played');
       for(let g=0;g<60;g++){let s=E.newGame(['a','b','c'],{seed:g}),k=0;
         while(!s.over&&k++<3000){for(let i=0;i<3;i++){const v=E.view(s,i);

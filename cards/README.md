@@ -9,11 +9,32 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 - 72 animals. 36 are **weak** and fill the purple boxes with 1 to 4; 36 are **strong** and fill the green boxes with 5 to 9. Attack is at the top of the card, health at the bottom.
 - The top and bottom half of each card has one **term** from a short glossary, most with a number (Spines 3), and a line of flavor text. On its own an animal uses both.
 - **Terms balance the numbers.** Among weak animals, only those adding up to 5 or less can have Camouflage, which gives them time to merge. From 6 up they are Slow, which gives rivals an extra turn to kill them. Strong animals with low numbers have the best terms, and no Bite is over 3.
-- **Draft** (a placeholder until the owner decides): open a pack of 8 (4 weak, 4 strong), keep 2, pass the rest, three times. That's your hand of 6.
-- **Your turn is up to two actions:** play one card, plus either one attack or one merge. Both are optional. A creature you just played sits in a separate "Just played" area, where it can't attack or merge. It moves into the main area when your turn ends.
-- **Attack:** both creatures deal their attack to each other. Damage stays. An attacker that kills and survives **eats its kill** and heals by the dead creature's full health, so striking first pays. Without this, computer players passed up about half their chances to attack; with it, about 30%.
+- **Draft** (a placeholder until the owner decides): open a pack of 10 (5 weak, 5 strong), keep 2, pass the rest, four times. That's your hand of 8.
+- **Your turn is up to two actions:** play one card, plus one hunt, forage or merge. All optional. A creature you just played sits in a separate "Just played" area, where it can't act. It moves into the main area when your turn ends.
+- **Food:** everyone starts with 2. Weak animals are free; strong ones cost 1, 2 or 3 (numbers adding up to 12 or less, 15 or less, or more).
+- **Forage:** a weak creature finds 1 food, then rests on your next turn.
+- **Kills are food:** 1 for a weak creature, 2 for a strong one, 3 for a merged one, to whoever makes the kill.
+- **The first turn passes on every round**, so nobody is always last.
+- **Hunt** with a strong or merged creature (weak ones on their own can't): both creatures deal their attack to each other. Damage stays.
 - **Merge** a weak and a strong creature you have in play. Purple is the tens and green the ones: 3 and 8 make 38. You get the top half of one card and the bottom half of the other, and choose who goes on top.
-- A **merged** creature is hard to control: after it attacks, it can't attack on your next turn.
+- A **merged** creature is hard to control: after it hunts, it can't hunt on your next turn.
+
+## What was tried
+
+Hundreds of games between computer players per version, 4 players unless noted. They're a rough guide: real people haven't been measured.
+
+| Tried | Result |
+|---|---|
+| Killer heals by the dead creature's health | Dropped by the owner: it rewards constant attacking. |
+| Same player first every round | The last seat won more: 14/23/28/36% by turn order. Reversing the last round, alternating directions and extra starting food didn't fix it. Passing the first turn on did (about 25% each; 20/20/20/22/18% with 5). |
+| Merging costs food | Fewer merges (1.4 a player down to 1.1 or 0.7). Dropped. |
+| Pay food to wake a resting hybrid | Hardly ever used. Dropped. |
+| Leftover food adds strength at the end | Players hoarded and hunted less. Dropped. |
+| Hand of 6 | Half of all turns in round 8 did nothing. With 8 cards about 15%, and merges went from 1.4 to about 1.7 a player. |
+| Pay food to draw a card | Made no difference. Dropped. |
+| Foraging without a rest | Never hunting won as often as hunting. With the rest it wins 17 to 20%, against a fair 25%. |
+
+Whoever waits for someone else to strike first wins about their fair share or less (22 to 23%).
 
 Full rules are on the Rules button (`how()` in `index.html`).
 
