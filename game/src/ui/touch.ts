@@ -14,14 +14,15 @@ const SIDES: readonly ((box: Box, least: number) => Box)[] = [
   ([x, y, w, h], least) => [x, y, w, h < least ? h + 1 : h],
 ];
 
-// Every small button grows into the empty space around it, a little at a time so that neighbours share, until it is big enough or has no room left.
+// Every small button grows into the empty space around it, a little at a time so that neighbours share, until it is big enough or has no room left. A button that lies on a bigger one, as on a page where a tap anywhere turns it, grows over that one.
 export const spread = (boxes: readonly Box[], least: number, room: Box): Box[] => {
   const grown = [...boxes];
+  const under = boxes.map((box) => boxes.map((other) => inside(box, other) && !inside(other, box))); // which ones each lies on
   const steps = Array.from({ length: Math.ceil(least) }, () => SIDES).flat();
   for (const step of steps)
     for (const [i, box] of grown.entries()) {
       const next = step(box, least);
-      if (inside(next, room) && !grown.some((other, j) => j !== i && overlap(next, other))) grown[i] = next;
+      if (inside(next, room) && !grown.some((other, j) => j !== i && under[i]?.[j] !== true && overlap(next, other))) grown[i] = next;
     }
   return grown;
 };

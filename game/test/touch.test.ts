@@ -24,3 +24,13 @@ check('growing buttons always cover their picture, never each other, and never l
     for (const other of grown.slice(i + 1)) assert.ok(apart(box, other), `${i}`);
   }
 });
+check('a small button on top of one that fills the page grows over it, and still not over its neighbours', () => {
+  const page = [0, 0, 480, 270] as const;
+  const [whole, close, next] = spread([page, [446, 3, 24, 16], [440, 25, 30, 16]], 33, page);
+  const [, last] = spread([page, [404, 250, 60, 17]], 33, [0, -11, 480, 292]); // and past the edge of the page, where the window is higher
+  assert.equal(last?.[3], 33);
+  assert.deepEqual(whole, page);
+  assert.ok(close !== undefined && next !== undefined && close[2] >= 33 && next[2] >= 33);
+  assert.ok(close[3] > 16 && close[1] + close[3] <= next[1]);
+  assert.equal(next[3], 33);
+});

@@ -11,15 +11,16 @@ import { pageFor } from '../src/ui/pages.ts';
 import type { Press } from '../src/ui/widgets.ts';
 import { check, choose, finish, hunting } from './arena.ts';
 
+type Pointing = { readonly pointerType: 'mouse' | 'touch' };
 // Just enough of a browser to put buttons on the page and point at them.
 class Element {
   static made: Element[] = [];
   static byKeyboard = true;
   readonly style = {};
   readonly says = new Map<string, string>();
-  readonly hears = new Map<string, () => void>();
+  readonly hears = new Map<string, (event: Pointing) => void>();
   constructor() { Element.made.push(this); }
-  addEventListener(name: string, does: () => void): void { this.hears.set(name, does); }
+  addEventListener(name: string, does: (event: Pointing) => void): void { this.hears.set(name, does); }
   getAttribute(name: string): string | null { return this.says.get(name) ?? null; }
   setAttribute(name: string, value: string): void { this.says.set(name, value); }
   removeAttribute(name: string): void { this.says.delete(name); }
@@ -38,7 +39,7 @@ const pointing = () => {
   const stage = document.createElement('div');
   Element.made = [];
   const buttons = new Buttons(stage, { press: () => undefined, over: (button) => { said.push(button?.hint ?? ''); }, stir: () => { stirs.push(1); } });
-  const hear = (i: number, name: string): void => { Element.made[i]?.hears.get(name)?.(); };
+  const hear = (i: number, name: string, pointerType: Pointing['pointerType'] = 'mouse'): void => { Element.made[i]?.hears.get(name)?.({ pointerType }); };
   const point = (i: number): void => { hear(i, 'pointermove'); };
   return { buttons, hear, point, now: () => said.at(-1), stirred: () => stirs.length };
 };
@@ -48,6 +49,16 @@ check('what is said about a button goes when its page goes, though the pointer n
   point(1);
   assert.equal(now(), 'goes first');
   buttons.show(list(['feast', 'more DNA']), 2);
+  assert.equal(now(), '');
+});
+check('what is said stays after a finger lifts, until another button is touched', () => {
+  const { buttons, hear, now } = pointing();
+  buttons.show(list(['bite', 'hurts'], ['guard', 'goes first']), 2);
+  for (const name of ['pointerdown', 'pointerup', 'pointerleave']) hear(0, name, 'touch');
+  assert.equal(now(), 'hurts');
+  hear(1, 'pointerdown', 'touch');
+  assert.equal(now(), 'goes first');
+  hear(1, 'pointerleave'); // a mouse takes it along
   assert.equal(now(), '');
 });
 check('it keeps up with a button that changes, and goes when another takes its place', () => {

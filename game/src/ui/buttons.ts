@@ -127,7 +127,8 @@ export class Buttons {
     button.addEventListener('pointermove', over); // not when a button merely turns up under a pointer that lies still
     button.addEventListener('pointerdown', () => { this.point(i, true); });
     for (const name of ['pointerup', 'pointercancel']) button.addEventListener(name, () => { this.point(i); });
-    for (const name of ['pointerleave', 'blur']) button.addEventListener(name, () => { this.point(-1); });
+    button.addEventListener('pointerleave', ({ pointerType }) => { if (pointerType !== 'touch') this.point(-1); }); // a finger that lifts leaves too, but what it asked for is only being read then
+    button.addEventListener('blur', () => { this.point(-1); });
     return button;
   }
 }
