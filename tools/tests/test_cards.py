@@ -20,16 +20,23 @@ async def run(browser, url):
       for(const c of D)ok(c.atk>=(c.weak?1:5)&&c.atk<=(c.weak?4:9)&&c.hp>=(c.weak?1:5)&&c.hp<=(c.weak?4:9)&&[c.top,c.low].every(h=>WBD.KW[h.k]&&h.f&&h.f.length<=60),'bad card '+c.id);
       for(const c of D){const t=[c.top.k,c.low.k],n=c.atk+c.hp;ok(t.includes('slow')===(c.weak&&n>5)&&!(c.weak&&n>5&&t.includes('camo'))&&[c.top,c.low].every(h=>h.k!=='bite'||h.n<=3),'terms do not balance the numbers: '+c.id)}
       // a table set up by hand: player 0 to move
-      const X=(id,w,g,o={})=>({id,w,g,t:w&&g?'w':null,dmg:0,psn:0,rest:0,fresh:false,hid:false,...o});
+      const X=(id,w,g,o={})=>({id,w,g,t:w&&g?w:null,dmg:0,psn:0,rest:0,fresh:false,hid:false,...o});
       const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],uid:50,first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];s.players.forEach(p=>p.food=9);return s};
       const go=(s,...m)=>m.reduce((s,m)=>{const r=E.tryMove(s,m);ok(r,'refused '+JSON.stringify(m));return r},s),end={do:'end'},back=s=>{do s=go(s,end);while(s.ask.p!==0);return s},hit={do:'attack',by:1,at:3},N=(c,h)=>C(c)[h].n;
       let s=T([X(1,'cobra',null),X(2,null,'wolf')],[X(3,null,'horse')],['rabbit','lion']);
       ok(!E.tryMove(s,{do:'merge',a:1,b:2}),'merged without choosing a top');
-      let m=go(s,{do:'merge',a:1,b:2,top:'w'}),h=m.players[0].field[0];
+      let m=go(s,{do:'merge',a:1,b:2,top:1}),h=m.players[0].field[0];
       ok(E.atk(h)===C('cobra').atk*10+C('wolf').atk&&E.max(h)===C('cobra').hp*10+C('wolf').hp,'merge numbers wrong');
       ok(E.halves(h)[0]===C('cobra').top&&E.halves(h)[1]===C('wolf').low,'weak on top: wrong halves');
-      h=go(s,{do:'merge',a:1,b:2,top:'g'}).players[0].field[0];ok(E.halves(h)[0]===C('wolf').top&&E.halves(h)[1]===C('cobra').low&&h.rest===2,'strong on top: wrong halves');
-      ok(go(T([X(1,'rabbit',null),X(2,null,'wolf')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:'w'}).players[0].field[0].hid,'camouflage lost in the merge');
+      h=go(s,{do:'merge',a:1,b:2,top:2}).players[0].field[0];ok(E.halves(h)[0]===C('wolf').top&&E.halves(h)[1]===C('cobra').low&&h.rest===2,'strong on top: wrong halves');
+      // merging clears damage and poison, whichever of the two is named first
+      for(const [a,b] of [[1,2],[2,1]]){h=go(T([X(1,'bat',null,{psn:2}),X(2,null,'wolf',{dmg:3,psn:1})],[X(3,null,'horse')]),{do:'merge',a,b,top:1}).players[0].field[0];ok(!h.dmg&&!h.psn&&h.w==='bat'&&h.g==='wolf'&&E.halves(h)[0]===C('bat').top,'merge did not clear damage and poison')}
+      // two of the same kind only add up; they can hunt, and are worth both animals as food
+      h=go(T([X(1,null,'wolf',{dmg:2}),X(2,null,'lion')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:2}).players[0].field[0];ok(E.atk(h)===C('wolf').atk+C('lion').atk&&E.max(h)===C('wolf').hp+C('lion').hp&&E.hp(h)===E.max(h)&&E.halves(h)[0]===C('lion').top&&E.halves(h)[1]===C('wolf').low,'two strong ones merged wrong');
+      ok(E.meat({rule:E.RULE},h)===4&&E.meat({rule:E.RULE},X(1,'crab','orca'))===3,'food for a merged creature');
+      h=go(T([X(1,'bat',null),X(2,'rabbit',null)],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0];ok(E.atk(h)===C('bat').atk+C('rabbit').atk&&E.hunter(h)&&E.merged(h),'two weak ones merged wrong');
+      ok(!E.tryMove(T([X(1,'crab','horse'),X(2,null,'lion')],[]),{do:'merge',a:1,b:2,top:1}),'merged a merged creature');
+      ok(go(T([X(1,'rabbit',null),X(2,null,'wolf')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0].hid,'camouflage lost in the merge');
       {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),t=go(T([a],[d]),{do:'attack',by:1,at:3});ok(r.dh===0&&E.max(a)-r.ah===20+r.toA,'healed from a kill');ok(t.players[0].food===10,'a weak kill is worth 1 food')}
       ok(go(T([X(1,'crab','orca')],[X(3,null,'goat')]),{do:'attack',by:1,at:3}).players[0].food===11,'a strong kill is worth 2 food');
       s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(!E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature hunted');
@@ -39,7 +46,7 @@ async def run(browser, url):
       ok(!E.tryMove(m,hit),'merged and attacked in one turn');
       m=go(m,{do:'play',card:'rabbit'});ok(m.ask.p===1,'turn should be over after two actions');ok(!E.tryMove({...m,ask:{p:0,do:'turn'},turn:0,did:{play:1}},{do:'play',card:'lion'}),'two card plays in a turn');
       m=go(T([],[X(3,null,'horse')],['lion']),{do:'play',card:'lion'});ok(m.ask.p===1,'nothing left to do, but the turn went on');
-      m=go(T([X(1,null,'horse'),X(2,null,'orca')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'});ok(m.ask.p===0&&m.players[0].field[2].fresh,'not in the just played area');ok(!E.tryMove(m,{do:'merge',a:m.players[0].field[2].id,b:1,top:'w'}),'merged from the just played area');m=go(m,end);ok(!m.players[0].field[2].fresh,"didn't join the main area");
+      m=go(T([X(1,null,'horse'),X(2,null,'orca')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'});ok(m.ask.p===0&&m.players[0].field[2].fresh,'not in the just played area');ok(!E.tryMove(m,{do:'merge',a:m.players[0].field[2].id,b:1,top:1}),'merged from the just played area');m=go(m,end);ok(!m.players[0].field[2].fresh,"didn't join the main area");
       // a hybrid that attacks can't attack on its next turn, and can on the one after
       s=T([X(1,'crab','horse')],[X(3,'crab','horse'),X(4,null,'orca')]);s=go(s,{do:'attack',by:1,at:4});ok(s.players[1].field.length===1,'should have killed it');
       const upto=r=>{while(s.ask.p===1||s.round<r&&E.moves(s).length===1)s=go(s,end)};upto(2);ok(s.round>=3||!E.moves(s).some(x=>x.do==='attack'),'hybrid attacked two turns running');
@@ -51,7 +58,7 @@ async def run(browser, url):
       s=T([X(1,'crab','horse')],[X(3,'cobra','orca')]);const v=go(s,hit).players[0].field[0];ok(!v||v.psn===N('cobra','top')||v.dmg>0,'venom did nothing');
       s=T([X(1,null,'horse')],[X(3,null,'horse'),X(4,null,'gorilla')]);ok(!E.tryMove(s,hit)&&E.tryMove(s,{do:'attack',by:1,at:4}),'guard ignored');
       s=T([X(1,null,'horse')],[X(3,null,'horse',{hid:true})]);ok(!E.tryMove(s,hit),'camouflage ignored');
-      s=back(go(T([X(1,null,'horse')],[X(3,null,'horse')],['crab','rabbit']),{do:'play',card:'crab'}));const cr=s.players[0].field.find(x=>x.w).id;ok(!E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'})&&!E.tryMove(s,{do:'attack',by:cr,at:3}),'slow creature acted too soon');s=back(s);ok(E.tryMove(s,{do:'merge',a:cr,b:1,top:'w'}),'slow creature never woke up');
+      s=back(go(T([X(1,null,'horse')],[X(3,null,'horse')],['crab','rabbit']),{do:'play',card:'crab'}));const cr=s.players[0].field.find(x=>x.w).id;ok(!E.tryMove(s,{do:'merge',a:cr,b:1,top:cr})&&!E.tryMove(s,{do:'attack',by:cr,at:3}),'slow creature acted too soon');s=back(s);ok(E.tryMove(s,{do:'merge',a:cr,b:1,top:cr}),'slow creature never woke up');
       s=go(T([X(1,null,'horse')],[X(3,null,'horse')],['rabbit']),{do:'play',card:'rabbit'},end);ok(!E.moves(s).some(m=>m.do==='attack'&&m.at!==1),'camouflage does not protect a new creature');while(s.ask.p!==0)s=go(s,end);ok(E.moves(s).some(m=>m.do==='merge'),'camouflaged creature could not merge');
       s=T([X(1,null,'horse',{fresh:true})],[X(3,null,'horse')]);ok(!E.tryMove(s,hit),'attacked on the turn it was played');
       for(let g=0;g<60;g++){let s=E.newGame(['a','b','c'],{seed:g}),k=0;
@@ -59,8 +66,8 @@ async def run(browser, url):
             for(let j=0;j<3;j++)if(j!==i&&(v.players[j].hand.some(Boolean)||(v.packs[j]||[]).some(Boolean)))throw Error('hand or pack leaked');
             if(s.ask.do==='draft'&&i<s.ask.p&&v.packs[i].some(Boolean))throw Error('still sees the pack after picking');
             if('seed'in v)throw Error('seed leaked')}
-          for(const m of [null,{},{keep:['lion']},{keep:['lion','lion']},{do:'play',card:'nope'},{do:'attack',by:99,at:98},{do:'merge',a:1,b:1,top:'w'},{do:'wait'}])if(E.tryMove(s,m))throw Error('illegal move allowed: '+JSON.stringify([s.ask,m]));
-          const all=[...s.packs.flat(),...s.players.flatMap(p=>[...p.hand,...p.field.flatMap(x=>[x.w,x.g])])].filter(Boolean);ok(new Set(all).size===all.length,'a card is in two places');
+          for(const m of [null,{},{keep:['lion']},{keep:['lion','lion']},{do:'play',card:'nope'},{do:'attack',by:99,at:98},{do:'merge',a:1,b:1,top:1},{do:'wait'}])if(E.tryMove(s,m))throw Error('illegal move allowed: '+JSON.stringify([s.ask,m]));
+          const all=[...s.packs.flat(),...s.players.flatMap(p=>[...p.hand,...p.field.flatMap(x=>[x.w,x.g,x.u])])].filter(Boolean);ok(new Set(all).size===all.length,'a card is in two places');
           for(const p of s.players)for(const x of p.field)ok(E.hp(x)>0&&E.hp(x)<=E.max(x),'health out of range');
           s=E.tryMove(s,E.bot(E.view(s,s.ask.p),2));if(!s)throw Error('computer made an illegal move')}
         if(!s.over)throw Error('game never ended')}"""], cwd=ROOT, capture_output=True, text=True)
@@ -71,6 +78,9 @@ async def run(browser, url):
         await c.add_init_script(FAST + init); p = await c.new_page()
         p.on("pageerror", lambda e: bad.append(f"page error: {e}")); return p
     p = await page(); await p.goto(url + "/cards/", wait_until="domcontentloaded"); await p.click("#solo")
+    # the boxes on a card show its full, undamaged numbers, whatever was merged
+    shows = await p.evaluate('''()=>[{w:'bat',g:'wolf',t:'bat'},{g:'lion',u:'gorilla',t:'lion'},{w:'bat',u:'rabbit',t:'bat'},{g:'lion'}].every(o=>{const E=WBT.E,x={id:1,w:null,g:null,dmg:2,...o},d=document.createElement('div');d.innerHTML=WBT.card(x);const n=q=>[...d.querySelectorAll(q+' i')].map(i=>i.textContent).join('');return n('.nb:not(.low)')===''+E.atk(x)&&n('.nb.low')===''+E.max(x)&&d.querySelector('.dm').textContent==='−2'})''')
+    if not shows: bad.append("a card's boxes don't show its real numbers")
     for _ in range(4000):
         if await p.evaluate(AUTO) == "over": break
         if await p.evaluate("document.documentElement.scrollWidth") > 360: bad.append("scrolls sideways at 360px"); break

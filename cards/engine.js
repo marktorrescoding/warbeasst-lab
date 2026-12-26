@@ -1,24 +1,26 @@
 // Warbeast: Splice. Rules engine and computer players. No screen code: state is plain JSON, so it can be saved, tested, or sent over a network.
 // newGame() -> state.  state.ask says who must decide what.  apply(state, move) carries it out.  bot(state) returns a sensible move.
 // Moves. Draft: {keep:[card,card]}. A turn is one card play plus one hunt (attack), merge or forage, in any order, until {do:'end'}:
-// {do:'play',card} {do:'attack',by,at} {do:'forage',by} {do:'merge',a,b,top}: a is the weak one, b the strong one, top is 'w' or 'g', whose top half goes on top
+// {do:'play',card} {do:'attack',by,at} {do:'forage',by} {do:'merge',a,b,top}: any two unmerged creatures, top is the id (a or b) of the one whose top half goes on top
 (function(G){
-const{CARDS,KW}=G.WBD,V=6;
+const{CARDS,KW}=G.WBD,V=7;
 // turn: 'two' = a play and a hunt, merge or forage; 'three' = a play, an attack and a merge; 'one' = a single action
 // food: what everyone starts with. cost: food to play a strong card whose numbers add up to 12 or less, 15 or less, or more (weak ones are free).
-// prey: food for killing a weak, a strong or a merged creature. forage: food a weak creature finds.
-const RULE={rounds:8,turn:'two',pack:10,keep:2,passes:4,food:2,cost:[1,2,3],prey:[1,2,3],forage:1};
+// prey: food for killing a weak or a strong creature; a merged one is worth both its animals. forage: food a weak creature finds.
+const RULE={rounds:8,turn:'two',pack:10,keep:2,passes:4,food:2,cost:[1,2,3],prey:[1,2],forage:1};
 const C=id=>CARDS[id];
 const rnd=s=>{s.seed=(s.seed+0x6D2B79F5)|0;let t=Math.imul(s.seed^s.seed>>>15,1|s.seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(s,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(s)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 // ---------- a creature in play ----------
-// {id, w (weak card), g (strong card), t (hybrids: 'w' or 'g', the card whose top half shows), dmg (damage so far), psn (poison waiting for its next turn),
+// {id, w (weak card), g (strong card), u (the second card when two of the same kind are merged), t (hybrids: the card whose top half shows), dmg (damage so far), psn (poison waiting for its next turn),
 //  rest (2 after a hybrid attacks or a weak one forages, or a Slow one is played or merged: no attacking or merging until it's 0; counts down at the start of its owner's turns), fresh (played this turn: in the "Just played" area until the turn ends), hid (camouflaged)}
-const num=(x,k)=>x.w&&x.g?C(x.w)[k]*10+C(x.g)[k]:C(x.w||x.g)[k]; // the whole game: purple is the tens, green the ones
-const atk=x=>num(x,'atk'),max=x=>num(x,'hp'),hp=x=>max(x)-x.dmg,merged=x=>!!(x.w&&x.g),power=x=>atk(x)+hp(x);
+const duo=x=>[x.w||x.g,x.u||(x.w&&x.g)||null]; // its one or two cards, the weak one first
+// The whole game: purple is the tens, green the ones. Two of the same kind only add up, so they stay small.
+const num=(x,k)=>{const[a,b]=duo(x);return!b?C(a)[k]:x.u?C(a)[k]+C(b)[k]:C(a)[k]*10+C(b)[k]};
+const atk=x=>num(x,'atk'),max=x=>num(x,'hp'),hp=x=>max(x)-x.dmg,merged=x=>!!duo(x)[1],power=x=>atk(x)+hp(x);
 // The halves in use: top and bottom of the same card, or of two cards once merged. val adds up a term, so Armor 2 over Armor 3 is Armor 5.
-const halves=x=>{const c=C(x.w||x.g);if(!merged(x))return[c.top,c.low];const a=C(x.w),b=C(x.g);return x.t==='g'?[b.top,a.low]:[a.top,b.low]};
+const parts=x=>{const[a,b]=duo(x);return!b?[a,a]:x.t===b?[b,a]:[a,b]},halves=x=>{const[a,b]=parts(x);return[C(a).top,C(b).low]};
 const has=(x,k)=>halves(x).some(h=>h.k===k),val=(x,k)=>halves(x).reduce((m,h)=>m+(h.k===k?h.n:0),0);
 const best=p=>p.field.reduce((m,x)=>Math.max(m,power(x)),0),total=p=>p.field.reduce((m,x)=>m+power(x),0);
 const find=(s,id)=>{for(let p=0;p<s.players.length;p++){const x=s.players[p].field.find(y=>y.id===id);if(x)return{p,x}}return null};
@@ -29,8 +31,8 @@ function fight(a,d){
   const toD=Math.max(0,atk(a)+val(a,'bite')-val(d,'armor')),toA=Math.max(0,atk(d)+val(d,'spines')-val(a,'armor')-val(a,'dodge'));
   return{toD,toA,dh:Math.max(0,hp(d)-toD),ah:Math.max(0,hp(a)-toA)}}
 const cost=(s,c)=>{const q=C(c),n=q.atk+q.hp;return q.weak?0:s.rule.cost[n<13?0:n<16?1:2]};
-const meat=(s,x)=>s.rule.prey[merged(x)?2:x.g?1:0];
-const hunter=x=>!!x.g; // weak creatures on their own only forage
+const meat=(s,x)=>duo(x).reduce((n,c)=>n+(c?s.rule.prey[C(c).weak?0:1]:0),0);
+const hunter=x=>!!x.g||merged(x); // weak creatures on their own only forage
 // Carry a worked-out attack through on the table. x attacks y.
 function strike(s,x,y,r){
   const P=s.players[find(s,x.id).p],Q=s.players[find(s,y.id).p];
@@ -51,15 +53,15 @@ function newGame(who,o={}){
 
 // Which kinds of action are still open this turn.
 const open=s=>{const d=s.did,t=s.rule.turn,any=d.play||d.attack||d.merge;return t==='one'?{play:!any,attack:!any,merge:!any}:t==='three'?{play:!d.play,attack:!d.attack,merge:!d.merge}:{play:!d.play,attack:!d.attack&&!d.merge&&!d.forage,merge:!d.attack&&!d.merge&&!d.forage}};
-// x (weak) and y (strong) become one creature, in x's place.
-const join=(x,y,t)=>{Object.assign(x,{g:y.g,t,dmg:x.dmg+y.dmg,psn:Math.max(x.psn,y.psn),rest:Math.max(x.rest,y.rest)});settle(x)};
+// x and y become one creature, in x's place, with top (an id) on top. It starts clean: no damage, no poison. Only its own Camouflage or Slow applies.
+const join=(x,y,top)=>{const a=x.w||x.g,b=y.w||y.g,t=top===y.id?b:a,mix=!!x.w!==!!y.w;Object.assign(x,mix?{w:x.w||y.w,g:x.g||y.g}:{u:b},{t,dmg:0,psn:0,rest:0});settle(x)};
 // The first turn passes to the next player every round, so nobody is always last.
 const ord=(s,rd)=>{const n=s.players.length;return Array.from({length:n},(_,i)=>(s.first+rd-1+i)%n)};
 function moves(s){ // everything the player on turn may do
   const p=s.turn,me=s.players[p],o=open(s),M=[];
   if(o.play)for(const card of me.hand)if(cost(s,card)<=me.food)M.push({do:'play',card});
-  if(o.merge)for(const x of me.field)if(!x.g&&ready(x))M.push({do:'forage',by:x.id});
-  if(o.merge){const F=me.field.filter(x=>ready(x)&&!merged(x));for(const a of F.filter(x=>x.w))for(const b of F.filter(x=>x.g))for(const top of['w','g'])M.push({do:'merge',a:a.id,b:b.id,top})}
+  if(o.merge)for(const x of me.field)if(!hunter(x)&&ready(x))M.push({do:'forage',by:x.id});
+  if(o.merge){const F=me.field.filter(x=>ready(x)&&!merged(x));F.forEach((a,i)=>{for(const b of F.slice(i+1))for(const top of[a.id,b.id])M.push({do:'merge',a:a.id,b:b.id,top})})}
   if(o.attack)for(const a of me.field.filter(x=>ready(x)&&hunter(x)))s.players.forEach((q,j)=>{if(j!==p)for(const d of q.field)if(canHit(s,j,d))M.push({do:'attack',by:a.id,at:d.id})});
   M.push({do:'end'});return M}
 
@@ -91,9 +93,9 @@ function apply(s0,m){ // throws when the move isn't allowed
   if(!o[m.do==='forage'?'merge':m.do])no('no such action left this turn');
   if(m.do==='play'){if(!me.hand.includes(m.card))no('not in hand');if(cost(s,m.card)>me.food)no('not enough food');me.food-=cost(s,m.card);me.hand=me.hand.filter(c=>c!==m.card);
     me.field.push(fresh(++s.uid,m.card));say(s,{e:'play',p,c:m.card})}
-  else if(m.do==='forage'){const x=me.field.find(y=>y.id===m.by);if(!x||x.g||!ready(x))no('only a weak creature can forage');me.food+=s.rule.forage;x.rest=2;say(s,{e:'forage',p,x:snap(x)})}
-  else if(m.do==='merge'){const x=me.field.find(y=>y.id===m.a),y=me.field.find(z=>z.id===m.b);if(!x||!y||!x.w||!y.g||merged(x)||merged(y)||!ready(x)||!ready(y))no('merge a weak and a strong one that were already in play');
-    if(m.top!=='w'&&m.top!=='g')no('choose whose half goes on top');join(x,y,m.top);
+  else if(m.do==='forage'){const x=me.field.find(y=>y.id===m.by);if(!x||hunter(x)||!ready(x))no('only a weak creature can forage');me.food+=s.rule.forage;x.rest=2;say(s,{e:'forage',p,x:snap(x)})}
+  else if(m.do==='merge'){const x=me.field.find(y=>y.id===m.a),y=me.field.find(z=>z.id===m.b);if(!x||!y||x===y||merged(x)||merged(y)||!ready(x)||!ready(y))no('merge two creatures that were already in play');
+    if(m.top!==m.a&&m.top!==m.b)no('choose whose half goes on top');join(x,y,m.top);
     me.field=me.field.filter(z=>z!==y);say(s,{e:'merge',p,x:snap(x)})}
   else{const x=me.field.find(y=>y.id===m.by),f=find(s,m.at);if(!x||!ready(x)||!hunter(x)||!f||f.p===p||!canHit(s,f.p,f.x))no('not a target');
     const r=fight(x,f.x);say(s,{e:'attack',p,q:f.p,a:snap(x),d:snap(f.x),r});strike(s,x,f.x,r)}
@@ -141,6 +143,6 @@ function bot(v,lvl=2,ok=()=>true){const a=v.ask,i=a.p,me=v.players[i],R=Math.ran
       for(const y of q.field)if(y.rest<2&&hunter(y))for(const d of t.players[i].field)if(canHit(t,i,d)){const u=lite(t),e=find(u,y.id).x,z=find(u,d.id).x;strike(u,e,z,fight(e,z));if(rate(u,j)>was+.5)w=Math.min(w,rate(u,i))}});
     const x=x0*.45+w*.55+bonus+R()*.4;if(x>bs){bs=x;top=m}}
   return top}
-G.WBE={V,RULE,C,newGame,apply,tryMove,view,bot,moves,open,fight,atk,hp,max,merged,power,has,val,halves,best,total,find,canHit,ready,cost,meat,hunter,ord};
+G.WBE={V,RULE,C,newGame,apply,tryMove,view,bot,moves,open,fight,atk,hp,max,merged,duo,parts,power,has,val,halves,best,total,find,canHit,ready,cost,meat,hunter,ord};
 })(globalThis);
 if(typeof module!=='undefined')module.exports=globalThis.WBE;
