@@ -194,12 +194,12 @@ check('what was measured with the coming changes stands beside what is in the ga
 });
 // A special cross that is too weak today: its row is marked, and pressed open it says what is suggested, why, and what that wins.
 check('a special cross off its target is marked in its own row, which holds the suggested change and what it wins', () => {
-  const suggested = (note: string) => pageOf({ ...only('strong', but({ [CROSS]: 20 })), trial: { player: 'strong', date: BLANK.date, note: '', kinds: [], animals: [], crosses: [{ id: CROSS, ...rate(61), ability: { name: '', text: 'it acts twice after a dodge' }, note }] } }, NOW);
+  const suggested = (note: string) => pageOf({ ...only('strong', but({ [CROSS]: 20 })), trial: { player: 'strong', date: BLANK.date, note: '', kinds: [], animals: [], crosses: [{ id: CROSS, ...rate(61), ability: { name: '', text: 'it acts twice after a dodge' }, note }, { id: SECOND, ...rate(60), note: 'Nothing suggested: it is strong enough.' }] } }, NOW);
   const html = suggested('Too weak: it wins 20% of runs.');
   assert.match(html, new RegExp(`<tbody id="cross-${CROSS}" class="(?:warn|bad)"`));
   has(rowIn(html, `cross-${CROSS}`), `|Under ${results.targets['specials']?.each?.[0] ?? 0}%|20%|±3|`, '|61%|±3|', '|changes|', `With the suggested change, ${secret(CROSS).ability}:|It acts twice after a dodge.`, '|Note:|Too weak: it wins 20% of runs.|');
   assert.doesNotMatch(rowIn(html, `cross-${CROSS}`), /instead of/);
-  has(rowIn(html, `cross-${SECOND}`), '|not measured|');
+  has(rowIn(html, `cross-${SECOND}`), '|not measured|', '|60%|±3|', '|Note:|Nothing suggested: it is strong enough.|');
   assert.doesNotMatch(rowIn(html, `cross-${SECOND}`), /With the suggested change|changes\|/);
   has(partOf(html, 'crosses'), 'With the suggested change|not in the game yet');
   assert.doesNotMatch(rowIn(suggested(''), `cross-${CROSS}`), /Note:/);

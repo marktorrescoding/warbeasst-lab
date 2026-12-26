@@ -62,8 +62,8 @@ def main(source, date, commit, target='balance/results.json'):
     def changed(entry, row):
         if row['ability_proposed'].strip() != '':
             entry['ability'] = {'name': '', 'text': row['ability_proposed'].strip()}
-            if row['note'].strip() != '':
-                entry['note'] = row['note'].strip()
+        if row['note'].strip() != '':
+            entry['note'] = row['note'].strip()
         return entry
 
     by_id = {row['id']: row for row in members}

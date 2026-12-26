@@ -11,7 +11,7 @@
         {
           "id": "package",
           "what": "Take all the suggested changes in the rows below together?",
-          "facts": "Everything was measured with all of them switched on at once, because a stronger animal is also a stronger enemy. Before and after: farm animals 1% (1-2) in 1200 runs, then 2% (1-4) in 600 runs; wild animals 13% (12-14) in 3600 runs, then 12% (10-13) in 3600 runs; extinct animals 14% (11-17) in 600 runs, then 18% (15-22) in 600 runs; special crosses 53% (50-55) in 1200 runs, then 54% (51-57) in 1200 runs. Good ordinary crosses: 37% (33-42) in 400 runs, then 36% (31-41) in 400 runs.",
+          "facts": "Everything was measured with all of them switched on at once, because a stronger animal is also a stronger enemy. Before and after: farm animals 1% (1-2) in 1200 runs, then 2% (1-4) in 600 runs; wild animals 13% (12-14) in 3600 runs, then 12% (10-13) in 3600 runs; extinct animals 14% (11-17) in 600 runs, then 18% (15-22) in 600 runs; special crosses 53% (50-55) in 1200 runs, then 54% (51-57) in 1200 runs. Good ordinary crosses: 37% (33-42) in 400 runs, then 36% (31-41) in 400 runs. Clearly off target today: 20 of 72. Clearly off with all the changes: 3, namely opossum (2%), spider monkey (0%), bone eater (32%). The cost: crosses of great pairs fell from 28% to 17% of runs won (216 runs each, same dice), because the enemies got stronger and they did not. You want about 50% there; see the question on great pairs.",
           "choices": "Yes, all. Yes, but not all (say no in the rows). No.",
           "advice": "Yes, all. If you say no to some rows, the rest still works, but the numbers of the others move by a few percent."
         },
@@ -23,11 +23,32 @@
           "advice": "Yes. It is in the package."
         },
         {
+          "id": "bites",
+          "what": "Two kinds of bite: flat teeth hit more often, sharp teeth hurt more?",
+          "facts": "This was not in the game before. Measured: the bite of a plant eater hits 10% more often, the bite of a meat eater does 10% more damage, on top of the package. Wild plant eaters: 9% (7-12) in 602 runs before, not measured yet with it. Wild meat eaters: 11% (8-14) in 438 runs before, not measured yet with it.",
+          "choices": "Yes. No. Yes, but only after the package is in.",
+          "advice": "Not measured yet."
+        },
+        {
           "id": "lab-parent",
           "what": "The lab: how strongly should head and tail pull their stats toward their own parent?",
           "facts": "You decided that the head decides attack and senses, and the tail defense and dodge. Counted for all 1,104 ordinary pairs: a 50%, 60% or 75% chance that a stat follows its own parent changes the strength of the best cross by less than 1 part in 100. So it only changes how much the cross looks like its parents.",
           "choices": "60%. 75%. Another number.",
           "advice": "75%. You see the parent back in the numbers, there is still luck, and it costs no balance."
+        },
+        {
+          "id": "lab-jackpot",
+          "what": "The lab: how often should a risky cross of a great pair hit the jackpot of 20 points?",
+          "facts": "1 in 5: not measured yet. 1 in 3: not measured yet. 1 in 2: not measured yet. A safe cross of the same pairs: not measured yet.",
+          "choices": "1 in 5. 1 in 3. 1 in 2.",
+          "advice": "Not measured yet."
+        },
+        {
+          "id": "great-both",
+          "what": "Great pairs win far less than the 50% you want. Give them both abilities?",
+          "facts": "Now: not measured yet. When a cross of a great pair also gets the other parent's ability: not measured yet. It only adds something when that other ability is not an attack, because an animal has room for one special attack: at most 48 of the 72 great pairs.",
+          "choices": "Yes. No.",
+          "advice": "Not measured yet."
         },
         {
           "id": "lab-pairs",
@@ -50,10 +71,10 @@
         },
         {
           "id": "calls",
-          "what": "Calls",
-          "facts": "A call has its double effect from 4 charge up, as you asked. Good ordinary crosses won 36% before and 37% after, in 400 each runs.",
+          "what": "A call that scares or blinds",
+          "facts": "With the mutations dread throat and lantern skin a call also scares or blinds the enemy. That now needs 4 charge instead of 2. Good ordinary crosses won 36% before and 37% after, in 400 runs each.",
           "choices": "",
-          "advice": "Built. No difference."
+          "advice": "Built. No difference in the win rates."
         },
         {
           "id": "words",

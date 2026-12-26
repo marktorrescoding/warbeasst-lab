@@ -30,13 +30,11 @@ export const worstOf = (verdicts: readonly Verdict[]): Tone | undefined => {
 };
 // What the suggested change does to an ability, and why it is suggested. `name` is the ability as the game has it.
 const abilityChange = (name: string, tried: Tried | undefined): string[] => {
-  if (tried?.ability === undefined) return [];
+  const note = tried?.note === undefined || tried.note === '' ? [] : [detail('Note:', text(tried.note))]; // also where nothing is suggested: why not
+  if (tried?.ability === undefined) return note;
   const { name: other, text: words } = tried.ability;
   const renamed = other !== '' && other.toLowerCase() !== name.toLowerCase();
-  return [
-    detail(`${SOON}, ${renamed ? `${capital(other)} instead of ${name}` : name}:`, sentence([words.replace(/\.$/, '')])),
-    ...(tried.note === undefined || tried.note === '' ? [] : [detail('Note:', text(tried.note))]),
-  ];
+  return [detail(`${SOON}, ${renamed ? `${capital(other)} instead of ${name}` : name}:`, sentence([words.replace(/\.$/, '')])), ...note];
 };
 // What is different about this animal in the test version. Empty once the game has it.
 export const changesOf = (id: SpeciesId, now: Line, tried: Tried | undefined): string[] => {
