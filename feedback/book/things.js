@@ -2,6 +2,7 @@
 // "To judge" lists the ones still waiting, "Judged" the answers given. A new card goes into THINGS and nowhere else.
 import { everyNote, noteOf, onNotes } from './notes.js';
 import AWARDS from './awards.json';
+import { SOUND_IDS } from './soundlist.js';
 import BEFORE_26 from './before.json'; // his answers on the animal and cross sheets up to 26 December, cleared from the boxes at his wish
 
 // Crosses drawn again after the answer to their first redraw: the new drawing gets a new answer, the old one stays readable.
@@ -9,7 +10,7 @@ export const SECOND = ['ego', 'minotaur', 'zen', 'fortress', 'blur', 'awakening'
 export const THIRD = ['fortress', 'zen', 'ninetails', 'awakening', 'blur']; // and once more after that
 export const crossKey = id => (THIRD.includes(id) ? `redrawn3-${id}` : SECOND.includes(id) ? `redrawn2-${id}` : `redrawn-${id}`);
 // The answer given to the drawing before this one, if this one has a key of its own.
-const BEFORE = { 'making-choice-2': 'making-choice', 'pattern-saw-2': 'pattern-saw', 'move-hyena-2': 'animal-hyena', 'newest2-megatherium': 'newest-megatherium', 'arena-delta-2': 'arena-delta', 'move-signature': 'newest-megatherium' };
+const BEFORE = { 'making-choice-3': 'making-choice-2', 'making-left-2': 'making-left', 'pattern-saw-2': 'pattern-saw', 'move-hyena-2': 'animal-hyena', 'newest2-megatherium': 'newest-megatherium', 'arena-delta-2': 'arena-delta', 'move-signature': 'newest-megatherium' };
 export const earlier = key => (key.startsWith('redrawn3-') ? key.replace('redrawn3-', 'redrawn2-') : key.startsWith('redrawn2-') ? key.replace('redrawn2-', 'redrawn-') : BEFORE[key] ?? null);
 
 // What changed in each of the nine, in a line.
@@ -17,7 +18,7 @@ const AGAIN = { ego: 'The first drawing again.', zen: 'The short neck of today�
 const CROSSES = { ego: 'Big ego', minotaur: 'Minotaur', zen: 'Zen', fortress: 'Fortress', blur: 'Blur', awakening: 'Rude awakening', juggernaut: 'Juggernaut', ninetails: 'Nine tails', dogwolf: 'Dogwolf', loudmouth: 'Loudmouth', stampede: 'Stampede', highhorse: 'High horse', unbreakable: 'Unbreakable', undying: 'Undying', reaper: 'Reaper', stink: 'Stink bomb', eyes: 'Dead eye', devil: 'Devil horns', headbanger: 'Headbanger', hogzilla: 'Hogzilla', evergreen: 'Evergreen', bone: 'Bone eater', phantom: 'Phantom stripes', ghost: 'Ghost saber' };
 const many = (before, ids) => ids.split(' ').map(id => before + id);
 
-export const GROUPS = ['Questions', 'Special crosses', 'Animals', 'Buttons and screens', 'Moves', 'Arenas'];
+export const GROUPS = ['Questions', 'Special crosses', 'Animals', 'Buttons and screens', 'Moves', 'Arenas', 'Sounds'];
 // Newest first within each group. `said`: answered in words outside the book, so it does not wait.
 // Questions: answered on the first page, with their own choices. `answers` marks one.
 const q = (id, name, text, answers, picture) => ({ group: 'Questions', name, href: '#start', ids: [`q-${id}`], text, answers, picture });
@@ -41,10 +42,15 @@ const QUESTIONS = [
   q('old-status', 'Asked on 22 December, not in the game: point at a status to see what it does', 'Bleed, rage, fear and the others show beside the health bar, but nothing explains them when you point at them or press them.', ['Add it', 'Later', 'Drop it']),
   q('old-boss-tune', 'Asked on 23 December: boss music starts too early', 'It should start when the boss comes on screen, not during the feast before. I could not confirm in the code that this was fixed.', ['Fix it', 'It is fine now']),
   q('old-hints', 'Asked on 23 December, not in the game: hints for some special crosses', 'Your idea was that three quarters of the special crosses show up as hints and a quarter must be discovered. Today every one stays hidden until you make it.', ['Add hints', 'Keep all hidden']),
+  q('lab-promise', 'A special cross: the lab’s promise or its own stats?', 'Every special cross has fixed stats of its own. The lab promises health and speed before you make the cross. When the two differ, which wins? The lab card keeps the promise.', ['The promise', 'Its own stats']),
+  q('lab-name', 'Should a cross’s name show that it is a cross?', 'A cross with the head and body of one animal is called just that animal: a lion with boar legs and tail is “Lion”. It works like this in the game today.', ['Lion is fine', 'Lion Boar']),
+  q('lab-barred', 'After a discard: barred for how long?', 'You said the two animals of a discarded cross are barred. The lab card bars them for the rest of that visit to the lab, not only for the next cross.', ['For the whole visit', 'Only the next cross']),
+  q('pvp-first-day', 'Player against player on the first day', 'Only an animal that has beaten the game can fight another player, as you said. Everyone starts fresh online, so until someone wins, nobody has an animal to fight with. Letting every animal from an ended run fight is a one-line change.', ['Winners only', 'Every ended run, for now']),
   q('hosting', 'Where should the game live so others can play with a profile?', 'itch.io for the game plus Cloudflare for names, passwords and saved runs is my pick: both are free and can carry player against player later. Render is the other choice: its free database expires and the page sleeps. The saves that follow a player and naming your animals wait for this.', ['itch.io and Cloudflare', 'Render', 'Decide later']),
 ];
 export const THINGS = [
   ...QUESTIONS,
+  { group: 'Sounds', name: 'Every sound in the game', href: '#sounds', ids: SOUND_IDS, text: 'All 74, as recorded, with an answer for each. One button says the rest are good.' },
   ...Object.entries(CROSSES).map(([id, name]) => ({ group: 'Special crosses', name, href: AGAIN[id] ? `#patterns-crosses-${id}` : `#special-${id}`, ids: [crossKey(id)], picture: AGAIN[id] ? `cross-${id}` : undefined, text: AGAIN[id] ?? 'Today beside new, every move.' })),
   { group: 'Animals', name: 'Elephant', href: '#animal-elephant', picture: 'elephant', ids: ['newest-elephant'], text: 'Tusks curved like the mammoth’s, smaller.' },
   { group: 'Animals', name: 'Giant sloth', href: '#patterns-feet', picture: 'sloth', ids: ['newest2-megatherium'], text: 'The fur runs on down over the feet. Last beside new.' },
@@ -54,7 +60,7 @@ export const THINGS = [
   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
   { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
-  { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-2', 'making-left', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your note: you pick body and legs as today. Gold is picked, blue can be picked, grey cannot. Safe is a red heart, the vials are back. Two answers wait: the choice, and the lights that count down.' },
+  { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-3', 'making-names', 'making-left-2', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your rules: two parts from each parent, you pick the ability, and a light on the wall runs empty while each cross is made. Point at Discard to read what it does. Five pairs of names for Safe and Risky to choose from.' },
   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
   { group: 'Buttons and screens', name: 'Aim buttons, player names, achievements', href: '#buttons', picture: 'buttons', ids: many('btn-', 'aim-3 names-3 award-2 toast'), text: 'Aim in B with the olive tail, a paw print for a new player, the achievement card with one funny line, and what plays when you earn one.' },
   { group: 'Buttons and screens', name: 'Buttons you have judged', href: '#buttons', ids: many('btn-', 'crack-2 skip-2 inherit-2 close-2 lab-low lab-wood'), text: 'Broken part, Skip, a mutation from your old body, Close, the lab’s buttons.' },
@@ -94,6 +100,7 @@ const KINDS = [
   [/^pattern-(.+)$/, 'Animals', m => `#patterns-${m[1].replace(/--.*$/, '').replace(/-2$/, '')}`],
   [/^(mutation|cross|again)-/, 'Animals', m => (m[1] === 'mutation' ? '#mutations' : m[1] === 'cross' ? '#splicer' : '#patterns')],
   [/^q-/, 'Questions', () => '#start'],
+  [/^sound-/, 'Sounds', () => '#sounds'],
   [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
   [/^(btn-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
@@ -102,7 +109,7 @@ const KINDS = [
 ];
 const placeOf = id => { for (const [test, group, href] of KINDS) { const m = test.exec(id); if (m) return { group, href: href(m) }; } return { group: 'Animals', href: '#animals' }; };
 // An answer is about an earlier drawing when a newer key for the same thing exists.
-const NEWER = [[/^special-(.+)$/, m => crossKey(m[1])], [/^redrawn-(.+)$/, m => (SECOND.includes(m[1]) ? `redrawn2-${m[1]}` : null)], [/^redrawn2-(.+)$/, m => (THIRD.includes(m[1]) ? `redrawn3-${m[1]}` : null)], [/^newest-megatherium$/, () => 'newest2-megatherium'], [/^arena-delta$/, () => 'arena-delta-2'], [/^animal-(.+)$/, m => `newest-${m[1]}`], [/^btn-(aim|names)(-2)?$/, m => `btn-${m[1]}-3`], [/^btn-(inherit|close|skip)$/, m => `btn-${m[1]}-2`], [/^btn-(award|brags)$/, () => 'btn-award-2'], [/^btn-crack-thin$/, () => 'btn-crack-2'], [/^move-antlers$/, () => 'move-antlers-2'], [/^making-choice$/, () => 'making-choice-2'], [/^pattern-saw$/, () => 'pattern-saw-2']];
+const NEWER = [[/^special-(.+)$/, m => crossKey(m[1])], [/^redrawn-(.+)$/, m => (SECOND.includes(m[1]) ? `redrawn2-${m[1]}` : null)], [/^redrawn2-(.+)$/, m => (THIRD.includes(m[1]) ? `redrawn3-${m[1]}` : null)], [/^newest-megatherium$/, () => 'newest2-megatherium'], [/^arena-delta$/, () => 'arena-delta-2'], [/^animal-(.+)$/, m => `newest-${m[1]}`], [/^btn-(aim|names)(-2)?$/, m => `btn-${m[1]}-3`], [/^btn-(inherit|close|skip)$/, m => `btn-${m[1]}-2`], [/^btn-(award|brags)$/, () => 'btn-award-2'], [/^btn-crack-thin$/, () => 'btn-crack-2'], [/^move-antlers$/, () => 'move-antlers-2'], [/^making-choice(-2)?$/, () => 'making-choice-3'], [/^making-left$/, () => 'making-left-2'], [/^pattern-saw$/, () => 'pattern-saw-2']];
 const isOld = id => NEWER.some(([test, to]) => { const m = test.exec(id); return m && to(m) !== null; });
 // Every answer given, newest first, with where it belongs.
 export const answers = () => everyNote().filter(([id]) => isJudged(id)).map(([id, note]) => ({ id, ...note, ...placeOf(id), old: isOld(id) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));

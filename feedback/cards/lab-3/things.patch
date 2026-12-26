@@ -1,0 +1,29 @@
+--- a/feedback/book/things.js	2026-12-26 04:29:06
++++ b/feedback/book/things.js	2026-12-26 04:29:07
+@@ -9,7 +9,7 @@
+ export const THIRD = ['fortress', 'zen', 'ninetails', 'awakening', 'blur']; // and once more after that
+ export const crossKey = id => (THIRD.includes(id) ? `redrawn3-${id}` : SECOND.includes(id) ? `redrawn2-${id}` : `redrawn-${id}`);
+ // The answer given to the drawing before this one, if this one has a key of its own.
+-const BEFORE = { 'making-choice-2': 'making-choice', 'pattern-saw-2': 'pattern-saw', 'move-hyena-2': 'animal-hyena', 'newest2-megatherium': 'newest-megatherium', 'arena-delta-2': 'arena-delta', 'move-signature': 'newest-megatherium' };
++const BEFORE = { 'making-choice-3': 'making-choice-2', 'making-left-2': 'making-left', 'pattern-saw-2': 'pattern-saw', 'move-hyena-2': 'animal-hyena', 'newest2-megatherium': 'newest-megatherium', 'arena-delta-2': 'arena-delta', 'move-signature': 'newest-megatherium' };
+ export const earlier = key => (key.startsWith('redrawn3-') ? key.replace('redrawn3-', 'redrawn2-') : key.startsWith('redrawn2-') ? key.replace('redrawn2-', 'redrawn-') : BEFORE[key] ?? null);
+ 
+ // What changed in each of the nine, in a line.
+@@ -54,7 +54,7 @@
+   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
+   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
+   { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
+-  { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-2', 'making-left', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your note: you pick body and legs as today. Gold is picked, blue can be picked, grey cannot. Safe is a red heart, the vials are back. Two answers wait: the choice, and the lights that count down.' },
++  { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-3', 'making-names', 'making-left-2', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your rules: two parts from each parent, you pick the ability, and a light on the wall runs empty while each cross is made. Point at Discard to read what it does. Five pairs of names for Safe and Risky to choose from.' },
+   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
+   { group: 'Buttons and screens', name: 'Aim buttons, player names, achievements', href: '#buttons', picture: 'buttons', ids: many('btn-', 'aim-3 names-3 award-2 toast'), text: 'Aim in B with the olive tail, a paw print for a new player, the achievement card with one funny line, and what plays when you earn one.' },
+   { group: 'Buttons and screens', name: 'Buttons you have judged', href: '#buttons', ids: many('btn-', 'crack-2 skip-2 inherit-2 close-2 lab-low lab-wood'), text: 'Broken part, Skip, a mutation from your old body, Close, the lab’s buttons.' },
+@@ -102,7 +102,7 @@
+ ];
+ const placeOf = id => { for (const [test, group, href] of KINDS) { const m = test.exec(id); if (m) return { group, href: href(m) }; } return { group: 'Animals', href: '#animals' }; };
+ // An answer is about an earlier drawing when a newer key for the same thing exists.
+-const NEWER = [[/^special-(.+)$/, m => crossKey(m[1])], [/^redrawn-(.+)$/, m => (SECOND.includes(m[1]) ? `redrawn2-${m[1]}` : null)], [/^redrawn2-(.+)$/, m => (THIRD.includes(m[1]) ? `redrawn3-${m[1]}` : null)], [/^newest-megatherium$/, () => 'newest2-megatherium'], [/^arena-delta$/, () => 'arena-delta-2'], [/^animal-(.+)$/, m => `newest-${m[1]}`], [/^btn-(aim|names)(-2)?$/, m => `btn-${m[1]}-3`], [/^btn-(inherit|close|skip)$/, m => `btn-${m[1]}-2`], [/^btn-(award|brags)$/, () => 'btn-award-2'], [/^btn-crack-thin$/, () => 'btn-crack-2'], [/^move-antlers$/, () => 'move-antlers-2'], [/^making-choice$/, () => 'making-choice-2'], [/^pattern-saw$/, () => 'pattern-saw-2']];
++const NEWER = [[/^special-(.+)$/, m => crossKey(m[1])], [/^redrawn-(.+)$/, m => (SECOND.includes(m[1]) ? `redrawn2-${m[1]}` : null)], [/^redrawn2-(.+)$/, m => (THIRD.includes(m[1]) ? `redrawn3-${m[1]}` : null)], [/^newest-megatherium$/, () => 'newest2-megatherium'], [/^arena-delta$/, () => 'arena-delta-2'], [/^animal-(.+)$/, m => `newest-${m[1]}`], [/^btn-(aim|names)(-2)?$/, m => `btn-${m[1]}-3`], [/^btn-(inherit|close|skip)$/, m => `btn-${m[1]}-2`], [/^btn-(award|brags)$/, () => 'btn-award-2'], [/^btn-crack-thin$/, () => 'btn-crack-2'], [/^move-antlers$/, () => 'move-antlers-2'], [/^making-choice(-2)?$/, () => 'making-choice-3'], [/^making-left$/, () => 'making-left-2'], [/^pattern-saw$/, () => 'pattern-saw-2']];
+ const isOld = id => NEWER.some(([test, to]) => { const m = test.exec(id); return m && to(m) !== null; });
+ // Every answer given, newest first, with where it belongs.
+ export const answers = () => everyNote().filter(([id]) => isJudged(id)).map(([id, note]) => ({ id, ...note, ...placeOf(id), old: isOld(id) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
