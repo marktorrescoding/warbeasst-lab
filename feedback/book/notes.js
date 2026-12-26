@@ -22,6 +22,8 @@ export const ask = (id, round, about, answers = ['Good', 'Not yet']) => {
   const fill = () => { const { pick = '', note = '' } = notes.get(id) ?? {}; box.hidden = !mine; for (const b of buttons) b.setAttribute('aria-pressed', b.textContent === pick); if (area !== document.activeElement && area.value !== note) area.value = note; };
   box.className = 'ask'; area.rows = 1; label.append('Note', area); area.oninput = () => write(id, round, about, { note: area.value }, 700); area.onblur = send; box.append(...buttons, label); shown.add({ box, fill }); fill(); return box;
 };
+// For a button that answers several at once.
+export const answer = (id, round, about, pick) => { write(id, round, about, { pick }, 0); refresh(); };
 export const verdictOf = id => notes.get(id)?.pick ?? '';
 export const noteOf = id => notes.get(id) ?? null;
 export const everyNote = () => [...notes];

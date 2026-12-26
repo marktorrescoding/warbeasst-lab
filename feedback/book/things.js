@@ -1,6 +1,7 @@
 // Every thing that is asked about, once: its name, where it is shown, and the answers that belong to it.
 // "To judge" lists the ones still waiting, "Judged" the answers given. A new card goes into THINGS and nowhere else.
 import { everyNote, noteOf, onNotes } from './notes.js';
+import AWARDS from './awards.json';
 import BEFORE_26 from './before.json'; // his answers on the animal and cross sheets up to 26 December, cleared from the boxes at his wish
 
 // Crosses drawn again after the answer to their first redraw: the new drawing gets a new answer, the old one stays readable.
@@ -16,9 +17,29 @@ const AGAIN = { ego: 'The first drawing again.', zen: 'The short neck of today�
 const CROSSES = { ego: 'Big ego', minotaur: 'Minotaur', zen: 'Zen', fortress: 'Fortress', blur: 'Blur', awakening: 'Rude awakening', juggernaut: 'Juggernaut', ninetails: 'Nine tails', dogwolf: 'Dogwolf', loudmouth: 'Loudmouth', stampede: 'Stampede', highhorse: 'High horse', unbreakable: 'Unbreakable', undying: 'Undying', reaper: 'Reaper', stink: 'Stink bomb', eyes: 'Dead eye', devil: 'Devil horns', headbanger: 'Headbanger', hogzilla: 'Hogzilla', evergreen: 'Evergreen', bone: 'Bone eater', phantom: 'Phantom stripes', ghost: 'Ghost saber' };
 const many = (before, ids) => ids.split(' ').map(id => before + id);
 
-export const GROUPS = ['Special crosses', 'Animals', 'Buttons and screens', 'Moves', 'Arenas'];
+export const GROUPS = ['Questions', 'Special crosses', 'Animals', 'Buttons and screens', 'Moves', 'Arenas'];
 // Newest first within each group. `said`: answered in words outside the book, so it does not wait.
+// Questions: answered on the first page, with their own choices. `answers` marks one.
+const q = (id, name, text, answers, picture) => ({ group: 'Questions', name, href: '#start', ids: [`q-${id}`], text, answers, picture });
+const QUESTIONS = [
+  q('public-buttons', 'Put the four approved buttons on the public game?', 'Skip, Close, a mutation from your old body and the low lab buttons. They are in the game on this computer and all 760 tests pass. No rule and no save changes, so no run ends for anyone.', ['Yes', 'Not yet']),
+  q('lab-head-tail', 'The lab: are head and tail luck?', 'In the new lab you pick the body and the legs, as you said. Head and tail are left to luck. Your older rule said “who gives which part”, which could mean all four.', ['Luck is right', 'I pick all four']),
+  q('lab-begin-light', 'The lab: does Begin use up a light?', 'Today a light goes out only when you press Discard. Begin keeps all the lights that are left.', ['Only Discard', 'Begin too']),
+  q('oldbody-row', 'Mutations from your old body: a second row?', 'With five or six of them the buttons need a second row. On a very big animal it covers the hind legs. You have only seen a row of up to three.', ['Fine', 'Change it'], 'q-oldbody'),
+  q('oldbody-line', 'The line “One from your last body”', 'This line above those buttons is new. Nobody asked for it.', ['Keep it', 'Take it out']),
+  q('same-start', 'Should every special move start the same at any charge?', 'The six signature moves now start the same, charged or not. The ordinary special moves and Peekaboo still start differently at full charge.', ['All moves', 'Only signature moves']),
+  q('minotaur-dogwolf', 'Put the approved Minotaur and Dogwolf into the game?', 'You approved both drawings on 26 December. They are not in the game yet.', ['Yes', 'Wait']),
+  q('toast-covers', 'The pop-up for an achievement covers buttons', 'For about five seconds it lies over the mutation buttons at home, and over Focus, Flee, Head and Body in a fight. The first press puts it away, the next one reaches the button under it.', ['Fine', 'Move it'], 'q-toast'),
+  q('toast-sound', 'The pop-up has no sound yet', 'Should earning an achievement make a sound?', ['Add a sound', 'Leave it silent']),
+  q('names-15', 'The name page shows 15 players, not 32', 'The name buttons are larger now, so fewer fit. Everyone else can still type their name.', ['Fine', 'Change it'], 'q-names'),
+  q('best-animal', 'A player with no last body shows their best animal ever', 'The paw print is only for a player who has neither a last body nor a best animal.', ['Fine', 'Change it']),
+  q('lab-phone-names', 'On a phone the names on the three lowest lab buttons are small', 'Back, Brags and Record. They can be read but are smaller than the others.', ['Fine', 'Make them bigger']),
+  q('bigego-dots', 'Big ego changed by a few hundred dots', 'It keeps today’s design, but the shared redrawing moved 122 dots in one head order and 264 in the other. It is in the public game like that.', ['Fine', 'Exactly as before']),
+  q('earlier-note', 'Your earlier note under a thing drawn again', 'Under the answer box of a thing drawn again, the book shows what you said about the drawing before. Everything else from before is cleared.', ['Keep it', 'Take it out']),
+  q('hosting', 'Where should the game live so others can play with a profile?', 'itch.io for the game plus Cloudflare for names, passwords and saved runs is my pick: both are free and can carry player against player later. Render is the other choice: its free database expires and the page sleeps. The saves that follow a player and naming your animals wait for this.', ['itch.io and Cloudflare', 'Render', 'Decide later']),
+];
 export const THINGS = [
+  ...QUESTIONS,
   ...Object.entries(CROSSES).map(([id, name]) => ({ group: 'Special crosses', name, href: AGAIN[id] ? `#patterns-crosses-${id}` : `#special-${id}`, ids: [crossKey(id)], picture: AGAIN[id] ? `cross-${id}` : undefined, text: AGAIN[id] ?? 'Today beside new, every move.' })),
   { group: 'Animals', name: 'Elephant', href: '#animal-elephant', picture: 'elephant', ids: ['newest-elephant'], text: 'Tusks curved like the mammoth’s, smaller.' },
   { group: 'Animals', name: 'Giant sloth', href: '#patterns-feet', picture: 'sloth', ids: ['newest2-megatherium'], text: 'The fur runs on down over the feet. Last beside new.' },
@@ -28,7 +49,7 @@ export const THINGS = [
   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
   { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-2', 'making-left', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your note: you pick body and legs as today. Gold is picked, blue can be picked, grey cannot. Safe is a red heart, the vials are back. Two answers wait: the choice, and the lights that count down.' },
-  { group: 'Buttons and screens', name: 'Every achievement card', href: '#buttons', picture: 'awards', ids: ['btn-award-all'], text: 'All 45, each with its animal and one funny line.' },
+  { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
   { group: 'Buttons and screens', name: 'Aim buttons, player names, achievements', href: '#buttons', picture: 'buttons', ids: many('btn-', 'aim-3 names-3 award-2 toast'), text: 'Aim in B with the olive tail, a paw print for a new player, the achievement card with one funny line, and what plays when you earn one.' },
   { group: 'Buttons and screens', name: 'Buttons you have judged', href: '#buttons', ids: many('btn-', 'crack-2 skip-2 inherit-2 close-2 lab-low lab-wood'), text: 'Broken part, Skip, a mutation from your old body, Close, the lab’s buttons.' },
   { group: 'Moves', name: 'Signature moves start the same', href: '#moves-signature', picture: 'signature', ids: ['move-signature'], text: 'Each extinct animal’s own move has one start and one tell, charged or not.' },
@@ -54,8 +75,10 @@ export const pastNote = id => (said(noteOf(id)) ? noteOf(id) : BEFORE_26[id] ?? 
 export const isJudged = id => said(noteOf(id)) || id in BEFORE_26 || everyNote().some(([key, note]) => key.startsWith(`${id}--`) && said(note));
 export const waits = thing => !thing.said && thing.ids.some(id => !isJudged(id));
 export const waiting = () => THINGS.filter(waits);
+// Things with a drawing to open. Questions are answered on the first page itself.
+const shown = () => waiting().filter(thing => !thing.answers);
 // The next thing that waits after the page that is open, for the link in the header.
-export const nextAfter = hash => { const list = waiting(), at = list.findIndex(thing => thing.href === hash); return list[(at + 1) % list.length] ?? null; };
+export const nextAfter = hash => { const list = shown(), at = list.findIndex(thing => thing.href === hash); return list[(at + 1) % list.length] ?? null; };
 
 // Where an answer's drawing is shown, and which kind of thing it is, from its key alone.
 const KINDS = [
@@ -64,6 +87,8 @@ const KINDS = [
   [/^(newest|animal)-(.+)$/, 'Animals', m => `#animal-${m[2]}`],
   [/^pattern-(.+)$/, 'Animals', m => `#patterns-${m[1].replace(/--.*$/, '').replace(/-2$/, '')}`],
   [/^(mutation|cross|again)-/, 'Animals', m => (m[1] === 'mutation' ? '#mutations' : m[1] === 'cross' ? '#splicer' : '#patterns')],
+  [/^q-/, 'Questions', () => '#start'],
+  [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
   [/^(btn-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
   [/^note-/, 'Moves', () => '#moves-blows'],

@@ -1,6 +1,6 @@
 // The first page lists what still waits for an answer, and nothing else. The last page lists every answer given.
 // Both are made from the one list in things.js, so a thing is never in two places.
-import { noteOf, onNotes } from './notes.js';
+import { ask, onNotes } from './notes.js';
 import { answers, earlier, GROUPS, isJudged, pastNote, THINGS, waits } from './things.js';
 const PICTURES = import.meta.glob('./start/*.png', { eager: true, query: '?url', import: 'default' });
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
@@ -18,17 +18,23 @@ const card = thing => {
       thing.ids.length > 1 ? el('p', { className: 'mark', textContent: `${done} of ${thing.ids.length} answered` }) : []));
 };
 
+// A question is answered where it stands. Built once for a visit, so a box is never rebuilt while you type in it.
+const question = thing => el('section', { className: 'question' },
+  thing.picture ? el('img', { src: PICTURES[`./start/${thing.picture}.png`], alt: '' }) : [],
+  el('div', {}, el('h4', { textContent: thing.name }), el('p', { textContent: thing.text }), ask(thing.ids[0], 'questions', thing.name, thing.answers)));
 export const start = main => {
   main.className = 'start';
+  const asked = THINGS.filter(thing => thing.answers && waits(thing)), count = el('p', { className: 'count' }), list = el('div', {});
+  main.replaceChildren(
+    el('section', { className: 'intro' }, el('h2', { textContent: 'To judge' }), count,
+      el('p', { textContent: 'Questions are answered right here. For a drawing, open it and answer under it; “Next” at the top takes you to the following one.' })),
+    ...(asked.length ? [el('section', { className: 'todos' }, el('h3', { textContent: `Questions (${asked.length})` }), el('div', { className: 'questions' }, asked.map(question)))] : []),
+    list, el('p', { className: 'done' }, el('a', { href: '#judged', textContent: 'Your answers so far' })));
   live(() => {
-    const list = THINGS.filter(waits), count = list.length;
-    main.replaceChildren(
-      el('section', { className: 'intro' }, el('h2', { textContent: 'To judge' }),
-        el('p', { className: 'count', textContent: count ? `${count} ${count === 1 ? 'thing waits' : 'things wait'} for your answer. Newest first. Each one leaves this list once you have answered.` : 'Nothing waits for your answer.' }),
-        el('p', { textContent: 'Open one and answer under it. “Next” at the top takes you to the following one.' })),
-      ...GROUPS.map(group => [group, list.filter(thing => thing.group === group)]).filter(([, things]) => things.length).map(([group, things]) =>
-        el('section', { className: 'todos' }, el('h3', { textContent: `${group} (${things.length})` }), el('div', { className: things.some(thing => thing.picture) ? 'grid' : 'grid plain' }, things.map(card)))),
-      el('p', { className: 'done' }, el('a', { href: '#judged', textContent: 'Your answers so far' })));
+    const things = THINGS.filter(thing => !thing.answers && waits(thing)), open = asked.filter(waits).length, parts = [open && `${open} ${open === 1 ? 'question' : 'questions'}`, things.length && `${things.length} ${things.length === 1 ? 'thing' : 'things'} to look at`].filter(Boolean);
+    count.textContent = parts.length ? `${parts.join(' and ')} wait for your answer. Each one leaves this list once you have answered.` : 'Nothing waits for your answer.';
+    list.replaceChildren(...GROUPS.map(group => [group, things.filter(thing => thing.group === group)]).filter(([, each]) => each.length).map(([group, each]) =>
+      el('section', { className: 'todos' }, el('h3', { textContent: `${group} (${each.length})` }), el('div', { className: each.some(thing => thing.picture) ? 'grid' : 'grid plain' }, each.map(card)))));
   });
 };
 
@@ -50,7 +56,6 @@ export const judged = main => {
       }));
   });
 };
-// On top of the buttons: the two screens that belong with them.
-export const areas = () => el('section', { className: 'todos areas' }, el('div', { className: 'grid' },
-  ...[['#making', 'lab', 'The lab', 'Safe or risky, the making, the lights that count down. Press everything.'], ['#arena', 'arena-delta', 'Boss arenas', 'The mammoth’s in the tundra, the giant sloth’s in the delta. The others follow.']].map(([href, picture, name, text]) =>
-    el('a', { href, className: 'todo' }, el('img', { src: PICTURES[`./start/${picture}.png`], alt: '' }), el('div', {}, el('h4', { textContent: name }), el('p', { textContent: text }))))), el('h2', { textContent: 'Buttons' }));
+// The pages of "Buttons and areas", as one short row of tabs on each of them.
+const AREAS = [['buttons', 'Buttons'], ['awards', 'Achievements'], ['making', 'The lab'], ['arena', 'Boss arenas']];
+export const areas = here => { const row = el('div', { className: 'fixtabs areatabs', role: 'navigation' }, AREAS.map(([id, textContent]) => { const a = el('a', { href: `#${id}`, textContent }); if (id === here) a.setAttribute('aria-current', 'page'); return a; })); row.setAttribute('aria-label', 'Buttons and areas'); return row; };

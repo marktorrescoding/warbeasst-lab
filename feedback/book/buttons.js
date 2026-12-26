@@ -1,10 +1,7 @@
-// The buttons: first every achievement card, then the ones that are settled. Pictures from the game's own pages at four pixels a step: see prototype5/look/r6.
+// The buttons that are settled. The achievement cards have a page of their own, awards.js. Pictures from the game's own pages at four pixels a step: see prototype5/look/r6.
 import { ask } from './notes.js';
-import LIST from './awards.json';
 const PICTURES = import.meta.glob('./buttons/*.png', { eager: true, query: '?url', import: 'default' });
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
-// Every achievement close up: id, title, line. The pictures come from the game’s own code, one pixel for each dot.
-const AWARDS = import.meta.glob('./awards/*.png', { eager: true, query: '?url', import: 'default' });
 // id, name, what changed, [caption, picture], answers, wide: one above the other
 // Judged, with the answer still showing. The lab’s buttons are on the lab page now.
 const JUDGED = [
@@ -22,7 +19,6 @@ const picture = (file, name, caption) => el('figure', {}, el('img', { className:
 export const buttons = main => {
   main.className = 'wide';
   const card = ([id, name, text, pictures, answers, look]) => el('section', { className: `button ${look}` }, el('h2', { textContent: name }), el('p', { textContent: text }), el('div', { className: 'both' }, pictures.map(([caption, file]) => picture(file, name, caption))), ask(`btn-${id}`, 'buttons', name, answers));
-  const cards = el('section', { className: 'button over' }, el('h2', { textContent: 'Every achievement card' }), el('p', { textContent: 'All 45, like the three you liked. If a joke or a picture is off, write its name in the note.' }), ask('btn-award-all', 'buttons', 'Every achievement card'), el('div', { className: 'awards' }, LIST.map(([id, title, line]) => el('img', { src: AWARDS[`./awards/${id}.png`], alt: `${title}: ${line}`, width: 544, height: 208 }))));
-  main.append(cards, el('details', { className: 'button over settled' }, el('summary', { textContent: 'Judged, going into the game' }), ...JUDGED.map(card)));
+  main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Judged, going into the game' }), ...JUDGED.map(card)));
   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Approved buttons, already in the game' }), ...SETTLED.map(([id, name, wide]) => el('section', { className: `button${wide ? ' over' : ''}` }, el('h3', { textContent: name }), el('div', { className: 'both one' }, picture(`new-${id}`, name, 'Approved')))),));
 };
