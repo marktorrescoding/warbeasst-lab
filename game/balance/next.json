@@ -6,6 +6,18 @@
   ],
   "sections": [
     {
+      "title": "Questions for you",
+      "rows": [
+        {
+          "id": "lab-pairs",
+          "what": "The lab: some crosses cannot keep the safe and risky rules. Fix them with these four small rules?",
+          "facts": "Counted over all 6,768 possible crosses (1,128 pairs, 6 ways to take two parts from each parent). In 212 the safe minimums with health and speed come to more than 19; the worst is hare + mammoth at 23. In risky, 268 choices of a fixed stat force a total above 16. In 491 no ability is left, because both abilities are moves and the part they need comes from the other parent. 68 of the 144 special crosses can be told before they are made, and in 98 the promised health or speed is not what the special cross gets.",
+          "choices": "Yes, all four. Yes, but not all (say which). No.",
+          "advice": "Yes, all four. 1: Safe: when the minimums do not fit in 19, the highest minimum drops by 1 until they do. 2: Risky: the total is never lower than what is already fixed. 3: A split that leaves no ability cannot be picked, and the lab says which part is missing. 4: Before the making the lab treats a special pair like any other, and the promised numbers carry the note “unless the two make something unique”."
+        }
+      ]
+    },
+    {
       "title": "What you decided, measured",
       "rows": [
         {
