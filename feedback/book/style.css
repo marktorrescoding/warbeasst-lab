@@ -104,3 +104,4 @@ main:has(>.button){display:grid;grid-template-columns:repeat(auto-fill,minmax(mi
 @media(max-width:1000px){.sounds{grid-template-columns:1fr 1fr}}@media(max-width:600px){.sounds{grid-template-columns:1fr}}
 .hexes .starry{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1290px}@media(max-width:800px){.hexes .starry{grid-template-columns:1fr}}
 .online .starry{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1290px}@media(max-width:800px){.online .starry{grid-template-columns:1fr}}
+.howto .starry{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.howto .starry img{image-rendering:auto}@media(max-width:800px){.howto .starry{grid-template-columns:1fr}}

@@ -2,6 +2,7 @@
 import { ask } from './notes.js';
 import { hexes } from './hexes.js';
 import { online } from './online.js';
+import { howto } from './howto.js';
 import { stars } from './stars.js';
 const PICTURES = import.meta.glob('./buttons/*.png', { eager: true, query: '?url', import: 'default' });
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
@@ -22,7 +23,7 @@ const picture = (file, name, caption) => el('figure', {}, el('img', { className:
 export const buttons = main => {
   main.className = 'wide';
   const card = ([id, name, text, pictures, answers, look]) => el('section', { className: `button ${look}` }, el('h2', { textContent: name }), el('p', { textContent: text }), el('div', { className: 'both' }, pictures.map(([caption, file]) => picture(file, name, caption))), ask(`btn-${id}`, 'buttons', name, answers));
-  main.append(...online(), ...hexes(), ...stars());
+  main.append(...online(), ...hexes(), ...stars(), ...howto());
   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Judged, going into the game' }), ...JUDGED.map(card)));
   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Approved buttons, already in the game' }), ...SETTLED.map(([id, name, wide]) => el('section', { className: `button${wide ? ' over' : ''}` }, el('h3', { textContent: name }), el('div', { className: 'both one' }, picture(`new-${id}`, name, 'Approved')))),));
 };
