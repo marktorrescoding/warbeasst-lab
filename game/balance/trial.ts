@@ -35,7 +35,7 @@ const abilityChange = (name: string, tried: Tried | undefined): string[] => {
   const renamed = other !== '' && other.toLowerCase() !== name.toLowerCase();
   return [
     detail(`${SOON}, ${renamed ? `${capital(other)} instead of ${name}` : name}:`, sentence([words.replace(/\.$/, '')])),
-    ...(tried.note === undefined || tried.note === '' ? [] : [detail('Why:', text(tried.note))]),
+    ...(tried.note === undefined || tried.note === '' ? [] : [detail('Note:', text(tried.note))]),
   ];
 };
 // What is different about this animal in the test version. Empty once the game has it.

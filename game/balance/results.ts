@@ -14,7 +14,7 @@ export type Rate = { readonly percent: Percent; readonly plusMinus: Percent; rea
 export type Dated = Omit<Measured, 'commit'> & { readonly commit?: string | undefined };
 // Without a commit these are proposals, played with rules that are not in the game.
 type Line = Readonly<Record<Stat, number>>;
-// provisional: this number may still move. stats and ability: only where they differ from the game; an ability without a name keeps its name. note: why the change is suggested.
+// provisional: this number may still move. stats and ability: only where they differ from the game; an ability without a name keeps its name. note: what else to know about the suggestion.
 export type Tried = Rate & { readonly provisional?: boolean | undefined; readonly note?: string | undefined; readonly stats?: Line | undefined; readonly ability?: { readonly name: string; readonly text: string } | undefined };
 type Lines = Dated & { readonly rows: readonly (Tried & { readonly id: string; readonly stats: Line })[] }; // one fixed line of stats for each special cross
 type Rates<Name extends string> = Measured & { readonly rows: readonly (Rate & Readonly<Record<Name, string>>)[] };

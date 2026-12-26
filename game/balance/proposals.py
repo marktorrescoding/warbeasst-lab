@@ -85,6 +85,9 @@ def main(source, date, commit, target='balance/results.json'):
         'animals': [changed(each, by_id[each['id']]) for each in animals],
         'crosses': [changed(each, by_id[each['id']]) for each in crosses],
     }
+    # A table of the other player that was measured on older rules would stand beside these as if it were of today.
+    for name in ('animals', 'crosses', 'winRates'):
+        results[name] = {player: table for player, table in results[name].items() if table.get('commit') == commit}
     results['updated'] = date
     with open(target, 'w') as file:
         json.dump(results, file, indent=2, ensure_ascii=False)

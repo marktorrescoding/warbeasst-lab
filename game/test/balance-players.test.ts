@@ -46,10 +46,12 @@ check('every kind has a target, from low to high and under the limit', () => {
 
 const BLANK = { date: '2026-12-22', commit: 'abc1234', note: '' };
 const rate = (percent: number | null) => ({ percent, plusMinus: percent === null ? null : 3, lives: percent === null ? null : 480 });
+// The measured game alone: these tests bring their own suggested changes, or none.
+const PLAIN: Results = { ...results, trial: undefined };
 const targets = { ...results.targets, starters: { goal: 'can win', all: [20, 40], each: [20, 40] } };
 // The bars of one kind, as one player played it, with the target at 20 to 40.
 const barsOf = (player: Player, percent: number | null, from: Partial<Results> = {}): string => {
-  const made: Results = { ...results, targets, winRates: { [player]: { ...BLANK, rows: [{ kind: 'starters', ...rate(percent), plusMinus: 2 }] } }, ...from };
+  const made: Results = { ...PLAIN, targets, winRates: { [player]: { ...BLANK, rows: [{ kind: 'starters', ...rate(percent), plusMinus: 2 }] } }, ...from };
   return plain(/<ul class="bars"><li>.*?<\/li>/s.exec(pageOf(made, NOW))?.[0] ?? '');
 };
 const VERDICT = /(?:over|under) \d|on target|never won|no target set/i;
@@ -79,7 +81,7 @@ const well: Numbers = (id) => GOOD.get(id) ?? null;
 const but = (changed: Readonly<Record<string, number | null>>): Numbers => (id) => (id in changed ? changed[id] ?? null : well(id));
 const animalsOf = (of: Numbers) => ({ ...BLANK, rows: EVERYONE.map((id) => Object.assign(rate(of(id)), { id })) });
 const crossesOf = (of: Numbers) => ({ ...BLANK, rows: SECRET_IDS.map((id) => Object.assign(rate(of(id)), { id, stats: LINE })) });
-const only = (player: Player, of: Numbers): Results => ({ ...results, winRates: {}, animals: { [player]: animalsOf(of) }, crosses: { [player]: crossesOf(of) } });
+const only = (player: Player, of: Numbers): Results => ({ ...PLAIN, winRates: {}, animals: { [player]: animalsOf(of) }, crosses: { [player]: crossesOf(of) } });
 const [ANIMAL, OTHER, CROSS, SECOND] = [STARTERS[0] ?? 'dog', STARTERS[1] ?? 'cat', SECRET_IDS[0] ?? 'dogwolf', SECRET_IDS[1] ?? 'stink'];
 const FAR = but({ [ANIMAL]: 97, [CROSS]: 97, [OTHER]: null, [SECOND]: null });
 
@@ -161,7 +163,7 @@ check('what balance thought of old numbers goes with them', () => {
   has(partOf(page, 'mutations'), 'Balance’s view');
   assert.ok(!partOf(pageOf(results, { ...NOW, isOld: () => true }), 'mutations').includes('Balance’s view'));
 });
-const lined = (commit: string | undefined): string => pageOf({ ...results, crosses: { strong: { ...crossesOf(FAR), commit } } }, NOW);
+const lined = (commit: string | undefined): string => pageOf({ ...PLAIN, crosses: { strong: { ...crossesOf(FAR), commit } } }, NOW);
 check('special crosses that are in the game are not called coming, and a line that is not says what the game has', () => {
   assert.doesNotMatch(partOf(lined('abc1234'), 'crosses'), /not in the game yet/);
   const html = lined(undefined);
@@ -195,12 +197,12 @@ check('a special cross off its target is marked in its own row, which holds the 
   const suggested = (note: string) => pageOf({ ...only('strong', but({ [CROSS]: 20 })), trial: { player: 'strong', date: BLANK.date, note: '', kinds: [], animals: [], crosses: [{ id: CROSS, ...rate(61), ability: { name: '', text: 'it acts twice after a dodge' }, note }] } }, NOW);
   const html = suggested('Too weak: it wins 20% of runs.');
   assert.match(html, new RegExp(`<tbody id="cross-${CROSS}" class="(?:warn|bad)"`));
-  has(rowIn(html, `cross-${CROSS}`), `|Under ${results.targets['specials']?.each?.[0] ?? 0}%|20%|±3|`, '|61%|±3|', '|changes|', `With the suggested change, ${secret(CROSS).ability}:|It acts twice after a dodge.`, '|Why:|Too weak: it wins 20% of runs.|');
+  has(rowIn(html, `cross-${CROSS}`), `|Under ${results.targets['specials']?.each?.[0] ?? 0}%|20%|±3|`, '|61%|±3|', '|changes|', `With the suggested change, ${secret(CROSS).ability}:|It acts twice after a dodge.`, '|Note:|Too weak: it wins 20% of runs.|');
   assert.doesNotMatch(rowIn(html, `cross-${CROSS}`), /instead of/);
   has(rowIn(html, `cross-${SECOND}`), '|not measured|');
   assert.doesNotMatch(rowIn(html, `cross-${SECOND}`), /With the suggested change|changes\|/);
   has(partOf(html, 'crosses'), 'With the suggested change|not in the game yet');
-  assert.doesNotMatch(rowIn(suggested(''), `cross-${CROSS}`), /Why:/);
+  assert.doesNotMatch(rowIn(suggested(''), `cross-${CROSS}`), /Note:/);
   assert.ok(!partOf(pageOf(only('strong', well), NOW), 'crosses').includes('With the suggested change'));
 });
 check('without a second set of numbers there is no empty column for it', () => {

@@ -9,6 +9,27 @@
       "title": "Questions for you",
       "rows": [
         {
+          "id": "package",
+          "what": "Take all the suggested changes in the rows below together?",
+          "facts": "Everything was measured with all of them switched on at once, because a stronger animal is also a stronger enemy. Before and after: farm animals 1% (1-2) in 1200 runs, then 2% (1-4) in 600 runs; wild animals 13% (12-14) in 3600 runs, then 12% (10-13) in 3600 runs; extinct animals 14% (11-17) in 600 runs, then 18% (15-22) in 600 runs; special crosses 53% (50-55) in 1200 runs, then 54% (51-57) in 1200 runs. Good ordinary crosses: 37% (33-42) in 400 runs, then 36% (31-41) in 400 runs.",
+          "choices": "Yes, all. Yes, but not all (say no in the rows). No.",
+          "advice": "Yes, all. If you say no to some rows, the rest still works, but the numbers of the others move by a few percent."
+        },
+        {
+          "id": "guard-loop",
+          "what": "An enemy could hit your guard for ever with a blow that does nothing. Fix it?",
+          "facts": "It happens in about 1 run in 700, also in the public game: a clever enemy repeats a weak attack that your guard stops completely, and nobody gets hurt. With the fix, an enemy that has seen you guard 3 turns in a row only picks blows that get through.",
+          "choices": "Yes. No.",
+          "advice": "Yes. It is in the package."
+        },
+        {
+          "id": "lab-parent",
+          "what": "The lab: how strongly should head and tail pull their stats toward their own parent?",
+          "facts": "You decided that the head decides attack and senses, and the tail defense and dodge. Counted for all 1,104 ordinary pairs: a 50%, 60% or 75% chance that a stat follows its own parent changes the strength of the best cross by less than 1 part in 100. So it only changes how much the cross looks like its parents.",
+          "choices": "60%. 75%. Another number.",
+          "advice": "75%. You see the parent back in the numbers, there is still luck, and it costs no balance."
+        },
+        {
           "id": "lab-pairs",
           "what": "The lab: some crosses cannot keep the safe and risky rules. Fix them with these four small rules?",
           "facts": "Counted over all 6,768 possible crosses (1,128 pairs, 6 ways to take two parts from each parent). In 212 the safe minimums with health and speed come to more than 19; the worst is hare + mammoth at 23. In risky, 268 choices of a fixed stat force a total above 16. In 491 no ability is left, because both abilities are moves and the part they need comes from the other parent. 68 of the 144 special crosses can be told before they are made, and in 98 the promised health or speed is not what the special cross gets.",
