@@ -345,3 +345,17 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Smilodon a little bear-like; bug legs plain rods; ostrich plumes on hybrids look like sticks.
+
+## 2026-12-26 07:00, animals round 6: insects and spiders (`claude/graphics-rounds`)
+
+**Changed** (picture in `docs/art-progress/graphics-6.webp`)
+- **Legs:** all insect, spider, scorpion and crab legs are jointed (thigh, shin, foot) and spread front and back, instead of straight rods. Spines on cockroach, mantis and beetles; orange bands on the tarantula.
+- **Feelers:** fine curves, different per species (elbowed on the bee, long and sweeping on the cockroach, clubbed on the butterfly).
+- **Hercules beetle:** long horn over the head and a shorter one curving up to meet it. **Gem beetle:** red bands run along the wing cases, not round the body.
+- **Meganeura:** a dragonfly now, with a long thin tail and four narrow wings. **Mantis:** raised slender chest, triangular head, folded arms held up in front.
+- **Honeybee, butterfly, scorpion, isopod, cockroach:** own body shapes (waist, plates, head shield). Scorpion eyes small, mantis shrimp eyes on stalks.
+- **Huntsman and whip spider:** flatter bodies; whip spider has its two long whips.
+
+**Still weak (next time)**
+- Honeybee abdomen mostly hidden by its wings; gem beetle keeps the Hercules head horn (it carries the part); whip spider body dark.
+- Smilodon a little bear-like. The mole-rat is left for the owner.
