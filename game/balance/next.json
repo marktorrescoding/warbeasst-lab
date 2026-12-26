@@ -37,18 +37,18 @@
           "advice": "75%. You see the parent back in the numbers, there is still luck, and it costs no balance."
         },
         {
-          "id": "lab-jackpot",
-          "what": "The lab: how often should a risky cross of a great pair hit the jackpot of 20 points?",
-          "facts": "1 in 5: 18% (13-24) in 216 runs. 1 in 2: 18% (13-24) in 216 runs.",
+          "id": "lab-twenty",
+          "what": "The lab: how often should a risky cross of a great pair get the highest total, 20 points?",
+          "facts": "1 in 5: 18% (13-24) in 216 runs. 1 in 2: 18% (13-24) in 216 runs. 1 in 3: 18% (13-24) in 216 runs. A safe cross of the same pairs: 16% (11-21) in 216 runs.",
           "choices": "1 in 5. 1 in 3. 1 in 2.",
           "advice": "1 in 3. It makes no difference to how often you win (18% both at 1 in 5 and at 1 in 2), so take the number that feels best. 1 in 3 is still special."
         },
         {
           "id": "great-both",
-          "what": "Great pairs win far less than the 50% you want. Give them both abilities?",
-          "facts": "Now: 18% (13-24) in 216 runs. When a cross of a great pair also gets the other parent's ability: 28% (23-35) in 216 runs. It only adds something when that other ability is not an attack, because an animal has room for one special attack: at most 48 of the 72 great pairs.",
-          "choices": "Yes. No.",
-          "advice": "Yes. It is the best step I found toward your 50%: where the second ability is not an attack, great pairs go from 17% (106 runs) to 39% (106 runs). For the other pairs nothing changes, so they need an idea of their own."
+          "what": "Should a great pair get both parents' abilities? You pick one, and the second is a surprise after the making.",
+          "facts": "Great pairs win 18% (13-24) in 216 runs with the package. With both abilities: 31% (26-38) in 216 runs. That counts the body: an attack only comes along if the cross has the part it needs, and nobody gets two special attacks, because the fight has room for six moves. Of the 72 great pairs, 18 always get two, 30 get two if the part is right, and 24 never do, because both abilities are attacks. The crosses that did get two went from 14% to 44% (125 runs each). Enemies that are great pairs get it too. Special crosses keep their one ability. It is not the whole way to your 50%. A second step, that a great pair is also born with one mutation: 38% (31-44) in 216 runs together, 21% (16-27) in 216 runs with the mutation alone.",
+          "choices": "Yes. No, one ability for every cross.",
+          "advice": "Yes. It is the biggest step I found, but alone it does not reach 50%. If you say yes, I will next look for something for the 24 pairs with two attacks (for example, their attack starts every fight half charged; not measured), and add the mutation at birth if you like that too."
         },
         {
           "id": "lab-pairs",
