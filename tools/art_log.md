@@ -275,3 +275,20 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
+
+## 2026-12-26 03:00, animals round 4: twelve weak animals (`claude/graphics-rounds`)
+
+**Changed** (picture in `docs/art-progress/graphics-4.webp`)
+- **Gorilla:** built by the body kit at last: a silverback on its knuckles, long thick arms, small hips, tall crown, heavy brow, bare dark face, silver saddle. Gear, robotics and plant grafts now fit it.
+- **Brachiosaurus:** front legs longer than the back ones, sloping back, long tail. **Paraceratherium:** longer neck, upright ears instead of bear ears.
+- **Ankylosaurus:** broad low skull with tiles, beak and corner horns; rows of bony studs. **Stegosaurus:** small low beaked head, high hips, two rows of kite plates, tail spikes.
+- **Velociraptor:** slim, with a stiff feathered tail, S-neck, feathered arms and sickle claw.
+- **Glyptodon:** one big tiled dome. **Armadillo:** bands reach down the sides.
+- **Crab:** flatter shell, claws held up. **Yeti crab:** ringed tail end and long blond hair on legs and claws. **Trilobite:** smooth three-lobed back with fine rib lines.
+- **Platypus:** wider bill, venom spurs on the hind ankles instead of back spikes.
+- Lion, tiger, smilodon and cave lion: smaller ears.
+
+**Still weak (next time)**
+- Crab eyes nearly touch the far claw; velociraptor's folded legs are cluttered; trilobite is still dark.
+- Smilodon and gorgonops look bear-like; ostrich neck short; triceratops frill lumpy; starfish looks like a lizard; tardigrade legs are plain posts; pitbull looks like a puppy.
+- The mole-rat is left for the owner.
