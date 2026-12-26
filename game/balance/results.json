@@ -957,9 +957,9 @@
     "kinds": [
       {
         "kind": "starters",
-        "percent": 2.3,
-        "plusMinus": 1.2,
-        "lives": 600
+        "percent": 1.9,
+        "plusMinus": 0.8,
+        "lives": 1200
       },
       {
         "kind": "wild",
@@ -969,29 +969,29 @@
       },
       {
         "kind": "extinct",
-        "percent": 16.8,
-        "plusMinus": 3.0,
-        "lives": 592
+        "percent": 21.9,
+        "plusMinus": 2.9,
+        "lives": 780
       },
       {
         "kind": "crosses",
-        "percent": 36.0,
-        "plusMinus": 5.0,
+        "percent": 40.5,
+        "plusMinus": 4.5,
         "lives": 400
       },
       {
         "kind": "specials",
-        "percent": 53.8,
-        "plusMinus": 2.8,
-        "lives": 1200
+        "percent": 51.3,
+        "plusMinus": 2.1,
+        "lives": 2100
       }
     ],
     "animals": [
       {
         "id": "bull",
         "percent": 3.0,
-        "plusMinus": 4.0,
-        "lives": 100,
+        "plusMinus": 3.0,
+        "lives": 200,
         "ability": {
           "name": "",
           "text": "hits, then flies into a rage. The attack does 67% more damage than now"
@@ -999,15 +999,15 @@
       },
       {
         "id": "cat",
-        "percent": 2.0,
-        "plusMinus": 3.5,
-        "lives": 100
+        "percent": 1.5,
+        "plusMinus": 2.5,
+        "lives": 200
       },
       {
         "id": "dog",
-        "percent": 2.0,
-        "plusMinus": 3.5,
-        "lives": 100,
+        "percent": 1.5,
+        "plusMinus": 2.5,
+        "lives": 200,
         "ability": {
           "name": "",
           "text": "full focus in every fight; focus adds 3 charge and heals 8 health"
@@ -1015,9 +1015,9 @@
       },
       {
         "id": "goat",
-        "percent": 3.0,
-        "plusMinus": 4.0,
-        "lives": 100,
+        "percent": 2.0,
+        "plusMinus": 2.0,
+        "lives": 200,
         "ability": {
           "name": "",
           "text": "+5 DNA from every feast"
@@ -1025,9 +1025,9 @@
       },
       {
         "id": "horse",
-        "percent": 3.0,
-        "plusMinus": 4.0,
-        "lives": 100,
+        "percent": 2.5,
+        "plusMinus": 2.5,
+        "lives": 200,
         "ability": {
           "name": "",
           "text": "30% more damage when it goes first"
@@ -1036,8 +1036,8 @@
       {
         "id": "pig",
         "percent": 1.0,
-        "plusMinus": 3.0,
-        "lives": 100,
+        "plusMinus": 2.0,
+        "lives": 200,
         "ability": {
           "name": "",
           "text": "licking wounds heals 50 health instead of 35; once a fight, heals 30 health when it falls below half"
@@ -1394,9 +1394,9 @@
       },
       {
         "id": "daeodon",
-        "percent": 19.0,
-        "plusMinus": 5.5,
-        "lives": 200,
+        "percent": 18.6,
+        "plusMinus": 5.0,
+        "lives": 280,
         "ability": {
           "name": "",
           "text": "breaks parts twice as fast; 17% more damage at full charge. Below full charge the attack does 9% more damage than now"
@@ -1404,72 +1404,67 @@
       },
       {
         "id": "gigantopithecus",
-        "percent": 14.5,
+        "percent": 23.0,
         "plusMinus": 8.0,
-        "lives": 76,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "full charge ignores dodge. The attack does 67% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "irishelk",
-        "percent": 12.5,
-        "plusMinus": 7.5,
-        "lives": 80,
+        "percent": 32.0,
+        "plusMinus": 9.0,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "full charge blinds. The attack does 59% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "mammoth",
-        "percent": 18.8,
-        "plusMinus": 8.5,
-        "lives": 80,
+        "percent": 19.0,
+        "plusMinus": 8.0,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "hits the body; full charge also hurts the legs. The attack does 2.1 times the damage it does now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "megatherium",
-        "percent": 14.5,
+        "percent": 23.0,
         "plusMinus": 8.0,
-        "lives": 76,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "full charge goes through guards. The attack does 55% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "smilodon",
-        "percent": 21.2,
-        "plusMinus": 9.0,
-        "lives": 80,
+        "percent": 16.0,
+        "plusMinus": 7.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "full charge makes the enemy bleed. The attack does 36% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       }
     ],
     "crosses": [
       {
         "id": "awakening",
-        "percent": 70.0,
-        "plusMinus": 12.5,
-        "lives": 50
+        "percent": 61.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "blur",
-        "percent": 56.0,
-        "plusMinus": 13.5,
-        "lives": 50,
+        "percent": 54.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "acts twice on the turn after a dodge; the enemy's hit chance drops 20%"
@@ -1478,43 +1473,42 @@
       },
       {
         "id": "bone",
-        "percent": 32.0,
-        "plusMinus": 12.5,
+        "percent": 44.0,
+        "plusMinus": 13.5,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "heals 10 health when it breaks a part. New special attack, marrow crunch: breaks parts twice as fast and heals 30 health more for each part it breaks"
         },
-        "note": "The new attack still needs an icon and an animation. A weaker version of it (healing 20, less damage) won 32% in 50 runs, so this one is stronger. The win rate is from before its last small correction; new runs are on their way."
+        "note": "The new attack still needs an icon and an animation. A weaker version of it (healing 20, less damage) won 32% in 50 runs, so this one is stronger."
       },
       {
         "id": "devil",
-        "percent": 38.0,
+        "percent": 62.0,
         "plusMinus": 13.0,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "the enemy starts every fight scared for 1 turn, and its hit chance drops 10%"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "dogwolf",
-        "percent": 66.0,
-        "plusMinus": 13.0,
-        "lives": 50
+        "percent": 62.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "ego",
         "percent": 56.0,
-        "plusMinus": 13.5,
-        "lives": 50
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "evergreen",
-        "percent": 54.0,
-        "plusMinus": 13.5,
-        "lives": 50,
+        "percent": 51.0,
+        "plusMinus": 10.0,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "every third turn, broken parts grow back halfway and it heals 4 health"
@@ -1522,49 +1516,47 @@
       },
       {
         "id": "eyes",
-        "percent": 60.0,
-        "plusMinus": 13.0,
-        "lives": 50
+        "percent": 53.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "fortress",
-        "percent": 42.0,
-        "plusMinus": 13.5,
+        "percent": 52.0,
+        "plusMinus": 13.0,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "after it guards, its guard loses only 2 charge instead of dropping to 1; whoever hits its guard loses 20 health"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "ghost",
-        "percent": 68.0,
-        "plusMinus": 12.5,
-        "lives": 50
+        "percent": 52.0,
+        "plusMinus": 10.0,
+        "lives": 100
       },
       {
         "id": "headbanger",
-        "percent": 40.0,
-        "plusMinus": 13.0,
+        "percent": 68.0,
+        "plusMinus": 12.5,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "the first hit it guards each fight loads a blow that stuns and does 50% more damage"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "highhorse",
-        "percent": 64.0,
-        "plusMinus": 13.0,
-        "lives": 50
+        "percent": 55.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "hogzilla",
-        "percent": 50.0,
-        "plusMinus": 13.0,
-        "lives": 50,
+        "percent": 46.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "grows with every feast: +0.2 health, then +0.2 attack, in turn"
@@ -1572,20 +1564,19 @@
       },
       {
         "id": "juggernaut",
-        "percent": 42.0,
-        "plusMinus": 13.5,
+        "percent": 22.0,
+        "plusMinus": 11.0,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "broken parts never stop it or weaken it; nothing stuns it"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "loudmouth",
-        "percent": 46.0,
-        "plusMinus": 13.5,
-        "lives": 50,
+        "percent": 49.0,
+        "plusMinus": 10.0,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "its calls are twice as strong, and it acts twice on the turn after a call"
@@ -1594,9 +1585,9 @@
       },
       {
         "id": "minotaur",
-        "percent": 70.0,
-        "plusMinus": 12.5,
-        "lives": 50,
+        "percent": 57.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "focus fills the charge and enrages it, but works on attacks only and costs 7% health"
@@ -1604,40 +1595,39 @@
       },
       {
         "id": "ninetails",
-        "percent": 68.0,
-        "plusMinus": 12.5,
-        "lives": 50
+        "percent": 59.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "phantom",
-        "percent": 72.0,
-        "plusMinus": 12.5,
-        "lives": 50,
+        "percent": 58.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "note": "No change suggested: it is already strong. Its sure blow going through guards won 75% in 112 runs without the package, so it does not need it."
       },
       {
         "id": "reaper",
-        "percent": 48.0,
-        "plusMinus": 13.0,
-        "lives": 50,
+        "percent": 39.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "note": "Your question, 10, 15 or 20% more damage at full charge: 54%, 61% and 55% in 112 runs each, without the package. The three are too close to tell apart, so I would keep the 15% that is in now."
       },
       {
         "id": "stampede",
-        "percent": 46.0,
+        "percent": 42.0,
         "plusMinus": 13.5,
         "lives": 50,
         "ability": {
           "name": "",
           "text": "each attack in a row adds 18% damage to the next one"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "stink",
-        "percent": 62.0,
-        "plusMinus": 13.0,
-        "lives": 50,
+        "percent": 58.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "an attack that hits its body blinds the attacker; the enemy's hit chance drops 10%"
@@ -1646,15 +1636,15 @@
       },
       {
         "id": "unbreakable",
-        "percent": 42.0,
-        "plusMinus": 13.5,
-        "lives": 50
+        "percent": 39.0,
+        "plusMinus": 9.5,
+        "lives": 100
       },
       {
         "id": "undying",
-        "percent": 46.0,
-        "plusMinus": 13.5,
-        "lives": 50,
+        "percent": 43.0,
+        "plusMinus": 9.5,
+        "lives": 100,
         "ability": {
           "name": "",
           "text": "3 last stands instead of 1"
@@ -1662,9 +1652,9 @@
       },
       {
         "id": "zen",
-        "percent": 52.0,
-        "plusMinus": 13.0,
-        "lives": 50
+        "percent": 50.0,
+        "plusMinus": 10.0,
+        "lives": 100
       }
     ]
   }
