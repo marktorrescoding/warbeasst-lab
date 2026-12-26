@@ -12,10 +12,10 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 - **Draft** (a placeholder until the owner decides): open a pack of 10 (5 weak, 5 strong), keep 2, pass the rest, four times. That's your hand of 8.
 - **Your turn is up to two actions:** play one card, plus one hunt, forage or merge. All optional. A creature you just played sits in a separate "Just played" area, where it can't act. It moves into the main area when your turn ends.
 - **Food:** everyone starts with 2. Weak animals are free; strong ones cost 1, 2 or 3 (numbers adding up to 12 or less, 15 or less, or more).
-- **Forage:** a weak creature finds 1 food, then rests on your next turn.
+- **Forage:** only weak, unmerged creatures can. One finds 1 food, then rests on your next turn.
 - **Kills are food:** 1 for a weak creature, 2 for a strong one, and a merged one counts both its animals, to whoever makes the kill.
 - **The first turn passes on every round**, so nobody is always last.
-- **Hunt** with a strong or merged creature (weak ones on their own can't): both creatures deal their attack to each other. Damage stays as a red counter; the printed numbers never change.
+- **Hunt** with any creature that isn't resting: both creatures deal their attack to each other. Damage stays as a red counter; the printed numbers never change.
 - **Merge** any two unmerged creatures you have in play. Weak with strong: purple is the tens and green the ones, so 3 and 8 make 38. Two of the same kind only add up (9 and 8 make 17), so it's rarely worth it. Merging clears all damage and poison. You get the top half of one card and the bottom half of the other, and choose who goes on top.
 - A **merged** creature is hard to control: after it hunts, it can't hunt on your next turn.
 
@@ -33,9 +33,10 @@ Hundreds of games between computer players per version, 4 players unless noted. 
 | Hand of 6 | Half of all turns in round 8 did nothing. With 8 cards about 15%, and merges went from 1.4 to about 1.7 a player. |
 | Pay food to draw a card | Made no difference. Dropped. |
 | Merging any two, and merging clears damage | Kept (owner's idea). Merges 1.7 to 1.8 a player, seats still even (23/24/25/28%). Computer players merge two weak ones about once in ten merges, two strong ones almost never. |
+| Weak animals can hunt too | Kept (owner's call). Hunts 2.5 to 3 a player, merges 1.8 to 1.5, foraging about halved. Seats even over 920 games (25/25/24/26%). |
 | Foraging without a rest | Never hunting won as often as hunting. With the rest it wins 17 to 20%, against a fair 25%. |
 
-Whoever waits for someone else to strike first wins about their fair share or less (22 to 23%).
+Whoever waits for someone else to strike first wins about their fair share or less (22 to 23%). Both figures are from before weak animals could hunt.
 
 Full rules are on the Rules button (`how()` in `index.html`).
 

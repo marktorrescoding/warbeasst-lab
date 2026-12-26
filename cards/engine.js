@@ -32,7 +32,7 @@ function fight(a,d){
   return{toD,toA,dh:Math.max(0,hp(d)-toD),ah:Math.max(0,hp(a)-toA)}}
 const cost=(s,c)=>{const q=C(c),n=q.atk+q.hp;return q.weak?0:s.rule.cost[n<13?0:n<16?1:2]};
 const meat=(s,x)=>duo(x).reduce((n,c)=>n+(c?s.rule.prey[C(c).weak?0:1]:0),0);
-const hunter=x=>!!x.g||merged(x); // weak creatures on their own only forage
+const forager=x=>!!x.w&&!merged(x); // anything can hunt, but only a weak creature on its own can forage
 // Carry a worked-out attack through on the table. x attacks y.
 function strike(s,x,y,r){
   const P=s.players[find(s,x.id).p],Q=s.players[find(s,y.id).p];
@@ -60,9 +60,9 @@ const ord=(s,rd)=>{const n=s.players.length;return Array.from({length:n},(_,i)=>
 function moves(s){ // everything the player on turn may do
   const p=s.turn,me=s.players[p],o=open(s),M=[];
   if(o.play)for(const card of me.hand)if(cost(s,card)<=me.food)M.push({do:'play',card});
-  if(o.merge)for(const x of me.field)if(!hunter(x)&&ready(x))M.push({do:'forage',by:x.id});
+  if(o.merge)for(const x of me.field)if(forager(x)&&ready(x))M.push({do:'forage',by:x.id});
   if(o.merge){const F=me.field.filter(x=>ready(x)&&!merged(x));F.forEach((a,i)=>{for(const b of F.slice(i+1))for(const top of[a.id,b.id])M.push({do:'merge',a:a.id,b:b.id,top})})}
-  if(o.attack)for(const a of me.field.filter(x=>ready(x)&&hunter(x)))s.players.forEach((q,j)=>{if(j!==p)for(const d of q.field)if(canHit(s,j,d))M.push({do:'attack',by:a.id,at:d.id})});
+  if(o.attack)for(const a of me.field.filter(ready))s.players.forEach((q,j)=>{if(j!==p)for(const d of q.field)if(canHit(s,j,d))M.push({do:'attack',by:a.id,at:d.id})});
   M.push({do:'end'});return M}
 
 function begin(s){ // start the turn of s.turn, passing over anyone with nothing to do
@@ -93,11 +93,11 @@ function apply(s0,m){ // throws when the move isn't allowed
   if(!o[m.do==='forage'?'merge':m.do])no('no such action left this turn');
   if(m.do==='play'){if(!me.hand.includes(m.card))no('not in hand');if(cost(s,m.card)>me.food)no('not enough food');me.food-=cost(s,m.card);me.hand=me.hand.filter(c=>c!==m.card);
     me.field.push(fresh(++s.uid,m.card));say(s,{e:'play',p,c:m.card})}
-  else if(m.do==='forage'){const x=me.field.find(y=>y.id===m.by);if(!x||hunter(x)||!ready(x))no('only a weak creature can forage');me.food+=s.rule.forage;x.rest=2;say(s,{e:'forage',p,x:snap(x)})}
+  else if(m.do==='forage'){const x=me.field.find(y=>y.id===m.by);if(!x||!forager(x)||!ready(x))no('only a weak creature can forage');me.food+=s.rule.forage;x.rest=2;say(s,{e:'forage',p,x:snap(x)})}
   else if(m.do==='merge'){const x=me.field.find(y=>y.id===m.a),y=me.field.find(z=>z.id===m.b);if(!x||!y||x===y||merged(x)||merged(y)||!ready(x)||!ready(y))no('merge two creatures that were already in play');
     if(m.top!==m.a&&m.top!==m.b)no('choose whose half goes on top');join(x,y,m.top);
     me.field=me.field.filter(z=>z!==y);say(s,{e:'merge',p,x:snap(x)})}
-  else{const x=me.field.find(y=>y.id===m.by),f=find(s,m.at);if(!x||!ready(x)||!hunter(x)||!f||f.p===p||!canHit(s,f.p,f.x))no('not a target');
+  else{const x=me.field.find(y=>y.id===m.by),f=find(s,m.at);if(!x||!ready(x)||!f||f.p===p||!canHit(s,f.p,f.x))no('not a target');
     const r=fight(x,f.x);say(s,{e:'attack',p,q:f.p,a:snap(x),d:snap(f.x),r});strike(s,x,f.x,r)}
   s.did[m.do]=1;
   if(moves(s).length<2&&!next(s))begin(s);
@@ -140,9 +140,9 @@ function bot(v,lvl=2,ok=()=>true){const a=v.ask,i=a.p,me=v.players[i],R=Math.ran
     else if(m.do==='attack'){const x=find(t,m.by).x,y=find(t,m.at).x;strike(t,x,y,fight(x,y))}
     const x0=rate(t,i);let w=x0; // the worst any rival could do about it with an attack
     t.players.forEach((q,j)=>{if(j===i||v.round===v.rule.rounds&&!later(v,i,j))return;const was=rate(t,j);
-      for(const y of q.field)if(y.rest<2&&hunter(y))for(const d of t.players[i].field)if(canHit(t,i,d)){const u=lite(t),e=find(u,y.id).x,z=find(u,d.id).x;strike(u,e,z,fight(e,z));if(rate(u,j)>was+.5)w=Math.min(w,rate(u,i))}});
+      for(const y of q.field)if(y.rest<2)for(const d of t.players[i].field)if(canHit(t,i,d)){const u=lite(t),e=find(u,y.id).x,z=find(u,d.id).x;strike(u,e,z,fight(e,z));if(rate(u,j)>was+.5)w=Math.min(w,rate(u,i))}});
     const x=x0*.45+w*.55+bonus+R()*.4;if(x>bs){bs=x;top=m}}
   return top}
-G.WBE={V,RULE,C,newGame,apply,tryMove,view,bot,moves,open,fight,atk,hp,max,merged,duo,parts,power,has,val,halves,best,total,find,canHit,ready,cost,meat,hunter,ord};
+G.WBE={V,RULE,C,newGame,apply,tryMove,view,bot,moves,open,fight,atk,hp,max,merged,duo,parts,power,has,val,halves,best,total,find,canHit,ready,cost,meat,forager,ord};
 })(globalThis);
 if(typeof module!=='undefined')module.exports=globalThis.WBE;

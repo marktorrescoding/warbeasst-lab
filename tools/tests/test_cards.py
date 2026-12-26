@@ -34,12 +34,12 @@ async def run(browser, url):
       // two of the same kind only add up; they can hunt, and are worth both animals as food
       h=go(T([X(1,null,'wolf',{dmg:2}),X(2,null,'lion')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:2}).players[0].field[0];ok(E.atk(h)===C('wolf').atk+C('lion').atk&&E.max(h)===C('wolf').hp+C('lion').hp&&E.hp(h)===E.max(h)&&E.halves(h)[0]===C('lion').top&&E.halves(h)[1]===C('wolf').low,'two strong ones merged wrong');
       ok(E.meat({rule:E.RULE},h)===4&&E.meat({rule:E.RULE},X(1,'crab','orca'))===3,'food for a merged creature');
-      h=go(T([X(1,'bat',null),X(2,'rabbit',null)],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0];ok(E.atk(h)===C('bat').atk+C('rabbit').atk&&E.hunter(h)&&E.merged(h),'two weak ones merged wrong');
+      h=go(T([X(1,'bat',null),X(2,'rabbit',null)],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0];ok(E.atk(h)===C('bat').atk+C('rabbit').atk&&!E.forager(h)&&E.merged(h),'two weak ones merged wrong');
       ok(!E.tryMove(T([X(1,'crab','horse'),X(2,null,'lion')],[]),{do:'merge',a:1,b:2,top:1}),'merged a merged creature');
       ok(go(T([X(1,'rabbit',null),X(2,null,'wolf')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0].hid,'camouflage lost in the merge');
       {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),t=go(T([a],[d]),{do:'attack',by:1,at:3});ok(r.dh===0&&E.max(a)-r.ah===20+r.toA,'healed from a kill');ok(t.players[0].food===10,'a weak kill is worth 1 food')}
       ok(go(T([X(1,'crab','orca')],[X(3,null,'goat')]),{do:'attack',by:1,at:3}).players[0].food===11,'a strong kill is worth 2 food');
-      s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(!E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature hunted');
+      s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature could not hunt');
       m=go(s,{do:'forage',by:1});ok(m.players[0].food===10&&m.players[0].field[0].rest,'forage gives 1 food and tires');ok(!E.tryMove(m,{do:'forage',by:1}),'foraged twice');ok(!E.tryMove(T([X(1,null,'orca')],[]),{do:'forage',by:1}),'a strong creature foraged');
       s.players[0].food=2;ok(!E.tryMove(s,{do:'play',card:'orca'}),'played without enough food');ok(go(s,{do:'play',card:'goat'}).players[0].food===1&&go(s,{do:'play',card:'rabbit'}).players[0].food===2,'wrong food cost');
       ok(E.ord({...s,first:0},1).join()==='0,1'&&E.ord({...s,first:0},2).join()==='1,0','the first turn does not pass on');
