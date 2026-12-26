@@ -43,7 +43,7 @@ async def render():
             for i in ids:
                 r = await g.evaluate("id => WB_ART.make(id)", i)
                 im = ImageOps.mirror(Image.open(io.BytesIO(base64.b64decode(r["full"].split(",", 1)[1]))).convert("RGBA"))
-                im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()); im.thumbnail((420, 420), Image.LANCZOS); im.save(OUT / f"{i}.webp", quality=86, method=6)
+                im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()); im.thumbnail((420, 420), Image.LANCZOS); im.save(OUT / f"{i}.webp", quality=86, method=4)
         await asyncio.gather(*[work(IDS[k::3]) for k in range(3)]); await br.close()
     srv.shutdown()
     for f in OUT.glob("*.webp"):
@@ -67,9 +67,9 @@ def cut(im):  # -> [left, top, width, height] of the picture in the box
         l, r = max(R, key=lambda q: q[1] - q[0]); score = (r - l) * (1 - 1.1 * abs(y / h - .52))
         if best is None or score > best[0]: best = (score, y, l, r)
     _, y, l, r = best; c = (l + r) / 2; reach = max(c, w - c)
-    sx = min(BODY / (r - l), W / 2 * 1.12 / reach) if BODY / (r - l) * reach > W / 2 * 1.12 else BODY / (r - l)
+    sx = min(BODY / (r - l), W / 2 / reach) if BODY / (r - l) * reach > W / 2 else BODY / (r - l)
     # nearly the same scale both ways: thin animals are drawn taller, up to a point, and nothing leaves the box
-    sy = min(max(sx, .8 * H / 2 / max(y, h - y), 30 / min(y, h - y)), H / 2 / max(y, h - y), sx * 1.8); sx = min(sx, sy * 1.6)
+    sy = min(max(sx, .8 * H / 2 / max(y, h - y), 30 / min(y, h - y)), H / 2 / max(y, h - y), sx * 1.3); sx = min(sx, sy * 1.25)
     return [round(v, 1) for v in (W / 2 - c * sx, H / 2 - y * sy, w * sx, h * sy)]
 
 def main():

@@ -30,7 +30,7 @@ Full rules are on the Rules button (`how()` in `index.html`).
 | `data.js` | The deck. `KW` is the glossary and `HALF` holds each animal's two terms and flavor lines. Who is weak or strong, attack and health are ranked from the old head, body and limbs numbers. |
 | `engine.js` | Rules and computer players, no screen code. State is plain JSON. `RULE` holds the numbers, `view(s, seat)` is all one player may know. |
 | `index.html` | The table, phone first, and online play. |
-| `cuts.js` | Where each animal's picture (`art/full/`) is cut and how it's scaled, so any top half fits any bottom half. Made by `tools/build_card_cuts.py`; rerun it when sprites change. |
+| `art/`, `cuts.js` | Flat side views of every animal, all facing left, and how each is scaled and cut so any top half fits any bottom half. Made by `tools/build_card_art.py`; rerun it when sprites change. |
 | `sim.js` | `node cards/sim.js 2000` plays hundreds of games and prints how they went. Run it before and after any rule change. |
 | `relay.js` | The second way to connect: a tiny MQTT client plus encryption. |
 | `peerjs.min.js` | PeerJS 1.5.5 (MIT). |

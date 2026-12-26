@@ -11,7 +11,7 @@ async def run(browser, url):
     bad = []
     r = subprocess.run(["node", str(ROOT / "cards/sim.js"), "40"], capture_output=True, text=True)
     if r.returncode: bad.append("simulated games failed: " + r.stderr[-400:])
-    r = subprocess.run([sys.executable, str(ROOT / "tools/build_card_cuts.py"), "--check"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "tools/build_card_art.py"), "--check"], capture_output=True, text=True)
     if "No module named 'PIL'" in r.stderr: print("   (card pictures not checked: pip install pillow)")
     elif r.returncode: bad.append(r.stderr.strip()[-300:])
     leak = subprocess.run(["node", "-e", """

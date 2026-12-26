@@ -40,7 +40,7 @@ jobs:
           cp index.html _site/
           cp favicon.svg favicon-32.png apple-touch-icon.png icon-512.png _site/
           cp -r art _site/
-          mkdir -p _site/cards && cp cards/index.html cards/*.js _site/cards/ && rm _site/cards/sim.js
+          mkdir -p _site/cards && cp -r cards/index.html cards/art cards/*.js _site/cards/ && rm _site/cards/sim.js
           sed -i -E "s/src=\"([a-z.]+)\.js\"/src=\"\1.js?v=${GITHUB_SHA::7}\"/g" _site/cards/index.html # so nobody plays with half-old files
           touch _site/.nojekyll
 

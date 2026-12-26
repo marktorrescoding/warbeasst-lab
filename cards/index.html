@@ -97,7 +97,7 @@ const D=WBD,E=WBE,C=E.C,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS={get(k){try{return JSON.parse(localStorage.getItem('wbs.'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('wbs.'+k):localStorage.setItem('wbs.'+k,JSON.stringify(v))}catch(e){}}};
 // ---------- pictures. Every animal is scaled so its body crosses the middle of the box at the same place (cuts.js), so any top half fits any bottom half ----------
-const img=id=>{const[x,y,w,h]=WBCUT[id];return`<img src="../art/full/${id}.webp" alt="" draggable="false" style="left:${x/2}%;top:${y/1.4}%;width:${w/2}%;height:${h/1.4}%">`};
+const img=id=>{const[x,y,w,h]=WBCUT[id];return`<img src="art/${id}.webp" alt="" draggable="false" style="left:${x/2}%;top:${y/1.4}%;width:${w/2}%;height:${h/1.4}%">`};
 const pic=(w,g)=>`<div class="pc">${w&&g?`<div class="lo">${img(g)}</div><div class="up">${img(w)}</div>`:`<div>${img(w||g)}</div>`}</div>`;
 
 // ---------- a card, laid out as it would print. x is a creature in play, or {w} / {g} for a card in the hand ----------
