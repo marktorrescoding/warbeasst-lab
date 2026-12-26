@@ -42,6 +42,7 @@ jobs:
           cp -r art _site/
           python3 tools/build_card_art.py || echo '::warning::card game art not rebuilt, using the saved copy'
           mkdir -p _site/cards && cp cards/index.html cards/*.js _site/cards/ && rm _site/cards/sim.js
+          sed -i -E "s/src=\"([a-z.]+)\.js\"/src=\"\1.js?v=${GITHUB_SHA::7}\"/g" _site/cards/index.html # so nobody plays with half-old files
           touch _site/.nojekyll
 
       - name: Publish to the gh-pages branch
