@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warbeast: Splice</title>
+<meta name="description" content="A card game for 2 to 5 players. Splice real animals into one beast, then rip parts off everyone else's. Play online with friends by link.">
+<meta name="theme-color" content="#0f3138">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3138;--deep:#0a2329;--ink:#f3ead4;--soft:#a9c3c4;--line:#2a565e;--paper:#f3ead4;--pink:#2a1c1c;--haz:#ffcc1a;--red:#e2304a;--M:#c8622c;--R:#4f7d33;--F:#2a78ab;--A:#8a5a9e;--S:#c2456f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Saira Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:44px;padding:0 16px;background:#1d4a53;font-weight:700}
+button.go{background:var(--haz);color:#231a00}button.red{background:var(--red);color:#fff}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--haz);outline-offset:2px}
+input{background:var(--deep);border:2px solid var(--line);border-radius:8px;min-height:48px;padding:0 12px;width:100%;font-size:16px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cards */
+.card{position:relative;flex:none;width:112px;height:158px;padding:0;background:var(--paper);color:var(--pink);border-radius:9px;overflow:hidden;display:grid;grid-template:28px 1fr 28px/1fr 28px;text-align:left;box-shadow:0 2px 5px #0006;font-weight:600;line-height:1.05;transition:transform .15s}
+.card .st{background:var(--k);color:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;font-size:13px;font-family:"Saira Condensed",sans-serif;font-weight:700;white-space:nowrap}
+.card .st b{font-size:21px;font-weight:800}.card .st i{font-style:normal;margin-left:auto}
+.card .st.t,.card .st.b{grid-column:1/3}
+.card .st.r{flex-direction:column;justify-content:center;gap:2px;padding:0;background:color-mix(in srgb,var(--k) 80%,#000);font-size:13px}.card .st.r i{margin:0;writing-mode:vertical-rl;font-size:13px}
+.card .mid{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px}
+.card .mid img{width:100%;height:48px;object-fit:contain}.card .mid span{font-size:13px;text-align:center;overflow-wrap:break-word;max-width:100%;line-height:1}
+.card .mid em{font-style:normal;display:flex;justify-content:space-between;width:100%;font-size:13px;font-family:"Saira Condensed",sans-serif;font-weight:700}
+.card .ad{color:#a3182f}.card.on{transform:translateY(-10px);box-shadow:0 0 0 3px var(--haz),0 8px 14px #0008}
+.back{flex:none;width:112px;height:158px;border-radius:9px;background:repeating-linear-gradient(45deg,#7b1730 0 8px,#6a1129 8px 16px);border:4px solid var(--paper);display:grid;place-content:center;text-align:center;color:#fff;padding:4px;line-height:1.1}
+.sm .card,.sm .back{zoom:.72}
+.fam{color:var(--haz);letter-spacing:-1px}.card .fam{color:#8a6200}
+/* home */
+#home{max-width:1040px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:22px}
+#home .hero{display:grid;gap:6px;justify-items:center;text-align:center}
+#home h1{font-size:clamp(46px,13vw,84px)}#home h1 small{display:block;font-size:.42em;color:var(--haz)}
+#home .hero .hy{width:min(420px,88vw);height:min(270px,56vw)}
+#home .how{font-size:17px;max-width:44ch}
+.ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.way{background:var(--deep);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}.way h2{font-size:26px}
+.cnt{display:flex;gap:6px}.cnt button{flex:1;padding:0}.cnt button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* table */
+#table{max-width:1100px;margin:0 auto;padding:4px 10px 216px;display:grid;gap:8px}
+.bar{display:flex;align-items:center;gap:8px;min-height:44px}.bar .big{font-size:22px;margin-right:auto}.bar button{padding:0 12px}
+.opps{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity}
+.pl{flex:1 0 min(168px,46vw);scroll-snap-align:start;background:var(--deep);border-radius:12px;padding:8px;text-align:left;min-height:0;display:grid;gap:4px;align-content:start;font-weight:400;border:2px solid transparent;color:inherit}
+.pl.turn{border-color:var(--haz)}.pl.hit{box-shadow:0 0 0 3px var(--red)}
+.pl .nm{display:flex;gap:6px;align-items:baseline;font-weight:700;white-space:nowrap}.pl .nm span:first-child{overflow:hidden;text-overflow:ellipsis}.nm .f{margin-left:auto;color:var(--haz)}
+.hy{height:78px;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px}.hy svg{width:100%;height:100%}
+.meta{display:flex;justify-content:space-between;gap:6px;font-size:14px;color:var(--soft)}.meta b{color:var(--ink)}
+.dots{display:inline-flex;gap:3px}.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--c);display:block}.dots i.on{background:var(--c)}
+.mid2{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.wild{flex:0 0 128px;background:#4a1420;border-radius:12px;padding:6px 8px;text-align:left;line-height:1.15;min-height:0;font-weight:600;display:grid;gap:2px}.wild img{width:100%;height:36px;object-fit:contain}.wild .big{font-size:18px}.wild.hit{box-shadow:0 0 0 3px var(--red)}
+.pick .card,.pick .back{box-shadow:0 0 0 3px var(--haz)}
+.mine{background:var(--deep);border-radius:12px;padding:7px 9px;display:grid;grid-template-columns:1fr 1.15fr;gap:10px;border:2px solid transparent}.mine.turn{border-color:var(--haz)}.mine .hy{height:100px}
+.slots{display:grid;gap:5px;align-content:center}
+.slot{display:grid;grid-template-columns:26px 1fr;align-items:center;column-gap:8px;min-height:44px;text-align:left;padding:3px 8px;background:var(--k,#17424a);color:#fff;line-height:1.15;font-size:14px;font-weight:600}
+.slot b{font:800 26px "Saira Condensed",sans-serif}.slot small{display:block;font-size:13px;opacity:.9;font-weight:400}.slot.can{box-shadow:0 0 0 3px var(--haz)}.slot .d{color:var(--haz);font-weight:700}
+.dock{position:fixed;inset:auto 0 0 0;background:var(--deep);border-top:2px solid var(--line);z-index:5}
+.dock>div{max-width:1100px;margin:0 auto}.ask{display:flex;gap:8px;align-items:center;padding:8px 10px 4px;min-height:56px}.ask p{flex:1;font-weight:600;line-height:1.2}.ask button{flex:none;padding:0 12px}
+.hand{display:flex;gap:7px;overflow-x:auto;padding:12px 10px 12px;align-items:flex-end}.hand .card{zoom:.88}
+@media(min-width:900px){.hand{justify-content:center}.pl .hy{height:120px}#table{max-width:1240px;grid-template-columns:auto minmax(0,1fr)}.bar,.opps{grid-column:1/3}.sm .card,.sm .back{zoom:.86}.wild{flex-basis:150px}.wild img{height:56px}.mine .hy{height:116px}.hand .card{zoom:1}}
+/* sheets */
+.veil{position:fixed;inset:0;background:#04141acc;z-index:20;display:grid;place-items:end center;overflow:hidden}
+.sheet{width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:18px 16px 20px;display:grid;gap:12px}
+@media(min-width:700px){.veil{place-items:center}.sheet{border-radius:16px}}
+.sheet h2{font-size:30px}.sheet .hy{height:150px}.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1}
+.kv{display:grid;gap:6px}.kv>div{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;background:var(--k,var(--deep));color:#fff;border-radius:8px;padding:6px 10px;line-height:1.25}.kv b{font:800 26px "Saira Condensed",sans-serif}.kv small{display:block;font-size:14px;opacity:.92}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side{background:var(--deep);border-radius:10px;padding:8px;display:grid;align-content:start;gap:3px;font-size:14px}.side .hy{height:110px}.side img{width:100%;height:110px;object-fit:contain}
+.side .ln{display:flex;justify-content:space-between}.side .tt{font:800 34px/1 "Saira Condensed",sans-serif;border-top:2px solid var(--line);padding-top:4px;text-align:right}.side.w{box-shadow:0 0 0 3px var(--haz)}.side.l .hy,.side.l img{filter:grayscale(1) brightness(.7)}
+.wrapc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px}
+#toast{position:fixed;left:50%;top:6px;transform:translateX(-50%);background:var(--ink);color:var(--deep);font-weight:600;padding:8px 14px;border-radius:8px;z-index:30;max-width:92vw;box-shadow:0 4px 14px #0008;pointer-events:none;line-height:1.25}
+.code{font:800 56px/1 "Saira Condensed",sans-serif;letter-spacing:.12em;color:var(--haz);text-align:center}
+.seat{display:flex;gap:8px;align-items:center;background:var(--deep);border-radius:8px;padding:6px 12px;min-height:48px}.seat span:first-child{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}.seat button{min-height:44px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:7px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}.pop{animation:pop .35s cubic-bezier(.2,1.6,.5,1) both}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="hero"><h1>Warbeast<small>Splice</small></h1><div class="hy" id="demo"></div>
+  <p class="how">Three animal cards make one beast. Fight, then rip a part off the loser and keep it.</p></div>
+  <div id="resume" hidden><button class="go" id="rsm" style="width:100%">Back to your game</button></div>
+  <div class="ways">
+    <section class="way"><h2>Play online with friends</h2><p class="soft">You get a link. Anyone who opens it joins, on any phone or computer.</p><label>Your name<input id="nme" maxlength="14" autocomplete="nickname"></label><button class="go" id="mk">Start an online game</button><div style="display:flex;gap:8px"><input id="cd" maxlength="5" placeholder="Got a code?" aria-label="Game code" autocapitalize="characters" autocomplete="off"><button id="jn">Join</button></div></section>
+    <section class="way"><h2>Play the computer</h2><p class="soft">How many at the table?</p><div class="cnt" id="cb"></div><button class="go" id="solo">Deal me in</button></section>
+    <section class="way"><h2>Pass one phone around</h2><p class="soft">How many people?</p><div class="cnt" id="cp"></div><button class="go" id="pass">Start</button></section>
+  </div>
+  <button id="how1">How to play</button>
+</main>
+<div id="table" hidden></div><div class="dock" id="dock" hidden></div>
+<div id="sheets"></div><div id="toast" role="status" hidden></div>
+<script>window.WB_ARTDIR='../art/';</script>
+<script src="data.js"></script><script src="engine.js"></script><script src="beast.js"></script><script src="peerjs.min.js"></script>
+<script>
+{
+const D=WBD,E=WBE,C=E.C,SL=D.SLOTS,$=i=>document.getElementById(i),SN={head:'Head',body:'Body',limbs:'Limbs'},KINC={M:'--M',R:'--R',F:'--F',A:'--A',S:'--S'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS={get(k){try{return JSON.parse(localStorage.getItem('wbs.'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('wbs.'+k):localStorage.setItem('wbs.'+k,JSON.stringify(v))}catch(e){}}};
+const img=id=>`<img src="../art/full/${id}.webp" alt="" draggable="false">`,kw=k=>k?D.KW[k].n:'',star=n=>'★'.repeat(n);
+// ---------- pictures of hybrids: each finished drawing is kept and moved, never redrawn ----------
+const HY=new Map();let hn=0;
+const hy=(b,u)=>SL.every(k=>b[k])?`<div class="hy" data-h="${b.head},${b.body},${b.limbs}" data-u="${u}"></div>`:`<div class="hy"><span>${SL.some(k=>b[k])?'In pieces: needs '+SL.filter(k=>!b[k]).map(k=>SN[k].toLowerCase()).join(' and '):'No beast yet'}</span></div>`;
+function paint(root){root.querySelectorAll('.hy[data-h]').forEach(d=>{if(d.firstChild)return;const k=d.dataset.u+'|'+d.dataset.h;let e=HY.get(k);
+  if(!e){const x=document.createElement('div');try{x.innerHTML=WBeast.html(...d.dataset.h.split(','),'h'+(++hn))}catch(err){x.innerHTML=img(d.dataset.h.split(',')[1])}e=x.firstElementChild;HY.set(k,e);if(HY.size>60)HY.delete(HY.keys().next().value)}
+  d.append(e)});try{WBeast.fit(root)}catch(e){}}
+// ---------- a card, laid out as it would print ----------
+const card=(id,a='',on)=>{const c=C(id);return`<button class="card${on?' on':''}" style="--k:var(${KINC[c.kin]})" ${a} data-id="${id}" aria-label="${esc(c.n)}: head ${c.head}, body ${c.body}, limbs ${c.limbs}, adrenaline ${c.adr}">
+<div class="st t"><b>${c.head}</b>Head<i>${kw(c.kw.head)}</i></div><div class="mid">${img(id)}<span>${esc(c.n)}</span><em><span class="ad">+${c.adr}</span><span class="fam">${star(c.fame)}</span></em></div>
+<div class="st r"><b>${c.body}</b>${c.size}<i>${kw(c.kw.body)||'Body'}</i></div><div class="st b"><b>${c.limbs}</b>Limbs<i>${kw(c.kw.limbs)}</i></div></button>`};
+const strip=(id,k)=>{const c=C(id),w=c.kw[k];return`<div style="--k:var(${KINC[c.kin]})"><b>${c[k]}</b><span>${SN[k]}${k==='body'?', '+D.SIZE[c.size].toLowerCase():''}<small>${w?`<strong>${kw(w)}.</strong> ${D.KW[w].t}`:'No ability'}</small></span></div>`};
+const dots=p=>{const h=E.collection(p);return`<span class="dots" title="Animal groups on the trophy shelf">${Object.keys(D.KIN).map(k=>`<i class="${h.has(k)?'on':''}" style="--c:var(${KINC[k]})"></i>`).join('')}</span>`};
+const base=p=>SL.reduce((m,k)=>m+(p.beast[k]?C(p.beast[k])[k]:0),0)+(E.kinOf(p)==='pure'?E.RULE.kin:0);
+const tag=p=>({pure:'Purebred +3',chimera:'Chimera'})[E.kinOf(p)]||'';
+
+// ---------- game session: local, host or guest ----------
+// S: {mode:'solo'|'pass'|'host'|'guest', s (full state, not for guests), v (what this screen may show), me (seat on screen), seats}
+let S=null,sel=null,burn=[],shown=0,sheet=null,busy=false,tm=0,cover=false,build={};
+const human=i=>S.mode==='pass'?!S.s.players[i].bot:S.mode==='solo'?i===0:i===S.me;
+const mine=()=>S.v.ask&&S.v.ask.p===S.me&&!cover;
+function save(){if(S&&S.mode!=='guest'&&S.s)LS.set('game',{mode:S.mode,s:S.s,me:S.me,code:S.code,seats:(S.seats||[]).map(x=>({n:x.n,kind:x.kind,tok:x.tok,auto:x.auto}))})}
+function begin(sess){S=sess;shown=S.s?S.s.n:0;sel=null;burn=[];build={};busy=false;cover=false;$('home').hidden=true;$('table').hidden=$('dock').hidden=false;closeSheet();step()}
+function send(m){ // a decision made on this screen
+  if(S.mode==='guest'){if(net.c&&net.c.open){net.c.send({t:'move',m,n:S.v.n});S.wait=true;draw()}else toast('Not connected right now. Reconnecting…');return}
+  act(m)}
+function act(m){const r=E.tryMove(S.s,m);if(!r){toast("That move isn't allowed.");return false}S.s=r;sel=null;burn=[];build={};step();return true}
+function step(){clearTimeout(tm);
+  if(S.mode!=='guest'){const a=S.s.ask;
+    if(S.mode==='pass'&&a&&!S.s.players[a.p].bot&&a.p!==S.me){S.next=a.p;cover=true}
+    S.v=E.view(S.s,S.me);save();if(S.mode==='host')cast()}
+  news()}
+// Show what happened since last time: a fight gets its own screen, small things a line at the top.
+function news(){const ev=S.v.ev.filter(e=>e.i>shown);shown=S.v.n;const f=ev.find(e=>e.e==='clash');
+  const l=ev.map(line).filter(Boolean);if(l.length&&!f)toast(l[l.length-1]);
+  // play went on in another browser while this fight result is still open: leave it up and catch up when it closes
+  if(busy&&sheet&&!f){draw();const x=sheet.d.querySelector('.acts');l.forEach(t=>x.insertAdjacentHTML('beforebegin','<p>'+t+'</p>'));return}
+  draw();if(f){busy=true;clash(f,ev.filter(e=>e.i>f.i));return}after()}
+function after(){busy=false;draw();
+  if(S.v.over){over();return}
+  if(cover){pass();return}
+  if(mine()){const d=S.v.ask.do;if(d==='commit')commit();else if(d==='rip')rip();else if(d==='keep')keep()}
+  if(S.mode!=='guest'){const a=S.s.ask,p=a.p,auto=S.s.players[p].bot||(S.seats&&S.seats[p]&&S.seats[p].auto);if(auto){clearTimeout(tm);tm=setTimeout(()=>{if(!busy&&S&&S.s.ask)act(E.bot(S.s,S.s.players[p].bot||2))},a.do==='build'?250:a.do==='main'?1100:750)}}}
+const nm=i=>i==='wild'?'the wild':i===S.me&&!cover?'You':esc(S.v.players[i].n);
+function line(e){const y=e.p===S.me,h=y?'You':e.p!=null?nm(e.p):'';switch(e.e){
+  case'reveal':return'Every beast is on the table.';
+  case'draw':return y?(e.mine?`You drew ${esc(C(e.mine).n)}.`:''):e.c?`${h} took ${esc(C(e.c).n)}.`:`${h} drew a card.`;
+  case'splice':return`${h} spliced in ${esc(C(e.c).n)} as ${SN[e.slot].toLowerCase()}.`;
+  case'forage':return`${h} foraged for ${e.k} cards.`;
+  case'fight':return e.t==='wild'?`${h} went after ${esc(C(e.wild).n)}.`:`${h} attacked ${e.t===S.me?'you':nm(e.t)}!`;
+  case'boss':return`${h} brought down ${esc(C(e.c).n)}: ${C(e.c).fame} fame.`;
+  case'maul':return`${h} lost ${esc(C(e.c).n)} (${SN[e.slot].toLowerCase()}) and drew ${e.k}.`;
+  case'standoff':return'A dead tie. Nobody is hurt.';
+  case'rip':return`${h} ripped off ${esc(C(e.c).n)} (${SN[e.slot].toLowerCase()})${e.bounty?' and took the leader bounty':''}. ${e.venom?'Venom: no cards drawn.':`${e.l===S.me?'You drew':nm(e.l)+' drew'} ${e.k}.`}${e.spines?` Spines cost ${y?'you':h} ${e.spines}.`:''}`;
+  case'graft':return`${h} grafted ${esc(C(e.c).n)} on and shelved ${esc(C(e.old).n)}.`;
+  case'trophy':return`${h} shelved ${esc(C(e.c).n)}: ${C(e.c).fame} fame.`;
+  case'dry':return'The deck ran out for the last time. This is the final round.'}return''}
+let tt=0;function toast(t){const e=$('toast');e.innerHTML=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
+
+// ---------- the table ----------
+function draw(){if(!S||!S.v)return;const v=S.v,a=v.ask||{},my=mine()&&!S.wait&&!busy,me=v.players[S.me],T=my&&a.do==='main'?E.targets(v):[],hx=$('table').querySelector('.opps')?.scrollLeft,hs=$('dock').querySelector('.hand')?.scrollLeft;
+  const opp=v.players.map((p,i)=>i).filter(i=>i!==S.me).map(i=>{const p=v.players[i],off=S.seats&&S.seats[i]&&S.seats[i].kind==='net'&&S.seats[i].on===false;
+    return`<button class="pl${a.p===i?' turn':''}${T.includes(i)?' hit':''}" data-pl="${i}"><span class="nm"><span>${esc(p.n)}</span><span class="f">${E.fame(p)} fame</span></span>${hidden()?'<div class="hy"><span>Building in secret</span></div>':hy(p.beast,'p'+i)}<span class="meta"><span>${off?'Away':E.whole(p)?`<b>${base(p)}</b> power, ${D.SIZE[E.sizeOf(p.beast)].toLowerCase()}`:hidden()?'':'Safe until rebuilt'}</span><span>${p.hand.length} cards</span></span><span class="meta" style="align-items:center;height:18px">${dots(p)}<span>${E.leader(v)===i?'Leader':''}</span></span></button>`}).join('');
+  const w=v.wild&&C(v.wild),dr=my&&a.do==='draw';
+  $('table').innerHTML=`<div class="bar"><span class="big">Round ${v.round}${v.last?', the last':''}</span><span class="soft">First to ${v.rule.fame}</span><button data-a="how">Rules</button><button data-a="menu">Menu</button></div>
+  <div class="opps">${opp}</div>
+  <div class="mid2 sm${dr?' pick':''}">${w?`<button class="wild${T.includes('wild')?' hit':''}" data-wild="1"><span class="soft">In the wild</span>${img(w.id)}<span class="big">${esc(w.n)}</span><span>${w.pow} power, ${w.size} <span class="fam">${star(w.fame)}</span></span></button>`:''}
+  <button class="back" data-deck="1"><span class="big">Deck</span><span>${v.deck}</span></button>${v.row.map((c,i)=>card(c,`data-row="${i}"`)).join('')}</div>
+  <div class="mine${a.p===S.me?' turn':''}"><div><div class="pl nm" style="background:none;padding:0;display:flex"><span>${esc(me.n)}</span><span class="f">${E.fame(me)} fame</span></div>${a.do==='build'?hy({head:build.head,body:build.body,limbs:build.limbs},'me'):hy(me.beast,'me')}<div class="meta">${dots(me)}<span>${tag(me)}</span></div></div>
+  <div class="slots">${SL.map(k=>{const b=a.do==='build'?build:me.beast,c=b[k]&&C(b[k]),can=my&&sel&&(a.do==='build'||a.do==='main'&&v.spl<E.RULE.splice),x=can?C(sel)[k]-(c?c[k]:0):0;
+    return`<button class="slot${can?' can':''}" data-slot="${k}"${c?` style="--k:var(${KINC[c.kin]})"`:''}><b>${c?c[k]:'?'}</b><span>${SN[k]}${can?` <span class="d">becomes ${C(sel)[k]}${C(sel).kw[k]?', '+kw(C(sel).kw[k]):''}</span>`:''}<small>${c?esc(c.n)+(c.kw[k]?', '+kw(c.kw[k]):'')+(k==='body'?', '+c.size:''):'Empty'}</small></span></button>`}).join('')}</div></div>`;
+  let t='',b='';
+  if(cover)t='Pass the phone.';else if(v.over)t='Game over.';else if(!mine()){t=a.p!=null?`${nm(a.p)} ${({build:'is building a beast',draw:'is drawing',main:'is thinking',commit:'is choosing adrenaline',rip:'is choosing a part',keep:'is deciding what to do with it',discard:'is discarding'})[a.do]}…`:''}
+  else if(S.wait)t='Sending…';
+  else if(a.do==='build'){const n=SL.filter(k=>build[k]).length;t=n===3?'Happy with it?':sel?'Now tap where it goes.':`Build your beast: tap a card, then a slot. ${3-n} to go.`;b=`<button class="go" data-a="built" ${n===3?'':'disabled'}>Reveal it</button>`}
+  else if(a.do==='draw')t=`Draw ${v.draws>1?'2 cards (chimera)':'a card'}: tap the deck or a face-up card.`;
+  else if(a.do==='main'){t=sel?`${esc(C(sel).n)}: tap a slot to splice it in.`:!E.whole(me)?'Splice in the missing part from your hand, or forage.':v.spl<2?'Splice up to 2 cards, then attack a red outline or forage.':'Attack a red outline, or forage.';b=`${sel?'<button data-a="info">Read card</button>':`<button data-a="forage">Forage: +${E.RULE.forage}</button>`}`}
+  else if(a.do==='discard'){t=`Hand limit is ${E.RULE.limit}. Tap ${a.n} to throw away.`;b=`<button class="go" data-a="disc" ${burn.length===a.n?'':'disabled'}>Discard</button>`}
+  else if(['commit','rip','keep'].includes(a.do)){t='Your call.';b='<button class="go" data-a="reopen">Decide</button>'}
+  $('dock').innerHTML=`<div><div class="ask"><p>${t}</p>${b}</div><div class="hand">${cover?'':me.hand.filter(c=>c&&!Object.values(build).includes(c)).map(c=>card(c,'data-hand="1"',c===sel||burn.includes(c)&&a.do==='discard')).join('')}</div></div>`;
+  const o=$('table').querySelector('.opps'),h=$('dock').querySelector('.hand');if(hx)o.scrollLeft=hx;if(hs)h.scrollLeft=hs;paint($('table'))}
+const hidden=()=>S.v.ask&&S.v.ask.do==='build';
+
+// ---------- sheets ----------
+function openSheet(h,o={}){closeSheet();const d=document.createElement('div');d.className='veil';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;$('sheets').append(d);sheet={d,...o};if(!o.hold)d.addEventListener('click',e=>{if(e.target===d){closeSheet();o.out&&o.out()}});paint(d);d.querySelector('.go,button')?.focus({preventScroll:true});return d}
+function closeSheet(){if(sheet){sheet.d.remove();clearTimeout(sheet.t);sheet=null}}
+const on=(d,q,f)=>d.querySelectorAll(q).forEach(b=>b.onclick=e=>{e.stopPropagation();f(b,e)});
+function cardSheet(id,act){const c=C(id),d=openSheet(`<h2>${esc(c.n)}</h2><p class="soft">${D.KIN[c.kin].n}. ${D.KIN[c.kin].sub}</p><div style="height:120px;text-align:center"><img src="../art/full/${id}.webp" alt="" style="height:120px;max-width:100%;object-fit:contain"></div><div class="kv">${SL.map(k=>strip(id,k)).join('')}</div><p>Burn it in a fight for <b>+${c.adr}</b>. As a trophy it's worth <b>${c.fame} fame</b>.</p><div class="acts"><button data-x>Close</button>${act?`<button class="go" data-y>${act.t}</button>`:''}</div>`);
+  on(d,'[data-x]',closeSheet);on(d,'[data-y]',()=>{closeSheet();act.f()})}
+const lnsH=L=>L.map(([n,x])=>`<div class="ln"><span>${SN[n]||esc(n)}</span><b>${n===L[0][0]&&!SN[n]?'':n==='head'||n==='body'||n==='limbs'?'':'+'}${x}</b></div>`).join('');
+const sideH=(who,b,wild,L,cls,cards)=>`<div class="side ${cls||''}"><b>${who}</b>${wild?img(wild):hy(b,'s'+who.replace(/\W/g,''))}${lnsH(L)}${cards||''}<div class="tt">${E.sum(L)}</div></div>`;
+function targetSheet(t){const v=S.v,me=v.players[S.me],can=mine()&&!busy&&v.ask.do==='main'&&E.targets(v).includes(t),w=t==='wild'?C(v.wild):null,p=w||v.players[t];
+  let h=`<h2>${esc(p.n)}</h2>`;
+  if(can){h+=`<div class="vs">${sideH('You',me.beast,null,E.lines(v,me,p,true))}${sideH(w?esc(w.n):esc(p.n),p.beast,w&&w.id,E.lines(v,p,me,false))}</div><p>${w?`You may burn up to 2 cards. Then the top card of the deck is flipped and its adrenaline (1 to 6) helps ${esc(w.n)}. Win and it's yours: ${w.fame} fame. Lose and it tears off your ${E.has(me,'shed')?'weakest':'strongest'} part.`:`You each burn up to 2 cards in secret. ${esc(p.n)} holds ${p.hand.length}. The winner rips a part off the loser, and that can be you.`}</p>`}
+  if(!w)h+=(can?'':hy(p.beast,'z'+t))+`<div class="kv">${SL.filter(k=>p.beast[k]&&!hidden()).map(k=>strip(p.beast[k],k)).join('')}</div><p>${dots(p)} ${p.trophies.length?p.trophies.map(x=>x==='bounty'?'bounty ★':`${esc(C(x).n)} ${star(C(x).fame)}`).join(', '):'No trophies yet'}</p>`;
+  else if(!can)h+=`<div style="text-align:center"><img src="../art/full/${w.id}.webp" alt="" style="height:140px;max-width:100%;object-fit:contain"></div><p>${w.pow} power, ${D.SIZE[w.size].toLowerCase()}, ${D.KIN[w.kin].n.toLowerCase()}. Worth ${w.fame} fame to whoever beats it.</p>`;
+  if(!can&&mine()&&v.ask.do==='main')h+=`<p class="soft">${!E.whole(me)?'Your beast needs all three parts before it can attack.':'A beast in pieces can\'t be attacked.'}</p>`;
+  const d=openSheet(h+`<div class="acts"><button data-x>${can?'Not yet':'Close'}</button>${can?'<button class="red" data-y>Attack</button>':''}</div>`);
+  on(d,'[data-x]',closeSheet);on(d,'[data-y]',()=>{closeSheet();send({do:'fight',t})})}
+function commit(){const v=S.v,f=v.fight,atk=f.a===S.me,ft=atk?f.d:f.a,me=v.players[S.me],w=ft==='wild'?C(v.wild):null,F=w||v.players[ft],L=E.lines(v,me,F,atk),M=E.lines(v,F,me,!atk),seen=f.c[ft],open=f.open===ft&&seen,b=burn.reduce((m,c)=>m+C(c).adr,0);
+  const fl=open&&seen.length?[...M,['Adrenaline',seen.reduce((m,c)=>m+C(c).adr,0)]]:M;
+  const d=openSheet(`<h2>${atk?'Your attack':esc(F.n)+' attacks you'}</h2><div class="vs">${sideH('You',me.beast,null,b?[...L,['Adrenaline',b]]:L)}${sideH(esc(F.n),F.beast,w&&w.id,fl)}</div>
+  <p>${open?`<b>Scent:</b> ${seen.length?'you can see what they burned.':'they burned nothing.'}`:f.open===S.me?`<b>${esc(F.n)} has Scent</b> and will see what you burn.`:w?'A card worth 1 to 6 will be flipped for the wild.':seen?`${esc(F.n)} burned ${seen.length} card${seen.length===1?'':'s'}, face down.`:`${esc(F.n)} holds ${F.hand.length} cards.`} Tap up to 2 to burn. They're gone after the fight.</p>
+  <div class="wrapc sm">${me.hand.map(c=>card(c,'data-b="1"',burn.includes(c))).join('')||'<span class="soft">Your hand is empty.</span>'}</div>
+  <div class="acts"><button class="go" data-y>${burn.length?`Burn ${burn.length}: total ${E.sum(L)+b}`:'Burn nothing'}</button></div>`,{hold:1});
+  on(d,'[data-b]',x=>{const id=x.dataset.id,y=d.firstElementChild.scrollTop;burn=burn.includes(id)?burn.filter(c=>c!==id):burn.length<2?[...burn,id]:[burn[1],id];commit();sheet.d.firstElementChild.scrollTop=y});
+  on(d,'[data-y]',()=>{closeSheet();send({cards:burn})})}
+function rip(){const v=S.v,f=v.fight,L=v.players[f.lose],me=f.lose===S.me;
+  const d=openSheet(`<h2>${me?'Shed: choose what you lose':'You won. Rip off a part'}</h2>${hy(L.beast,'r')}<div class="kv">${SL.map(k=>{const c=C(L.beast[k]);return`<button data-r="${k}" style="--k:var(${KINC[c.kin]})" class="slot"><b>${c[k]}</b><span>${SN[k]}: ${esc(c.n)} <span class="fam">${star(c.fame)}</span><small>${!me&&!E.collection(v.players[S.me]).has(c.kin)?'New group for your shelf: '+D.KIN[c.kin].pl.toLowerCase():D.KIN[c.kin].pl}${c.kw[k]?', '+kw(c.kw[k]):''}</small></span></button>`}).join('')}</div>`,{hold:1});
+  on(d,'[data-r]',b=>{closeSheet();send({slot:b.dataset.r})})}
+function keep(){const v=S.v,f=v.fight,c=C(f.part),me=v.players[S.me],o=C(me.beast[f.slot]),k=f.slot;
+  const d=openSheet(`<h2>${esc(c.n)}, ${SN[k].toLowerCase()}</h2><div class="vs">${card(c.id)}${hy({...me.beast,[k]:c.id},'g')}</div><p>Shelve it, or graft it onto your beast and shelve your ${esc(o.n)} instead.</p>
+  <div class="acts"><button class="go" data-g="0">Shelve it: ${c.fame} fame</button><button data-g="1">Graft it (${SN[k].toLowerCase()} ${o[k]} → ${c[k]}), shelve ${esc(o.n)}: ${o.fame} fame</button></div>`,{hold:1});
+  on(d,'[data-g]',b=>{closeSheet();send({graft:b.dataset.g==='1'})})}
+function clash(e,rest){const cs=(a,flip)=>a.length?`<div class="soft">${flip?'Flipped':'Burned'}: ${a.map(c=>esc(C(c).n)+' +'+C(c).adr).join(', ')}</div>`:'<div class="soft">Burned nothing</div>',wn=nm(e.win),still=rest.some(x=>x.e==='standoff');
+  const d=openSheet(`<h2 class="pop">${still?'Stand-off':e.win==='wild'?esc(C(e.wild).n)+' wins':wn+(wn==='You'?' win':' wins')}</h2><div class="vs">${sideH(nm(e.a),e.ba,null,e.la,still?'':e.win===e.a?'w':'l',cs(e.ca))}${sideH(e.wild?esc(C(e.wild).n):nm(e.d),e.bd||{},e.wild,e.ld,still?'':e.win===e.d?'w':'l',cs(e.cd,e.wild))}</div>${e.tie&&!still?`<p>A tie: ${e.win===e.a?'Swift takes it.':'the defender holds.'}</p>`:''}${rest.map(line).filter(Boolean).map(t=>`<p>${t}</p>`).join('')}<div class="acts"><button class="go" data-x>Continue</button></div>`,{hold:1});
+  const go=()=>{closeSheet();after()};on(d,'[data-x]',go);if(S.mode==='host'||S.mode==='guest')sheet.t=setTimeout(go,9000)}
+function pass(){const p=S.next,d=openSheet(`<h2>Pass the phone to ${esc(S.s.players[p].n)}</h2><p>Everyone else, look away.</p><div class="acts"><button class="go" data-x>I'm ${esc(S.s.players[p].n)}</button></div>`,{hold:1});on(d,'[data-x]',()=>{S.me=p;cover=false;closeSheet();S.v=E.view(S.s,p);after()})}
+function over(){const v=S.v,o=v.over,w=o.win,r=v.players.map((p,i)=>i).sort((a,b)=>w.includes(b)-w.includes(a)||E.fame(v.players[b])-E.fame(v.players[a]));
+  const d=openSheet(`<h2>${w.length>1?w.map(nm).join(' and ')+' share it':w[0]===S.me&&S.mode!=='pass'?'You win':esc(v.players[w[0]].n)+' wins'}</h2><p>${o.how==='collection'?'A trophy from all five animal groups: the full collection wins on the spot.':'Most fame on the shelf.'}</p>${E.whole(v.players[w[0]])?hy(v.players[w[0]].beast,'o'):''}<div class="kv" style="--k:var(--deep)">${r.map(i=>`<div><b>${E.fame(v.players[i])}</b><span>${esc(v.players[i].n)}<small>${v.players[i].trophies.length} trophies ${dots(v.players[i])}</small></span></div>`).join('')}</div>
+  <div class="acts"><button data-h>Leave</button>${S.mode==='guest'?'':'<button class="go" data-r>Play again</button>'}</div>${S.mode==='guest'?'<p class="soft">The host can start another round.</p>':''}`,{hold:1});
+  on(d,'[data-h]',leave);on(d,'[data-r]',()=>{const S0=S;S0.s=E.newGame(S0.s.players.map(p=>({n:p.n,bot:p.bot})));if(S0.mode==='pass')S0.me=S0.s.ask.p;shown=0;begin(S0)})}
+function how(){const d=openSheet(`<h2>How to play</h2><p>Be first to <b>15 fame</b> (12 with five players), or win on the spot by shelving a trophy from <b>all five animal groups</b>.</p>
+  <h3 style="font-size:22px">Your beast</h3><p>Every card is a whole animal, but you use one strip of it: head, body or limbs. Three different cards make one beast. The body sets its size.</p>
+  <ul><li><b>Purebred:</b> all three from one group (same color). +3 in every fight.</li><li><b>Chimera:</b> three different groups. Draw 2 cards a turn, not 1.</li></ul>
+  <h3 style="font-size:22px">Your turn</h3><ol><li>Draw a card, from the deck or face up.</li><li>Splice in up to 2 cards. What they replace is thrown away.</li><li>Attack another beast or the wild one, or forage for 3 cards.</li></ol>
+  <h3 style="font-size:22px">Fighting</h3><ul><li>Add up head, body and limbs. The defender gets +3 for home ground.</li><li><b>Size:</b> small beats large, large beats medium, medium beats small. +3 if you have the edge.</li><li>Both sides burn up to 2 cards in secret for the red number on them. Weak animals give the most.</li><li>Ties do nothing, unless one side is Swift.</li><li>The winner rips one part off the loser. Shelve it for its stars, or graft it on and shelve your old part.</li><li>The loser draws 2 cards, and can't be attacked until their beast is whole again.</li><li>Beat whoever is alone in the lead for 1 extra fame.</li></ul>
+  <h3 style="font-size:22px">Abilities</h3><div class="kv">${Object.values(D.KW).map(k=>`<div style="grid-template-columns:1fr"><span><b style="font-size:19px">${k.n}</b> <span class="soft">(${k.s})</span><small>${k.t}</small></span></div>`).join('')}</div>
+  <h3 style="font-size:22px">The five groups</h3><div class="kv">${Object.entries(D.KIN).map(([k,x])=>`<div style="--k:var(${KINC[k]});grid-template-columns:1fr"><span>${x.pl}<small>${x.sub}</small></span></div>`).join('')}</div>
+  <p class="soft">The deck is reshuffled twice. When it runs out again, that round is the last.</p><div class="acts"><button class="go" data-x>Got it</button></div>`);on(d,'[data-x]',()=>{closeSheet();if(S&&S.v&&!busy&&(mine()||cover))after()})}
+function menu(){const host=S.mode==='host',d=openSheet(`<h2>Menu</h2>${S.code?`<p>Game code</p><div class="code">${esc(S.code)}</div>`:''}${host?S.seats.map((x,i)=>x.kind==='net'?`<div class="seat"><span>${esc(x.n)}</span><span class="soft">${x.on?'Connected':'Away'}</span><button data-au="${i}">${x.auto?'Give seat back':'Let computer play'}</button></div>`:'').join(''):''}<div class="acts"><button data-l>Leave game</button><button class="go" data-x>Keep playing</button></div>`);
+  on(d,'[data-x]',()=>{closeSheet();if(!busy)after()});on(d,'[data-l]',leave);on(d,'[data-au]',b=>{const x=S.seats[+b.dataset.au];x.auto=!x.auto;closeSheet();cast();if(!busy)after()})}
+function leave(){clearTimeout(tm);closeSheet();if(S&&S.mode!=='guest')LS.set('game',null);if(S&&S.mode==='guest')LS.set('join',null);netStop();S=null;$('table').hidden=$('dock').hidden=true;$('home').hidden=false;$('resume').hidden=true;history.replaceState(null,'',location.pathname)}
+
+// ---------- taps on the table ----------
+$('table').onclick=e=>{const b=e.target.closest('button');if(!b||!S||cover)return;const d=b.dataset,v=S.v,a=v.ask||{},my=mine()&&!busy&&!S.wait;
+  if(d.a==='how')return how();if(d.a==='menu')return menu();
+  if(d.pl!=null){if(!hidden())targetSheet(+d.pl);return}if(d.wild)return targetSheet('wild');
+  if(d.deck){if(my&&a.do==='draw')send({from:'deck'});return}
+  if(d.row!=null)return cardSheet(v.row[+d.row],my&&a.do==='draw'?{t:'Take this card',f:()=>send({from:+d.row})}:null);
+  if(d.slot){const k=d.slot;if(my&&sel&&a.do==='build'){build[k]=sel;sel=null;return draw()}if(my&&!sel&&a.do==='build'&&build[k]){delete build[k];return draw()}
+    if(my&&sel&&a.do==='main'){if(v.spl>=2)return toast('Two splices a turn.');return send({do:'splice',card:sel,slot:k})}
+    const c=v.players[S.me].beast[k];if(c)cardSheet(c)}};
+$('dock').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset,a=S.v.ask||{},my=mine()&&!busy&&!S.wait;
+  if(d.hand){const id=d.id;if(my&&a.do==='discard'){burn=burn.includes(id)?burn.filter(c=>c!==id):[...burn,id].slice(-a.n);return draw()}
+    if(my&&(a.do==='build'||a.do==='main'&&S.v.spl<2)){sel=sel===id?null:id;return draw()}return cardSheet(id)}
+  if(!my)return;if(d.a==='info')return cardSheet(sel);if(d.a==='built'){const m={...build};return send(m)}if(d.a==='forage')return send({do:'forage'});if(d.a==='disc')return send({cards:burn});if(d.a==='reopen')return after()};
+
+// ---------- online: the host's browser runs the game, friends connect straight to it ----------
+const net={peer:null,c:null},PRE='wbsplice-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const mkCode=()=>Array.from({length:5},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
+const pOpt=()=>LS.get('broker')||{};
+const link=()=>location.origin+location.pathname+'#'+S.code;
+function netStop(){clearInterval(net.iv);clearTimeout(net.re);const p=net.peer;net.peer=net.c=null;if(p)try{p.destroy()}catch(e){}}
+function hostUp(){const code=S.code;let p;netStop();net.peer=p=new Peer(PRE+code,pOpt());
+  p.on('open',()=>{S&&(S.up=true);if(S&&!S.s)lobby()});
+  p.on('disconnected',()=>{if(net.peer===p)setTimeout(()=>{if(net.peer===p&&!p.destroyed)try{p.reconnect()}catch(e){}},1500)});
+  p.on('error',e=>{if(net.peer!==p)return;if(e.type==='unavailable-id'&&S&&!S.s&&!S.up){S.code=mkCode();return hostUp()}
+    if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){if(S&&!S.up&&!S.s){S.err="Can't reach the connection service. Trying again…";lobby()}clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S)hostUp()},4000)}});
+  p.on('connection',c=>{let seat=null;const send1=x=>{if(c.open)c.send(x)};
+    c.on('data',m=>{if(!S||!m||typeof m!=='object')return;
+      if(m.t==='hi'){const tok=String(m.tok||'').slice(0,40),n=String(m.name||'Friend').trim().slice(0,14)||'Friend';if(!tok)return;
+        let i=S.seats.findIndex(x=>x.tok===tok);if(i<0){if(S.s||S.seats.length>=5)return send1({t:'full'});S.seats.push({n,kind:'net',tok});i=S.seats.length-1}
+        seat=S.seats[i];if(seat.c&&seat.c!==c)try{seat.c.close()}catch(e){}if(!S.s)seat.n=n;seat.c=c;seat.on=true;seat.at=Date.now();cast();S.s?draw():lobby()}
+      else if(seat&&seat.c===c){seat.at=Date.now();if(!seat.on){seat.on=true;cast();S.s&&draw()}
+        if(m.t==='ping')send1({t:'pong'});
+        if(m.t==='move'&&S.s){const i=S.seats.indexOf(seat);if(S.s.ask&&S.s.ask.p===i&&m.n===S.s.n&&!seat.auto){const r=E.tryMove(S.s,m.m);if(r){S.s=r;sel=null;step();return}}tell(i)}}});
+    c.on('close',()=>{if(seat&&seat.c===c){seat.on=false;seat.c=null;if(S){if(!S.s){S.seats=S.seats.filter(x=>x!==seat);lobby()}else{toast(esc(seat.n)+' lost connection. They can reopen the link.');draw()}cast()}}})});
+  net.iv=setInterval(()=>{if(!S||!S.seats)return;for(const x of S.seats)if(x.kind==='net'&&x.on&&Date.now()-x.at>20000){x.on=false;if(S.s)draw();cast()}},5000)}
+const seatsPub=()=>S.seats.map(x=>({n:x.n,kind:x.kind,on:x.kind!=='net'||!!x.on}));
+function tell(i){const x=S.seats[i];if(x.kind!=='net'||!x.c||!x.c.open)return;x.c.send(S.s?{t:'state',v:E.view(S.s,i),me:i,seats:seatsPub(),g:S.g}:{t:'lobby',seats:seatsPub(),me:i})}
+function cast(){if(S.mode==='host')S.seats.forEach((_,i)=>tell(i))}
+function lobby(){if(!S||S.s)return;const n=S.seats.length,d=openSheet(`<h2>Your game</h2>${S.up?`<p>Send this link. Friends join from any browser.</p><div class="code">${S.code}</div><div class="acts"><button class="go" data-c>Copy link</button>${navigator.share?'<button data-s>Share…</button>':''}</div>`:`<p>${S.err||'Opening a table…'}</p>`}
+  <div class="kv">${S.seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${x.kind==='me'?'You':x.kind==='bot'?'Computer':'Joined'}</span>${i?`<button data-k="${i}">Remove</button>`:''}</div>`).join('')}</div>
+  <div class="acts"><button data-b ${n<5?'':'disabled'}>Add a computer player</button></div><div class="acts"><button data-l>Cancel</button><button class="go" data-g ${n>1?'':'disabled'}>${n>1?`Start with ${n}`:'Waiting for a friend'}</button></div>`,{hold:1});
+  on(d,'[data-c]',b=>navigator.clipboard.writeText(link()).then(()=>b.textContent='Copied',()=>{b.textContent=link()}));on(d,'[data-s]',()=>navigator.share({title:'Warbeast: Splice',text:'Come lose a limb.',url:link()}).catch(()=>{}));
+  on(d,'[data-b]',()=>{const u=S.seats.map(x=>x.n);S.seats.push({n:BOTN.find(x=>!u.includes(x)),kind:'bot'});cast();lobby()});on(d,'[data-l]',leave);
+  on(d,'[data-k]',b=>{const x=S.seats.splice(+b.dataset.k,1)[0];if(x.c){try{x.c.send({t:'full'})}catch(e){}x.c=null}cast();lobby()});
+  on(d,'[data-g]',()=>{S.s=E.newGame(S.seats.map(x=>({n:x.n,bot:x.kind==='bot'?2:0})));S.me=0;begin(S)})}
+const myTok=code=>{let t=LS.get('tok.'+code);if(!t){t=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');LS.set('tok.'+code,t)}return t};
+function join(code,name){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return toast('A game code has 5 letters or numbers.');
+  S={mode:'guest',code,name,seats:[],v:null};LS.set('join',{code,name});history.replaceState(null,'','#'+code);waitSheet('Finding the table…');dial()}
+function waitSheet(t,seats){if(S.v)return toast(t);const d=openSheet(`<h2>Joining ${esc(S.code)}</h2><p>${t}</p>${seats?`<div class="kv">${seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${i===S.me?'You':x.kind==='bot'?'Computer':i===0?'Host':'Joined'}</span></div>`).join('')}</div>`:''}<div class="acts"><button data-l>Cancel</button></div>`,{hold:1});on(d,'[data-l]',leave)}
+function dial(){netStop();let last=Date.now(),open=false;const p=net.peer=new Peer(pOpt()),again=(ms,t)=>{if(net.peer!==p)return;if(t)waitSheet(t);clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===p&&S&&S.mode==='guest')dial()},ms)};
+  p.on('open',()=>{const c=net.c=p.connect(PRE+S.code,{reliable:true});
+    c.on('open',()=>{open=true;last=Date.now();c.send({t:'hi',name:S.name,tok:myTok(S.code)})});
+    c.on('data',m=>{if(net.peer!==p||!S)return;last=Date.now();
+      if(m.t==='full'){const t='That game is full or already started.';leave();toast(t)}
+      if(m.t==='lobby'){S.me=m.me;S.seats=m.seats;S.v=null;waitSheet('You\'re in. Waiting for the host to start.',m.seats)}
+      if(m.t==='state'){const fresh=!S.v||m.v.n<S.v.n,same=S.v&&m.v.n===S.v.n&&S.v.ask&&m.v.ask&&S.v.ask.p===m.v.ask.p&&S.v.ask.do===m.v.ask.do&&m.v.players[m.me].hand.length===S.v.players[S.me].hand.length&&(S.v.draws===m.v.draws);
+        S.seats=m.seats;S.me=m.me;S.v=m.v;const w=S.wait;S.wait=false;
+        if(fresh){shown=m.v.ev.length&&m.v.n>8?m.v.n:0;sel=null;burn=[];build={};busy=false;$('home').hidden=true;$('table').hidden=$('dock').hidden=false;closeSheet();news()}
+        else if(same&&!w){if(!sheet)draw()}
+        else{sel=null;burn=[];build={};news()}}});
+    c.on('close',()=>again(1500,'Lost the host. Reconnecting…'))});
+  p.on('error',e=>again(4000,e.type==='peer-unavailable'?(S&&S.v?'The host is away. Waiting for them…':'No table with that code right now. Still looking…'):'Connection trouble. Trying again…'));
+  net.iv=setInterval(()=>{if(net.peer!==p)return;if(open&&net.c&&net.c.open)net.c.send({t:'ping'});if(Date.now()-last>(open?14000:20000)){last=Date.now();again(0,'Reconnecting…')}},4000)}
+addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;if(S.mode==='guest'&&!(net.c&&net.c.open))dial();if(S.mode==='host'&&net.peer&&net.peer.disconnected&&!net.peer.destroyed)try{net.peer.reconnect()}catch(e){}});
+
+// ---------- home ----------
+const BOTN=['Dr. Vex','Igor','Marrow','Petri','Suture'];let nb=3,np=3;
+const cnt=()=>{for(const[id,v]of[['cb',nb],['cp',np]])$(id).innerHTML=[2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===v}">${n}</button>`).join('')};cnt();
+$('cb').onclick=e=>{const n=e.target.dataset.n;if(n){nb=+n;cnt()}};$('cp').onclick=e=>{const n=e.target.dataset.n;if(n){np=+n;cnt()}};
+const name=()=>{const n=$('nme').value.trim().slice(0,14);LS.set('name',n);return n||'Player'};$('nme').value=LS.get('name')||'';
+$('solo').onclick=()=>begin({mode:'solo',me:0,s:E.newGame([{n:$('nme').value.trim()||'You'},...BOTN.slice(0,nb-1).map(n=>({n,bot:2}))])});
+$('pass').onclick=()=>{const s=E.newGame(Array.from({length:np},(_,i)=>({n:'Player '+(i+1)})));begin({mode:'pass',me:s.ask.p,s})};
+$('mk').onclick=()=>{S={mode:'host',code:mkCode(),me:0,seats:[{n:name(),kind:'me'}],s:null};lobby();hostUp()};
+$('jn').onclick=()=>join($('cd').value,name());$('cd').onkeydown=e=>{if(e.key==='Enter')$('jn').click()};$('how1').onclick=how;
+$('rsm').onclick=()=>{const g=LS.get('game');if(!g)return;begin({mode:g.mode,s:g.s,me:g.me,code:g.code,seats:g.mode==='host'?g.seats.map(x=>({...x,on:x.kind!=='net'})):undefined});if(g.mode==='host')hostUp()};
+{const g=LS.get('game'),h=location.hash.slice(1).toUpperCase(),j=LS.get('join');
+ if(g&&g.s&&!g.s.over)$('resume').hidden=false;
+ if(/^[A-Z0-9]{5}$/.test(h)){if(j&&j.code===h)join(h,j.name);else{$('cd').value=h;const d=openSheet(`<h2>Join game ${h}</h2><label>Your name<input id="jnme" maxlength="14" value="${esc(LS.get('name')||'')}"></label><div class="acts"><button data-x>Not now</button><button class="go" data-y>Join</button></div>`);const go=()=>{$('nme').value=$('jnme').value;join(h,name())};on(d,'[data-x]',closeSheet);on(d,'[data-y]',go);$('jnme').onkeydown=e=>{if(e.key==='Enter')go()}}}
+ $('demo').dataset.u='demo';$('demo').dataset.h=[['shark','horse','eagle'],['anglerfish','porcupine','frog'],['crab','gorilla','squid'],['lion','ankylosaurus','scorpion'],['owl','croc','butterfly']][Math.floor(Math.random()*5)].join();paint($('home'))}
+window.WBT={get S(){return S},E,send:m=>send(m),get busy(){return busy}};
+}
+</script>
+</body>
+</html>

@@ -11,12 +11,12 @@ Exit code is 0 when everything passed.
 import argparse, asyncio, sys, time
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from playwright.async_api import async_playwright
-import wbtest, test_load, test_codes, test_route, test_overkill, test_dodge, test_fusion, test_story, test_warbeast, test_notes, test_cleared, test_journal, test_firstbase, test_tutorial, test_sweep
+import wbtest, test_load, test_codes, test_route, test_overkill, test_dodge, test_fusion, test_story, test_warbeast, test_notes, test_cleared, test_journal, test_firstbase, test_tutorial, test_cards, test_sweep
 
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--full", action="store_true"); ap.add_argument("--only", nargs="*")
     ap.add_argument("--update-code-lists", action="store_true"); a = ap.parse_args()
-    suites = [("load", test_load.run), ("codes", lambda b, u: test_codes.run(b, u, a.update_code_lists)), ("route", test_route.run), ("overkill", test_overkill.run), ("dodge", test_dodge.run), ("fusion", test_fusion.run), ("story", test_story.run), ("warbeast", test_warbeast.run), ("notes", test_notes.run), ("cleared", test_cleared.run), ("journal", test_journal.run), ("firstbase", test_firstbase.run), ("tutorial", test_tutorial.run)]
+    suites = [("load", test_load.run), ("codes", lambda b, u: test_codes.run(b, u, a.update_code_lists)), ("route", test_route.run), ("overkill", test_overkill.run), ("dodge", test_dodge.run), ("fusion", test_fusion.run), ("story", test_story.run), ("warbeast", test_warbeast.run), ("notes", test_notes.run), ("cleared", test_cleared.run), ("journal", test_journal.run), ("firstbase", test_firstbase.run), ("tutorial", test_tutorial.run), ("cards", test_cards.run)]
     if a.full: suites.append(("sweep", test_sweep.run))
     if a.only: suites = [s for s in suites + [("sweep", test_sweep.run)] if s[0] in a.only]
     fails = {}
