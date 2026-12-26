@@ -36,6 +36,11 @@ const QUESTIONS = [
   q('lab-phone-names', 'On a phone the names on the three lowest lab buttons are small', 'Back, Brags and Record. They can be read but are smaller than the others.', ['Fine', 'Make them bigger']),
   q('bigego-dots', 'Big ego changed by a few hundred dots', 'It keeps today’s design, but the shared redrawing moved 122 dots in one head order and 264 in the other. It is in the public game like that.', ['Fine', 'Exactly as before']),
   q('earlier-note', 'Your earlier note under a thing drawn again', 'Under the answer box of a thing drawn again, the book shows what you said about the drawing before. Everything else from before is cleared.', ['Keep it', 'Take it out']),
+  q('star-special', 'Where does a special cross show its rainbow star?', 'A special cross is not in the list of animals you pick from. The pictures of the stars show it on single animals for now.', ['On both its parents', 'Beside its achievement', 'Both']),
+  q('old-shades', 'Asked on 23 December, not in the game: stat colours in three shades', 'Base stats in green and red, a darker shade for what a mutation changed, another shade for what the enemy lowered.', ['Add it', 'Later', 'Drop it']),
+  q('old-status', 'Asked on 22 December, not in the game: point at a status to see what it does', 'Bleed, rage, fear and the others show beside the health bar, but nothing explains them when you point at them or press them.', ['Add it', 'Later', 'Drop it']),
+  q('old-boss-tune', 'Asked on 23 December: boss music starts too early', 'It should start when the boss comes on screen, not during the feast before. I could not confirm in the code that this was fixed.', ['Fix it', 'It is fine now']),
+  q('old-hints', 'Asked on 23 December, not in the game: hints for some special crosses', 'Your idea was that three quarters of the special crosses show up as hints and a quarter must be discovered. Today every one stays hidden until you make it.', ['Add hints', 'Keep all hidden']),
   q('hosting', 'Where should the game live so others can play with a profile?', 'itch.io for the game plus Cloudflare for names, passwords and saved runs is my pick: both are free and can carry player against player later. Render is the other choice: its free database expires and the page sleeps. The saves that follow a player and naming your animals wait for this.', ['itch.io and Cloudflare', 'Render', 'Decide later']),
 ];
 export const THINGS = [
@@ -48,6 +53,7 @@ export const THINGS = [
   { group: 'Animals', name: 'Saw teeth, bigger', href: '#patterns-saw', picture: 'saw2', ids: ['pattern-saw-2'], text: 'The points are about a third longer and a little wider. Last beside new, on every animal and special cross.' },
   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
+  { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
   { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-2', 'making-left', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your note: you pick body and legs as today. Gold is picked, blue can be picked, grey cannot. Safe is a red heart, the vials are back. Two answers wait: the choice, and the lights that count down.' },
   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
   { group: 'Buttons and screens', name: 'Aim buttons, player names, achievements', href: '#buttons', picture: 'buttons', ids: many('btn-', 'aim-3 names-3 award-2 toast'), text: 'Aim in B with the olive tail, a paw print for a new player, the achievement card with one funny line, and what plays when you earn one.' },
@@ -89,7 +95,7 @@ const KINDS = [
   [/^(mutation|cross|again)-/, 'Animals', m => (m[1] === 'mutation' ? '#mutations' : m[1] === 'cross' ? '#splicer' : '#patterns')],
   [/^q-/, 'Questions', () => '#start'],
   [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
-  [/^(btn-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
+  [/^(btn-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
   [/^note-/, 'Moves', () => '#moves-blows'],
   [/^arena-/, 'Arenas', () => '#arena'],

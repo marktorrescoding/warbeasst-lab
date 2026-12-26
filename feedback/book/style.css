@@ -99,3 +99,4 @@ main:has(>.button){display:grid;grid-template-columns:repeat(auto-fill,minmax(mi
 @media(max-width:800px){.questions,.awards{grid-template-columns:1fr}}
 .areatabs{grid-column:1/-1;width:100%;box-sizing:border-box}.rest{display:inline-flex;align-items:center;justify-self:start;width:auto;max-width:max-content}.question .ask textarea{min-height:44px}
 .question[hidden],.todos[hidden]{display:none}
+.starry{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0;max-width:1110px}.three .starry{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1290px}.starry img{image-rendering:pixelated}@media(max-width:800px){.three .starry{grid-template-columns:1fr}}

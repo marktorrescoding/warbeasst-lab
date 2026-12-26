@@ -1,0 +1,46 @@
+diff -ruN a/feedback/book/buttons.js b/feedback/book/buttons.js
+--- a/feedback/book/buttons.js	2026-12-26 04:26:53
++++ b/feedback/book/buttons.js	2026-12-26 04:26:53
+@@ -1,5 +1,6 @@
+ // The buttons that are settled. The achievement cards have a page of their own, awards.js. Pictures from the game's own pages at four pixels a step: see prototype5/look/r6.
+ import { ask } from './notes.js';
++import { stars } from './stars.js';
+ const PICTURES = import.meta.glob('./buttons/*.png', { eager: true, query: '?url', import: 'default' });
+ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
+ // id, name, what changed, [caption, picture], answers, wide: one above the other
+@@ -19,6 +20,7 @@
+ export const buttons = main => {
+   main.className = 'wide';
+   const card = ([id, name, text, pictures, answers, look]) => el('section', { className: `button ${look}` }, el('h2', { textContent: name }), el('p', { textContent: text }), el('div', { className: 'both' }, pictures.map(([caption, file]) => picture(file, name, caption))), ask(`btn-${id}`, 'buttons', name, answers));
++  main.append(...stars());
+   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Judged, going into the game' }), ...JUDGED.map(card)));
+   main.append(el('details', { className: 'button over settled' }, el('summary', { textContent: 'Approved buttons, already in the game' }), ...SETTLED.map(([id, name, wide]) => el('section', { className: `button${wide ? ' over' : ''}` }, el('h3', { textContent: name }), el('div', { className: 'both one' }, picture(`new-${id}`, name, 'Approved')))),));
+ };
+diff -ruN a/feedback/book/style.css b/feedback/book/style.css
+--- a/feedback/book/style.css	2026-12-26 04:26:52
++++ b/feedback/book/style.css	2026-12-26 04:26:53
+@@ -99,3 +99,4 @@
+ @media(max-width:800px){.questions,.awards{grid-template-columns:1fr}}
+ .areatabs{grid-column:1/-1;width:100%;box-sizing:border-box}.rest{display:inline-flex;align-items:center;justify-self:start;width:auto;max-width:max-content}.question .ask textarea{min-height:44px}
+ .question[hidden],.todos[hidden]{display:none}
++.starry{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0;max-width:1110px}.three .starry{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1290px}.starry img{image-rendering:pixelated}@media(max-width:800px){.three .starry{grid-template-columns:1fr}}
+diff -ruN a/feedback/book/things.js b/feedback/book/things.js
+--- a/feedback/book/things.js	2026-12-26 04:26:52
++++ b/feedback/book/things.js	2026-12-26 04:26:53
+@@ -48,6 +48,7 @@
+   { group: 'Animals', name: 'Saw teeth, bigger', href: '#patterns-saw', picture: 'saw2', ids: ['pattern-saw-2'], text: 'The points are about a third longer and a little wider. Last beside new, on every animal and special cross.' },
+   { group: 'Animals', name: 'Redrawn animals, seven pages', href: '#patterns-markings', picture: 'patterns', ids: many('pattern-', 'markings hooves necks guard hurt legs stuck'), text: 'Markings, hooves, necks, guard, getting hurt, a broken leg, teeth and ears.', said: 'You said on 26 December that all the redraws look good.' },
+   { group: 'Animals', name: 'Faces', href: '#patterns-faces', ids: ['pattern-faces'], text: 'The redrawn faces, in a call.' },
++  { group: 'Buttons and screens', name: 'The stars', href: '#buttons', picture: 'stars', ids: many('star-', 'gold mutated rainbow names given'), text: 'Gold, mutated and rainbow, three drawings of each. Beside names, and the moment you win one.' },
+   { group: 'Buttons and screens', name: 'The lab', href: '#making', picture: 'lab', ids: ['making-choice-2', 'making-left', 'making-luck', 'making-grade', 'making'], text: 'Drawn again to your note: you pick body and legs as today. Gold is picked, blue can be picked, grey cannot. Safe is a red heart, the vials are back. Two answers wait: the choice, and the lights that count down.' },
+   { group: 'Buttons and screens', name: 'Every achievement card', href: '#awards', picture: 'awards', ids: AWARDS.map(([id]) => `btn-award-all--${id}`), text: 'All 45, each with its animal and one funny line, and an answer for each. One button says the rest are good.' },
+   { group: 'Buttons and screens', name: 'Aim buttons, player names, achievements', href: '#buttons', picture: 'buttons', ids: many('btn-', 'aim-3 names-3 award-2 toast'), text: 'Aim in B with the olive tail, a paw print for a new player, the achievement card with one funny line, and what plays when you earn one.' },
+@@ -89,7 +90,7 @@
+   [/^(mutation|cross|again)-/, 'Animals', m => (m[1] === 'mutation' ? '#mutations' : m[1] === 'cross' ? '#splicer' : '#patterns')],
+   [/^q-/, 'Questions', () => '#start'],
+   [/^btn-award-all--/, 'Buttons and screens', () => '#awards'],
+-  [/^(btn-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
++  [/^(btn-|star-|making)/, 'Buttons and screens', m => (m[1] === 'making' ? '#making' : '#buttons')],
+   [/^move-(antlers|burp|hyena|signature)?/, 'Moves', m => `#moves-${m[1] ?? 'starts'}`],
+   [/^note-/, 'Moves', () => '#moves-blows'],
+   [/^arena-/, 'Arenas', () => '#arena'],
