@@ -11,10 +11,10 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 - **Terms balance the numbers.** Among weak animals, only those adding up to 5 or less can have Camouflage, which gives them time to merge. From 6 up they are Slow, which gives rivals an extra turn to kill them. Strong animals with low numbers have the best terms. **Defending has the edge:** Spines (up to 11) and Armor (up to 8) only work when hunted, while Bite and Dodge, the hunter's terms, never go over 3.
 - **Draft** (a placeholder until the owner decides): open a pack of 10 (5 weak, 5 strong), keep 2, pass the rest, four times. That's your hand of 8.
 - **Your turn is up to two actions:** play one card, plus one hunt, forage or merge. All optional. A creature you just played sits in a separate "Just played" area, where it can't act. It moves into the main area when your turn ends.
-- **Food:** everyone starts with 2. Weak animals are free; strong ones cost 1, 2 or 3 (numbers adding up to 12 or less, 15 or less, or more).
-- **Forage:** only weak, unmerged creatures can. One finds 1 food, then rests on your next turn.
-- **Kills are food:** 1 for a weak creature, 2 for a strong one, 3 for a merged one. Only for the creature you hunted, and only if your hunter survives. Defending never earns food.
-- **Turns go round in the same order**, so everyone gets exactly one turn to answer whatever a rival does. After round 8, everyone except the last player gets **one last hunt** (no playing or merging, and nothing can hide), so no merge goes unanswered. With 3 or more players whoever goes first also starts with 1 extra food.
+- **Food:** weak animals are free. A strong one costs its attack plus its health, minus 7 (4 to 11), shown on the card.
+- **Forage:** only weak, unmerged creatures can. One finds 4 food, then rests on your next turn.
+- **Kills are food:** 3 for a weak creature, 6 for a strong one, 9 for a merged one, shown by the drumstick on each card. Only for the creature you hunted, and only if your hunter survives. Defending never earns food.
+- **Turns go round in the same order from the first to the last**, so everyone gets exactly one turn to answer whatever a rival does. Going early is a handicap, so starting food makes up for it: the last player starts with 7, everyone else with 3 more for each player after them (4 more with 3 players, none with 2).
 - **Hunt** with any creature that isn't resting: both creatures deal their attack to each other. Damage stays as a red counter; the printed numbers never change.
 - **Merge** any two unmerged creatures you have in play. Weak with strong: purple is the tens and green the ones, so 3 and 8 make 38. Two of the same kind only add up (9 and 8 make 17), so it's rarely worth it. Merging clears all damage and poison. You get the top half of one card and the bottom half of the other, and choose who goes on top.
 - A **merged** creature is hard to control: after it hunts, it can't hunt on your next turn.
@@ -28,8 +28,10 @@ Hundreds of games between computer players per version, 4 players unless noted. 
 | Killer heals by the dead creature's health | Dropped by the owner: it rewards constant attacking. |
 | Same player first every round | The last seat won more: 14/23/28/36% by turn order. Reversing the last round, alternating directions and extra starting food didn't fix it. Passing the first turn on evened it out, but was dropped by the owner: rivals could play and merge before you got a turn. |
 | Same order, plus one last hunt for whoever went first and 1 extra food for them (not with 2 players) | Replaced by the next row. By turn order: 56/44% with 2 players, 31/32/37 with 3, 22/24/23/31 with 4, 18/21/18/19/24 with 5 (700 to 2000 games each). |
-| One last hunt for everyone except the last player | Kept. By turn order, with the row below: 53/47% with 2 players, 32/35/34 with 3, 21/25/27/27 with 4, 17/21/17/23/22 with 5 (400 to 1800 games each). |
+| One last hunt for everyone except the last player | Dropped by the owner: it broke the turn order, which confused people. By turn order, with the row below: 53/47% with 2 players, 32/35/34 with 3, 21/25/27/27 with 4, 17/21/17/23/22 with 5 (400 to 1800 games each). |
 | Spines and Armor roughly doubled, Armor only when hunted, Dodge at most 3; food only for a hunter that survives | Kept (owner's idea). Hunts 3.2 to 2.7 a player, merges 1.5 to 1.7. No standoff: a player who never hunts wins 20% of 4-player games. |
+| Strict order, small starting food (up to 6 extra for the first of 4) | Not enough at the old prices of 1 to 3: 18 to 24% for the first seat. |
+| Food numbers about 3 times bigger, strong cards priced by their own numbers, forage 4, starting food by seat | Kept (owner's idea). By turn order: 49/51% with 2 players, 32/33/36 with 3, 21/23/27/29 with 4, 15/20/21/21/24 with 5 (430 to 1800 games each). With flat starting food at the old prices: 26/33/41 with 3, 22/23/23/32 with 4. A player who never hunts wins 23% of 4-player games. |
 | The game ends at a random point in round 8 | About as even, but robs people of a turn. Dropped. |
 | No merging in the last round | Fewer merges, no fairer. Dropped. |
 | Merging costs food | Fewer merges (1.4 a player down to 1.1 or 0.7). Dropped. |

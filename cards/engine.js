@@ -3,11 +3,11 @@
 // Moves. Draft: {keep:[card,card]}. A turn is one card play plus one hunt (attack), merge or forage, in any order, until {do:'end'}:
 // {do:'play',card} {do:'attack',by,at} {do:'forage',by} {do:'merge',a,b,top}: any two unmerged creatures, top is the id (a or b) of the one whose top half goes on top
 (function(G){
-const{CARDS,KW}=G.WBD,V=8;
+const{CARDS,KW}=G.WBD,V=9;
 // turn: 'two' = a play and a hunt, merge or forage; 'three' = a play, an attack and a merge; 'one' = a single action
-// food: what everyone starts with. lead: extra food for whoever goes first, with 3 or more players. cost: food to play a strong card whose numbers add up to 12 or less, 15 or less, or more (weak ones are free).
-// prey: food for hunting down a weak, a strong or a merged creature. forage: food a weak creature finds.
-const RULE={rounds:8,turn:'two',pack:10,keep:2,passes:4,food:2,lead:1,cost:[1,2,3],prey:[1,2,3],forage:1};
+// food: what the last player starts with; everyone else gets step more for each player after them (step is by number of players, from 2 to 5). base: a strong card costs its attack plus its health
+// minus this (weak ones are free). prey: food for hunting down a weak, a strong or a merged creature. forage: food a weak creature finds.
+const RULE={rounds:8,turn:'two',pack:10,keep:2,passes:4,food:7,step:[0,4,3,3],base:7,prey:[3,6,9],forage:4};
 const C=id=>CARDS[id];
 const rnd=s=>{s.seed=(s.seed+0x6D2B79F5)|0;let t=Math.imul(s.seed^s.seed>>>15,1|s.seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(s,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(s)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -30,7 +30,7 @@ const ready=x=>!x.fresh&&!x.rest;
 function fight(a,d){
   const toD=Math.max(0,atk(a)+val(a,'bite')-val(d,'armor')),toA=Math.max(0,atk(d)+val(d,'spines')-val(a,'dodge'));
   return{toD,toA,dh:Math.max(0,hp(d)-toD),ah:Math.max(0,hp(a)-toA)}}
-const cost=(s,c)=>{const q=C(c),n=q.atk+q.hp;return q.weak?0:s.rule.cost[n<13?0:n<16?1:2]};
+const cost=(s,c)=>{const q=C(c),n=q.atk+q.hp;return q.weak?0:n-s.rule.base};
 const meat=(s,x)=>s.rule.prey[merged(x)?2:x.g?1:0];
 const forager=x=>!!x.w&&!merged(x); // anything can hunt, but only a weak creature on its own can forage
 // Carry a worked-out attack through on the table. x attacks y.
@@ -49,14 +49,13 @@ function newGame(who,o={}){
   // Every pack is half weak, half strong, so everyone can merge something.
   const L=shuffle(s,Object.keys(CARDS).filter(c=>C(c).weak)),H=shuffle(s,Object.keys(CARDS).filter(c=>!C(c).weak)),h=s.rule.pack/2;
   s.packs=s.players.map(()=>shuffle(s,[...L.splice(0,h),...H.splice(0,h)]));
-  s.first=Math.floor(rnd(s)*s.players.length);s.players.forEach((p,i)=>{p.food=s.rule.food+(i===s.first&&s.players.length>2?s.rule.lead:0)});s.ask={p:0,do:'draft'};return s}
+  s.first=Math.floor(rnd(s)*s.players.length);s.players.forEach((p,i)=>{p.food=s.rule.food+s.rule.step[s.players.length-2]*(s.players.length-1-(i-s.first+s.players.length)%s.players.length)});s.ask={p:0,do:'draft'};return s}
 
 // Which kinds of action are still open this turn.
-const open=s=>{if(s.last)return{play:false,attack:!s.did.attack,merge:false};const d=s.did,t=s.rule.turn,any=d.play||d.attack||d.merge;return t==='one'?{play:!any,attack:!any,merge:!any}:t==='three'?{play:!d.play,attack:!d.attack,merge:!d.merge}:{play:!d.play,attack:!d.attack&&!d.merge&&!d.forage,merge:!d.attack&&!d.merge&&!d.forage}};
+const open=s=>{const d=s.did,t=s.rule.turn,any=d.play||d.attack||d.merge;return t==='one'?{play:!any,attack:!any,merge:!any}:t==='three'?{play:!d.play,attack:!d.attack,merge:!d.merge}:{play:!d.play,attack:!d.attack&&!d.merge&&!d.forage,merge:!d.attack&&!d.merge&&!d.forage}};
 // x and y become one creature, in x's place, with top (an id) on top. It starts clean: no damage, no poison. Only its own Camouflage or Slow applies.
 const join=(x,y,top)=>{const a=x.w||x.g,b=y.w||y.g,t=top===y.id?b:a,mix=!!x.w!==!!y.w;Object.assign(x,mix?{w:x.w||y.w,g:x.g||y.g}:{u:b},{t,dmg:0,psn:0,rest:0});settle(x)};
-// Turns always go round in the same order, so everyone gets one turn to answer whatever anyone does. To make up for that, everyone except
-// the last player gets one last hunt after the final round (s.last): no playing or merging, and nothing can hide from it, so no merge goes unanswered.
+// Turns always go round in the same order, from the first round to the last. Going early is a handicap, so earlier seats start with more food.
 const ord=s=>{const n=s.players.length;return Array.from({length:n},(_,i)=>(s.first+i)%n)};
 function moves(s){ // everything the player on turn may do
   const p=s.turn,me=s.players[p],o=open(s),M=[];
@@ -74,14 +73,14 @@ function begin(s){ // start the turn of s.turn, passing over anyone with nothing
       if(hp(x)>0)x.dmg=Math.max(0,x.dmg-val(x,'regrow'))}
     me.field=me.field.filter(x=>hp(x)>0);
     if(moves(s).length>1)break;
-    if(!s.last)say(s,{e:'skip',p});
+    say(s,{e:'skip',p});
     if(next(s))return}
   s.ask={p:s.turn,do:'turn'}}
 // Your turn ends: what you just played moves into your main area, where it can act and be attacked.
-function next(s){for(const x of s.players[s.turn].field)x.fresh=false;const L=ord(s),k=L.indexOf(s.turn);if(s.last&&k>=L.length-2){end(s);return true}
+function next(s){for(const x of s.players[s.turn].field)x.fresh=false;const L=ord(s),k=L.indexOf(s.turn);
   if(k<L.length-1){s.turn=L[k+1];return false}
-  s.turn=s.first;if(s.round>=s.rule.rounds){s.last=true;for(const p of s.players)for(const x of p.field)x.hid=false}else s.round++;
-  say(s,{e:'start',p:s.turn,r:s.round,last:s.last});return false}
+  if(s.round>=s.rule.rounds){end(s);return true}
+  s.turn=s.first;s.round++;say(s,{e:'start',p:s.turn,r:s.round});return false}
 function end(s){const k=p=>best(p)*1e4+total(p)*20+p.kills,m=Math.max(...s.players.map(k));s.over={win:s.players.map((_,i)=>i).filter(i=>k(s.players[i])===m)};s.ask=null}
 
 function apply(s0,m){ // throws when the move isn't allowed
@@ -124,11 +123,11 @@ function rate(s,i){ // how good the table looks for player i
   const one=p=>{const P=p.field.map(x=>power(x)-Math.min(hp(x)-1,x.psn)+left*kv(x)*(merged(x)?.6:.15)-(x.rest?left*3:0)).sort((a,b)=>b-a);
     let v=(P[0]||0)+.35*(P[1]||0)+.15*P.slice(2).reduce((a,b)=>a+b,0);
     if(left>0){const w=p.field.filter(x=>!merged(x)&&x.w).length,g=p.field.filter(x=>!merged(x)&&x.g).length;v+=left*((w&&g?16:0)+w*4+Math.min(g,2)*1.5)}
-    const need=p===s.players[i]?p.hand.reduce((m,c)=>m+(c?cost(s,c):0),0):2;
-    v+=(Math.min(p.food,need)*3.2+Math.max(0,p.food-need)*.3)*left;
+    const need=p===s.players[i]?p.hand.reduce((m,c)=>m+(c?cost(s,c):0),0):14-s.rule.base;
+    v+=(Math.min(p.food,need)*3.2+Math.max(0,p.food-need)*.3)*left*2/(14-s.rule.base);
     return v};
   const L=s.players.map(one),o=L.filter((_,j)=>j!==i);return L[i]*1.1-Math.max(...o)*.8-o.reduce((a,b)=>a+b,0)/o.length*.35}
-const later=(s,i,j)=>{const L=ord(s),a=L.indexOf(i),b=L.indexOf(j);return s.last?b>a&&b<L.length-1:b>a||b<L.length-1}; // does j still get a turn after i in the final round or the last hunt?
+const later=(s,i,j)=>{const L=ord(s),a=L.indexOf(i),b=L.indexOf(j);return b>a}; // does j still get a turn after i in the final round?
 // ok: which moves it may consider, for testing strategies.
 function bot(v,lvl=2,ok=()=>true){const a=v.ask,i=a.p,me=v.players[i],R=Math.random;
   if(a.do==='draft'){const P=[...v.packs[i]],K=[];

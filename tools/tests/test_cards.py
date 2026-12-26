@@ -21,7 +21,7 @@ async def run(browser, url):
       for(const c of D){const t=[c.top.k,c.low.k],n=c.atk+c.hp;ok(t.includes('slow')===(c.weak&&n>5)&&!(c.weak&&n>5&&t.includes('camo'))&&[c.top,c.low].every(h=>!['bite','dodge'].includes(h.k)||h.n<=3),'terms do not balance the numbers: '+c.id)}
       // a table set up by hand: player 0 to move
       const X=(id,w,g,o={})=>({id,w,g,t:w&&g?w:null,dmg:0,psn:0,rest:0,fresh:false,hid:false,...o});
-      const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],uid:50,first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];s.players.forEach(p=>p.food=9);return s};
+      const T=(a,b,hand=[])=>{const s=E.newGame(['a','b'],{seed:1});Object.assign(s,{packs:[],uid:50,first:0,turn:0,round:1,did:{},ask:{p:0,do:'turn'}});s.players[0].field=a;s.players[1].field=b;s.players[0].hand=hand;s.players[1].hand=['lion'];s.players.forEach(p=>p.food=20);return s};
       const go=(s,...m)=>m.reduce((s,m)=>{const r=E.tryMove(s,m);ok(r,'refused '+JSON.stringify(m));return r},s),end={do:'end'},back=s=>{do s=go(s,end);while(s.ask.p!==0);return s},hit={do:'attack',by:1,at:3},N=(c,h)=>C(c)[h].n;
       let s=T([X(1,'cobra',null),X(2,null,'wolf')],[X(3,null,'horse')],['rabbit','lion']);
       ok(!E.tryMove(s,{do:'merge',a:1,b:2}),'merged without choosing a top');
@@ -33,19 +33,19 @@ async def run(browser, url):
       for(const [a,b] of [[1,2],[2,1]]){h=go(T([X(1,'bat',null,{psn:2}),X(2,null,'wolf',{dmg:3,psn:1})],[X(3,null,'horse')]),{do:'merge',a,b,top:1}).players[0].field[0];ok(!h.dmg&&!h.psn&&h.w==='bat'&&h.g==='wolf'&&E.halves(h)[0]===C('bat').top,'merge did not clear damage and poison')}
       // two of the same kind only add up; they can hunt, and are worth both animals as food
       h=go(T([X(1,null,'wolf',{dmg:2}),X(2,null,'lion')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:2}).players[0].field[0];ok(E.atk(h)===C('wolf').atk+C('lion').atk&&E.max(h)===C('wolf').hp+C('lion').hp&&E.hp(h)===E.max(h)&&E.halves(h)[0]===C('lion').top&&E.halves(h)[1]===C('wolf').low,'two strong ones merged wrong');
-      ok(E.meat({rule:E.RULE},h)===3&&E.meat({rule:E.RULE},X(1,'crab','orca'))===3,'food for a merged creature');
+      ok(E.meat({rule:E.RULE},h)===9&&E.meat({rule:E.RULE},X(1,'crab','orca'))===9,'food for a merged creature');
       h=go(T([X(1,'bat',null),X(2,'rabbit',null)],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0];ok(E.atk(h)===C('bat').atk+C('rabbit').atk&&!E.forager(h)&&E.merged(h),'two weak ones merged wrong');
       ok(!E.tryMove(T([X(1,'crab','horse'),X(2,null,'lion')],[]),{do:'merge',a:1,b:2,top:1}),'merged a merged creature');
       ok(go(T([X(1,'rabbit',null),X(2,null,'wolf')],[X(3,null,'horse')]),{do:'merge',a:1,b:2,top:1}).players[0].field[0].hid,'camouflage lost in the merge');
-      {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),t=go(T([a],[d]),{do:'attack',by:1,at:3});ok(r.dh===0&&E.max(a)-r.ah===20+r.toA,'healed from a kill');ok(t.players[0].food===10,'a weak kill is worth 1 food')}
-      ok(go(T([X(1,'crab','orca')],[X(3,null,'goat')]),{do:'attack',by:1,at:3}).players[0].food===11,'a strong kill is worth 2 food');
+      {const a=X(1,'crab','horse',{dmg:20}),d=X(3,'rabbit',null),r=E.fight(a,d),t=go(T([a],[d]),{do:'attack',by:1,at:3});ok(r.dh===0&&E.max(a)-r.ah===20+r.toA,'healed from a kill');ok(t.players[0].food===23,'a weak kill is worth 3 food')}
+      ok(go(T([X(1,'crab','orca')],[X(3,null,'goat')]),{do:'attack',by:1,at:3}).players[0].food===26,'a strong kill is worth 6 food');
       s=T([X(1,'crab',null)],[X(3,null,'horse')],['orca','goat','rabbit']);ok(E.tryMove(s,{do:'attack',by:1,at:3}),'a weak creature could not hunt');
-      m=go(s,{do:'forage',by:1});ok(m.players[0].food===10&&m.players[0].field[0].rest,'forage gives 1 food and tires');ok(!E.tryMove(m,{do:'forage',by:1}),'foraged twice');ok(!E.tryMove(T([X(1,null,'orca')],[]),{do:'forage',by:1}),'a strong creature foraged');
-      s.players[0].food=2;ok(!E.tryMove(s,{do:'play',card:'orca'}),'played without enough food');ok(go(s,{do:'play',card:'goat'}).players[0].food===1&&go(s,{do:'play',card:'rabbit'}).players[0].food===2,'wrong food cost');
-      // a full game: everyone gets one turn between a player's turns, then everyone except the last player gets one last hunt
-      {let g=E.newGame(['a','b','c'],{seed:3}),T=[];ok(g.players.map(p=>p.food).sort().join()==='2,2,3'&&g.players[g.first].food===3,'extra food for the first player');while(!g.over){const a=g.ask;if(a.do==='turn'){const id=g.round+(g.last?9:0)+':'+a.p;if(T.at(-1)!==id)T.push(id)}g=go(g,E.bot(E.view(g,a.p)))}
-        T.forEach((t,i)=>{if(i)ok((+T[i].split(':')[1]-+T[i-1].split(':')[1]+3)%3===1||g.ev.some(e=>e.e==='skip'),'turn order changed')})}
-      {let g=T([X(1,null,'lion'),X(2,'cobra',null)],[X(3,'rabbit',null,{hid:true})],['bat']);g.round=8;g.turn=1;g.ask={p:1,do:'turn'};g=go(g,end);ok(g.last&&g.ask.p===0&&E.moves(g).every(m=>m.do==='attack'||m.do==='end')&&E.moves(g).some(m=>m.do==='attack'&&m.at===3),'no last hunt for the first player');ok(go(g,{do:'attack',by:1,at:3}).over,'the game should end after the last hunt')}
+      m=go(s,{do:'forage',by:1});ok(m.players[0].food===24&&m.players[0].field[0].rest,'forage gives 4 food and tires');ok(!E.tryMove(m,{do:'forage',by:1}),'foraged twice');ok(!E.tryMove(T([X(1,null,'orca')],[]),{do:'forage',by:1}),'a strong creature foraged');
+      s.players[0].food=6;ok(!E.tryMove(s,{do:'play',card:'orca'}),'played without enough food');ok(go(s,{do:'play',card:'goat'}).players[0].food===2&&go(s,{do:'play',card:'rabbit'}).players[0].food===6,'wrong food cost');
+      // the same order from the first turn to the last, and earlier players start with more food
+      for(const n of [2,3,4,5]){let g=E.newGame(Array.from({length:n},(_,i)=>'p'+i),{seed:n}),P=[],b=0;const st=E.RULE.step[n-2];ok(E.ord(g).map(p=>g.players[p].food).every((f,k)=>f===E.RULE.food+st*(n-1-k)),'starting food');
+        let was=null;while(!g.over){const k=g.n,a=g.ask;if(a.do==='turn'&&(was!==a.p||n===1)){P.push(a.p);was=a.p}g=go(g,E.bot(E.view(g,a.p)));for(const e of g.ev)if(e.i>k&&e.e==='skip')P.push(e.p)}
+        ok(P.length<=8*n&&P.every((p,i)=>!i||p===(P[i-1]+1)%n),'turn order changed: '+P.join())}
       ok(!E.tryMove(m,hit),'merged and attacked in one turn');
       m=go(m,{do:'play',card:'rabbit'});ok(m.ask.p===1,'turn should be over after two actions');ok(!E.tryMove({...m,ask:{p:0,do:'turn'},turn:0,did:{play:1}},{do:'play',card:'lion'}),'two card plays in a turn');
       m=go(T([],[X(3,null,'horse')],['lion']),{do:'play',card:'lion'});ok(m.ask.p===1,'nothing left to do, but the turn went on');
@@ -58,8 +58,8 @@ async def run(browser, url):
       const F=(a,b)=>E.fight(X(1,null,a),X(3,null,b));
       ok(F('horse','giraffe').toA===C('giraffe').atk+N('giraffe','low')-N('horse','top'),'spines or dodge wrong');
       // food only for a hunter that survives, never for defending; armor does nothing for a hunter
-      {const a=go(T([X(1,'rabbit',null)],[X(3,null,'lion')]),{do:'attack',by:1,at:3}).players;ok(a[0].field.length===0&&a[1].food===9&&a[1].kills===1,'defending earned food');
-       const b=go(T([X(1,null,'goat',{dmg:4})],[X(3,'crab',null)]),{do:'attack',by:1,at:3}).players;ok(!b[0].field.length&&!b[1].field.length&&b[0].food===9,'a dead hunter ate')}
+      {const a=go(T([X(1,'rabbit',null)],[X(3,null,'lion')]),{do:'attack',by:1,at:3}).players;ok(a[0].field.length===0&&a[1].food===20&&a[1].kills===1,'defending earned food');
+       const b=go(T([X(1,null,'goat',{dmg:4})],[X(3,'crab',null)]),{do:'attack',by:1,at:3}).players;ok(!b[0].field.length&&!b[1].field.length&&b[0].food===20,'a dead hunter ate')}
       ok(F('ankylosaurus','lion').toA===C('lion').atk,'armor helped a hunter');
       ok(F('hippo','dunkleosteus').toD===C('hippo').atk+N('hippo','top')-N('dunkleosteus','top'),'bite or armor wrong');
       s=T([X(1,'crab','horse')],[X(3,'cobra','orca')]);const v=go(s,hit).players[0].field[0];ok(!v||v.psn===N('cobra','top')||v.dmg>0,'venom did nothing');
@@ -87,6 +87,8 @@ async def run(browser, url):
     p = await page(); await p.goto(url + "/cards/", wait_until="domcontentloaded"); await p.click("#solo")
     # the boxes on a card show its full, undamaged numbers, whatever was merged
     shows = await p.evaluate('''()=>[{w:'bat',g:'wolf',t:'bat'},{g:'lion',u:'gorilla',t:'lion'},{w:'bat',u:'rabbit',t:'bat'},{g:'lion'}].every(o=>{const E=WBT.E,x={id:1,w:null,g:null,dmg:2,...o},d=document.createElement('div');d.innerHTML=WBT.card(x);const n=q=>[...d.querySelectorAll(q+' i')].map(i=>i.textContent).join('');return n('.nb:not(.low)')===''+E.atk(x)&&n('.nb.low')===''+E.max(x)&&d.querySelector('.dm').textContent==='−2'})''')
+    icons = await p.evaluate('''()=>['bat','lion'].map(c=>{const E=WBT.E,d=document.createElement('div');d.innerHTML=WBT.card({id:c,w:E.C(c).weak?c:null,g:E.C(c).weak?null:c,t:null,dmg:0});return d.querySelector('.eat').textContent+'|'+(d.querySelector('.fee')?.textContent||'')}).join()''')
+    if icons != "3|,6|Cost 9": bad.append("food icons wrong: " + icons)
     if not shows: bad.append("a card's boxes don't show its real numbers")
     for _ in range(4000):
         if await p.evaluate(AUTO) == "over": break
