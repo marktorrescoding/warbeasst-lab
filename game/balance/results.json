@@ -969,9 +969,9 @@
       },
       {
         "kind": "extinct",
-        "percent": 18.2,
-        "plusMinus": 3.0,
-        "lives": 640
+        "percent": 18.0,
+        "plusMinus": 3.6,
+        "lives": 440
       },
       {
         "kind": "crosses",
@@ -1176,8 +1176,9 @@
         "lives": 50,
         "ability": {
           "name": "",
-          "text": "a heavy blow; if it lands, +1 attack and +1 defense. Now it does not hit at all"
-        }
+          "text": "a heavy blow; if it lands, +1 attack and +1 defense"
+        },
+        "note": "Today its special attack only gives +1 attack and +1 defense and does no damage. In the suggestion it hits too, 20% harder than a normal bite."
       },
       {
         "id": "grizzly",
@@ -1394,9 +1395,9 @@
       },
       {
         "id": "daeodon",
-        "percent": 25.8,
-        "plusMinus": 7.5,
-        "lives": 120,
+        "percent": 23.6,
+        "plusMinus": 7.0,
+        "lives": 140,
         "ability": {
           "name": "",
           "text": "breaks parts twice as fast; 17% more damage at full charge. Below full charge the attack does 9% more damage than now"
@@ -1404,9 +1405,9 @@
       },
       {
         "id": "gigantopithecus",
-        "percent": 19.2,
-        "plusMinus": 7.0,
-        "lives": 120,
+        "percent": 17.1,
+        "plusMinus": 6.0,
+        "lives": 140,
         "ability": {
           "name": "",
           "text": "full charge ignores dodge. The attack does 50% more damage than now"
@@ -1414,47 +1415,43 @@
       },
       {
         "id": "irishelk",
-        "percent": 14.0,
-        "plusMinus": 7.0,
-        "lives": 100,
+        "percent": 10.0,
+        "plusMinus": 10.5,
+        "lives": 40,
         "ability": {
           "name": "",
           "text": "full charge blinds. The attack does 35% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "mammoth",
-        "percent": 18.0,
-        "plusMinus": 7.5,
-        "lives": 100,
+        "percent": 22.5,
+        "plusMinus": 13.0,
+        "lives": 40,
         "ability": {
           "name": "",
           "text": "hits the body; full charge also hurts the legs. The attack does 2.1 times the damage it does now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "megatherium",
-        "percent": 17.0,
-        "plusMinus": 7.5,
-        "lives": 100,
+        "percent": 15.0,
+        "plusMinus": 11.0,
+        "lives": 40,
         "ability": {
           "name": "",
           "text": "full charge goes through guards. The attack does 40% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       },
       {
         "id": "smilodon",
-        "percent": 15.0,
-        "plusMinus": 7.0,
-        "lives": 100,
+        "percent": 20.0,
+        "plusMinus": 12.5,
+        "lives": 40,
         "ability": {
           "name": "",
           "text": "full charge makes the enemy bleed. The attack does 32% more damage than now"
-        },
-        "note": "The win rate is from before its last small correction; new runs are on their way."
+        }
       }
     ],
     "crosses": [
@@ -1618,7 +1615,8 @@
         "id": "reaper",
         "percent": 48.0,
         "plusMinus": 13.0,
-        "lives": 50
+        "lives": 50,
+        "note": "Your question, 10, 15 or 20% more damage at full charge: 54%, 61% and 55% in 112 runs each, without the package. The three are too close to tell apart, so I would keep the 15% that is in now."
       },
       {
         "id": "stampede",
