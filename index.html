@@ -1749,7 +1749,7 @@ function kitParts(t){const f=k=>(t.from&&t.from[k])||t.id,b=f('body'),h=f('head'
   // robot parts, stumps and plant roots are laid on afterwards by draw(); lk/tk/nk say which of legs, tail and snout the kit does itself
   const mok=L.type==='mech'&&!!KIT.legOf[l]&&!['none','arms'].includes(KIT.legOf[l][0]),lk=L.type==='none'||!!KIT.legOf[l]&&!L.roots&&(mok||!['mech','stump'].includes(L.type)),sting=t.fz&&t.fz.tail&&['armsting','whipsting'].includes(t.fz.tail.f),bk=Object.values(t.fz||{}).map(z=>z.f).filter(f=>FUSE[f]&&FUSE[f].blk),tk=!['stump','mech'].includes(t.tail),nk=!!KIT.headOf[n]&&t.snout!=='gone';
   const coil=['snake','worm'].includes(KIT.bodyOf[b][0]);
-  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null,ug:t.upg||null,gr:t.gear||null,fl:t.flora||null,pl:t.snout==='plasma'?1:0,gun:t.gun?1:0,mc:mok?1:0}}
+  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null,ug:t.upg||null,gr:t.gear||null,ag:t.aug&&t.aug.some(k=>k==='plates'||k==='venom')?t.aug.filter(k=>k==='plates'||k==='venom'):null,fl:t.flora||null,pl:t.snout==='plasma'?1:0,gun:t.gun?1:0,mc:mok?1:0}}
 const KSOL=new Map();
 function kitSolid(key,build){let R=KSOL.get(key);if(R)return R;
   const Q=build(),{R:RX,D:DY,V}=KV;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,zM=-1e9,zm=1e9;
@@ -2180,7 +2180,7 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
     const E=eye;hcn([E[0]-.12,E[1]-.02,E[2]+.1],[E[0]+.36,E[1]+.08,E[2]+.2],.22,.19,.03,S2);he([E[0]+.4,E[1]+.08,E[2]+.21],[.07,.2,.2],0,.02,{p:5,w:0,m:'#2c3440'});he([E[0]+.45,E[1]+.08,E[2]+.22],[.05,.15,.15],0,.01,{p:5,w:0,m:'#ff3b4d'});
     hcn([-.25,-.35,.35],[-.8,.15,.3],.1,.1,.02,{p:5,w:0,m:'#596679'});own.plasma=1}
   // ---- gear: built on the body like the upgrades, so it wraps the neck, chest or snout it sits on and shares its light
-  if(K.gr||K.fl||K.gun){const gr=K.gr,L3=(a,b,u)=>[0,1,2].map(j=>a[j]+(b[j]-a[j])*u),ad=(a,v,k)=>[0,1,2].map(j=>a[j]+v[j]*k),
+  if(K.gr||K.fl||K.gun||K.ag){const gr=K.gr,L3=(a,b,u)=>[0,1,2].map(j=>a[j]+(b[j]-a[j])*u),ad=(a,v,k)=>[0,1,2].map(j=>a[j]+v[j]*k),
     gsd=(p,fl)=>{let d=1e9;for(const e of Q){if(e.T||e.fl||e.off||e.p===5||!fl(e))continue;let b;if(e.A){const X=p[0]-e.A[0],Y=p[1]-e.A[1],Z=p[2]-e.A[2],B=e.B,h=Math.max(0,Math.min(1,(X*B[0]+Y*B[1]+Z*B[2])/e.l2));b=Math.hypot(X-B[0]*h,Y-B[1]*h,Z-B[2]*h)-(e.ra+(e.rb-e.ra)*h)}else if(e.r){const X=p[0]-e.c[0],Y=p[1]-e.c[1],Z=p[2]-e.c[2],a=e.a,u=(X*a[0]+Y*a[1]+Z*a[2])/e.r[0],v=(X*a[3]+Y*a[4]+Z*a[5])/e.r[1],w=(X*a[6]+Y*a[7]+Z*a[8])/e.r[2],q2=Math.sqrt(u*u+v*v+w*w);b=q2<1e-4?-Math.min(...e.r):q2*(q2-1)/Math.sqrt(u*u/(e.r[0]*e.r[0])+v*v/(e.r[1]*e.r[1])+w*w/(e.r[2]*e.r[2]))}else continue;if(b<d)d=b}return d},
     // the surface all the way round a cross-section: march out from a point inside along each direction until the body ends
     gring=(C,d,n,fl,mx)=>{if(gsd(C,fl)>0)return null;const u1=nrm3(Math.abs(d[2])<.9?crs3(d,[0,0,1]):crs3(d,[1,0,0])),u2=crs3(d,u1),S=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,u=[0,1,2].map(j=>u1[j]*Math.cos(a)+u2[j]*Math.sin(a));let t=0;while(t<mx&&gsd(ad(C,u,t),fl)<0)t+=mx/48;S.push({p:ad(C,u,t),u})}return S},
@@ -2218,6 +2218,19 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
         con(ad(at2(L*.1),nv,s*.04),ad(at2(L*.93),nv,-s*.005),s*.05,s*.045,s*.01,LE('#39e6f5'));
         for(const k of[.3,.5,.7])ell(at2(L*k),[s*.045,s*.21,s*.17],[...dv,...nrm3(crs3([0,0,1],dv)),0,0,1],s*.02,LE('#3f4a5a'));
         con(at2(L*.92),at2(L*1.03),s*.19,s*.17,s*.02,LE('#2c3440'));ell(ad(at2(-L*.3),[0,0,1],s*.1),[s*.05,s*.05,s*.04],0,s*.01,LE('#ff3b4d'));own.gun=1}}
+    // ---- implants built on the body. Armour plates: the back itself pushed out into five overlapping steel scutes, with dark seams and bolts down each seam
+    const AG=K.ag||[];
+    if(AG.includes('plates')&&!own.dome&&!up&&!coil){const th=Math.max(2,ry*.1),X0=-rx*.06,Y0=-ry*.8,reg=[rx*(hop?.62:.72),ry*.96,rz*1.5],n=5,x0=X0-reg[0]*.9,w=reg[0]*1.8/n,
+        pf=(x,y,z)=>{const u=(x-x0)/w,i=Math.floor(u),f=u-i;return f<.08||f>.96?'#3f4a5a':f<.3?(i%2?'#bcc8d6':'#dfe7f0'):(i%2?'#77859a':'#97a5b6')},e={p:5,w:0,m:'#97a5b6',R:Math.max(rx,ry*1.4,rz*1.4)};
+      ell([X0,Y0,0],reg,0,1,{...e,mf:pf,off:th,bu:ry*.07,bs:Math.min(...reg)*.8});ell([X0,Y0,0],reg,0,1,{...e,m:'#3f4a5a',off:th*1.3,rim:Math.max(1.5,ry*.05)});
+      for(let i=1;i<n;i++)for(const a of[.15,.7]){const C=[x0+i*w+w*.04,0,0],u=[0,-Math.cos(a),Math.sin(a)];let t2=0;while(t2<BB&&gsd(ad(C,u,t2),bodyF)<0)t2+=BB/80;if(t2>=BB)continue;const P=ad(C,u,t2+th*1.15),b=Math.max(1.2,ry*.055);ell(P,[b,b,b*.8],0,b*.3,LE('#2c3440'))}
+      own.aplates=1}
+    // Venom glands: swollen sacs at the jaw corner and under the throat, veined, with a duct running to the mouth
+    if(AG.includes('venom')){const jc=mouth.length?mouth[mouth.length-1]:[-.05,.5,.45],vm=(x,y,z)=>{const v=Math.sin(x/r*10+Math.sin(y/r*8)*2.2+z/r*5);return v>.78?'#4f7a1e':v<-.85?'#e4f4a0':'#bcdc48'},V={p:5,w:0,m:'#bcdc48',mf:vm};
+      const sk=(h,d,hF,mx)=>{const C=hw(h),u=nrm3([0,1,2].map(j=>hw(d)[j]-hw([0,0,0])[j]));let t2=0;while(t2<r*mx&&gsd(ad(C,u,t2),hF)<0)t2+=r/40;return t2<r*mx?{p:ad(C,u,t2),u}:null},Rg=Math.max(r,7);
+      const A1=sk([-.12,.32,0],[-.15,.3,.95],e=>!e.T&&!e.fl,3),A2=sk([-.25,.45,0],[-.15,1,.3],e=>e.p===1,1.4);
+      if(A1)ell(ad(A1.p,A1.u,Rg*.06),[Rg*.46,Rg*.33,Rg*.24],0,Rg*.1,V);if(A2)ell(ad(A2.p,A2.u,Rg*.06),[Rg*.36,Rg*.27,Rg*.3],0,Rg*.1,V);
+      if(A1){const M2=hw([jc[0]+.02,jc[1]+.02,jc[2]+.05]);con(ad(A1.p,A1.u,Rg*.12),M2,Rg*.05,Rg*.035,Rg*.03,{p:5,w:0,m:'#4f7a1e'})}own.avenom=1}
     // ---- plant and fungus grafts: rooted in the body's real surface, so vines wind right round it and stems stand on it
     if(K.fl){own.flora=1;const z=K.fl,q9=Math.max(9,Math.sqrt(rx*ry)*.42),mane=t.extra==='mane',lift=own.dome?ry*.17:wool?ry*.2:0,Vw=KV.V,UP=[0,-1,0],ln=nk>15&&std&&!mane,sum=(...L)=>nrm3([0,1,2].map(j=>L.reduce((a,[v,k])=>a+v[j]*k,0))),e5=(m,o)=>({p:5,w:0,m,...o}),FS=own.flp=[],bell=bf==='bell',gF=bell?neckF:bodyF,VS=own.flv=[],edge=(a,b,w)=>VS.push([a,[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w]);
       // the middle of the body at s (0 rump, 1 shoulders or up a long neck) and the way it runs there
@@ -2992,7 +3005,7 @@ function draw(t,uid,x){t=harmonize(t);
   // surgery implants: drawn like the limbs (curved, shaded, outlined), following the back and head
   if(t.aug){const A=t.aug,backY=(X,k)=>cy-ry*(k||(up?.9:.86))*Math.sqrt(Math.max(.04,1-((X-cx)/(rx*1.05))**2));
     // armour plates: overlapping curved scutes riding the back, bolted on, steel with a highlight
-    if(A.includes('plates')){const n=5;for(let i=0;i<n;i++){const f=i/(n-1),X=cx-rx*.62+f*rx*1.12,Y=backY(X,.78),w=rx*(.2+.06*Math.sin(f*Math.PI)),h=ry*(.32+.1*Math.sin(f*Math.PI)),sl=-.25;
+    if(A.includes('plates')&&!(KD&&KD.own.aplates)){const n=5;for(let i=0;i<n;i++){const f=i/(n-1),X=cx-rx*.62+f*rx*1.12,Y=backY(X,.78),w=rx*(.2+.06*Math.sin(f*Math.PI)),h=ry*(.32+.1*Math.sin(f*Math.PI)),sl=-.25;
       put([[X-w,Y+h*.55],[X-w*1.02,Y-h*.05],[X-w*.6,Y-h*.62],[X,Y-h*.78+sl],[X+w*.62,Y-h*.6],[X+w*1.02,Y-h*.02],[X+w,Y+h*.5],[X,Y+h*.72]],i%2?'#7f8b9c':'#95a1b2',{w:3.4,z:Math.max(1.8,h*.18),
         in:`<path d="M${F(X-w*.62)} ${F(Y-h*.32)}Q${F(X)} ${F(Y-h*.62)} ${F(X+w*.62)} ${F(Y-h*.32)}" stroke="#e8eef5" stroke-width="${F(Math.max(1.4,h*.1))}" fill="none" stroke-linecap="round" opacity=".75"/><circle cx="${F(X-w*.55)}" cy="${F(Y+h*.28)}" r="${F(Math.max(1.4,h*.08))}" fill="#3f4a5a"/><circle cx="${F(X+w*.55)}" cy="${F(Y+h*.28)}" r="${F(Math.max(1.4,h*.08))}" fill="#3f4a5a"/>`})}}
     // back quills: long tapered quills swept backwards, cream with dark bands and tips, longest in the middle
@@ -3011,7 +3024,7 @@ function draw(t,uid,x){t=harmonize(t);
       const ribs=[...Array(7)].map((_,i)=>{const a=Math.PI*(.68+i*.13);return `<path d="M${F(fx+r*.05)} ${F(fy)}L${F(fx+Math.cos(a)*R*.92)} ${F(fy+Math.sin(a)*R*.88)}" stroke="#8a2f14" stroke-width="${F(Math.max(1.6,r*.08))}" stroke-linecap="round"/>`}).join('');
       const fr=form(P,FC,{w:3,z:Math.max(2,r*.14),in:`<path d="M${F(fx-R*.95)} ${F(fy-R*.3)}A${F(R*.98)} ${F(R*.93)} 0 0 0 ${F(fx-R*.2)} ${F(fy+R*.9)}" stroke="#ffd25a" stroke-width="${F(Math.max(3,r*.2))}" fill="none" opacity=".85"/>${ribs}`});o.push(fr.ink+`<g class="eye">${fr.fill}</g>`)}
     // venom sacs: glossy swollen glands on the cheek and throat, with dark veins
-    if(A.includes('venom'))for(const[ox,oy,z] of [[.32,.58,.36],[-.02,.88,.27]]){const X=hx+r*ox,Y=hy+r*oy,R2=r*z,P=[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2;return[X+Math.cos(a)*R2*1.15,Y+Math.sin(a)*R2*(.85+.1*Math.sin(a*3))]});
+    if(A.includes('venom')&&!(KD&&KD.own.avenom))for(const[ox,oy,z] of [[.32,.58,.36],[-.02,.88,.27]]){const X=hx+r*ox,Y=hy+r*oy,R2=r*z,P=[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2;return[X+Math.cos(a)*R2*1.15,Y+Math.sin(a)*R2*(.85+.1*Math.sin(a*3))]});
       const vs=form(P,'#76d63a',{w:2.6,z:Math.max(1.4,R2*.25),in:`<path d="M${F(X-R2*.8)} ${F(Y+R2*.1)}q${F(R2*.4)} ${F(-R2*.3)} ${F(R2*.7)} ${F(R2*.05)}t${F(R2*.6)} ${F(-R2*.1)}" stroke="#2f6b1a" stroke-width="1.3" fill="none" opacity=".8"/><ellipse class="eye" cx="${F(X-R2*.35)}" cy="${F(Y-R2*.35)}" rx="${F(R2*.32)}" ry="${F(R2*.2)}" fill="#f2ffe0" opacity=".85"/>`});o.push(vs.ink+`<g class="eye">${vs.fill}</g>`)}
     // glow spots: soft bioluminescent photophores with a halo, scattered along the flank
     if(A.includes('glow')){const gid=`gl${uid}`;o.push(`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="#e8feff"/><stop offset=".35" stop-color="#7df9ff"/><stop offset="1" stop-color="#7df9ff" stop-opacity="0"/></radialGradient></defs><g class="eye">${[[-.55,.05,1],[-.25,.4,.8],[.08,.02,1.1],[.38,.36,.75],[-.68,.5,.7],[.6,.08,.85],[-.05,.62,.6]].map(([a,b,z])=>{const X=cx+rx*a,Y=cy+ry*(b-.4),R2=Math.max(2.2,ry*.085)*z;return `<circle cx="${F(X)}" cy="${F(Y)}" r="${F(R2*2.6)}" fill="url(#${gid})" opacity=".55"/><circle cx="${F(X)}" cy="${F(Y)}" r="${F(R2)}" fill="#c9fdff" stroke="#1d6f7a" stroke-width="1"/>`}).join('')}</g>`)}
@@ -3099,9 +3112,9 @@ const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.sl
 const METAL=['#dfe7f0','#bcc8d6','#97a5b6','#77859a','#596679','#3f4a5a','#2c3440','#39e6f5','#a9f6ff','#1593a5','#ff3b4d','#ff9aa3','#ffb02e','#ff7a1a'];
 const FLOPAL=['#ff6fa8','#e0405a','#d62a1f','#f7c21b','#6b3e1a','#6fb544','#3a7a3a','#9ab84a','#7a8a2a','#e08a2a','#b8ffb0','#f0d02a','#4f8f3f','#24562a','#a01838','#ffd75a','#fff6d8','#b03030','#4a1420','#5c6a1c','#a8a83c','#c8b84a','#fbf6ea','#e8dcc0','#ffb04a','#c8701e','#a85a18','#f6dc45','#b89414','#6fe07a','#8ff58a','#d8e8a0','#b87c12'];
 // colours too small in area to make a sprite's own palette but that must stay true: the tortoise's yellow stomach
-const GEARPAL=['#7a5640','#5a3e2c','#3b2a20','#24180f','#c8343c','#8e1e28','#561018','#8a8a52','#6f7a44','#4e5a30','#33391f','#9a8458','#f0e6cc','#d2c4a2','#a8987a','#e0b84a','#a8822c'];
+const AUGPAL=['#e4f4a0','#bcdc48','#8ab030','#4f7a1e','#2c4a12'],GEARPAL=['#7a5640','#5a3e2c','#3b2a20','#24180f','#c8343c','#8e1e28','#561018','#8a8a52','#6f7a44','#4e5a30','#33391f','#9a8458','#f0e6cc','#d2c4a2','#a8987a','#e0b84a','#a8822c'];
 const PALX={tortoise:['#f0cd4a','#dcb43c','#bd9331','#977128','#6e5120'],firefly:['#fff8b0','#fff07a','#e8d060','#f08a48','#d8662e','#a8481e','#70301a']};
-function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette,PALX[id]||[]);else if(id==='cyber')P=P.concat(METAL);else if(id==='gear')P=P.concat(METAL,GEARPAL);else if(id==='flora')P=P.concat(FLOPAL);}return P.length?P.map(hex2).concat(DETAIL):null}
+function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette,PALX[id]||[]);else if(id==='cyber')P=P.concat(METAL);else if(id==='gear')P=P.concat(METAL,GEARPAL);else if(id==='flora')P=P.concat(FLOPAL);else if(id==='aug')P=P.concat(METAL,AUGPAL);}return P.length?P.map(hex2).concat(DETAIL):null}
 function quantize(d,P){
   const a=d.data,w=d.width,h=d.height,op=new Uint8Array(w*h);
   for(let i=0;i<w*h;i++){const j=i*4;if(a[j+3]<110){a[j+3]=0;continue}op[i]=1;a[j+3]=255;let r=a[j],g=a[j+1],b=a[j+2];

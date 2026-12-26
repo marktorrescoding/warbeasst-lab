@@ -327,3 +327,21 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 - Smilodon still a little bear-like from the side; tarantula-style legs on many bugs are plain rods; armadillo and hippo fine but plain.
 - Ostrich body parts on other animals keep the white wing plumes, which can look like sticks.
 - The mole-rat is left for the owner.
+
+## 2026-12-26 06:00 (`claude/art-pass-20261226-0558`)
+
+**Changed** (both parts)
+- **Armour plates (implant `plates`):** built by the kit (`K.ag`, block `// ---- implants built on the body`): an `off` shell of the back (like the cloak) in five scutes, each with a light leading edge, dark seams and a rim, and two bolts per seam. Skipped on shells (`own.dome`), upright and coiled bodies, which keep the 2D plates.
+- **Venom glands (implant `venom`):** a veined pale green sac on the cheek, found by marching out from inside the head past every element (so it sits over a mane), a throat sac found against the head only, and a dark duct to the mouth corner. `own.aplates`/`own.avenom` skip the 2D versions.
+- Palette `'aug'` now exists in `palOf` (`METAL` + `AUGPAL`): before, implanted creatures had no extra palette, so new implant colours were quantized to the animal's own.
+- `art_contact.py` parts sheet shows every implant on lion, croc and eagle (was one random body each).
+
+**Before/after:** plates were grey pebbles floating above the back, now a fitted steel saddle; venom was a green pacifier ball in the mouth, now a gland on the cheek.
+
+**Parts still weak (next time)**
+- Venom throat sac mostly hidden; cheek gland small on the croc.
+- Crest, spines, crown, frills, glow and third eye implants are still 2D overlays; glow spots barely show on the croc; crest small on the croc.
+- Piston-leg rams too fine at battle size; jet wing engine pod hidden; railgun hidden by manes; Plasma maw scope covers small bird eyes.
+
+**Still weak (next time)**
+- Smilodon a little bear-like; bug legs plain rods; ostrich plumes on hybrids look like sticks.
