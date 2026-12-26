@@ -573,3 +573,5 @@ The 2026-12-26 04:00 pass moved the last two robotic limbs into the body kit. Pi
 
 
 The 06:00 pass built two surgery implants into the body kit. Armour plates used to be five grey pebbles floating above the back; now the animal's own back is pushed out into five overlapping steel scutes with dark seams and bolts, so they follow a lion's shoulders or a crocodile's long low back. Venom glands used to be a green ball stuck in the mouth; now a veined, pale green sac swells on the cheek (over the mane if there is one), with a dark duct running to the corner of the mouth, plus a throat sac under the jaw.
+
+The 08:00 pass built two more implants into the body kit. Back quills used to be a flat fan pasted over the back (tiny on a crocodile); now eleven banded cream quills grow out of the back's own skin, fanned left and right of the spine and raked back, longest over the middle, sized to the animal. The Horn crown used to float above the head as flat spikes; now five ridged bone horns are rooted in a ring round the skull, curving up, out and back, and stand clear of a mane.

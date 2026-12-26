@@ -1759,7 +1759,7 @@ function kitParts(t){const f=k=>(t.from&&t.from[k])||t.id,b=f('body'),h=f('head'
   // robot parts, stumps and plant roots are laid on afterwards by draw(); lk/tk/nk say which of legs, tail and snout the kit does itself
   const mok=L.type==='mech'&&!!KIT.legOf[l]&&!['none','arms'].includes(KIT.legOf[l][0]),lk=L.type==='none'||!!KIT.legOf[l]&&!L.roots&&(mok||!['mech','stump'].includes(L.type)),sting=t.fz&&t.fz.tail&&['armsting','whipsting'].includes(t.fz.tail.f),bk=Object.values(t.fz||{}).map(z=>z.f).filter(f=>FUSE[f]&&FUSE[f].blk),tk=!['stump','mech'].includes(t.tail),nk=!!KIT.headOf[n]&&t.snout!=='gone';
   const coil=['snake','worm'].includes(KIT.bodyOf[b][0]);
-  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null,ug:t.upg||null,gr:t.gear||null,ag:t.aug&&t.aug.some(k=>k==='plates'||k==='venom')?t.aug.filter(k=>k==='plates'||k==='venom'):null,fl:t.flora||null,pl:t.snout==='plasma'?1:0,gun:t.gun?1:0,mc:mok?1:0}}
+  return{b,h:nk?n:h,l:lk&&L.type!=='none'&&!(t.fz&&t.fz.legs&&['hydra','moonshot','extinct'].includes(t.fz.legs.f))?l:null,lk,tk,nk,T:t.tail==='none'||!tk||coil&&KIT.bodyOf[T]&&KIT.bodyOf[T][0]==='snake'?'none':t.tail==='tesla'?'tesla':sting?'scorp':KIT.tailOf[T]&&KIT.tailOf[T]!=='none'?KIT.tailOf[T]:KIT.tailBy[t.tail]||'thin',Ts:T,gold:sting,bk,e:t.ears!=='none'&&(KIT.earOf[e]||KIT.crest[e])?e:null,x:f('extra'),coat:f('pattern'),w:t.wings==='flipper'&&!(t.fz&&t.fz.wings)?f('wings'):null,wg:['feather','bat','butterfly','jet'].includes(t.wings)?t.wings:null,ws:f('wings'),wf:t.fz&&t.fz.wings?t.fz.wings.f:null,ug:t.upg||null,gr:t.gear||null,ag:t.aug&&t.aug.some(k=>AGK.includes(k))?t.aug.filter(k=>AGK.includes(k)):null,fl:t.flora||null,pl:t.snout==='plasma'?1:0,gun:t.gun?1:0,mc:mok?1:0}}
 const KSOL=new Map();
 function kitSolid(key,build){let R=KSOL.get(key);if(R)return R;
   const Q=build(),{R:RX,D:DY,V}=KV;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,zM=-1e9,zm=1e9;
@@ -2248,6 +2248,19 @@ function kitMake(t,K,o){const{rx,ry,G,cx,uid,x,FV,F2}=o,r=o.r*(KIT.bodyOf[K.b][0
       const A1=sk([-.12,.32,0],[-.15,.3,.95],e=>!e.T&&!e.fl,3),A2=sk([-.25,.45,0],[-.15,1,.3],e=>e.p===1,1.4);
       if(A1)ell(ad(A1.p,A1.u,Rg*.06),[Rg*.46,Rg*.33,Rg*.24],0,Rg*.1,V);if(A2)ell(ad(A2.p,A2.u,Rg*.06),[Rg*.36,Rg*.27,Rg*.3],0,Rg*.1,V);
       if(A1){const M2=hw([jc[0]+.02,jc[1]+.02,jc[2]+.05]);con(ad(A1.p,A1.u,Rg*.12),M2,Rg*.05,Rg*.035,Rg*.03,{p:5,w:0,m:'#4f7a1e'})}own.avenom=1}
+    // Back quills: a row of long banded quills rooted in the back's own skin, raked back and fanned across the spine, longest over the middle
+    if(AG.includes('spines')&&!up&&!coil){const n=11,H=Math.max(ry,rx*.3),qm=(A,d,L)=>(x,y,z)=>{const u=((x-A[0])*d[0]+(y-A[1])*d[1]+(z-A[2])*d[2])/L;return u>.88||(u>.6&&u<.7)?'#3b2a1e':u<.22?'#c9b892':'#efe4cc'};
+      for(let i=0;i<n;i++){const f=i/(n-1),X=(-.64+f*1.1)*rx,a=[-.45,.05,.42][i%3],C=[X,ry*.1,0],u=[0,-Math.cos(a),Math.sin(a)];let t2=0;while(t2<BB&&gsd(ad(C,u,t2),bodyF)<0)t2+=BB/80;if(t2>=BB)continue;
+        const S=ad(C,u,t2),L=H*(.7+.7*Math.sin(Math.PI*(.12+f*.76)))*(i%3===1?1:.82),d=nrm3([-.9-.25*(1-f),-Math.cos(a),Math.sin(a)*.9]),A=ad(S,u,-L*.1),M=ad(ad(A,d,L*.55),[0,-1,0],L*.05),T=ad(A,d,L),w=Math.max(1.6,L*.095),e={p:5,w:0,m:'#efe4cc',mf:qm(A,d,L)};
+        con(A,M,w,w*.62,w*.3,e);con(M,T,w*.62,Math.max(.4,w*.12),w*.15,e)}
+      own.aspines=1}
+    // Horn crown: five ridged bone horns rooted in a ring round the top of the skull, curving up, out and back
+    if(AG.includes('crown')){const wv=v=>[0,1,2].map(i=>hx3[i]*v[0]+hy3[i]*v[1]+hz3[i]*v[2]),O3=hw([-.05,-.05,0]),hF=e=>e.p===1,Rg=Math.max(r,7),bk=wv([-1,0,0]);
+      for(let i=0;i<5;i++){const th=i*1.2566+.2,hz=[Math.cos(th)*.6,0,Math.sin(th)*.6],D=nrm3(wv([hz[0]-.15,-.8,hz[2]])),out=nrm3(wv(hz));let t2=0;while(t2<Rg*2.5&&gsd(ad(O3,D,t2),hF)<0)t2+=Rg/40;if(t2>=Rg*2.5)continue;
+        const L=Rg*(i===0?1.3:i===2||i===3?.95:1.1)*(t.extra==='mane'?1.25:1),S=ad(O3,D,t2),A=ad(S,D,-L*.18),M=ad(ad(A,D,L*.62),out,L*.08),T=ad(ad(ad(A,D,L*.95),out,L*.3),bk,L*.32),w=Rg*.2,c0=i%2?'#d8c7a2':'#efe4cc',
+          e={p:5,w:0,m:c0,mf:(x,y,z)=>{const u=((x-A[0])*D[0]+(y-A[1])*D[1]+(z-A[2])*D[2])/L;return u>.82?'#f7f0df':Math.sin(u*22)>.55?'#a8936c':c0}};
+        con(A,M,w,w*.62,w*.25,e);con(M,T,w*.62,Math.max(.5,w*.1),w*.12,e)}
+      own.acrown=1}
     // ---- plant and fungus grafts: rooted in the body's real surface, so vines wind right round it and stems stand on it
     if(K.fl){own.flora=1;const z=K.fl,q9=Math.max(9,Math.sqrt(rx*ry)*.42),mane=t.extra==='mane',lift=own.dome?ry*.17:wool?ry*.2:0,Vw=KV.V,UP=[0,-1,0],ln=nk>15&&std&&!mane,sum=(...L)=>nrm3([0,1,2].map(j=>L.reduce((a,[v,k])=>a+v[j]*k,0))),e5=(m,o)=>({p:5,w:0,m,...o}),FS=own.flp=[],bell=bf==='bell',gF=bell?neckF:bodyF,VS=own.flv=[],edge=(a,b,w)=>VS.push([a,[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w]);
       // the middle of the body at s (0 rump, 1 shoulders or up a long neck) and the way it runs there
@@ -3030,14 +3043,14 @@ function draw(t,uid,x){t=harmonize(t);
       put([[X-w,Y+h*.55],[X-w*1.02,Y-h*.05],[X-w*.6,Y-h*.62],[X,Y-h*.78+sl],[X+w*.62,Y-h*.6],[X+w*1.02,Y-h*.02],[X+w,Y+h*.5],[X,Y+h*.72]],i%2?'#7f8b9c':'#95a1b2',{w:3.4,z:Math.max(1.8,h*.18),
         in:`<path d="M${F(X-w*.62)} ${F(Y-h*.32)}Q${F(X)} ${F(Y-h*.62)} ${F(X+w*.62)} ${F(Y-h*.32)}" stroke="#e8eef5" stroke-width="${F(Math.max(1.4,h*.1))}" fill="none" stroke-linecap="round" opacity=".75"/><circle cx="${F(X-w*.55)}" cy="${F(Y+h*.28)}" r="${F(Math.max(1.4,h*.08))}" fill="#3f4a5a"/><circle cx="${F(X+w*.55)}" cy="${F(Y+h*.28)}" r="${F(Math.max(1.4,h*.08))}" fill="#3f4a5a"/>`})}}
     // back quills: long tapered quills swept backwards, cream with dark bands and tips, longest in the middle
-    if(A.includes('spines')){const n=11;for(let i=n-1;i>=0;i--){const f=i/(n-1),X=cx-rx*.72+f*rx*1.25,Y=backY(X)+2,L=ry*(.55+.55*Math.sin(f*Math.PI))*(i%2?.82:1),ang=-Math.PI*.5-.75+f*.25,ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L,mx=(X+ex)/2+Math.cos(ang-Math.PI/2)*L*.08,my=(Y+ey)/2+Math.sin(ang-Math.PI/2)*L*.08;
+    if(A.includes('spines')&&!(KD&&KD.own.aspines)){const n=11;for(let i=n-1;i>=0;i--){const f=i/(n-1),X=cx-rx*.72+f*rx*1.25,Y=backY(X)+2,L=ry*(.55+.55*Math.sin(f*Math.PI))*(i%2?.82:1),ang=-Math.PI*.5-.75+f*.25,ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L,mx=(X+ex)/2+Math.cos(ang-Math.PI/2)*L*.08,my=(Y+ey)/2+Math.sin(ang-Math.PI/2)*L*.08;
       const P=tube([[X,Y],[mx,my],[ex,ey]],[Math.max(4,ry*.12),Math.max(2.6,ry*.07),.6]);
       put(P,'#efe4cc',{w:2.4,z:1.2,in:`<path d="M${F(X+(ex-X)*.55)} ${F(Y+(ey-Y)*.55)}L${F(X+(ex-X)*.68)} ${F(Y+(ey-Y)*.68)}M${F(X+(ex-X)*.82)} ${F(Y+(ey-Y)*.82)}L${F(ex)} ${F(ey)}" stroke="#3b2a1e" stroke-width="${F(Math.max(3,ry*.1))}" stroke-linecap="round"/>`})}}
     // bone crest: a curved, ridged blade of bone sweeping back off the skull
     if(A.includes('crest')){const C=[[.42,-.8],[.3,-1.12],[.18,-1.02],[.02,-1.42],[-.14,-1.2],[-.36,-1.72],[-.52,-1.36],[-.82,-1.92],[-.92,-1.42],[-1.32,-1.86],[-1.18,-1.3],[-1,-.9],[-.8,-.66],[-.4,-.82],[0,-.9]].map(([a,b])=>[hx+r*a,hy+r*(b+.28)]);
       put(C,'#e6dabd',{w:3.4,hard:1,z:Math.max(2,r*.14),in:`<path d="M${F(hx+r*.3)} ${F(hy-r*.6)}L${F(hx-r*.95)} ${F(hy-r*.58)}" stroke="#b9a479" stroke-width="${F(Math.max(2,r*.16))}" stroke-linecap="round" opacity=".8"/>`+[[.02,-1.42],[-.36,-1.72],[-.82,-1.92],[-1.32,-1.86]].map(([a,b])=>`<path d="M${F(hx+r*(a*.55-.2))} ${F(hy-r*.67)}L${F(hx+r*(a-.02))} ${F(hy+r*(b+.4))}" stroke="#c4b086" stroke-width="${F(Math.max(1.2,r*.05))}" stroke-linecap="round"/>`).join('')})}
     // horn crown: a ring of short curved horns, ridged, rooted around the top of the head
-    if(A.includes('crown'))for(let i=0;i<5;i++){const a=Math.PI*(1.12+i*.19),bx=hx+Math.cos(a)*r*.88,by=hy+Math.sin(a)*r*.88,L=r*(i===2?.78:.6),c2=a-.45,ex=bx+Math.cos(a)*L+Math.cos(c2)*L*.25,ey=by+Math.sin(a)*L+Math.sin(c2)*L*.25;
+    if(A.includes('crown')&&!(KD&&KD.own.acrown))for(let i=0;i<5;i++){const a=Math.PI*(1.12+i*.19),bx=hx+Math.cos(a)*r*.88,by=hy+Math.sin(a)*r*.88,L=r*(i===2?.78:.6),c2=a-.45,ex=bx+Math.cos(a)*L+Math.cos(c2)*L*.25,ey=by+Math.sin(a)*L+Math.sin(c2)*L*.25;
       const P=tube([[bx,by],[bx+Math.cos(a)*L*.55,by+Math.sin(a)*L*.55],[ex,ey]],[Math.max(5,r*.26),Math.max(3,r*.15),.8]);
       put(P,i%2?'#d8c7a2':'#efe4cc',{w:2.6,z:1.4,in:`<path d="M${F(bx+Math.cos(a)*L*.3-Math.sin(a)*r*.1)} ${F(by+Math.sin(a)*L*.3+Math.cos(a)*r*.1)}l${F(Math.sin(a)*r*.2)} ${F(-Math.cos(a)*r*.2)}" stroke="#a8936c" stroke-width="1.6"/>`})}
     // neck frills: a scalloped fan of skin behind the head, with ribs and a darker rim
@@ -3133,7 +3146,7 @@ const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.sl
 const METAL=['#dfe7f0','#bcc8d6','#97a5b6','#77859a','#596679','#3f4a5a','#2c3440','#39e6f5','#a9f6ff','#1593a5','#ff3b4d','#ff9aa3','#ffb02e','#ff7a1a'];
 const FLOPAL=['#ff6fa8','#e0405a','#d62a1f','#f7c21b','#6b3e1a','#6fb544','#3a7a3a','#9ab84a','#7a8a2a','#e08a2a','#b8ffb0','#f0d02a','#4f8f3f','#24562a','#a01838','#ffd75a','#fff6d8','#b03030','#4a1420','#5c6a1c','#a8a83c','#c8b84a','#fbf6ea','#e8dcc0','#ffb04a','#c8701e','#a85a18','#f6dc45','#b89414','#6fe07a','#8ff58a','#d8e8a0','#b87c12'];
 // colours too small in area to make a sprite's own palette but that must stay true: the tortoise's yellow stomach
-const AUGPAL=['#e4f4a0','#bcdc48','#8ab030','#4f7a1e','#2c4a12'],GEARPAL=['#7a5640','#5a3e2c','#3b2a20','#24180f','#c8343c','#8e1e28','#561018','#8a8a52','#6f7a44','#4e5a30','#33391f','#9a8458','#f0e6cc','#d2c4a2','#a8987a','#e0b84a','#a8822c'];
+const AGK=['plates','venom','spines','crown'],AUGPAL=['#e4f4a0','#bcdc48','#8ab030','#4f7a1e','#2c4a12','#f7f0df','#efe4cc','#d8c7a2','#c9b892','#a8936c','#3b2a1e'],GEARPAL=['#7a5640','#5a3e2c','#3b2a20','#24180f','#c8343c','#8e1e28','#561018','#8a8a52','#6f7a44','#4e5a30','#33391f','#9a8458','#f0e6cc','#d2c4a2','#a8987a','#e0b84a','#a8822c'];
 const PALX={tortoise:['#f0cd4a','#dcb43c','#bd9331','#977128','#6e5120'],firefly:['#fff8b0','#fff07a','#e8d060','#f08a48','#d8662e','#a8481e','#70301a']};
 function palOf(ids){if(!ARTLIB)return null;let P=[];for(const id of ids){const e=ARTLIB.species[id];if(e)P=P.concat(e.palette,PALX[id]||[]);else if(id==='cyber')P=P.concat(METAL);else if(id==='gear')P=P.concat(METAL,GEARPAL);else if(id==='flora')P=P.concat(FLOPAL);else if(id==='aug')P=P.concat(METAL,AUGPAL);}return P.length?P.map(hex2).concat(DETAIL):null}
 function quantize(d,P){

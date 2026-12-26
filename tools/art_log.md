@@ -359,3 +359,20 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 **Still weak (next time)**
 - Honeybee abdomen mostly hidden by its wings; gem beetle keeps the Hercules head horn (it carries the part); whip spider body dark.
 - Smilodon a little bear-like. The mole-rat is left for the owner.
+
+## 2026-12-26 08:00 (`claude/art-pass-20261226-0758`)
+
+**Changed** (both parts)
+- **Back quills (implant `spines`):** built by the kit (block after the venom glands). Eleven quills, each found by marching up from inside the back (`gsd` on `bodyF`) at three angles round the spine, so they fan across it; raked back, longest over the middle, length from `max(ry, rx*.3)` so a croc gets real quills. Cream with a tan base, a dark band and a dark tip (`mf` along the quill). Skipped on upright and coiled bodies (2D kept).
+- **Horn crown (implant `crown`):** five horns rooted on the head's own surface (marched out from inside the skull along a ring of head-space directions, `e.p===1`), curving up, out and back; ridged bands and a pale tip; 25% longer when there's a mane so they clear it.
+- `AGK` lists the implants the kit builds (`plates`, `venom`, `spines`, `crown`); `kitParts` passes only those as `K.ag`. Bone colours added to `AUGPAL`. `own.aspines`/`own.acrown` skip the 2D versions.
+
+**Before/after:** quills were a flat fan sticking off the back (on the croc a row of white ticks); now rooted, banded quills that follow the back. Crown horns floated above the croc's head; now they grow from the skull.
+
+**Parts still weak (next time)**
+- Crest, frills, glow spots and third eye implants are still 2D overlays (glow spots are flat circles, frill a flat orange fan behind the head).
+- Venom throat sac mostly hidden; piston-leg rams too fine at battle size; jet wing engine pod hidden; railgun hidden by manes.
+- Quills partly hidden under an eagle's raised wing.
+
+**Still weak (next time)**
+- Smilodon a little bear-like; ostrich plumes on hybrids look like sticks; honeybee abdomen hidden by wings.
