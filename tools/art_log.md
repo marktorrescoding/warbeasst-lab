@@ -255,3 +255,23 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 - Cactus body spines are smudges on fur; cactus on a dumbo octopus is mostly hidden; upright winged birds hide mushrooms behind the wing.
 - Plant grafts take longer to draw the first time (about 100 ms more).
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
+
+## 2026-12-26 02:00 (`claude/art-pass-20261226-0158`)
+
+**Changed** (all parts)
+- **Plasma maw (robotic snout):** the kit now builds the animal's own head (`kitParts` no longer drops it for `plasma`) and adds, in `kitMake` (`K.pl`, block `// ---- Plasma maw`), steel plates above and below the `mouth` polyline with a cyan seam between, a steel cap and glow at the mouth's front, steel fangs, a red-lensed scope beside `eye`, and a cable down the neck. Beaks get a steel sheath and a lit stripe. The old 2D steel box head is no longer reached for kit bodies.
+- **Shoulder railgun (robotic extra):** built in the gear block (`K.gun`, which now opens it): marches up from behind the shoulders to the skin, a steel strap round the chest (`gring`/`band`), a pivot and base plate, housing, twin rails with a cyan core, three coil bands, a muzzle cap and a red lamp. `own.gun` skips the old floating 2D cannon (still used for upright and coiled bodies).
+- **Shock muzzle on beaks:** two steel rings and three bars round the beak, a cyan electrode and a strap over the head.
+- `art_contact.py` parts sheet adds the Plasma maw and Shoulder railgun on croc, lion, eagle and giraffe.
+
+**Before/after:** before, the plasma maw replaced the head with a boxy helmet and the railgun hovered over the back on a post; now both sit on the animal and follow its shape. No species sprites changed (pure species have no robotics).
+
+**Parts still weak (next time)**
+- Railgun on maned bodies (lion): the mane hides most of the barrel. Railgun on upright and coiled bodies is still the old 2D cannon.
+- Plasma maw's scope covers half the eye on small bird heads.
+- Piston legs (`mech`) and Jet wings still look pasted on: flat grey tubes and blue blades not grown from the hip or shoulder.
+- Bone charm small on croc and eagle; banner flag small on large bodies; chainmail mane reads as a spiky collar; eagle far-wing Kevlar spar pokes up.
+- Gear and robotics aren't drawn by the kit on non-kit bodies (gorilla, plants, abominations).
+
+**Still weak (next time)**
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
