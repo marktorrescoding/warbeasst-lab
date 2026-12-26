@@ -3,7 +3,7 @@
 // Moves. Draft: {keep:[card,card]}. A turn is one card play plus one attack or merge, in any order, until {do:'end'}:
 // {do:'play',card} {do:'attack',by,at} {do:'merge',a,b,top}: a is the weak one, b the strong one, top is 'w' or 'g', whose top half goes on top
 (function(G){
-const{CARDS,KW}=G.WBD,V=4;
+const{CARDS,KW}=G.WBD,V=5;
 // turn: 'two' = a play and an attack or merge; 'three' = a play, an attack and a merge; 'one' = a single action
 const RULE={rounds:8,turn:'two',pack:8,keep:2,passes:3};
 const C=id=>CARDS[id];
@@ -12,7 +12,7 @@ const shuffle=(s,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(s)*(i
 
 // ---------- a creature in play ----------
 // {id, w (weak card), g (strong card), t (hybrids: 'w' or 'g', the card whose top half shows), dmg (damage so far), psn (poison waiting for its next turn),
-//  rest (2 after a hybrid attacks, counts down at the start of its owner's turns), fresh (played this turn: in the "Just played" area until the turn ends), hid (camouflaged)}
+//  rest (2 after a hybrid attacks or a Slow one is played or merged: no attacking or merging until it's 0; counts down at the start of its owner's turns), fresh (played this turn: in the "Just played" area until the turn ends), hid (camouflaged)}
 const num=(x,k)=>x.w&&x.g?C(x.w)[k]*10+C(x.g)[k]:C(x.w||x.g)[k]; // the whole game: purple is the tens, green the ones
 const atk=x=>num(x,'atk'),max=x=>num(x,'hp'),hp=x=>max(x)-x.dmg,merged=x=>!!(x.w&&x.g),power=x=>atk(x)+hp(x);
 // The halves in use: top and bottom of the same card, or of two cards once merged. val adds up a term, so Armor 2 over Armor 3 is Armor 5.
@@ -25,7 +25,9 @@ const ready=x=>!x.fresh&&!x.rest;
 // What an attack will do, before it is done. The screen shows this and the rules use it, so they can never disagree. Nothing is left to chance.
 function fight(a,d){
   const toD=Math.max(0,atk(a)+val(a,'bite')-val(d,'armor')),toA=Math.max(0,atk(d)+val(d,'spines')-val(a,'armor')-val(a,'dodge'));
-  return{toD,toA,dh:Math.max(0,hp(d)-toD),ah:Math.max(0,hp(a)-toA)}}
+  // An attacker that kills and lives eats its kill: it heals by the dead creature's full health. That's what makes striking first worth it.
+  const dh=Math.max(0,hp(d)-toD),left=Math.max(0,hp(a)-toA),eat=dh<=0&&left>0?Math.min(max(d),max(a)-left):0;
+  return{toD,toA,dh,ah:left+eat,eat}}
 // Carry a worked-out attack through on the table. x attacks y.
 function strike(s,x,y,r){
   const P=s.players[find(s,x.id).p],Q=s.players[find(s,y.id).p];
@@ -34,7 +36,9 @@ function strike(s,x,y,r){
   P.field=P.field.filter(z=>hp(z)>0);Q.field=Q.field.filter(z=>hp(z)>0)}
 
 const say=(s,e)=>{s.n++;s.ev.push({i:s.n,...e});if(s.ev.length>60)s.ev.shift()},snap=x=>({...x});
-const fresh=(id,c)=>{const x={id,w:C(c).weak?c:null,g:C(c).weak?null:c,t:null,dmg:0,psn:0,rest:0,fresh:true,hid:false};x.hid=has(x,'camo');return x};
+// Camouflage and Slow both start when a creature is played or merged.
+const settle=x=>{x.hid=has(x,'camo');if(has(x,'slow'))x.rest=2;return x};
+const fresh=(id,c)=>{const x={id,w:C(c).weak?c:null,g:C(c).weak?null:c,t:null,dmg:0,psn:0,rest:0,fresh:true,hid:false};return settle(x)};
 function newGame(who,o={}){
   const s={v:V,seed:o.seed==null?Math.floor(Math.random()*2**31):o.seed,rule:{...RULE,...o.rule},n:0,ev:[],players:who.map(w=>typeof w==='string'?{n:w,bot:2}:w).map(w=>({n:w.n,bot:w.bot||0,hand:[],field:[],kills:0})),packs:[],pass:1,turn:0,round:0,uid:0,did:{},over:null};
   // Every pack is half weak, half strong, so everyone can merge something.
@@ -45,11 +49,11 @@ function newGame(who,o={}){
 // Which kinds of action are still open this turn.
 const open=s=>{const d=s.did,t=s.rule.turn,any=d.play||d.attack||d.merge;return t==='one'?{play:!any,attack:!any,merge:!any}:t==='three'?{play:!d.play,attack:!d.attack,merge:!d.merge}:{play:!d.play,attack:!d.attack&&!d.merge,merge:!d.attack&&!d.merge}};
 // x (weak) and y (strong) become one creature, in x's place.
-const join=(x,y,t)=>{Object.assign(x,{g:y.g,t,dmg:x.dmg+y.dmg,psn:Math.max(x.psn,y.psn),rest:Math.max(x.rest,y.rest)});x.hid=has(x,'camo')};
+const join=(x,y,t)=>{Object.assign(x,{g:y.g,t,dmg:x.dmg+y.dmg,psn:Math.max(x.psn,y.psn),rest:Math.max(x.rest,y.rest)});settle(x)};
 function moves(s){ // everything the player on turn may do
   const p=s.turn,me=s.players[p],o=open(s),M=[];
   if(o.play)for(const card of me.hand)M.push({do:'play',card});
-  if(o.merge){const F=me.field.filter(x=>!x.fresh&&!merged(x));for(const a of F.filter(x=>x.w))for(const b of F.filter(x=>x.g))for(const top of['w','g'])M.push({do:'merge',a:a.id,b:b.id,top})}
+  if(o.merge){const F=me.field.filter(x=>ready(x)&&!merged(x));for(const a of F.filter(x=>x.w))for(const b of F.filter(x=>x.g))for(const top of['w','g'])M.push({do:'merge',a:a.id,b:b.id,top})}
   if(o.attack)for(const a of me.field.filter(ready))s.players.forEach((q,j)=>{if(j!==p)for(const d of q.field)if(canHit(s,j,d))M.push({do:'attack',by:a.id,at:d.id})});
   M.push({do:'end'});return M}
 
@@ -81,7 +85,7 @@ function apply(s0,m){ // throws when the move isn't allowed
   if(!o[m.do])no('no such action left this turn');
   if(m.do==='play'){if(!me.hand.includes(m.card))no('not in hand');me.hand=me.hand.filter(c=>c!==m.card);
     me.field.push(fresh(++s.uid,m.card));say(s,{e:'play',p,c:m.card})}
-  else if(m.do==='merge'){const x=me.field.find(y=>y.id===m.a),y=me.field.find(z=>z.id===m.b);if(!x||!y||!x.w||!y.g||merged(x)||merged(y)||x.fresh||y.fresh)no('merge a weak and a strong one that were already in play');
+  else if(m.do==='merge'){const x=me.field.find(y=>y.id===m.a),y=me.field.find(z=>z.id===m.b);if(!x||!y||!x.w||!y.g||merged(x)||merged(y)||!ready(x)||!ready(y))no('merge a weak and a strong one that were already in play');
     if(m.top!=='w'&&m.top!=='g')no('choose whose half goes on top');join(x,y,m.top);
     me.field=me.field.filter(z=>z!==y);say(s,{e:'merge',p,x:snap(x)})}
   else{const x=me.field.find(y=>y.id===m.by),f=find(s,m.at);if(!x||!ready(x)||!f||f.p===p||!canHit(s,f.p,f.x))no('not a target');

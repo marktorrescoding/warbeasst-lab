@@ -6,11 +6,12 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 
 2 to 5 players, 8 rounds. Whoever has the **strongest creature** in play at the end wins (attack plus the health it has left).
 
-- 72 animals. 36 are **weak** and fill the purple boxes with 1 to 3; 36 are **strong** and fill the green boxes with 7 to 9. Attack is at the top of the card, health at the bottom.
+- 72 animals. 36 are **weak** and fill the purple boxes with 1 to 4; 36 are **strong** and fill the green boxes with 5 to 9. Attack is at the top of the card, health at the bottom.
 - The top and bottom half of each card has one **term** from a short glossary, most with a number (Spines 3), and a line of flavor text. On its own an animal uses both.
+- **Terms balance the numbers.** Among weak animals, only those adding up to 5 or less can have Camouflage, which gives them time to merge. From 6 up they are Slow, which gives rivals an extra turn to kill them. Strong animals with low numbers have the best terms, and no Bite is over 3.
 - **Draft** (a placeholder until the owner decides): open a pack of 8 (4 weak, 4 strong), keep 2, pass the rest, three times. That's your hand of 6.
-- **Your turn is up to two actions:** play one card, plus either one attack or one merge. A creature you just played sits in a separate "Just played" area, where it can't attack or merge. It moves into the main area when your turn ends.
-- **Attack:** both creatures deal their attack to each other. Damage stays.
+- **Your turn is up to two actions:** play one card, plus either one attack or one merge. Both are optional. A creature you just played sits in a separate "Just played" area, where it can't attack or merge. It moves into the main area when your turn ends.
+- **Attack:** both creatures deal their attack to each other. Damage stays. An attacker that kills and survives **eats its kill** and heals by the dead creature's full health, so striking first pays. Without this, computer players passed up about half their chances to attack; with it, about 30%.
 - **Merge** a weak and a strong creature you have in play. Purple is the tens and green the ones: 3 and 8 make 38. You get the top half of one card and the bottom half of the other, and choose who goes on top.
 - A **merged** creature is hard to control: after it attacks, it can't attack on your next turn.
 
