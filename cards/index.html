@@ -289,7 +289,7 @@ function join(code,name){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(cod
   S={mode:'guest',code,name,seats:[],v:null};LS.set('join',{code,name});history.replaceState(null,'','#'+code);waitSheet('Finding the table…');dial()}
 function waitSheet(t,seats){if(S.v)return toast(t);const d=openSheet(`<h2>Joining ${esc(S.code)}</h2><p>${t}</p>${seats?`<div class="kv">${seats.map((x,i)=>`<div class="seat" style="display:flex"><span>${esc(x.n)}</span><span class="soft">${i===S.me?'You':x.kind==='bot'?'Computer':i===0?'Host':'Joined'}</span></div>`).join('')}</div>`:''}<div class="acts"><button data-l>Cancel</button></div>`,{hold:1});on(d,'[data-l]',leave)}
 // Every way to reach the host is tried at once: a direct link, and from the third second each relay. Each knocks; the first to be answered is used and the rest are dropped.
-function dial(){netStop();const me=net.peer={},urls=LS.get('relay')||Relay.URLS,ways=[],timers=[];let last=Date.now(),t0=Date.now(),won=null,p=null;
+function dial(){netStop();const me=net.peer={},urls=LS.get('relay')||Relay.URLS,ways=[],timers=[];let last=Date.now(),t0=Date.now(),won=null,p=null,svc=false;const reached=new Set();
   me.destroy=()=>{timers.forEach(clearTimeout);ways.forEach(c=>{if(c!==won)try{c.close()}catch(e){}});if(p)p.destroy()};
   const again=(ms,t)=>{if(net.peer!==me)return;if(t)waitSheet(t);clearTimeout(net.re);net.re=setTimeout(()=>{if(net.peer===me&&S&&S.mode==='guest')dial()},ms)};
   const use=c=>{ways.push(c);c.on('open',()=>{if(net.peer===me&&!won)c.send({t:'knock'})});
@@ -297,11 +297,11 @@ function dial(){netStop();const me=net.peer={},urls=LS.get('relay')||Relay.URLS,
       if(!won){won=net.c=c;timers.forEach(clearTimeout);ways.forEach(x=>{if(x!==c)try{x.close()}catch(e){}});c.send({t:'hi',name:S.name,tok:myTok(S.code)});if(m.t==='here')return}
       fromHost(m)});
     c.on('close',()=>{if(won===c)again(1500,'Lost the host. Reconnecting…')})};
-  try{p=new Peer(pOpt());p.on('open',()=>{if(net.peer===me&&!won)use(p.connect(PRE+S.code,{reliable:true}))});p.on('error',()=>{})}catch(e){}
-  urls.forEach(u=>timers.push(setTimeout(()=>{if(net.peer===me&&!won)use(Relay.join(S.code,u))},3000)));
+  try{p=new Peer(pOpt());p.on('open',()=>{svc=true;if(net.peer===me&&!won)use(p.connect(PRE+S.code,{reliable:true}))});p.on('error',()=>{})}catch(e){}
+  urls.forEach(u=>timers.push(setTimeout(()=>{if(net.peer!==me||won)return;const c=Relay.join(S.code,u);use(c);const f=c.fire;c.fire=(e,x)=>{if(e==='open')reached.add(u);f(e,x)}},3000)));
   net.iv=setInterval(()=>{if(net.peer!==me)return;
     if(won){if(won.open)won.send({t:'ping',n:S.v?S.v.n:0});if(Date.now()-last>14000)again(0,'Reconnecting…')}
-    else{ways.forEach(c=>c.open&&c.send({t:'knock'}));if(Date.now()-t0>25000){t0=Date.now();again(0,S.v?'The host is away. Waiting for them…':'No answer yet. Check the code, and that the host still has the game open.')}}},3000)}
+    else{ways.forEach(c=>c.open&&c.send({t:'knock'}));if(Date.now()-t0>25000){t0=Date.now();again(0,S.v?'The host is away. Waiting for them…':!svc&&!reached.size?'Your network is blocking the game. Try mobile data or another Wi-Fi.':`No answer yet. Check the code, and that the host still has the game open. <span class="soft">(Connection service ${svc?'reached':'blocked'}, relays reached: ${reached.size} of ${urls.length})</span>`)}}},3000)}
 function fromHost(m){
       if(m.t==='full'){const t='That game is full or already started.';leave();toast(t)}
       if(m.t==='lobby'){S.me=m.me;S.seats=m.seats;S.v=null;waitSheet('You\'re in. Waiting for the host to start.',m.seats)}
