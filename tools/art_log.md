@@ -240,3 +240,18 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
+
+## 2026-12-26 01:00, animals round 3: plants (`claude/graphics-rounds`)
+
+**Changed** (all ten grafts, two iterations; pictures in `docs/art-progress/graphics-3.webp`)
+- **Rose, flytrap, pitcher:** a vine winds right round the body's real surface, with thorns, leaves, spiral-petalled roses, toothed traps on stalks and hanging lidded pitchers.
+- **Cactus, sunflower:** prickly pear pads and leafy stems rooted in the skin, flowers facing the viewer; the coat turns green round the roots.
+- **Kelp:** ribbons draped over the back that hang free below the flank, with float bladders.
+- **Fly agaric, glow cap, cordyceps:** caps and stalks of mixed sizes on the back and flank, with mycelium spreading over the skin. Glow caps keep their glow.
+- **Slime mold:** a raised web of veins that drips.
+
+**Still weak (next time)**
+- Gorilla still has the old flat grafts (it is not built by the kit): fix together with the gorilla.
+- Cactus body spines are smudges on fur; cactus on a dumbo octopus is mostly hidden; upright winged birds hide mushrooms behind the wing.
+- Plant grafts take longer to draw the first time (about 100 ms more).
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
