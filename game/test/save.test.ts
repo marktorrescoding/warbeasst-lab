@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
 import { act, newGame, options } from '../src/rules/game.ts';
-import type { Action, Game } from '../src/rules/game.ts';
+import type { Game } from '../src/rules/game.ts';
 import { enter, keep, savedOf } from '../src/ui/players.ts';
-import { isOutdated, isSameRules, load, NOTHING, placeOf, placesIn, poolAfter, read, relive, restart, stampOf, write } from '../src/ui/save.ts';
+import { isOutdated, load, NOTHING, placeOf, poolAfter, read, relive, restart, stampOf, write } from '../src/ui/save.ts';
 import type { Saved } from '../src/ui/save.ts';
 import { NO_RECORDS } from '../src/ui/records.ts';
 import type { Records } from '../src/ui/records.ts';
 import { purebred } from '../src/rules/creature.ts';
-import { concentrate } from '../src/rules/focus.ts';
 import { RULES } from '../src/rules/balance.ts';
 import { mutation, MUTATION_IDS } from '../src/rules/moves.ts';
 import { SECRET_IDS } from '../src/rules/secrets.ts';
-import { species, STARTERS } from '../src/rules/species.ts';
+import { STARTERS } from '../src/rules/species.ts';
 import type { SpeciesId } from '../src/rules/species.ts';
 import { at, check, finish, hunting } from './arena.ts';
 
@@ -76,35 +75,6 @@ check('rewording a text ends no run, but changing a number does', () => {
   assert.equal(reworded, now);
   assert.notEqual(stronger, now);
   assert.notEqual(stampOf([{ ...RULES, full: RULES.full + 1 }, [plates]]), now);
-});
-check('a run saved while the texts still counted goes on, for as long as the rules stay the same', () => {
-  const [then, now] = ['19-714415974', '19-2680030912'];
-  assert.deepEqual([isSameRules(then, now), isSameRules(now, now), isSameRules(then, '19-5'), isSameRules(then, '20-2680030912'), isSameRules('19-5', now)], [true, true, false, false, false]);
-});
-check('the new name of the zebra stripes ends no run', () => {
-  const { special } = species('zebra');
-  assert.ok(special.kind === 'trait');
-  assert.equal(special.name, 'dizzying stripes');
-  assert.ok(isSameRules('19-2680030912'));
-});
-const kinds = (actions: readonly Action[]): string[] => actions.map((action) => (action.do === 'turn' ? `${action.plan.move} ${action.plan.aim} ${String(action.plan.focus)}` : action.do));
-check('a run from when a guard could be focused plays back as it was, though the game offers that no more', () => {
-  const game = hunting(1, 'dog');
-  const [offered, places] = [kinds(options(game)), kinds(placesIn(game))];
-  assert.ok(!offered.includes('guard body true'));
-  assert.deepEqual(places.slice(-3), ['guard body false', 'guard body true', 'flee']);
-  assert.deepEqual(places.filter((each) => each !== 'guard body true'), offered);
-  const born = options(newGame(5)).findIndex((action) => action.do === 'born');
-  const hunt = load({ seed: 5, before: NOTHING, picks: [born, 0] });
-  const focused = load({ seed: 5, before: NOTHING, picks: [born, 0, placesIn(hunt).length - 2] });
-  assert.ok(focused.events.length > 0);
-  assert.deepEqual(focused, act(hunt, { do: 'turn', plan: { move: 'guard', aim: 'body', focus: true } }));
-  const { you } = structuredClone(at(hunt, 'fight').fight);
-  const had = you.charge.guard;
-  concentrate(you, 'guard');
-  assert.equal(you.charge.guard, had + 1); // what it brought then
-  at(game, 'fight').fight.you.focus = 0;
-  assert.deepEqual(placesIn(game), options(game));
 });
 // Is Unholy Union open for whoever once came this far: after an ordinary reload, and after a change of rules?
 const withBest = (areas: number | null, mixing = false): readonly boolean[] => {

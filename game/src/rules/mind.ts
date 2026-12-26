@@ -74,17 +74,35 @@ const cunningAim = (me: Fighter, them: Fighter): Part | null => {
   ];
   return reasons.find(([applies, part]) => applies && breakable(them, part) && them.parts[part] > 0)?.[1] ?? null;
 };
-// The part behind the blow it has to fear most.
-const crippling = (me: Fighter, them: Fighter): Part | null => {
-  const part = moveOf(them.creature, worst(them, me).id)?.part ?? 'body';
-  return part !== 'body' && breakable(them, part) && them.parts[part] > 0 ? part : null;
+// A part that is only hurt loses nothing, so a blow at it is lost health unless it breaks in time. What does breaking it save in the turns that are left, and is that more than the blows give up?
+const crippling = (me: Fighter, them: Fighter, id: MoveId): Part | null => {
+  const blow = harmOf(me, them, id);
+  if (blow === 0) return null;
+  const force = blow * RULES.part * (1 + (moveAt(me, id)?.maim ?? 0));
+  const gains = PARTS.filter((part) => breakable(them, part) && them.parts[part] > 0).map((part) => {
+    const broken = { ...them, parts: { ...them.parts, [part]: 0 } };
+    const blows = Math.max(1, them.parts[part] / force);
+    const saved = worst(them, me).harm - worst(broken, me).harm + harmOf(me, broken, id) - blow;
+    return { part, gain: saved * (them.hp / blow - blows) - (1 - RULES.aimed) * blow * blows };
+  });
+  const [best] = gains.filter(({ gain }) => gain > 0).toSorted((a, b) => b.gain - a.gain);
+  return best?.part ?? null;
+};
+// A blow at the body of a stink bomb blinds whoever lands it. So it goes for the part nearest to breaking, unless this blow would end the fight.
+const BREAKABLE = PARTS.filter((part) => part !== 'body');
+const isFoul = (me: Fighter, them: Fighter, move: FullMove): boolean => perk(them.creature, 'stinks') > 0 && perk(me.creature, 'no blind') === 0 && move.far === 0;
+const safest = (me: Fighter, them: Fighter, id: MoveId): Part => {
+  const move = moveAt(me, id);
+  if (move === null || !isFoul(me, them, move) || strength(me, them, id, move) >= them.hp) return 'body';
+  const whole = BREAKABLE.filter((part) => them.parts[part] > 0).toSorted((a, b) => them.parts[a] - them.parts[b]);
+  return whole[0] ?? 'head'; // even broken it is no trouble to hit
 };
 const chooseAim = (dice: Dice, me: Fighter, them: Fighter, id: MoveId): Part => {
   const { aims } = witsOf(me);
   if (!canAim(me, them, id)) return 'body';
   if (aims === 'anywhere') return roll(dice) < 0.75 ? 'body' : pick(dice, PARTS);
-  if (them.hp < 0.35) return 'body';
-  return (aims === 'to cripple' ? crippling(me, them) : cunningAim(me, them)) ?? 'body';
+  if (them.hp < 0.35) return safest(me, them, id);
+  return (aims === 'to cripple' ? crippling(me, them, id) : cunningAim(me, them)) ?? safest(me, them, id);
 };
 
 export const isCalm = ({ creature }: Fighter): boolean => creature.genome.body === CALM;

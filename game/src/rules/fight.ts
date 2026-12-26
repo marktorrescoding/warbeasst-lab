@@ -13,7 +13,7 @@ import type { FullMove, MoveId, Part, Stance, Status } from './moves.ts';
 import { sample } from './rng.ts';
 import type { Dice } from './rng.ts';
 import type { Stat } from './species.ts';
-import { addCharge, afflict, brokenParts, crack, harm, heal, lose, other, over, shift, snap, stand, drink } from './wounds.ts';
+import { addCharge, afflict, brokenParts, crack, harm, heal, lose, other, over, shift, snap, stand, steal, drink } from './wounds.ts';
 
 export type Side = 'you' | 'foe';
 export type Rank = keyof typeof RULES.tough;
@@ -143,24 +143,22 @@ const perform = (table: Table, by: Side, plan: Plan, whole: Fighter['parts']): v
 };
 
 // What waits for a clean hit: a loaded blow, a thief.
-const strike = (table: Table, by: Side): void => {
+const movedBefore = ({ events }: Table, side: Side): MoveId | null => events.flatMap((event) => (event.kind === 'move' && event.by === side ? [event.id] : []))[0] ?? null;
+const strike = (table: Table, by: Side, used: MoveId): void => {
   const [me, them] = [table.fight[by], table.fight[other(by)]];
   if (me.ringing === 'now') {
     afflict(table, other(by), 'stun');
     me.ringing = 'spent';
   }
-  const stolen = perk(me.creature, 'nine tails');
-  if (stolen === 0) return;
-  addCharge(them, -stolen);
-  addCharge(me, stolen);
+  if (perk(me.creature, 'nine tails') > 0) steal(me, them, { mine: used, theirs: movedBefore(table, other(by)) });
 };
 
-// Some hides hurt whoever strikes the body, and a stink bomb is not to be touched at all.
+// Some hides hurt whoever strikes the body, and the body of a stink bomb blinds it.
 const touch = (table: Table, by: Side, aim: Part, { power, far }: FullMove): void => {
   const { creature } = table.fight[other(by)];
   if (power === 0 || far > 0) return;
   if (aim === 'body') harm(table, by, 'thorns', RULES.thorns * perk(creature, 'thorns'));
-  if (perk(creature, 'stinks') > 0) afflict(table, by, 'blind');
+  if (aim === 'body' && perk(creature, 'stinks') > 0) afflict(table, by, 'blind');
 };
 
 // Every status a move is charged enough for. A swift one comes too late if the enemy went first.
@@ -171,13 +169,14 @@ const infect = (table: Table, by: Side, id: MoveId, { swift, inflict }: FullMove
 };
 
 // What comes after a clean hit or a call: weaker stats, thorns and statuses.
-const follow = (table: Table, by: Side, { move: id, aim }: Plan, move: FullMove): void => {
+const follow = (table: Table, by: Side, plan: Plan, move: FullMove): void => {
+  const { move: id } = plan;
   const [me, them] = [table.fight[by], table.fight[other(by)]];
   const loud = id === 'call' ? 1 + perk(me.creature, 'loudmouth') : 1;
   shift(them, move.sap, loud);
   shift(me, move.lift, loud);
-  if (move.power > 0) strike(table, by);
-  touch(table, by, aim, move);
+  if (move.power > 0) strike(table, by, id);
+  touch(table, by, plan.aim, move);
   if (id === 'bite' && perk(me.creature, 'ghost saber') > 0) afflict(table, other(by), 'bleed');
   if (move.self !== undefined) afflict(table, by, move.self);
   infect(table, by, id, move);
@@ -240,7 +239,7 @@ const playTurn = (dice: Dice, fight: Fight, plan: Plan, imagined = false): Fight
   const plans = { you: plan, foe: intent };
   const first = goesFirst(fight, plan.move, intent.move);
   fight.first = first;
-  const again = (['you', 'foe'] as const).filter((side) => perk(fight[side].creature, 'blur') > 0 && (fight.turn % 3 === 2 || fight[side].quick));
+  const again = (['you', 'foe'] as const).filter((side) => fight[side].quick);
   you.quick = false;
   foe.quick = false;
   for (const by of [first, other(first), ...again]) if (!over(fight) && !(by === 'foe' && isCalm(foe))) perform(table, by, plans[by], whole[by]);

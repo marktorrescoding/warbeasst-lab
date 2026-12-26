@@ -2,7 +2,7 @@ import { RULES } from './balance.ts';
 import { movesOf, perk } from './creature.ts';
 import type { Fight, Fighter, Side, Table } from './fight.ts';
 import { PARTS } from './moves.ts';
-import type { FullMove, Part, Status } from './moves.ts';
+import type { FullMove, MoveId, Part, Status } from './moves.ts';
 import { STATS } from './species.ts';
 
 // What can be done to a fighter, one small change at a time.
@@ -13,6 +13,20 @@ export const snap = ({ fight, imagined }: Table) => ({ after: imagined === true 
 
 export const addCharge = (me: Fighter, by: number): void => {
   for (const id of movesOf(me.creature)) me.charge[id] = clamp(me.charge[id] + by, 1, RULES.full);
+};
+
+// A thief takes one charge from their most charged move for its own least charged one. Where two are level it picks attacks first.
+// A move already used this turn starts over at the end of it, so nothing is taken from it or given to it. Says which moves it was, for whoever tells about it.
+const LOOT: readonly MoveId[] = ['special', 'bite', 'leg', 'body', 'guard', 'call'];
+type Loot = { readonly from: MoveId | null; readonly to: MoveId | null };
+const lootOf = ({ creature }: Fighter, not: MoveId | null): MoveId[] => { const own = new Set(movesOf(creature)); return LOOT.filter((id) => own.has(id) && id !== not); };
+export const steal = (me: Fighter, them: Fighter, used: { readonly mine: MoveId; readonly theirs: MoveId | null }): Loot => {
+  const [from] = lootOf(them, used.theirs).filter((id) => them.charge[id] > 1).toSorted((a, b) => them.charge[b] - them.charge[a]);
+  const [to] = lootOf(me, used.mine).filter((id) => me.charge[id] < RULES.full).toSorted((a, b) => me.charge[a] - me.charge[b]);
+  if (from === undefined) return { from: null, to: null };
+  them.charge[from] -= 1;
+  if (to !== undefined) me.charge[to] += 1;
+  return { from, to: to ?? null };
 };
 
 // Hurt it badly enough and it stops being sleepy.

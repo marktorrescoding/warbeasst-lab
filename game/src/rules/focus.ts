@@ -16,7 +16,5 @@ export const concentrate = (me: Fighter, move: MoveId): void => {
     me.status.rage = RULES.lastsFor.rage;
   } else me.focus -= 1;
   heal(me, RULES.praise * perk(me.creature, 'good boy'));
-  // Nobody can focus a guard any more. This is for runs saved when they could, and goes when the rules change next.
-  const added = move === 'guard' ? RULES.focusGuard : RULES.focusCharge + perk(me.creature, 'good boy');
-  me.charge[move] = bleeds(me) ? RULES.full : Math.min(RULES.full, me.charge[move] + added);
+  me.charge[move] = bleeds(me) ? RULES.full : Math.min(RULES.full, me.charge[move] + RULES.focusCharge + perk(me.creature, 'good boy'));
 };

@@ -37,10 +37,13 @@ const luckOf = (me: Fighter, them: Fighter, id: MoveId): number => {
   return Math.min(RULES.luckMost, RULES.luck + RULES.keen * stat(me, 'senses') + RULES.insight * perk(me.creature, 'lucky') + Math.max(0, aimOf(me, them, id) - 1));
 };
 
+// A move that ignores dodge: by its own nature, or a reaper's at full charge.
+const surely = (me: Fighter, id: MoveId, move: FullMove): boolean => move.sure > 0 || (perk(me.creature, 'reaper') > 0 && me.charge[id] === RULES.full);
+
 // The chance a blow lands on an animal in the open.
 export const chanceOf = (me: Fighter, them: Fighter, id: MoveId, move: FullMove): number => {
   if (me.sneak > 1 || me.edge) return 1;
-  if (move.sure > 0) return 1; // it ignores dodge
+  if (surely(me, id, move)) return 1;
   if (perk(me.creature, 'trail') > 0 && them.status.bleed > 0) return me.status.blind > 0 ? 0.5 : 1;
   const extra = me.charge[id] === RULES.full ? RULES.fullAim : 0;
   const sharp = clamp(aimOf(me, them, id) + extra, 0, 1) * (1 - RULES.slip * perk(them.creature, `slip ${id}`));

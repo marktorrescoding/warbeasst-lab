@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { canAim, oddsOf } from '../src/rules/aim.ts';
+import { canAim, chanceOf, oddsOf } from '../src/rules/aim.ts';
 import { RULES } from '../src/rules/balance.ts';
 import { born, builds, moveAt, moveOf, purebred } from '../src/rules/creature.ts';
 import type { Creature } from '../src/rules/creature.ts';
@@ -38,7 +38,7 @@ const share = (creature: Creature): number => {
 // ---------- numbers Nick has ruled ----------
 const signature = (id: SpeciesId) => moveOf(born(purebred(id)), 'special');
 check('the numbers he has settled are the ones in the game', () => {
-  assert.deepEqual([RULES.sore.step, RULES.outrun.step, RULES.outrun.most, RULES.hide, RULES.horned], [0.08, 0.15, 0.45, 0.6, 2]);
+  assert.deepEqual([RULES.sore.step, RULES.outrun.step, RULES.outrun.most, RULES.horned, RULES.ego, RULES.humbled], [0.08, 0.15, 0.45, 1, 0.3, 0.3]);
   assert.deepEqual([RULES.spread.least, RULES.spread.most, RULES.leastHit], [0.85, 1, 0.3]);
   assert.deepEqual([signature('giraffe')?.power, signature('skunk')?.power, signature('skunk')?.ripe], [0.55, 1, 4]);
   assert.deepEqual([signature('daeodon')?.power, signature('daeodon')?.maim, signature('daeodon')?.peak], [1.1, 1, { power: 1.4 }]);
@@ -210,4 +210,23 @@ check('a mutant boss hits harder than a first one, and the last boss as hard as 
   close(share(born(purebred('mammoth'))), 0.85);
   close(share(born(mutant)), 0.9);
   for (const id of AREA_IDS) close(share(born(lastBossOf(id))), 1);
+});
+
+// ---------- the reaper ----------
+const reaping = (secret: Creature['secret'], charge: number): { readonly chance: number; readonly force: number } => {
+  const { you, foe } = met('dog', 'hare');
+  const me = { ...you, creature: { ...you.creature, secret } };
+  me.charge.bite = charge;
+  me.status.blind = 1;
+  foe.mods.dodge = 8;
+  const bite = moveAt(me, 'bite');
+  assert.ok(bite !== null);
+  return { chance: chanceOf(me, foe, 'bite', bite), force: strength(me, foe, 'bite', bite) };
+};
+check('a full charge of a reaper never misses and hits 15% harder; one charge less does neither', () => {
+  const [ripe, early] = [reaping('reaper', RULES.full), reaping('reaper', RULES.full - 1)];
+  const [plain, short] = [reaping(null, RULES.full), reaping(null, RULES.full - 1)];
+  assert.deepEqual([ripe.chance, early.chance], [1, short.chance]);
+  assert.ok(plain.chance < 1 && short.chance < 1);
+  close((ripe.force / early.force) / (plain.force / short.force), 1.15);
 });

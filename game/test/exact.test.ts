@@ -52,8 +52,8 @@ const ANIMALS: Readonly<Partial<Record<SpeciesId, readonly string[]>>> = {
   hippo: [`${share(moveOf('hippo').feeds ?? 0)} of the damage`], sable: [`${share(RULES.underdog)} more damage`],
 };
 const CROSSES: Readonly<Partial<Record<SecretId, readonly string[]>>> = {
-  zen: [`by ${health(RULES.zen)}`], bone: [`heals ${health(RULES.boneMeal)}`], minotaur: [`pays ${health(RULES.blood)}`], reaper: [`${share(RULES.reaper)} more damage`], evergreen: [['halfway'][Math.round(RULES.regrow * 2) - 1] ?? '', `heals ${health(RULES.sap)}`],
-  devil: [`for ${RULES.horned} turns`], ego: [`${share(RULES.ego)} more damage`, `more than ${health(RULES.humbled)}`], highhorse: [`${share(RULES.stilts)} more damage`], unbreakable: [`adds ${RULES.hide} defense`],
+  zen: [`by ${health(RULES.zen)}`], bone: [`heals ${health(RULES.boneMeal)}`], minotaur: [`costs ${share(RULES.blood)} health`], fortress: [`only ${RULES.fortress} charge`], reaper: [`${share(RULES.reaper)} more damage`], evergreen: [['halfway'][Math.round(RULES.regrow * 2) - 1] ?? '', `heals ${health(RULES.sap)}`],
+  devil: [`for ${RULES.horned} turn`], ego: [`${share(RULES.ego)} more damage`, `above ${share(RULES.humbled)} health`], highhorse: [`${share(RULES.stilts)} more damage`],
   hogzilla: [`+${RULES.hog} health, then +${RULES.hog} attack`], awakening: [`${share(RULES.rude - 1)} more damage`], stampede: [`adds ${share(RULES.herd)} damage`],
 };
 const says = (text: string, words: readonly string[] = []): number => {

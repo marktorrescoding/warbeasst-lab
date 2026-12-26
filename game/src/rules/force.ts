@@ -9,8 +9,12 @@ import type { Stat } from './species.ts';
 import { other } from './wounds.ts';
 
 // How hard a blow lands: the numbers behind every attack, and behind what its card promises.
-const injury = (me: Fighter, part: Part): number => RULES.broken + (1 - RULES.broken) * Math.max(me.parts[part], RULES.regrow * perk(me.creature, 'unstoppable'));
-export const stat = (me: Fighter, name: Stat): number => Math.max(0, (statOf(me.creature, name) + me.mods[name]) * injury(me, SOURCE[name]));
+// A part works as well as ever until it breaks (Nick). Then it is worth half, and three quarters to a juggernaut.
+const injury = (me: Fighter, part: Part): number => (me.parts[part] > 0 ? 1 : RULES.broken + (1 - RULES.broken) * RULES.regrow * perk(me.creature, 'unstoppable'));
+const unhurt = (me: Fighter, name: Stat): number => Math.max(0, statOf(me.creature, name) + me.mods[name]);
+export const stat = (me: Fighter, name: Stat): number => unhurt(me, name) * injury(me, SOURCE[name]);
+// An attack made with a broken part is halved once and not twice: a bite does not feel the attack its broken head lost, and a kick does (Nick: 50%).
+const attackBehind = (me: Fighter, { part }: FullMove): number => (part === SOURCE.attack ? unhurt : stat)(me, 'attack');
 
 // Bosses hit harder as the game goes on: purebreds first, then the crossed ones, and the very last one hardest.
 const fury = ({ rank, creature }: Fighter): keyof typeof RULES.fierce => {
@@ -34,12 +38,12 @@ export const might = (me: Fighter, id: MoveId, move: FullMove): number => {
   const eager = 1 + RULES.patience * perk(me.creature, 'patient') * me.waited;
   const mood = (1 + proud) * stilts * eager * sore * (1 + move.healthy * me.hp);
   const skill = trained(me, id) * injury(me, move.part) * (me.status.rage > 0 ? RULES.rage : 1);
-  return (RULES.hit * RULES.fierce[fury(me)] * move.power * ready * mood * skill * (RULES.base + stat(me, 'attack')));
+  return (RULES.hit * RULES.fierce[fury(me)] * move.power * ready * mood * skill * (RULES.base + attackBehind(me, move)));
 };
 
 // Damage to a body with nothing in the way: share of the target's health.
 export const strength = (me: Fighter, them: Fighter, id: MoveId, move: FullMove): number => {
-  const armor = RULES.base + stat(them, 'defense') * (1 - move.raw) + RULES.hide * perk(them.creature, 'thick hide');
+  const armor = RULES.base + stat(them, 'defense') * (1 - move.raw);
   const bulk = ((RULES.base + stat(them, 'health')) / (RULES.base + 3)) * RULES.tough[them.rank];
   return (might(me, id, move) * (1 + move.finish * (1 - them.hp)) * (1 + move.easy * Number(them.hp < 0.5))) / armor / bulk;
 };

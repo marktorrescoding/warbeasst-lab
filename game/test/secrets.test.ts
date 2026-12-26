@@ -13,7 +13,7 @@ import { breakable } from '../src/rules/wounds.ts';
 import { area, AREA_IDS, STATS } from '../src/rules/species.ts';
 import type { SpeciesId } from '../src/rules/species.ts';
 import { LADDERS } from '../src/rules/moves.ts';
-import type { MoveId } from '../src/rules/moves.ts';
+import type { MoveId, Part } from '../src/rules/moves.ts';
 import { at, check, choose, evenly, finish, hunting, landed, SEEDS, strikes, turn } from './arena.ts';
 import type { Setup } from './arena.ts';
 
@@ -31,7 +31,7 @@ const taught = (id: SecretId | null) => {
   give(fight.you, id);
   return at(finish(game), 'spoils').self.creature.xp.bite;
 };
-const nose = (move: MoveId, you: SpeciesId = 'dog') => landed({ you, move, prepare: (fight) => { give(fight.foe, 'stink'); } }).fight.you.status.blind > 0;
+const nose = (move: MoveId, you: SpeciesId = 'dog', aim: Part = 'body') => landed({ you, move, aim, prepare: (fight) => { give(fight.foe, 'stink'); } }).fight.you.status.blind > 0;
 const blows = (now: number, quick = false) => strikes(turn({ you: 'dog', move: 'bite', secret: 'blur', prepare: (fight) => { fight.turn = now; fight.you.quick = quick; } }).events).filter(({ by }) => by === 'you').length;
 const eat = (legs: number) => both('bone', { you: 'dog', move: 'bite', aim: 'legs', prepare: (fight) => { fight.you.hp = 0.5; fight.foe.parts.legs = legs; } }, ({ fight }) => fight.you.hp);
 const rush = (id: SecretId | null) => {
@@ -65,12 +65,13 @@ check('dogwolf: a kill teaches twice, and its moves go one level further', () =>
   assert.deepEqual([top(pup.genome, 20), top(pup.genome, 21), top(purebred('dog'), 99)], [6, 7, 6]);
   assert.deepEqual((['bite', 'leg', 'body'] as const).map((id) => moveOf(born(pup.genome, 21), id)?.name), [LADDERS.bite[6], LADDERS.claw[6], LADDERS.body[6]]);
 });
-check('stink bomb: whatever touches it is blinded, a call or a spray is not', () => {
-  assert.deepEqual([nose('bite'), nose('leg'), nose('body'), nose('special', 'grizzly')], [true, true, true, true]);
+check('stink bomb: an attack that hits its body blinds the attacker, unless it never touches', () => {
+  assert.deepEqual((['bite', 'leg', 'body'] as const).map((move) => nose(move)), [true, true, true]);
+  assert.deepEqual((['head', 'legs', 'tail'] as const).map((aim) => nose('bite', 'dog', aim)), [false, false, false]);
   assert.deepEqual([nose('call'), nose('special', 'skunk'), nose('special', 'lion')], [false, false, false]);
 });
-check('blur: two blows on every third turn, and on the one after a dodge', () => {
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((now) => blows(now)), [1, 1, 2, 1, 1, 2]);
+check('blur: two blows on the turn after a dodge, and on no other', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((now) => blows(now)), [1, 1, 1, 1, 1, 1]);
   assert.deepEqual([blows(0, true), blows(2, true)], [2, 2]);
   assert.deepEqual([afterDodge('blur')?.fight.you.quick, afterDodge('zen')?.fight.you.quick], [true, false]);
   const { fight } = turn({ you: 'dog', move: 'bite', secret: 'blur', prepare: ({ you }) => { you.quick = true; } });
@@ -142,9 +143,10 @@ check('juggernaut: a head broken this turn still bites', () => {
   assert.equal(crippled(null), 'broken');
   assert.ok(['hit', 'dodged'].includes(crippled('juggernaut') ?? ''));
 });
-check('juggernaut: a broken head weakens its bite half as much', () => {
-  close(biteWith('juggernaut', 0.01), biteWith(null, RULES.regrow));
-  assert.ok(biteWith(null, 0.2) < biteWith(null, 1));
+check('juggernaut: a broken head weakens its bite, but less than anyone else\'s', () => {
+  const [whole, juggernaut, other] = [biteWith(null, 1), biteWith('juggernaut', 0), biteWith(null, 0)];
+  close(other / whole, RULES.broken);
+  close(juggernaut / whole, RULES.broken + (1 - RULES.broken) * RULES.regrow);
 });
 check('devil horns: the enemy starts scared, unless nothing scares it', () => {
   assert.deepEqual([scared('devil', 'bison'), scared('devil', 'honeybadger'), scared(null, 'bison')], [RULES.horned, 0, 0]);
@@ -169,13 +171,10 @@ check('high horse: its head cannot break until its legs do, and its kicks land h
   close(gallop('leg') / gallop('bite'), 1 + RULES.stilts);
 }));
 check('loudmouth: a call shifts twice as far', () => { assert.deepEqual([quieted(null), quieted('loudmouth')], [-2, -4]); });
-check('nine tails: a clean hit moves one charge across', () => {
-  const [thief, plain] = both('ninetails', { you: 'dog', move: 'bite' }, ({ fight }) => [fight.you.charge.leg, fight.foe.charge.bite]);
-  assert.deepEqual(thief.map((value, i) => value - (plain[i] ?? 0)), [1, -1]);
-});
-check('unbreakable: no part of it breaks', () => {
+check('unbreakable: no part of it breaks, and that is all', () => {
   const tough = fighter({ ...born(purebred('dog')), secret: 'unbreakable' }, 'player');
   assert.deepEqual((['head', 'legs', 'tail'] as const).map((part) => breakable(tough, part)), [false, false, false]);
+  assert.deepEqual(Object.keys(secret('unbreakable').perks), ['firm head', 'firm legs', 'firm tail']);
 });
 
 // ---------- the last three ----------

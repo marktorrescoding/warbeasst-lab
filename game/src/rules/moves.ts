@@ -43,7 +43,7 @@ export type Move = {
   readonly peak?: Partial<Omit<Move, 'name' | 'part' | 'peak'>>; // what is different at full charge only
 };
 
-type Perk = 'patient' | 'shed' | 'baffling' | 'quills' | 'good boy' | 'nine lives' | 'bolt' | 'feast' | 'lick' | 'thorns' | 'ambush' | 'glands' | 'hump' | 'snack' | 'sore' | 'outrun' | 'batter' | 'underdog' | 'elusive' | 'zigzag' | 'possum' | 'unseen' | 'sees through' | 'true aim' | 'quick study' | 'stinks' | 'blur' | 'undying' | 'phantom' | 'zen' | 'tireless' | 'ghost saber' | 'bone eater' | 'blood focus' | 'reaper' | 'evergreen' | 'unstoppable' | 'devil horns' | 'big ego' | 'headbanger' | 'high horse' | 'loudmouth' | 'nine tails' | 'thick hide' | 'hogzilla' | 'finds' | 'trail' | 'lucky' | 'rude awakening' | 'stampede' | `slip ${MoveId}` | `no ${Status}` | `firm ${Part}`;
+type Perk = 'patient' | 'shed' | 'baffling' | 'quills' | 'good boy' | 'nine lives' | 'bolt' | 'feast' | 'lick' | 'thorns' | 'ambush' | 'glands' | 'hump' | 'snack' | 'sore' | 'outrun' | 'batter' | 'underdog' | 'elusive' | 'zigzag' | 'possum' | 'unseen' | 'sees through' | 'true aim' | 'quick study' | 'stinks' | 'blur' | 'undying' | 'phantom' | 'zen' | 'tireless' | 'ghost saber' | 'bone eater' | 'blood focus' | 'reaper' | 'evergreen' | 'unstoppable' | 'devil horns' | 'big ego' | 'headbanger' | 'high horse' | 'loudmouth' | 'nine tails' | 'hogzilla' | 'finds' | 'trail' | 'lucky' | 'rude awakening' | 'stampede' | `slip ${MoveId}` | `no ${Status}` | `firm ${Part}`;
 export type Perks = Readonly<Partial<Record<Perk, number>>>;
 
 export type Special =
@@ -106,10 +106,10 @@ type Mutation = {
 const MUTATIONS = {
   venom: { name: 'venom fangs', text: 'bite poisons', part: 'head', inflict: { bite: 'poison' } },
   saw: { name: 'saw teeth', text: 'bite bleeds', part: 'head', inflict: { bite: 'bleed' }, ripe: 4 },
-  dread: { name: 'dread throat', text: 'call scares: charge drains', part: 'head', inflict: { call: 'fear' }, ripe: 2 },
+  dread: { name: 'dread throat', text: 'call scares: charge drains', part: 'head', inflict: { call: 'fear' }, ripe: 4 },
   spines: { name: 'spines', text: 'whoever hits its body gets hurt', part: 'body', perks: { thorns: 1 } },
   plates: { name: 'plates', text: '+2 defense, -0.5 speed', part: 'body', stats: { defense: 2, speed: -0.5 } },
-  glow: { name: 'lantern skin', text: 'call blinds, +0.5 dodge', part: 'body', inflict: { call: 'blind' }, ripe: 2, stats: { dodge: 0.5 } },
+  glow: { name: 'lantern skin', text: 'call blinds, +0.5 dodge', part: 'body', inflict: { call: 'blind' }, ripe: 4, stats: { dodge: 0.5 } },
   shock: { name: 'shock pads', text: 'leg attack stuns, -0.5 speed', part: 'legs', inflict: { leg: 'stun' }, stats: { speed: -0.5 } },
   tendons: { name: 'spring tendons', text: '+2 speed, +0.5 dodge', part: 'legs', stats: { speed: 2, dodge: 0.5 } },
   adrenal: { name: 'adrenal glands', text: 'flies into a rage at half health, once a fight', part: 'legs', perks: { glands: 1 } },

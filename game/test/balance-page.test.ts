@@ -82,7 +82,7 @@ check('two kinds of enemy on one level are said to be the same', () => {
 });
 check('it says how charge starts and what a last stand costs', () => {
   const { start, apart, rally: { cost } } = RULES;
-  has(plain(page), `start with ${start - apart}, ${start} and ${start + apart} charge`, `buy it back for ${cost} DNA`, `${cost} DNA in round two buys all of them back`);
+  has(plain(page), `start with ${start - apart}, ${start} and ${start + apart} charge`, `buy it back for ${cost} DNA`, '2 last stands instead of 1');
 });
 check('the new rules name every animal and special cross once, each with wins that give its percent', () => {
   const { each } = next;

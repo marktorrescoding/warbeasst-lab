@@ -30,8 +30,7 @@ export const RULES = {
   seventh: 21, // and level 7, for a dogwolf only
   aimed: 0.6, // damage to health when not hitting the body
   part: 2, // how fast a part breaks compared with health
-  broken: 0.5, // strength left in a broken part
-  focusGuard: 1, // what focus added to a guard while it still could: only for runs saved then, see focus.ts
+  broken: 0.5, // strength left in a broken part, and in a move made with it; a part that is only hurt loses nothing
   through: 0.5, // share of a stronger blow that breaks through it
   fortress: 2, // charge a fortress guard loses by guarding; any other move, or guard, falls to 1
   counter: 1, // charge every move gains from blocking a real hit
@@ -81,15 +80,14 @@ export const RULES = {
   regrow: 0.5, // how far an evergreen's hurt parts grow back; for a juggernaut, how well a broken part still works
   sap: 0.03, // health an evergreen grows back every third turn
   stilts: 0.4, // extra damage of its kicks, from so high up
-  hide: 0.6, // armor of an unbreakable
   hog: 0.1, // health from one feast and attack from the next, in turn; a whole run has room for 47
   herd: 0.12, // extra damage for each attack in a row before this one
   ring: 0.75, // damage of a headbanger's stunning blow
   rude: 1.2, // damage of a rude awakening's first blow, which cannot miss
-  ego: 0.4, // extra damage while its health is above the next number
+  ego: 0.3, // extra damage while its health is above the next number
   humbled: 0.3,
-  horned: 2, // turns the enemy of a devil starts scared
-  reaper: 0.1, // extra at full charge
+  horned: 1, // turns the enemy of a devil starts scared
+  reaper: 0.15, // extra at full charge, which also cannot miss
   deep: 1, // extra bleeding from a ghost saber's bites
   zigzag: 1, // charge gained by a dodge
   playDead: 0.25, // health an opossum gets home with
