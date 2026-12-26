@@ -217,3 +217,26 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob; octopus head on a lion body very large.
+
+## 2026-12-26 00:00 (`claude/art-pass-20261225-2358`)
+
+**Changed** (all parts: gear was never drawn at all)
+- **Spiked collar:** leather band that follows the neck's real cross-section, steel spikes all round, brass buckle on the near side.
+- **Bone charm:** dark cord round the neck with a bone pendant and a fang hanging at the throat.
+- **Leech harness:** two leather girth straps with steel buckles, a strap along the back, and a dark-red blood canister with steel caps and a hose.
+- **Camo cloak:** mottled green and khaki cloth over the back (a body offset like the shells, with a darker hem). Skipped if the animal already has a shell.
+- **War banner:** wooden pole with a gold finial strapped to the back, red flag with gold edges that ripples.
+- **Shock muzzle:** two steel rings and bars caging the snout, a cyan electrode, a leather strap over the head.
+- `art_contact.py` upgrades sheet: every gear item on wolf, croc, eagle and giraffe.
+
+**Before/after:** before, the 24 gear cells were plain animals. First try had a thin collar and an invisible charm and muzzle at battle size; doubled their thickness. No sprites changed.
+
+**Parts still weak (next time)**
+- Shock muzzle and Bone charm don't show on beaks (bird heads have no `mouth`/`nose`); charm is small on croc and eagle.
+- Gear isn't drawn on non-kit bodies (gorilla, plants, abominations).
+- Banner flag is small on large bodies; maybe scale with `r` more.
+- Chainmail mane reads as a spiky collar; eagle far-wing Kevlar spar pokes up behind the back.
+- Plant grafts: left to the animal rounds (owner's request).
+
+**Still weak (next time)**
+- Gorilla tiny and dark; Brachiosaurus tail short and front legs not longer; Ankylosaurus head round; yeti crab a white blob.
