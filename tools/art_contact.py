@@ -38,6 +38,7 @@ async ({mode, seed, filt, pairs}) => {
   if (mode === 'pairs') { for (const pr of pairs) { const [a, b] = pr.split(':'); for (let i = 0; i < 4; i++) { const c = hyb(a, b); c.p.body = 'A'; add(a + '×' + b + ' ' + i, pic(resolveC(c), c)) } } }
   if (mode === 'parts') { const base = ['lion', 'wolf', 'eagle', 'croc'];
     for (const k of Object.keys(AUG)) { const c = hyb(base[n % 4], 'goat'); c.aug = [k]; add('aug ' + k, pic(resolveC(c), c)) }
+    for (const k of ['legs', 'wings']) for (const b of ['wolf', 'croc', 'eagle', 'giraffe', 'tarantula']) { const c = hyb(b, b === 'eagle' ? 'bat' : 'eagle'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); if (k === 'wings' && b !== 'eagle') c.p.wings = 'B'; c.cyb = {[k]: 1}; add('cyb ' + k + ' ' + b, pic(resolveC(c), c)) }
     for (const k of Object.keys(CYB)) { const c = hyb('wolf', 'eagle'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); if (k === 'wings' || k === 'tail') c.p[k] = 'B'; c.cyb = {[k]: 1}; add('cyb ' + k, pic(resolveC(c), c)) }
     for (const k of ['snout', 'extra']) for (const b of ['croc', 'lion', 'eagle', 'giraffe']) { const c = hyb(b, 'goat'); c.p = Object.fromEntries(Object.keys(c.p).map(x => [x, 'A'])); c.cyb = {[k]: 1}; add('cyb ' + k + ' ' + b, pic(resolveC(c), c)) }
     for (const x of BMKT) { const p = bmPart(x), c = hyb(x.sp, x.sp === 'goat' ? 'wolf' : 'goat'); c.p = Object.fromEntries(Object.keys(c.p).map(k => [k, 'B'])); c.p[p.k] = 'A'; c.p.colors = 'A'; c.fz = {[p.k]: p.fz}; add(x.f + (fzOf(c, p.k) ? '' : ' (invalid)'), pic(resolveC(c), c)) } }

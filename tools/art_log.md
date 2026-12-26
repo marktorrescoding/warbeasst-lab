@@ -292,3 +292,22 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 - Crab eyes nearly touch the far claw; velociraptor's folded legs are cluttered; trilobite is still dark.
 - Smilodon and gorgonops look bear-like; ostrich neck short; triceratops frill lumpy; starfish looks like a lizard; tardigrade legs are plain posts; pitbull looks like a puppy.
 - The mole-rat is left for the owner.
+
+## 2026-12-26 04:00 (`claude/art-pass-20261226-0358`)
+
+**Changed** (both parts)
+- **Piston legs (robotic legs):** built by the kit on the animal's own legs (`K.mc`, block `// ---- Piston legs`): blue steel sheath on every lower leg segment, a dark band, a ball joint with a cyan lamp at each knee, a hydraulic ram (housing, chrome rod, orange hose) down long bones, and a steel shoe with a toe cap and lit strip. Bird legs (coloured `p:5` segments) included. All of a spider's or insect's legs are kept.
+- **Jet wings (robotic wings):** a steel wing shaped like a feathered one: jointed strut with a lit elbow, six primary plates with cyan tips, four trailing plates, five coverts, an engine pod with an orange exhaust under the arm. Near wing lies over the flank (`ro` .6, was .3).
+- `art_contact.py` parts sheet: both robotics on wolf, croc, eagle, giraffe, tarantula.
+
+**Before/after:** before, piston legs were two flat grey stilts pasted over the body (four on quadrupeds, a tarantula reduced to four legs), and jet wings were four blue vanes fanned like a peacock tail; now both grow from the animal and share its light and outline.
+
+**Parts still weak (next time)**
+- Piston-leg rams and hoses are too fine to read at battle size; upper legs (thighs) stay flesh because they aren't `p:2` segments. Croc piston legs read as dark stubs.
+- Piston legs on snakes and tentacled legs still use the old 2D stilts.
+- Jet wing engine pod mostly hidden behind the plates.
+- Venom glands implant (`aug venom`) is a green blob at the mouth, like a pacifier.
+- Railgun on maned bodies hidden by the mane; Plasma maw scope covers small bird eyes; bone charm small; chainmail mane reads as a spiky collar.
+
+**Still weak (next time)**
+- Crab eyes nearly touch the far claw; smilodon and gorgonops look bear-like; ostrich neck short; triceratops frill lumpy; starfish looks like a lizard; tardigrade legs plain posts.
