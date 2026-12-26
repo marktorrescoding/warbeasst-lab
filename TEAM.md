@@ -22,6 +22,7 @@ Nick's rule for everything: "As concise as possible, as complex as necessary."
 - (P) in the docs means proposed by Claude, not decided by Nick.
 - Free tools only. Don't weaken a check, a lint rule or a test to get past it. Break a new test once to see it fail.
 - One heavy job at a time each: the Mac has 10 cores and the simulator uses all it can get. Keep runs to about a minute.
+- **Questions for Nick go on the pages, not in chat** (his rule, 26 Dec 2026). Whatever he must look at or answer goes on the creature book (“To judge”) or the balance page (“New rules” at the top), each with a place to answer. Send game manager each question page-ready: one plain sentence, the choices, the numbers beside it. Chat gets only a short pointer.
 - Stop only programs you started. Already running: 127.0.0.1:8940 (sprite pages) and 127.0.0.1:8941 (the game).
 - Other sessions on this Mac belong to other projects. Don't message them.
 - `from_nick/` holds Nick's own references (a capybara showing the look he wants). Read it, never change it.

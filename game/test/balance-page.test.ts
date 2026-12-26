@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { saveNote } from '../balance/notes.ts';
+import next from '../balance/next.json' with { type: 'json' };
 import { pageOf } from '../balance/page.ts';
 import { inGame } from '../balance/rules.ts';
 import { results } from '../balance/results.ts';
@@ -83,9 +84,18 @@ check('it says how charge starts and what a last stand costs', () => {
   const { start, apart, rally: { cost } } = RULES;
   has(plain(page), `start with ${start - apart}, ${start} and ${start + apart} charge`, `buy it back for ${cost} DNA`, `${cost} DNA in round two buys all of them back`);
 });
+check('the new rules name every animal and special cross once, each with wins that give its percent', () => {
+  const { each } = next;
+  const ids = Object.values(each).flat().map(({ id }) => id);
+  assert.deepEqual(ids.toSorted(), [...EVERYONE, ...SECRET_IDS].toSorted());
+  for (const { id, percent, wins, lives } of Object.values(each).flat()) {
+    assert.ok(Math.abs((wins / lives) * 100 - percent) < 0.06, id);
+    assert.ok(page.includes(`<tbody id="next-${id}">`), id);
+  }
+});
 check('long tables start closed, and what they hold is still in the page', () => {
   const open = [...page.matchAll(/<details class="block" id="([^"]+)" open>/g)].map(([, id]) => id);
-  assert.deepEqual(open, results.waiting.length === 0 ? ['wins'] : ['wins', 'waiting']);
+  assert.deepEqual(open, results.waiting.length === 0 ? ['next', 'wins'] : ['next', 'wins', 'waiting']); // next: three short tables; its long one is a part of its own, closed
 });
 check('the page is one safe file that loads nothing', () => {
   assert.match(page, /^<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Game balance<\/title><meta name="claude:search" content="[^"]+">/);

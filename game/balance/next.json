@@ -1,0 +1,831 @@
+{
+ "date": "2026-12-26",
+ "intro": [
+  "On 26 December you asked for a new rule for broken parts and for several ability changes. They are built and tested, but they are not in the game yet. Everything in this part is measured with them. The parts further down still show the game as it is today, measured on 23 December.",
+  "Larger test runs are going now, about 30,000 runs: 200 for every special cross, 400 for every wild animal that is too close to call. Changes for the animals that are too strong or too weak are being measured too. Both will be shown here."
+ ],
+ "questions": [
+  {
+   "id": "land",
+   "question": "Put the new rules into the game on this computer?",
+   "facts": "It ends every run in progress on this computer. The public game stays as it is until you say so: there it would end your cousins' runs. The button for a broken part and the new How to play text can only follow once this is in.",
+   "choices": "Yes / Wait for the larger runs",
+   "advice": "Yes, on this computer only."
+  },
+  {
+   "id": "stink",
+   "question": "Stink bomb: should a hit on its tail blind the attacker too?",
+   "facts": "You wrote body and tail. It is built for the body only and wins 50% like that (81% today). With the tail it will win more; that is not measured yet.",
+   "choices": "Body only / Body and tail",
+   "advice": "Body only: 50% is close to the target."
+  },
+  {
+   "id": "reaper",
+   "question": "Reaper: keep 15% more damage?",
+   "facts": "At full charge its attacks cannot miss and go through guards. With 10% more damage it won 54%, with 15% 61%, with 20% 55%, on 112 runs each. These three cannot be told apart yet; 400 runs each are going.",
+   "choices": "15% / Wait for the larger run",
+   "advice": "15% for now."
+  },
+  {
+   "id": "loudmouth",
+   "question": "Loudmouth: your idea did not help. Another idea?",
+   "facts": "Calls that switch off the enemy's guard for a turn: 23 to 28%, against 28% with its present ability, on 112 runs each. Not built. It is the second weakest special cross.",
+   "choices": "A new idea from you / Let balance propose one",
+   "advice": "Let balance propose one."
+  },
+  {
+   "id": "bone",
+   "question": "Bone eater: build the new head attack?",
+   "facts": "A head attack that breaks parts twice as fast and heals 20% of its health when it breaks one, while the 10 health it heals today stays: 53% against 41%, on 112 runs each. Not built. It needs a name, an icon and an animation from the designer.",
+   "choices": "Yes / No",
+   "advice": "Yes."
+  },
+  {
+   "id": "phantom",
+   "question": "Phantom stripes: leave it as it is?",
+   "facts": "On the new rules it already wins 68% (112 runs; 56% in another 50). If you still want it stronger: its sure blow goes through guards, 75%. It starts each fight with one ready, 88%. That blow does 3 times the damage instead of 2 times, 73%.",
+   "choices": "Leave it / Through guards",
+   "advice": "Leave it."
+  },
+  {
+   "id": "blur",
+   "question": "Blur is too weak with its new ability",
+   "facts": "Acting twice on the turn after a dodge wins 39% (63% today), on 120 runs each. A stronger form is being measured and will be shown here.",
+   "choices": "Nothing to answer yet",
+   "advice": ""
+  }
+ ],
+ "kinds": [
+  {
+   "name": "Farm animals",
+   "target": "1 to 10%",
+   "today": "1.0%",
+   "todayRuns": 288,
+   "next": "1.1%",
+   "nextRuns": 1200,
+   "verdict": "Only the cat wins",
+   "tone": "warn",
+   "note": "The cat won 11 of 200. Horse and pig won 1 of 200 each; dog, bull and goat won none."
+  },
+  {
+   "name": "Wild animals",
+   "target": "10 to 20%",
+   "today": "12.8%",
+   "todayRuns": 288,
+   "next": "12.6%",
+   "nextRuns": 3600,
+   "verdict": "On target",
+   "tone": "good",
+   "note": "As a group. One by one, some are too strong and some too weak: see “Every animal on the new rules”."
+  },
+  {
+   "name": "Extinct animals",
+   "target": "20 to 30%",
+   "today": "14.6%",
+   "todayRuns": 240,
+   "next": "14.0%",
+   "nextRuns": 600,
+   "verdict": "Under 20%",
+   "tone": "warn",
+   "note": "Too low on today's rules as well. The mammoth won 3 of 100."
+  },
+  {
+   "name": "Good ordinary crosses",
+   "target": "none",
+   "today": "38%",
+   "todayRuns": 400,
+   "next": "36%",
+   "nextRuns": 400,
+   "verdict": "No target set",
+   "tone": "quiet",
+   "note": ""
+  },
+  {
+   "name": "Great pairs",
+   "target": "about 50%",
+   "today": "33%",
+   "todayRuns": 216,
+   "next": "28%",
+   "nextRuns": 216,
+   "verdict": "Under 45%",
+   "tone": "warn",
+   "note": "Too low on today's rules as well."
+  },
+  {
+   "name": "Special crosses",
+   "target": "about 60%",
+   "today": "60%",
+   "todayRuns": 240,
+   "next": "52.7%",
+   "nextRuns": 1200,
+   "verdict": "Under 55%",
+   "tone": "warn",
+   "note": "The new rule for broken parts and the weaker abilities take about 7 points off."
+  }
+ ],
+ "decisions": [
+  {
+   "id": "half",
+   "name": "A broken part still works, at half strength",
+   "built": "Its attack and its special attack hit at exactly 50%, and its stats are halved. Nothing is switched off any more.",
+   "today": "",
+   "next": "",
+   "runs": "",
+   "note": "Built. Its effect on each kind is in the table above."
+  },
+  {
+   "id": "unbreakable",
+   "name": "Unbreakable",
+   "built": "Nothing on it ever breaks.",
+   "today": "83%",
+   "next": "63%",
+   "runs": "420 each",
+   "note": "Built. Close to the target of about 60%."
+  },
+  {
+   "id": "ninetails",
+   "name": "Nine tails",
+   "built": "A clean hit steals 1 charge from the enemy's most charged move for its own least charged one.",
+   "today": "82%",
+   "next": "70%",
+   "runs": "120 each",
+   "note": "Built."
+  },
+  {
+   "id": "stink",
+   "name": "Stink bomb",
+   "built": "An attack that hits its body blinds the attacker.",
+   "today": "81%",
+   "next": "50%",
+   "runs": "120 each",
+   "note": "Built for the body only. Enemies learn to keep off its body; without that it would win 65%."
+  },
+  {
+   "id": "devil",
+   "name": "Devil horns",
+   "built": "The enemy starts every fight scared for 1 turn.",
+   "today": "77%",
+   "next": "61%",
+   "runs": "120 each",
+   "note": "Built."
+  },
+  {
+   "id": "ego",
+   "name": "Big ego",
+   "built": "30% more damage while above 30% health.",
+   "today": "72%",
+   "next": "62%",
+   "runs": "120 each",
+   "note": "Built."
+  },
+  {
+   "id": "blur",
+   "name": "Blur",
+   "built": "Acts twice on the turn after a dodge.",
+   "today": "63%",
+   "next": "39%",
+   "runs": "120 each",
+   "note": "Built, but too weak now."
+  },
+  {
+   "id": "reaper",
+   "name": "Reaper",
+   "built": "At full charge its attacks cannot miss, go through guards and do 15% more damage.",
+   "today": "48%",
+   "next": "61%",
+   "runs": "112 each",
+   "note": "Built at 15%. “Today” is its present ability on the new rules."
+  },
+  {
+   "id": "calls",
+   "name": "Calls",
+   "built": "A call has its double effect from 4 charge up, as you asked.",
+   "today": "36%",
+   "next": "37%",
+   "runs": "400 each",
+   "note": "Built. Measured on the good ordinary crosses: no difference."
+  },
+  {
+   "id": "loudmouth",
+   "name": "Loudmouth",
+   "built": "Calls switch off the enemy's guard.",
+   "today": "28%",
+   "next": "23 to 28%",
+   "runs": "112 each",
+   "note": "Tried, does not help. Not built. “Today” is its present ability on the new rules."
+  },
+  {
+   "id": "bone",
+   "name": "Bone eater",
+   "built": "A special attack that heals it when it breaks a part.",
+   "today": "41%",
+   "next": "53%",
+   "runs": "112 each",
+   "note": "Tried, helps. Not built: it waits for your yes. “Today” is its present ability on the new rules."
+  },
+  {
+   "id": "phantom",
+   "name": "Phantom stripes",
+   "built": "You asked for ideas to make it stronger.",
+   "today": "68%",
+   "next": "73 to 88%",
+   "runs": "112 each",
+   "note": "Three ideas tried, none built: it is already above 60%. “Today” is its present ability on the new rules."
+  },
+  {
+   "id": "words",
+   "name": "Ability texts",
+   "built": "Dead eye: “attacks aimed at the enemy's head, legs or tail keep all damage”. Rude awakening: “20% more damage”. Undying: “2 last stands instead of 1”. Minotaur: “focus fills the charge and enrages it, but works on attacks only and costs 10% health”. Fortress reworded.",
+   "today": "",
+   "next": "",
+   "runs": "",
+   "note": "Built. Words only, no win rate moves."
+  }
+ ],
+ "each": {
+  "starters": [
+   {
+    "id": "cat",
+    "percent": 5.5,
+    "low": 3,
+    "high": 10,
+    "wins": 11,
+    "lives": 200
+   },
+   {
+    "id": "horse",
+    "percent": 0.5,
+    "low": 0,
+    "high": 3,
+    "wins": 1,
+    "lives": 200
+   },
+   {
+    "id": "pig",
+    "percent": 0.5,
+    "low": 0,
+    "high": 3,
+    "wins": 1,
+    "lives": 200
+   },
+   {
+    "id": "dog",
+    "percent": 0.0,
+    "low": 0,
+    "high": 2,
+    "wins": 0,
+    "lives": 200
+   },
+   {
+    "id": "bull",
+    "percent": 0.0,
+    "low": 0,
+    "high": 2,
+    "wins": 0,
+    "lives": 200
+   },
+   {
+    "id": "goat",
+    "percent": 0.0,
+    "low": 0,
+    "high": 2,
+    "wins": 0,
+    "lives": 200
+   }
+  ],
+  "wild": [
+   {
+    "id": "lynx",
+    "percent": 40.0,
+    "low": 31,
+    "high": 50,
+    "wins": 40,
+    "lives": 100
+   },
+   {
+    "id": "sable",
+    "percent": 39.0,
+    "low": 30,
+    "high": 49,
+    "wins": 39,
+    "lives": 100
+   },
+   {
+    "id": "capybara",
+    "percent": 35.0,
+    "low": 26,
+    "high": 45,
+    "wins": 35,
+    "lives": 100
+   },
+   {
+    "id": "moose",
+    "percent": 26.0,
+    "low": 18,
+    "high": 35,
+    "wins": 26,
+    "lives": 100
+   },
+   {
+    "id": "bighorn",
+    "percent": 25.0,
+    "low": 17,
+    "high": 34,
+    "wins": 25,
+    "lives": 100
+   },
+   {
+    "id": "wolf",
+    "percent": 21.0,
+    "low": 14,
+    "high": 30,
+    "wins": 21,
+    "lives": 100
+   },
+   {
+    "id": "giraffe",
+    "percent": 21.0,
+    "low": 14,
+    "high": 30,
+    "wins": 21,
+    "lives": 100
+   },
+   {
+    "id": "snowleopard",
+    "percent": 17.0,
+    "low": 11,
+    "high": 26,
+    "wins": 17,
+    "lives": 100
+   },
+   {
+    "id": "arcticfox",
+    "percent": 16.0,
+    "low": 10,
+    "high": 25,
+    "wins": 16,
+    "lives": 100
+   },
+   {
+    "id": "armadillo",
+    "percent": 16.0,
+    "low": 10,
+    "high": 25,
+    "wins": 16,
+    "lives": 100
+   },
+   {
+    "id": "tiger",
+    "percent": 15.0,
+    "low": 9,
+    "high": 23,
+    "wins": 15,
+    "lives": 100
+   },
+   {
+    "id": "buffalo",
+    "percent": 15.0,
+    "low": 9,
+    "high": 23,
+    "wins": 15,
+    "lives": 100
+   },
+   {
+    "id": "wolverine",
+    "percent": 15.0,
+    "low": 9,
+    "high": 23,
+    "wins": 15,
+    "lives": 100
+   },
+   {
+    "id": "elephant",
+    "percent": 13.0,
+    "low": 8,
+    "high": 21,
+    "wins": 13,
+    "lives": 100
+   },
+   {
+    "id": "camel",
+    "percent": 12.0,
+    "low": 7,
+    "high": 20,
+    "wins": 12,
+    "lives": 100
+   },
+   {
+    "id": "opossum",
+    "percent": 11.0,
+    "low": 6,
+    "high": 19,
+    "wins": 11,
+    "lives": 100
+   },
+   {
+    "id": "hare",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "bison",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "wombat",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "anteater",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "zebra",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "porcupine",
+    "percent": 8.0,
+    "low": 4,
+    "high": 15,
+    "wins": 8,
+    "lives": 100
+   },
+   {
+    "id": "grizzly",
+    "percent": 8.0,
+    "low": 4,
+    "high": 15,
+    "wins": 8,
+    "lives": 100
+   },
+   {
+    "id": "polarbear",
+    "percent": 8.0,
+    "low": 4,
+    "high": 15,
+    "wins": 8,
+    "lives": 100
+   },
+   {
+    "id": "cougar",
+    "percent": 7.0,
+    "low": 3,
+    "high": 14,
+    "wins": 7,
+    "lives": 100
+   },
+   {
+    "id": "rhino",
+    "percent": 7.0,
+    "low": 3,
+    "high": 14,
+    "wins": 7,
+    "lives": 100
+   },
+   {
+    "id": "cheetah",
+    "percent": 5.0,
+    "low": 2,
+    "high": 11,
+    "wins": 5,
+    "lives": 100
+   },
+   {
+    "id": "spidermonkey",
+    "percent": 5.0,
+    "low": 2,
+    "high": 11,
+    "wins": 5,
+    "lives": 100
+   },
+   {
+    "id": "gorilla",
+    "percent": 5.0,
+    "low": 2,
+    "high": 11,
+    "wins": 5,
+    "lives": 100
+   },
+   {
+    "id": "hyena",
+    "percent": 4.0,
+    "low": 1,
+    "high": 10,
+    "wins": 4,
+    "lives": 100
+   },
+   {
+    "id": "boar",
+    "percent": 4.0,
+    "low": 1,
+    "high": 10,
+    "wins": 4,
+    "lives": 100
+   },
+   {
+    "id": "lion",
+    "percent": 3.0,
+    "low": 1,
+    "high": 9,
+    "wins": 3,
+    "lives": 100
+   },
+   {
+    "id": "hippo",
+    "percent": 2.0,
+    "low": 0,
+    "high": 7,
+    "wins": 2,
+    "lives": 100
+   },
+   {
+    "id": "skunk",
+    "percent": 2.0,
+    "low": 0,
+    "high": 7,
+    "wins": 2,
+    "lives": 100
+   },
+   {
+    "id": "honeybadger",
+    "percent": 2.0,
+    "low": 0,
+    "high": 7,
+    "wins": 2,
+    "lives": 100
+   },
+   {
+    "id": "muskox",
+    "percent": 2.0,
+    "low": 0,
+    "high": 7,
+    "wins": 2,
+    "lives": 100
+   }
+  ],
+  "extinct": [
+   {
+    "id": "daeodon",
+    "percent": 26.0,
+    "low": 18,
+    "high": 35,
+    "wins": 26,
+    "lives": 100
+   },
+   {
+    "id": "smilodon",
+    "percent": 19.0,
+    "low": 12,
+    "high": 28,
+    "wins": 19,
+    "lives": 100
+   },
+   {
+    "id": "irishelk",
+    "percent": 17.0,
+    "low": 11,
+    "high": 26,
+    "wins": 17,
+    "lives": 100
+   },
+   {
+    "id": "gigantopithecus",
+    "percent": 10.0,
+    "low": 5,
+    "high": 18,
+    "wins": 10,
+    "lives": 100
+   },
+   {
+    "id": "megatherium",
+    "percent": 9.0,
+    "low": 5,
+    "high": 16,
+    "wins": 9,
+    "lives": 100
+   },
+   {
+    "id": "mammoth",
+    "percent": 3.0,
+    "low": 1,
+    "high": 9,
+    "wins": 3,
+    "lives": 100
+   }
+  ],
+  "specials": [
+   {
+    "id": "ego",
+    "percent": 78.0,
+    "low": 65,
+    "high": 87,
+    "wins": 39,
+    "lives": 50
+   },
+   {
+    "id": "awakening",
+    "percent": 74.0,
+    "low": 60,
+    "high": 84,
+    "wins": 37,
+    "lives": 50
+   },
+   {
+    "id": "eyes",
+    "percent": 68.0,
+    "low": 54,
+    "high": 79,
+    "wins": 34,
+    "lives": 50
+   },
+   {
+    "id": "highhorse",
+    "percent": 66.0,
+    "low": 52,
+    "high": 78,
+    "wins": 33,
+    "lives": 50
+   },
+   {
+    "id": "dogwolf",
+    "percent": 64.0,
+    "low": 50,
+    "high": 76,
+    "wins": 32,
+    "lives": 50
+   },
+   {
+    "id": "ghost",
+    "percent": 64.0,
+    "low": 50,
+    "high": 76,
+    "wins": 32,
+    "lives": 50
+   },
+   {
+    "id": "zen",
+    "percent": 60.0,
+    "low": 46,
+    "high": 72,
+    "wins": 30,
+    "lives": 50
+   },
+   {
+    "id": "ninetails",
+    "percent": 58.0,
+    "low": 44,
+    "high": 71,
+    "wins": 29,
+    "lives": 50
+   },
+   {
+    "id": "devil",
+    "percent": 56.0,
+    "low": 42,
+    "high": 69,
+    "wins": 28,
+    "lives": 50
+   },
+   {
+    "id": "phantom",
+    "percent": 56.0,
+    "low": 42,
+    "high": 69,
+    "wins": 28,
+    "lives": 50
+   },
+   {
+    "id": "reaper",
+    "percent": 54.0,
+    "low": 40,
+    "high": 67,
+    "wins": 27,
+    "lives": 50
+   },
+   {
+    "id": "stampede",
+    "percent": 54.0,
+    "low": 40,
+    "high": 67,
+    "wins": 27,
+    "lives": 50
+   },
+   {
+    "id": "evergreen",
+    "percent": 52.0,
+    "low": 39,
+    "high": 65,
+    "wins": 26,
+    "lives": 50
+   },
+   {
+    "id": "stink",
+    "percent": 52.0,
+    "low": 39,
+    "high": 65,
+    "wins": 26,
+    "lives": 50
+   },
+   {
+    "id": "unbreakable",
+    "percent": 50.0,
+    "low": 37,
+    "high": 63,
+    "wins": 25,
+    "lives": 50
+   },
+   {
+    "id": "minotaur",
+    "percent": 50.0,
+    "low": 37,
+    "high": 63,
+    "wins": 25,
+    "lives": 50
+   },
+   {
+    "id": "juggernaut",
+    "percent": 46.0,
+    "low": 33,
+    "high": 60,
+    "wins": 23,
+    "lives": 50
+   },
+   {
+    "id": "headbanger",
+    "percent": 46.0,
+    "low": 33,
+    "high": 60,
+    "wins": 23,
+    "lives": 50
+   },
+   {
+    "id": "blur",
+    "percent": 44.0,
+    "low": 31,
+    "high": 58,
+    "wins": 22,
+    "lives": 50
+   },
+   {
+    "id": "undying",
+    "percent": 42.0,
+    "low": 29,
+    "high": 56,
+    "wins": 21,
+    "lives": 50
+   },
+   {
+    "id": "fortress",
+    "percent": 36.0,
+    "low": 24,
+    "high": 50,
+    "wins": 18,
+    "lives": 50
+   },
+   {
+    "id": "hogzilla",
+    "percent": 34.0,
+    "low": 22,
+    "high": 48,
+    "wins": 17,
+    "lives": 50
+   },
+   {
+    "id": "loudmouth",
+    "percent": 32.0,
+    "low": 21,
+    "high": 46,
+    "wins": 16,
+    "lives": 50
+   },
+   {
+    "id": "bone",
+    "percent": 28.0,
+    "low": 17,
+    "high": 42,
+    "wins": 14,
+    "lives": 50
+   }
+  ]
+ }
+}
