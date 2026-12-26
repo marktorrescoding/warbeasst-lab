@@ -7,18 +7,18 @@ The card game. Digital first, to find out whether it's fun, and every rule works
 2 to 5 players, 8 rounds. Whoever has the **strongest creature** in play at the end wins (attack plus the health it has left).
 
 - 72 animals. 36 are **weak** and fill the purple boxes with 1 to 3; 36 are **strong** and fill the green boxes with 7 to 9. Attack is at the top of the card, health at the bottom.
-- Every animal has two **adaptations** (status effects such as Quills or Venom) and uses both while it's on its own.
+- The top and bottom half of each card has one **term** from a short glossary, most with a number (Spines 3), and a line of flavor text. On its own an animal uses both.
 - **Draft** (a placeholder until the owner decides): open a pack of 8 (4 weak, 4 strong), keep 2, pass the rest, three times. That's your hand of 6.
 - **Your turn is up to two actions:** play one card, plus either one attack or one merge. A creature you just played sits in a separate "Just played" area, where it can't attack or merge. It moves into the main area when your turn ends.
 - **Attack:** both creatures deal their attack to each other. Damage stays.
-- **Merge** a weak and a strong creature you have in play. Purple is the tens and green the ones: 3 and 8 make 38. Keep one adaptation from each, your choice.
+- **Merge** a weak and a strong creature you have in play. Purple is the tens and green the ones: 3 and 8 make 38. You get the top half of one card and the bottom half of the other, and choose who goes on top.
 - A **merged** creature is hard to control: after it attacks, it can't attack on your next turn.
 
 Full rules are on the Rules button (`how()` in `index.html`).
 
 ## With real cards
 
-- Each card has a slot cut into its right edge, so a weak and a strong card mesh into one: the weak card's top half over the strong card's bottom half. Every animal faces the same way at the same scale, with its body across the cut, so the two halves of the picture make the hybrid.
+- Each card has a slot cut into its right edge, so a weak and a strong card mesh into one: the top half of one over the bottom half of the other. Every animal faces the same way at the same scale, with its body across the cut, so the two halves of the picture make the hybrid.
 - The numbers still need solving for print: a meshed pair has to show both cards' attack and both cards' health.
 - You also need damage counters, and something to mark resting and poisoned creatures.
 
@@ -26,7 +26,7 @@ Full rules are on the Rules button (`how()` in `index.html`).
 
 | File | What it is |
 |---|---|
-| `data.js` | The deck. `KW` holds the adaptations and `AD` which two each animal has. Who is weak or strong, attack and health are ranked from the old head, body and limbs numbers. |
+| `data.js` | The deck. `KW` is the glossary and `HALF` holds each animal's two terms and flavor lines. Who is weak or strong, attack and health are ranked from the old head, body and limbs numbers. |
 | `engine.js` | Rules and computer players, no screen code. State is plain JSON. `RULE` holds the numbers, `view(s, seat)` is all one player may know. |
 | `index.html` | The table, phone first, and online play. |
 | `cuts.js` | Where each animal's picture (`art/full/`) is cut and how it's scaled, so any top half fits any bottom half. Made by `tools/build_card_cuts.py`; rerun it when sprites change. |
