@@ -9,8 +9,8 @@ const KIN={
   S:{n:'Soft-body',pl:'Soft-bodies',sub:'Molluscs, worms, jellyfish and starfish: no bones'}};
 // The glossary. Every half of a card has one term, most with a number (N). v: how much a computer player likes one point of it. num: false for terms without a number.
 const KW={
-  spines:{n:'Spines',v:.8,num:true,t:'deals N extra damage to whatever hunts it'},
-  armor:{n:'Armor',v:1.2,num:true,t:'takes N less damage from every hit'},
+  spines:{n:'Spines',v:.5,num:true,t:'deals N extra damage to whatever hunts it'},
+  armor:{n:'Armor',v:.7,num:true,t:'takes N less damage when it is hunted'},
   bite:{n:'Bite',v:.7,num:true,t:'deals N extra damage when it hunts'},
   venom:{n:'Venom',v:.8,num:true,t:'whatever it fights loses N health at the start of its next turn'},
   dodge:{n:'Dodge',v:.7,num:true,t:'takes N less damage back when it hunts'},
@@ -19,34 +19,35 @@ const KW={
   camo:{n:'Camouflage',v:2,t:"can't be hunted until your next turn after you play or merge it"},
   slow:{n:'Slow',v:-2.5,t:"can't hunt, forage or merge on your next turn after you play or merge it"}};
 // Balance: big numbers get small terms and small numbers get good ones. Among weak animals, only those adding up to 5 or less can have Camouflage (time to merge);
-// from 6 up they are Slow (rivals get an extra turn to kill them). Strong animals with low numbers have the best terms, and no Bite is over 3.
+// from 6 up they are Slow (rivals get an extra turn to kill them). Strong animals with low numbers have the best terms.
+// Defending has the edge: Spines (up to 11) and Armor (up to 8) only work when hunted, while the hunter's terms, Bite and Dodge, never go over 3.
 // id | top term | top flavor | bottom term | bottom flavor. Alone, an animal uses both terms. A hybrid has the top of one card and the bottom of the other.
 const HALF=`lion|bite 1|One roar carries eight kilometres.|guard|It stands between you and the pride.
 wolf|bite 2|It noticed you an hour ago.|dodge 3|It can trot all night.
-elephant|spines 2|The tusks never stop growing.|guard|Nothing walks past those legs.
-gorilla|guard|He stares first. That is the warning.|armor 2|Ten men could not hold him.
-hippo|bite 2|The jaws open wider than a door.|armor 2|Skin as thick as your thumb.
-giraffe|dodge 3|It saw you coming from very far off.|spines 4|One kick can kill a lion.
-goat|bite 3|It has never backed down from anything.|dodge 5|It stands where nothing can stand.
+elephant|spines 5|The tusks never stop growing.|guard|Nothing walks past those legs.
+gorilla|guard|He stares first. That is the warning.|armor 4|Ten men could not hold him.
+hippo|bite 2|The jaws open wider than a door.|armor 4|Skin as thick as your thumb.
+giraffe|dodge 3|It saw you coming from very far off.|spines 9|One kick can kill a lion.
+goat|bite 3|It has never backed down from anything.|dodge 3|It stands where nothing can stand.
 rabbit|camo|Two ears up, one eye always open.|dodge 3|Gone before you finish looking.
-porcupine|spines 4|Thirty thousand reasons to back off.|regrow 1|It is in no hurry at all.
-armadillo|armor 2|It wears its own front door.|camo|Four feet that dig faster than you do.
+porcupine|spines 9|Thirty thousand reasons to back off.|regrow 1|It is in no hurry at all.
+armadillo|armor 4|It wears its own front door.|camo|Four feet that dig faster than you do.
 bat|dodge 3|It hears the shape of you.|camo|It sleeps by its toes, in the dark.
 orca|bite 1|It plans the hunt with its mother.|dodge 1|Six tonnes, and hardly a ripple.
 platypus|slow|Out of the water, it waddles.|venom 2|There is a spur on that ankle.
-glyptodon|armor 3|A boulder that eats grass.|guard|It simply does not move.
+glyptodon|armor 6|A boulder that eats grass.|guard|It simply does not move.
 horse|dodge 3|It can see almost all the way round.|bite 2|Half a tonne at a full gallop.
 molerat|regrow 2|It barely notices pain.|camo|Miles of tunnel, no light needed.
-croc|bite 2|The mouth shuts, and stays shut.|armor 1|A back like old roof tiles.
-tortoise|armor 2|Older than your grandparents.|guard|Slow is not the same as weak.
+croc|bite 2|The mouth shuts, and stays shut.|armor 2|A back like old roof tiles.
+tortoise|armor 4|Older than your grandparents.|guard|Slow is not the same as weak.
 cobra|venom 3|The hood opens. Stop walking.|slow|Big meal last week. Still busy with it.
 chameleon|camo|One eye on you, one on lunch.|dodge 2|It lets go of nothing by accident.
-triceratops|spines 2|Three horns, one bad temper.|guard|The herd stands in a ring.
-stegosaurus|armor 3|Plates like a row of shields.|spines 4|The spikes are at the other end.
+triceratops|spines 5|Three horns, one bad temper.|guard|The herd stands in a ring.
+stegosaurus|armor 6|Plates like a row of shields.|spines 9|The spikes are at the other end.
 velociraptor|dodge 2|Feathers, teeth and ideas.|bite 2|It keeps one claw off the ground to stay sharp.
 brachiosaurus|regrow 3|It eats the top of the forest.|guard|The ground shakes, then it arrives.
-ankylosaurus|armor 3|Even its eyelids are armoured.|spines 3|The tail is a club.
-pteranodon|dodge 5|Seven metres of wing, almost no weight.|bite 3|It snatches fish without landing.
+ankylosaurus|armor 6|Even its eyelids are armoured.|spines 7|The tail is a club.
+pteranodon|dodge 3|Seven metres of wing, almost no weight.|bite 3|It snatches fish without landing.
 archaeopteryx|bite 1|A beak full of teeth.|dodge 2|Half a bird is enough.
 eagle|bite 2|It reads the ground from a mile up.|dodge 3|The talons lock shut on their own.
 owl|slow|It is noon. Come back later.|bite 1|You will not hear the wings.
@@ -56,42 +57,42 @@ argentavis|dodge 2|A shadow the size of a plane.|bite 1|It walks up to the kill 
 shark|bite 2|It smells one drop. It is on its way.|dodge 1|It has never once stopped swimming.
 piranha|bite 2|Teeth that fit together like scissors.|dodge 1|There were more of them a second ago.
 anglerfish|slow|It waits. That is the whole plan.|bite 1|It swallows things bigger than itself.
-seahorse|camo|Just a bit of weed, surely.|spines 3|Bones on the outside.
+seahorse|camo|Just a bit of weed, surely.|spines 7|Bones on the outside.
 barreleye|dodge 2|It looks up through its own forehead.|camo|Very still, and very deep.
 gulper|bite 1|Mostly mouth.|camo|The tail glows. The rest does not.
 blindfish|dodge 2|It feels you move the water.|regrow 1|A thousand years without a sunrise.
-dunkleosteus|armor 1|Its face is a suit of armour.|bite 1|It bit through other suits of armour.
-hagfish|regrow 2|It ties itself in knots to get free.|armor 2|Now everything is slime.
+dunkleosteus|armor 2|Its face is a suit of armour.|bite 1|It bit through other suits of armour.
+hagfish|regrow 2|It ties itself in knots to get free.|armor 4|Now everything is slime.
 frog|bite 1|The tongue is faster than a blink.|slow|It sits there until lunch walks by.
 axolotl|regrow 2|It can grow back part of its brain.|regrow 1|Lost a leg? Give it a month.
 olm|camo|No eyes. No need.|regrow 2|It once went ten years without a meal.
-eryops|bite 3|A mouth first, an animal second.|armor 4|It dragged itself out of the swamp.
+eryops|bite 3|A mouth first, an animal second.|armor 8|It dragged itself out of the swamp.
 diplocaulus|slow|You try turning with that head.|regrow 1|Settled in the mud, and happy there.
-scorpion|venom 7|The tail is the quick part.|armor 3|It can live through being frozen.
+scorpion|venom 7|The tail is the quick part.|armor 6|It can live through being frozen.
 mantis|bite 2|It turns to look at you.|camo|A leaf, until it isn't.
-crab|spines 1|The claw does the talking.|slow|New shell. It is still going hard.
-tarantula|spines 4|It flicks hairs that burn.|venom 6|Eight feet, no footsteps.
+crab|spines 3|The claw does the talking.|slow|New shell. It is still going hard.
+tarantula|spines 9|It flicks hairs that burn.|venom 6|Eight feet, no footsteps.
 cockroach|regrow 1|It can live a week without this bit.|slow|Too cold to run tonight.
-beetle|bite 3|It lifts a hundred times its weight.|armor 4|Drop it. It lands fine.
+beetle|bite 3|It lifts a hundred times its weight.|armor 8|Drop it. It lands fine.
 honeybee|dodge 3|It dances out the way to the flowers.|venom 5|One sting, and it means it.
-mantisshrimp|bite 3|The punch boils the water.|armor 1|It sees colours you have no name for.
+mantisshrimp|bite 3|The punch boils the water.|armor 2|It sees colours you have no name for.
 butterfly|venom 4|It tastes exactly as bad as it looks.|camo|Wings shut, it is a dead leaf.
-meganeura|bite 3|A dragonfly with the wings of a crow.|dodge 5|Four wings, all of them steering.
+meganeura|bite 3|A dragonfly with the wings of a crow.|dodge 3|Four wings, all of them steering.
 trilobite|slow|It has somewhere to be, eventually.|guard|Roll up and wait. It worked for ages.
-whipspider|camo|It feels the dark with its front legs.|dodge 4|Flat enough to slip under bark.
-yeticrab|regrow 5|It farms its dinner on its arms.|armor 4|It lives beside boiling water.
+whipspider|camo|It feels the dark with its front legs.|dodge 3|Flat enough to slip under bark.
+yeticrab|regrow 5|It farms its dinner on its arms.|armor 8|It lives beside boiling water.
 firefly|camo|Now you see it.|venom 4|It tastes terrible, and it tells you so.
 octopus|camo|It was a rock a moment ago.|regrow 2|Every arm has a mind of its own.
 squid|dodge 1|An eye the size of a dinner plate.|bite 1|The arms arrive before the squid does.
 jellyfish|regrow 1|No heart, no brain, no worries.|venom 3|Do not touch the strings.
-snail|armor 2|It carries the house along.|regrow 2|It could cross a razor blade unhurt.
-starfish|spines 1|The skin is all little thorns.|slow|One metre a minute, flat out.
+snail|armor 4|It carries the house along.|regrow 2|It could cross a razor blade unhurt.
+starfish|spines 3|The skin is all little thorns.|slow|One metre a minute, flat out.
 earthworm|regrow 3|It eats the ground and leaves gardens.|camo|Five hearts, all underground.
 anemone|venom 2|A flower that eats fish.|slow|It picked a rock. It stays.
-ammonite|armor 3|A new room for every year.|dodge 3|It leaves backwards, in a hurry.
-scalysnail|armor 1|The shell is plated with iron.|slow|An iron foot is a heavy foot.
-vampiresquid|camo|It pulls its own cloak over its head.|spines 5|The cloak is lined with spikes.
-dumbo|dodge 5|It flies, more or less, with its ears.|regrow 5|It swallows its dinner whole.
+ammonite|armor 6|A new room for every year.|dodge 3|It leaves backwards, in a hurry.
+scalysnail|armor 2|The shell is plated with iron.|slow|An iron foot is a heavy foot.
+vampiresquid|camo|It pulls its own cloak over its head.|spines 11|The cloak is lined with spikes.
+dumbo|dodge 3|It flies, more or less, with its ears.|regrow 5|It swallows its dinner whole.
 tubeworm|regrow 1|No mouth. It lives on chemistry.|slow|It has not moved since it was small.`;
 const T=`M
 lion|Lion|M|5|3|4|rend||
