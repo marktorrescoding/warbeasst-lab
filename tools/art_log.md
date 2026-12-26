@@ -311,3 +311,19 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 
 **Still weak (next time)**
 - Crab eyes nearly touch the far claw; smilodon and gorgonops look bear-like; ostrich neck short; triceratops frill lumpy; starfish looks like a lizard; tardigrade legs plain posts.
+
+## 2026-12-26 05:00, animals round 5: twelve more (`claude/graphics-rounds`)
+
+**Changed** (picture in `docs/art-progress/graphics-5.webp`)
+- **Starfish:** a five-armed star standing on two arms, covered in pale bumps, instead of a lizard on tentacles.
+- **Titanoboa:** two stacked coils with the head raised. **Slime mold:** a lumpy puddle with forking veins creeping forward.
+- **Gorgonops:** long reptile skull with sabre teeth, no longer a bear. **Smilodon:** high shoulders, sloping back, pale muzzle, curved fangs. Lion, tiger and cave lion get the pale muzzle and brown nose too.
+- **Ostrich:** long bare neck and head, white wing and tail plumes. **Triceratops:** one smooth tall frill with a scalloped rim, longer horns.
+- **Tardigrade:** wrinkled legs with claws, tube mouth. **Pitbull:** deep chest, tucked waist, wide jaw, folded ears, nose visible (also fixed on the cave bear).
+- **Trilobite** lighter, **velociraptor** longer legs, **crab** far claw clear of its eyes.
+- Leg-swipe animation: its cut-out box no longer goes negative on very low animals (the mole-rat logged a console error, which could fail the sweep test at random).
+
+**Still weak (next time)**
+- Smilodon still a little bear-like from the side; tarantula-style legs on many bugs are plain rods; armadillo and hippo fine but plain.
+- Ostrich body parts on other animals keep the white wing plumes, which can look like sticks.
+- The mole-rat is left for the owner.
