@@ -389,3 +389,19 @@ These rounds do the animals themselves; the even-hour passes do upgrades, gear a
 **Still weak (next time)**
 - Quetzalcoatlus and Pteranodon bodies are still bird-round; hippo muzzle small; dunkleosteus and hagfish plain.
 - Ostrich plumes on hybrids look like sticks. The mole-rat is left for the owner.
+
+## 2026-12-27 04:00, animals round 8: thirteen more (`claude/graphics-rounds`)
+
+The owner paused these rounds on 26 December and asked for them again on the 27th.
+
+**Changed** (picture in `docs/art-progress/graphics-8.webp`)
+- **Hippo:** wide swollen muzzle with lower tusks, smaller ears. **Dunkleosteus:** deep armoured front with tan plates, slim tail, bigger jaw blades.
+- **Quetzalcoatlus, Pteranodon:** slimmer bodies, longer neck and bigger head on the first.
+- **Hagfish:** lies in a loose loop. **Ice wyrm:** ice spines down its back and round its head. **Earthworm:** smooth paler saddle, more bend.
+- **Ostrich:** fluffy white tail plumes; the wing plumes that looked like sticks no longer show on furry or scaly hybrids.
+- **Bald eagle:** white tail. **Argentavis:** bare condor head with a pale ruff. **Cobra:** paler hood with the face held clear of it.
+- **Smilodon:** bobtail. **Cave bear:** smaller ears.
+
+**Still weak (next time)**
+- Smilodon still a little bear-like; Haast's eagle and the bald eagle share one body; cobra small in its picture; blindfish and barreleye plain.
+- The mole-rat is left for the owner.
