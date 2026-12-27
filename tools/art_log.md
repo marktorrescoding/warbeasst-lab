@@ -405,3 +405,20 @@ The owner paused these rounds on 26 December and asked for them again on the 27t
 **Still weak (next time)**
 - Smilodon still a little bear-like; Haast's eagle and the bald eagle share one body; cobra small in its picture; blindfish and barreleye plain.
 - The mole-rat is left for the owner.
+
+## 2026-12-27 05:00, animals round 9: twelve look-alikes told apart (`claude/graphics-rounds`)
+
+Changed (two iterations):
+- T. rex: deeper jaws with a row of teeth. Allosaurus: longer, lower skull with red brow horns and teeth, so the two no longer share a head.
+- Megalodon: deeper front, blunter snout, bigger teeth than the great white.
+- Dire wolf: shaggier, heavier head and paws, smaller ears, dark saddle.
+- Deinosuchus: broad short snout. Eryops: bigger flat head.
+- Archaeopteryx: long feathered frond of a tail with blue bands. Velociraptor: feathers on the arms. Haast's eagle: deeper body, pale streaks on the chest, heavier feet.
+- Barreleye: clear dome on the head. Blindfish: slimmer. Smilodon: faint spots.
+- Axolotl gills on other animals' heads: no more pink patch on the neck.
+
+Still weak:
+- Smilodon still a little bear-like; blindfish and smilodon changed only slightly this round.
+- Barreleye's dome is blocky; the eye tubes hardly show.
+- Hybrids with a bat's head on a big body read as a dark lump.
+- The mole-rat is left for the owner.
