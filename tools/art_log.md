@@ -422,3 +422,15 @@ Still weak:
 - Barreleye's dome is blocky; the eye tubes hardly show.
 - Hybrids with a bat's head on a big body read as a dark lump.
 - The mole-rat is left for the owner.
+
+## 2026-12-27 07:00, animals round 10: bat heads (`claude/graphics-rounds`)
+
+Looked through all 125 sprites; only two real faults were worth a round. Changed (two iterations):
+- Bat and ghost bat: a head of their own, with an upturned pink snout, small fangs and a nose leaf (tall on the ghost bat). On big bodies the old one looked like a bear.
+- Smilodon: shorter, squarer face, smaller ears.
+
+Still weak:
+- Bat heads without bat ears still need a second look to recognise.
+- Barreleye's dome is blocky.
+- The mole-rat is left for the owner.
+- The line-up is in good shape: further rounds should start from what the owner points out.
